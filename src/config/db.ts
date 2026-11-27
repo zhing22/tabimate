@@ -11,6 +11,15 @@ export const DB_PATHS = {
   ambiguous: 'db/ambiguous.json',
   report: 'db/report.md',
   animals: 'public/data/animals.json',
+  // v3 Step 5: traits by inheritance (npm run db:traits).
+  traitRules: 'db/trait-rules.json',
+  traits: 'db/traits.jsonl.gz',
+  traitReport: 'db/trait-report.md',
+  colourBatches: 'db/colour-batches',
+  elton: {
+    mammals: 'db/sources/EltonTraits/MamFuncDat.txt',
+    birds: 'db/sources/EltonTraits/BirdFuncDat.txt',
+  },
 } as const;
 
 export interface DbRoot {
@@ -145,3 +154,34 @@ export const PAGEVIEWS = {
 
 /** Report sizes: lists longer than this show the first entries and a count. */
 export const REPORT_LIST_MAX = 200;
+
+/** Settings for npm run db:traits and npm run db:colour-batches (v3 Step 5). */
+export const DB_TRAITS = {
+  /** Wikidata continent items (P30, or the place itself) to config/traits.ts CONTINENTS. */
+  continents: {
+    Q15: 'africa',
+    Q48: 'asia',
+    Q46: 'europe',
+    Q49: 'north-america',
+    Q18: 'south-america',
+    Q538: 'oceania',
+    Q3960: 'oceania',
+    Q55643: 'oceania',
+    Q51: 'antarctica',
+  },
+  /** Species per Wikidata range query. */
+  rangeBatch: 200,
+  /** EltonTraits: a diet category at or above this share (of 100) is the animal's diet. */
+  dietMainShare: 50,
+  /** Both animal and plant food at or above this share: omnivore. */
+  omnivoreShare: 30,
+  /** Colour drafting: the top this many species by popularity, in batches of batchSize. */
+  colourTop: 5000,
+  colourBatchSize: 200,
+  /** Sentences of each species' Wikipedia summary in a colour batch. */
+  summarySentences: 3,
+  /** Wikipedia intro extracts per request (the API allows 20 with exintro). */
+  summariesPerRequest: 20,
+  /** Popularity bands for the coverage report: the top N by popularity, then the rest. */
+  bands: [1000, 5000, 20000],
+} as const;

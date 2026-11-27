@@ -6,10 +6,14 @@ import type {
   ActiveTime,
   AnimalClass,
   AnimalKind,
+  BlueSource,
   BodySize,
+  Colour,
   Continent,
   Diet,
   Habitat,
+  IucnCode,
+  Pattern,
   Social,
 } from '@/config/traits';
 import type { AnswerLevel } from '@/config/levels';
@@ -23,11 +27,15 @@ export type {
   ActiveTime,
   AnimalClass,
   AnimalKind,
+  BlueSource,
   BodySize,
+  Colour,
   Continent,
   Diet,
   Habitat,
+  IucnCode,
   Movement,
+  Pattern,
   SizeClass,
   Social,
 };
@@ -91,6 +99,19 @@ export interface AnimalTraits {
   /** Depths it lives at, metres below the surface. */
   readonly depthM?: MetreRange;
   readonly size?: BodySize;
+  /** Main body colours, never small markings. */
+  readonly colours?: readonly Colour[];
+  readonly pattern?: readonly Pattern[];
+  /** Where its blue comes from, for an animal with blue. */
+  readonly blueSource?: BlueSource;
+  /** Its real IUCN Red List category (the game's levels are separate, hand-set). */
+  readonly iucn?: IucnCode;
+  /** Notably long legs for its size (herons, flamingos, giraffes). */
+  readonly longLegs?: boolean;
+  readonly venomous?: boolean;
+  readonly nocturnal?: boolean;
+  readonly hibernates?: boolean;
+  readonly migrates?: boolean;
 }
 
 /** Every animal by id: the shape the data layer hands to core. */

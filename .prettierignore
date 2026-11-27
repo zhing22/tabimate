@@ -8,3 +8,6 @@ package-lock.json
 db/cache
 db/ambiguous.json
 db/report.md
+db/colour-batches
+db/trait-report.md
+db/sources

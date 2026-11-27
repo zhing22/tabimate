@@ -1,0 +1,3059 @@
+{
+  "batch": 2,
+  "note": "Summaries: English Wikipedia (CC BY-SA 4.0), the article at each wiki link. Fill colours (main body colours only) and pattern conservatively; leave null when unsure. Drafts: source 'ai-draft', reviewed false.",
+  "species": [
+    {
+      "id": "common-sandpiper",
+      "qid": "Q18850",
+      "name": "Common sandpiper",
+      "class": "bird",
+      "summary": "The common sandpiper (Actitis hypoleucos) is a small Palearctic wader. This bird and its American sister species, the spotted sandpiper (A. macularia), make up the genus Actitis. They are parapatric and replace each other geographically; stray birds of either species may settle down with breeders of the other and hybridize.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "hen-harrier",
+      "qid": "Q25572",
+      "name": "Hen harrier",
+      "class": "bird",
+      "summary": "The hen harrier (Circus cyaneus) is a bird of prey. It breeds in open areas such as marshes and grasslands in Eurasia and is migratory, moving further south outside of the breeding season. Birds in milder regions, such as France and Great Britain, may be resident year-round, but the higher altitudes are largely deserted in winter.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-headed-gull",
+      "qid": "Q25634",
+      "name": "Black-headed gull",
+      "class": "bird",
+      "summary": "The black-headed gull (Chroicocephalus ridibundus) is a small gull that breeds in much of the Palearctic in Europe and Asia, and also locally in smaller numbers in coastal eastern Canada. Most of the population is migratory and winters further south, but many also remain in the milder areas of northwestern Europe. It was formerly sometimes cited as \"common black-headed gull\" to distinguish it from \"great black-headed gull\" (an old name for Pallas's gull).",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "tufted-duck",
+      "qid": "Q26444",
+      "name": "Tufted duck",
+      "class": "bird",
+      "summary": "The tufted duck (or tufted pochard) (Aythya fuligula) is a small diving duck with a population of nearly one million birds, found in northern Eurasia. They are partially migratory. The scientific name is derived from Ancient Greek aithuia, an unidentified seabird mentioned by authors such as Hesychius and Aristotle, and Latin fuligo 'soot' and gula 'throat'.",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "merlin",
+      "qid": "Q131918",
+      "name": "Merlin",
+      "class": "bird",
+      "summary": "The merlin (Falco columbarius) is a small species of falcon from the Northern Hemisphere, with numerous subspecies throughout North America and Eurasia. A bird of prey, the merlin breeds in the northern Holarctic; some migrate to subtropical and northern tropical regions in winter.  Males typically have wingspans of 53–58 centimetres (21–23 in), with females being slightly larger.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-kite",
+      "qid": "Q156250",
+      "name": "Red kite",
+      "class": "bird",
+      "summary": "The red kite (Milvus milvus) is a bird of prey in the family Accipitridae, which also includes many other diurnal raptors such as eagles, buzzards, and harriers. The species currently breeds only in Europe, though it formerly also bred in West Asia and Northwest Africa. Historically, it was only resident in the milder parts of its range in Western Europe and Northwestern Africa, whereas all or most red kites in Northern mainland Europe wintered to the south and west, some also reaching western Asia, but an increasing number of northern birds now remain in that region year-round.",
+      "colours": [
+        "brown",
+        "red"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "andean-condor",
+      "qid": "Q170598",
+      "name": "Andean condor",
+      "class": "bird",
+      "summary": "The Andean condor (Vultur gryphus) is a South American New World vulture and is the only extant member of the genus Vultur. It is found in the Andes mountains and adjacent Pacific coasts of western South America. With a maximum wingspan of 3.3 m (10 ft 10 in) and weight of 15 kg (33 lb), the Andean condor is one of the largest flying birds in the world, and is generally considered to be the largest bird of prey in the world.",
+      "colours": [
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sand-cat",
+      "qid": "Q175329",
+      "name": "Sand cat",
+      "class": "mammal",
+      "summary": "The sand cat (Felis margarita) is a small wild cat that inhabits sandy and stony deserts far from water sources. With its sandy to light grey fur, it is well camouflaged in a desert environment. Its head-and-body length ranges from 39–52 cm (15–20 in) with a 23–31 cm (9.1–12.2 in) long tail.",
+      "colours": [
+        "yellow",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-winged-stilt",
+      "qid": "Q178821",
+      "name": "Black-winged stilt",
+      "class": "bird",
+      "summary": "The black-winged stilt (Himantopus himantopus) is a widely distributed, very long-legged wader in the avocet and stilt family Recurvirostridae. Its scientific name is sometimes used to generalize a single, almost cosmopolitan species. Alternatively, it is restricted to the form that is widespread in Europe, Asia and Africa, which equals the nominate subspecies group of H. himantopus sensu lato.",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-beaver",
+      "qid": "Q181191",
+      "name": "Eurasian beaver",
+      "class": "mammal",
+      "summary": "The Eurasian beaver (Castor fiber) or European beaver is a species of beaver widespread across Eurasia, with a rapidly increasing population of 1.5 million in 2020. The Eurasian beaver was hunted to near-extinction for both its fur and castoreum, with only about 1,200 beavers in eight relict populations from France to Mongolia in the early 20th century. It has since been reintroduced into much of its former range and now lives from Western, Southern, Central and Eastern Europe, Scandinavia, Russia through China and Mongolia, with about half the population in Russia.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-linnet",
+      "qid": "Q27075852",
+      "name": "Common linnet",
+      "class": "bird",
+      "summary": "The common linnet or Eurasian linnet (Linaria cannabina) is a small passerine bird of the finch family, Fringillidae. It derives its common name and the scientific name,  Linaria, from its fondness for hemp seeds and flax seeds—flax being the English name of the plant from which linen is made.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-hedgehog",
+      "qid": "Q6145",
+      "name": "European hedgehog",
+      "class": "mammal",
+      "summary": "The European hedgehog (Erinaceus europaeus), also known as the West European hedgehog, Western European hedgehog or common hedgehog, is a hedgehog species native to Europe from Iberia and Italy northwards into Scandinavia and westwards into Ireland. It is a generally common and widely distributed species that can survive across a wide range of habitat types. It is a well-known species, and a favourite in European gardens, both for its endearing appearance and its preference for eating a range of garden pests.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-pochard",
+      "qid": "Q26742",
+      "name": "Common pochard",
+      "class": "bird",
+      "summary": "The common pochard (; Aythya ferina), known simply as pochard in the United Kingdom, is a medium-sized diving duck in the family Anatidae. It is widespread across the Palearctic. It breeds primarily in Scandinavia and the steppe regions of Siberia, and winters farther south and west.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "clouded-leopard",
+      "qid": "Q36135",
+      "name": "Clouded leopard",
+      "class": "mammal",
+      "summary": "The clouded leopard (Neofelis nebulosa), also called mainland clouded leopard, is a wild cat that has large dusky-grey blotches and irregular spots and stripes reminiscent of clouds. Its head-and-body length ranges from 68.6 to 108 cm (27.0 to 42.5 in) with a 61 to 91 cm (24 to 36 in) long tail, which it uses for balancing when moving in trees.\nThe clouded leopard was first described in 1821 on the basis of a skin of an individual from China.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "leopard-cat",
+      "qid": "Q42627",
+      "name": "Leopard cat",
+      "class": "mammal",
+      "summary": "The leopard cat (Prionailurus bengalensis) is a small wild cat with dark spots on the tawny-coloured body and limbs. It has two dark stripes running from the eyes to the ears and smaller white streaks running from the eyes to the nose, and  two to four rows of elongated spots along its back. Its tail is about half the size of its head-to-body length.",
+      "colours": [
+        "yellow",
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-swan",
+      "qid": "Q131044",
+      "name": "Black swan",
+      "class": "bird",
+      "summary": "The black swan (Cygnus atratus) is a large waterbird, a species of swan which breeds mainly in the southeast and southwest regions of Australia. Within Australia, the black swan is nomadic, with erratic migration patterns dependent on climatic conditions. It is a large bird with black plumage and a red bill.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-woodpecker",
+      "qid": "Q143284",
+      "name": "Black woodpecker",
+      "class": "bird",
+      "summary": "The black woodpecker (Dryocopus martius) is a large woodpecker that lives in mature forests across the northern Palearctic. It is the sole representative of its genus in that region, and its range is expanding. The black woodpecker is easily the largest woodpecker species in Europe as well as in the portion of Asia where it lives and is one of the largest species worldwide.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wels-catfish",
+      "qid": "Q159323",
+      "name": "Wels catfish",
+      "class": "fish",
+      "summary": "The wels catfish  ( or ; Silurus glanis), also called sheatfish or just wels, is a large species of catfish native to wide areas of central, southern, and eastern Europe, in the basins of the Baltic, Black and Caspian Seas. It has been introduced to several countries in Western Europe, Mediterranean and Asia as a prized sport fish. Its modern day range spans from the United Kingdom in the west to western China in the east.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "swordfish",
+      "qid": "Q164327",
+      "name": "Broadbill",
+      "class": "fish",
+      "summary": "The swordfish (Xiphias gladius), also known as the broadbill in some countries, are large, highly migratory predatory fish characterized by a long, flat, sword-like, pointed bill. They are the sole member of the family Xiphiidae. They are a popular sport fish of the billfish category.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "nile-crocodile",
+      "qid": "Q168745",
+      "name": "Nile crocodile",
+      "class": "reptile",
+      "summary": "The Nile crocodile (Crocodylus niloticus) is a large crocodilian native to freshwater habitats in Africa, where it is present in 26 countries. It is widely distributed in sub-Saharan Africa, occurring mostly in the eastern, southern, and central regions of the continent, and lives in different types of aquatic environments such as lakes, rivers, swamps and marshlands. It occasionally inhabits deltas, brackish lakes and rarely also saltwater.",
+      "colours": [
+        "green",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-spoonbill",
+      "qid": "Q171360",
+      "name": "Eurasian spoonbill",
+      "class": "bird",
+      "summary": "The Eurasian spoonbill (Platalea leucorodia), or common spoonbill, is a wading bird of the ibis and spoonbill family Threskiornithidae, native to Europe, Africa and Asia. The species is partially migratory with the more northerly breeding populations mostly migrating south for the winter.",
+      "colours": [
+        "white"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "guanaco",
+      "qid": "Q172886",
+      "name": "Guanaco",
+      "class": "mammal",
+      "summary": "The guanaco ( gwah-NAH-koh; Lama guanicoe) is a camelid native to South America, closely related to the domesticated llama. Guanacos are one of two wild South American camelids; the other species is the vicuña, which lives at higher elevations.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "saltwater-crocodile",
+      "qid": "Q182599",
+      "name": "Saltwater crocodile",
+      "class": "reptile",
+      "summary": "The saltwater crocodile (Crocodylus porosus) is a crocodilian native to saltwater habitats, brackish wetlands and freshwater rivers from India's east coast across Southeast Asia and the Sundaland to northern Australia and Micronesia. It has been listed as Least Concern on the IUCN Red List since 1996. It was hunted for its skin throughout its range up to the 1970s, and is threatened by illegal killing and habitat loss.",
+      "colours": [
+        "green",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-junglefowl",
+      "qid": "Q184774",
+      "name": "Red junglefowl",
+      "class": "bird",
+      "summary": "The red junglefowl (Gallus gallus), also known as the Indian red junglefowl (and formerly the bankiva or bankiva-fowl), is a species of tropical, galliform bird in the phasianid family, found across much of Southeast Asia and parts of South Asia.\nThe red junglefowl was the primary species to give rise to today's many breeds of chicken (G. g. domesticus).",
+      "colours": [
+        "red",
+        "orange",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-siskin",
+      "qid": "Q27075864",
+      "name": "Eurasian siskin",
+      "class": "bird",
+      "summary": "The Eurasian siskin (Spinus spinus) is a small passerine bird in the finch family Fringillidae. It is also called the European siskin, common siskin or just siskin. Other (archaic) names include black-headed goldfinch, barley bird and aberdevine.",
+      "colours": [
+        "yellow",
+        "green"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "shoebill",
+      "qid": "Q18700",
+      "name": "Shoebill",
+      "class": "bird",
+      "summary": "The shoebill (Balaeniceps rex), also known as the whale-headed stork, whalebill, and shoe-billed stork, is a large long-legged wading bird. It is named for its enormous, shoe-shaped bill. It has a somewhat stork-like overall form and was previously classified as a stork in the order Ciconiiformes, but genetic evidence has now placed it along with pelicans, herons, and its closest relative, the hamerkop, all in the order Pelecaniformes.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-curlew",
+      "qid": "Q18854",
+      "name": "Eurasian curlew",
+      "class": "bird",
+      "summary": "The Eurasian curlew or common curlew (Numenius arquata) is a very large wader in the  family Scolopacidae. It is one of the most widespread of the curlews, breeding across temperate Europe and Asia. In Europe, this species is often referred to just as the \"curlew\", and in Scotland known as the \"whaup\" in Scots.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "tawny-owl",
+      "qid": "Q25756",
+      "name": "Tawny owl",
+      "class": "bird",
+      "summary": "The tawny owl (Strix aluco), also called the brown owl, is a stocky, medium-sized owl in the family Strigidae. It is commonly found in woodlands across Europe, as well as western Siberia, and has seven recognized subspecies. The tawny owl's underparts are pale with dark streaks, whilst its upper body may be either brown or grey (in several subspecies, individuals may be of both colours).",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "western-marsh-harrier",
+      "qid": "Q26431",
+      "name": "Western marsh harrier",
+      "class": "bird",
+      "summary": "The western marsh harrier (Circus aeruginosus) is a large harrier, a bird of prey from temperate and subtropical western Eurasia and adjacent Africa. It is also known as the Eurasian marsh harrier. Formerly, a number of relatives were included in C. aeruginosus, which was then known as \"marsh harrier\".",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "beech-marten",
+      "qid": "Q27366",
+      "name": "Beech marten",
+      "class": "mammal",
+      "summary": "The beech marten (Martes foina), also known as the stone marten, house marten or white breasted marten, is a species of marten native to much of Europe and Central Asia, though it has established a feral population in North America. It is listed as Least Concern on the IUCN Red List on account of its wide distribution, its large population, and its presence in a number of protected areas. It is superficially similar to the European pine marten, but differs from it by its smaller size and habitat preferences.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "king-cobra",
+      "qid": "Q48186",
+      "name": "King cobra",
+      "class": "reptile",
+      "summary": "The king cobra (Ophiophagus hannah) is a species complex of snakes endemic to Asia. With an average length of 3.18 to 4 m (10.4 to 13.1 ft) and a record length of 5.85 m (19.2 ft), it is the world's longest venomous snake and among the heaviest. Under the genus Ophiophagus, it is not phylogenetically a true cobra despite its common name and some resemblance.",
+      "colours": [
+        "brown",
+        "black"
+      ],
+      "pattern": [
+        "bands"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "dugong",
+      "qid": "Q129544",
+      "name": "Dugong",
+      "class": "mammal",
+      "summary": "The dugong (; Dugong dugon) is a marine mammal. It is one of four living species of the order Sirenia, which also includes three species of manatees. It is the only living representative of the once-diverse family Dugongidae; its closest modern relative, Steller's sea cow (Hydrodamalis gigas), was hunted to extinction in the 18th century.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-raccoon-dog",
+      "qid": "Q133189",
+      "name": "Common raccoon dog",
+      "class": "mammal",
+      "summary": "The common raccoon dog (Nyctereutes procyonoides), also called the Chinese or Asian raccoon dog to distinguish it from the Japanese raccoon dog, is a heavy-set, fox-like canid native to East Asia. Named for its raccoon-like face markings, it is most closely related to foxes. Common raccoon dogs feed on many animals and plant matter, and are unusual among canids (dogs, foxes, and other members of the family Canidae) in that they hibernate during cold winters and can climb trees.",
+      "colours": [
+        "brown",
+        "grey",
+        "black"
+      ],
+      "pattern": [
+        "mask"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-grouse",
+      "qid": "Q155878",
+      "name": "Black grouse",
+      "class": "bird",
+      "summary": "The black grouse (Lyrurus tetrix), also known as northern black grouse, Eurasian black grouse, blackgame or blackcock, is a large bird in the grouse tribe. It is a sedentary species, spanning across the Palearctic in moorland and steppe habitat when breeding, often near wooded areas. They will spend the winter perched in dense forests, feeding almost exclusively on the needles of conifers.",
+      "colours": [
+        "black",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "colorado-potato-beetle",
+      "qid": "Q156954",
+      "name": "Colorado potato beetle",
+      "class": "insect",
+      "summary": "The Colorado potato beetle (Leptinotarsa decemlineata; also known as the Colorado beetle, the ten-striped spearman, the ten-lined potato beetle, and the potato bug) is a beetle known for being a major pest of potato crops. It is about 10 mm (3⁄8 in) long, with a bright yellow/orange body and five bold brown stripes along the length of each of its wings. Native to the Rocky Mountains, it spread rapidly in potato crops across the United States and then Europe from 1859 onwards.",
+      "colours": [
+        "yellow",
+        "black"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "emperor-penguin",
+      "qid": "Q161829",
+      "name": "Emperor penguin",
+      "class": "bird",
+      "summary": "The emperor penguin (Aptenodytes forsteri) is the tallest and heaviest of all living penguin species and is endemic to Antarctica. The male and female are similar in plumage and size, reaching 100 cm (39 in) in length and weighing from 22 to 45 kg (49 to 99 lb). Feathers of the head and back are black and sharply delineated from the white belly, pale-yellow breast and bright-yellow ear patches.",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "short-toed-snake-eagle",
+      "qid": "Q170251",
+      "name": "Short-toed snake eagle",
+      "class": "bird",
+      "summary": "The short-toed snake eagle (Circaetus gallicus), also known as the short-toed eagle, is a medium-sized bird of prey in the family Accipitridae, which also includes many other diurnal raptors such as kites, buzzards and harriers. The genus name Circaetus is from the Ancient Greek kirkos, a type of hawk, and aetos, \"eagle\". The specific gallicus means \"of Gallia\".",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "steppe-eagle",
+      "qid": "Q179359",
+      "name": "Steppe eagle",
+      "class": "bird",
+      "summary": "The steppe eagle (Aquila nipalensis) is a large bird of prey. Like all eagles, it belongs to the family Accipitridae. The steppe eagle's well-feathered legs illustrate it to be a member of the subfamily Aquilinae, also known as the \"Booted eagles\".",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "brown-rat",
+      "qid": "Q184224",
+      "name": "Brown rat",
+      "class": "mammal",
+      "summary": "The brown rat (Rattus norvegicus), also known as the common rat, street rat, sewer rat, wharf rat, Hanover rat, Norway rat and Norwegian rat, is a widespread, common species of rat. One of the largest muroids, it is a brown or grey rodent with a body length of up to 28 cm (11 in) long, and a tail slightly shorter than that. It weighs between 140 and 500 g (4.9 and 17.6 oz).",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "mandarin-duck",
+      "qid": "Q200339",
+      "name": "Mandarin duck",
+      "class": "bird",
+      "summary": "The mandarin duck (Aix galericulata) is a perching duck species native to East and Northeast Asia. It is sexually dimorphic; the males are elaborately coloured, while the females have more subdued colours. It is a medium-sized duck, at 41–49 cm (16–19 in) long with a 65–75 cm (26–30 in) wingspan.",
+      "colours": [
+        "orange",
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "ruff",
+      "qid": "Q28122714",
+      "name": "Ruff",
+      "class": "bird",
+      "summary": "The ruff (Calidris pugnax) is a medium-sized wading bird that breeds in marshes and wet meadows across northern Eurasia. This highly gregarious sandpiper is migratory and sometimes forms huge flocks in its winter grounds, which include southern and western Europe, Africa, southern Asia and Australia.\nThe ruff is a long-necked, pot-bellied bird.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "axolotl",
+      "qid": "Q22718",
+      "name": "Axolotl",
+      "class": "amphibian",
+      "summary": "The axolotl ( ; from Classical Nahuatl: āxōlōtl [aːˈʃoːloːtɬ] ; Ambystoma mexicanum) is a species of mole salamander. It is neotenic, reaching sexual maturity without undergoing metamorphosis, and the adults remain fully aquatic with obvious external gills. Axolotls may be difficult to distinguish from the larval stage of other neotenic adult mole salamanders, in particular the tiger salamander, or other species such as mudpuppies.",
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "short-eared-owl",
+      "qid": "Q25769",
+      "name": "Short-eared owl",
+      "class": "bird",
+      "summary": "The short-eared owl (Asio flammeus) is a widespread grassland species in the family Strigidae. Owls belonging to genus Asio are known as the eared owls, as they have tufts of feathers resembling mammalian ears. These \"ear\" tufts may or may not be visible.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-eel",
+      "qid": "Q26387",
+      "name": "European eel",
+      "class": "fish",
+      "summary": "The European eel (Anguilla anguilla) is a species of eel. Their life history was a mystery for thousands of years, and mating in the wild has not yet been observed. The five stages of their development were originally thought to be different species.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "canada-goose",
+      "qid": "Q26733",
+      "name": "Canada goose",
+      "class": "bird",
+      "summary": "The Canada goose (Branta canadensis) is a large species of goose with a black head and neck, white cheeks, white under its chin, and a brown body. It is native to the Arctic and temperate regions of North America, and it is occasionally found during migration across the Atlantic in northern Europe. It has been introduced to France, the United Kingdom, Ireland, Scandinavia, New Zealand, Japan, Chile, Argentina, and the Falkland Islands.",
+      "colours": [
+        "brown",
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "iberian-lynx",
+      "qid": "Q129727",
+      "name": "Iberian lynx",
+      "class": "mammal",
+      "summary": "The Iberian lynx (Lynx pardinus) is one of four extant species of Lynx, a genus of medium-sized wild cats. It is endemic to the Iberian Peninsula. Fossils suggest that it has been present in Iberia since the end of the Early Pleistocene around 1 million years ago.",
+      "colours": [
+        "yellow",
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sun-bear",
+      "qid": "Q144923",
+      "name": "Sun bear",
+      "class": "mammal",
+      "summary": "The sun bear (Helarctos malayanus) is a bear species in the family Ursidae found in the tropical forests of Southeast Asia. It is the only species in the genus Helarctos and the smallest bear species, standing nearly 70 cm (28 in) at the shoulder and weighing 25–65 kg (55–143 lb). It is stockily built, with large paws, strongly curved claws, small, rounded ears and a short snout.",
+      "colours": [
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wapiti",
+      "qid": "Q180404",
+      "name": "Wapiti",
+      "class": "mammal",
+      "summary": "The elk (pl.: elk or elks; Cervus canadensis) or wapiti (pronounced ) is the second largest species within the deer family, Cervidae, and one of the largest terrestrial mammals in its native range of North America and Central and East Asia. The word \"elk\" originally referred to the European variety of the moose, Alces alces, but was transferred to Cervus canadensis by North American colonists.\nThe name \"wapiti\" is derived from a Shawnee and Cree word meaning \"white rump\", after the distinctive light fur around the tail region which the animals may fluff-up or raise to signal their agitation or distress to one another, when fleeing perceived threats, or among males courting females and sparring for dominance.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-wryneck",
+      "qid": "Q25678",
+      "name": "Eurasian wryneck",
+      "class": "bird",
+      "summary": "The Eurasian wryneck or northern wryneck (Jynx torquilla) is a species of wryneck in the woodpecker family. It mainly breeds in temperate regions of Europe and Asia. Most populations are migratory, wintering in tropical Africa and in southern Asia from Iran to the Indian subcontinent, but some are resident in northwestern Africa.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "western-house-martin",
+      "qid": "Q26055",
+      "name": "Western house martin",
+      "class": "bird",
+      "summary": "The western house martin (Delichon urbicum), sometimes called the common house martin, northern house martin or, particularly in Europe, just house martin, is a migratory passerine bird of the swallow family which breeds in Europe, north Africa and west-central Asia; and winters in sub-Saharan Africa and southwestern Asia. It feeds on insects which are caught in flight, and it migrates to climates where flying insects are plentiful. It has a blue head and upperparts, white rump and pure white underparts, and is found in both open country and near human habitation.",
+      "colours": [
+        "blue",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": "structural",
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "pied-avocet",
+      "qid": "Q26147",
+      "name": "Pied avocet",
+      "class": "bird",
+      "summary": "The pied avocet (Recurvirostra avosetta) is a species of wader in the Recurvirostridae family, the only member of the avocet genus Recurvirostra found in Europe, Africa, and Asia.\nThis characteristic wader of coastal lagoons and marshes is easily recognisable by its long, upturned bill, long legs, and striking black-and-white plumage. Measuring approximately 40 cm (16 in) in length with a wingspan of about 70 cm (28 in), it is a relatively large species that feeds on various invertebrates in water and mudflats, captured using its distinctive bill.",
+      "colours": [
+        "white",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "song-thrush",
+      "qid": "Q26349",
+      "name": "Song thrush",
+      "class": "bird",
+      "summary": "The song thrush (Turdus philomelos) is a thrush that breeds across the West Palearctic. It has brown upperparts and black-spotted cream or buff underparts and has four recognised subspecies. Its distinctive song, which features repeated musical phrases, has frequently been referenced in poetry.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-herring-gull",
+      "qid": "Q28236",
+      "name": "European herring gull",
+      "class": "bird",
+      "summary": "The European herring gull or simply herring gull (Larus argentatus) is a large gull, up to 66 cm (26 in) long. It breeds throughout the northern and western coasts of Europe. Some European herring gulls, especially those resident in colder areas, migrate farther south in winter, but many are permanent residents, such as in Ireland, Britain, Iceland, or on the North Sea shores.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "aurochs",
+      "qid": "Q168903",
+      "name": "Aurochs",
+      "class": "mammal",
+      "summary": "The aurochs (Bos primigenius;  or ; pl.: aurochs or aurochsen; also ure or urus) is an extinct species of bovine, considered to be the wild ancestor of modern domestic cattle (Bos taurus). With a shoulder height of up to 1.8 m (5 ft 11 in) in bulls and 1.55 m (5 ft 1 in) in cows, it was one of the largest herbivores in the Holocene; it had massive elongated and broad horns that reached 80 cm (31 in) in length.\nThe aurochs was part of the Pleistocene megafauna and had an expansive range spanning from western Europe and northern Africa to the Indian subcontinent and East Asia.",
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "hawfinch",
+      "qid": "Q174088",
+      "name": "Hawfinch",
+      "class": "bird",
+      "summary": "The hawfinch (Coccothraustes coccothraustes) is a passerine bird in the finch family Fringillidae. It is the only extant species placed in the genus Coccothraustes. Its closest living relatives are the genera Eophona of East Asia and Hesperiphona of Central and North America.",
+      "colours": [
+        "brown",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "guppy",
+      "qid": "Q178202",
+      "name": "Guppy",
+      "class": "fish",
+      "summary": "The guppy (Poecilia reticulata), also known as the peacock fish, millionfish or rainbow fish, is a member of the family Poeciliidae and, akin to most New World members of the family, is classified as a livebearer. Male guppies, which are smaller than females, have ornamental caudal and dorsal fins. Wild guppies generally feed on a variety of food sources, including benthic algae and the larvae of aquatic insects.",
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "human",
+      "qid": "Q15978631",
+      "name": "Human",
+      "class": "mammal",
+      "summary": null,
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-greenfinch",
+      "qid": "Q27075785",
+      "name": "European greenfinch",
+      "class": "bird",
+      "summary": "The European greenfinch, or simply the greenfinch (Chloris chloris), is a small passerine bird in the finch family Fringillidae.\nThis songbird is widespread throughout Europe, North Africa and Southwest Asia. It is mainly resident, but some of the populations from the far north migrate further south.",
+      "colours": [
+        "green",
+        "yellow"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "gharial",
+      "qid": "Q17134",
+      "name": "Gharial",
+      "class": "reptile",
+      "summary": "The gharial (Gavialis gangeticus), also known as gavial or fish-eating crocodile, is a crocodilian in the family Gavialidae and among the longest of all living crocodilians. Mature females are 2.6–4.5 m (8.5–14.8 ft) long, and males 3–6 m (9.8–19.7 ft). Adult males have a distinct boss at the end of the snout, which resembles an earthenware pot known as a ghara, hence the name \"gharial\".",
+      "colours": [
+        "grey",
+        "green"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "little-ringed-plover",
+      "qid": "Q18851",
+      "name": "Little ringed plover",
+      "class": "bird",
+      "summary": "The little ringed plover (Thinornis dubius) is a small plover native to the Old World. It has mostly brown upperparts, a black neckband and a black mask around the eye with a noticeable yellow eyering. Its forehead, belly and the rest of the breast are white.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "fieldfare",
+      "qid": "Q25777",
+      "name": "Fieldfare",
+      "class": "bird",
+      "summary": "The fieldfare (Turdus pilaris) is a member of the thrush family Turdidae. It breeds in woodland and scrub in northern Europe and across the Palearctic. It is strongly migratory, with many northern birds moving south during the winter.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "bluethroat",
+      "qid": "Q26578",
+      "name": "Bluethroat",
+      "class": "bird",
+      "summary": "The bluethroat  (Luscinia svecica) is a small passerine bird in the Old World flycatcher family. It is a migratory insectivorous species breeding in wet birch wood or bushy swamp in Europe and across the Palearctic with a foothold in western Alaska. It nests in tussocks or low in dense bushes.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-redstart",
+      "qid": "Q26620",
+      "name": "Common redstart",
+      "class": "bird",
+      "summary": "The common redstart (Phoenicurus phoenicurus), or often simply redstart, is a small passerine bird in the genus Phoenicurus. Like its relatives, it was formerly classed as a member of the thrush family, (Turdidae), but is now known to be an Old World flycatcher (family Muscicapidae).",
+      "colours": [
+        "grey",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-nightjar",
+      "qid": "Q26717",
+      "name": "European nightjar",
+      "class": "bird",
+      "summary": "The European nightjar (Caprimulgus europaeus), common goatsucker, Eurasian nightjar or just nightjar is a crepuscular and nocturnal bird in the nightjar family that breeds across most of Europe and the Palearctic to Mongolia and Northwestern China. The Latin generic name refers to the old myth that the nocturnal nightjar suckled from goats, causing them to cease to give milk. The six subspecies differ clinally, the birds becoming smaller and paler towards the east of the range.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "crested-lark",
+      "qid": "Q26982",
+      "name": "Crested lark",
+      "class": "bird",
+      "summary": "The crested lark (Galerida cristata) is a species of lark widespread across Eurasia and northern Africa. It is a non-migratory bird, but can occasionally be found as a vagrant in Great Britain.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sea-otter",
+      "qid": "Q41407",
+      "name": "Sea otter",
+      "class": "mammal",
+      "summary": "The sea otter (Enhydra lutris) is a marine mammal native to the coasts of the northern and eastern North Pacific Ocean. Adult sea otters typically weigh between 14 and 45 kg (30–100 lb), making them the heaviest members of the weasel family, but among the smallest marine mammals. Unlike most marine mammals, the sea otter's primary form of insulation is an exceptionally thick coat of fur, the densest in the animal kingdom.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "tench",
+      "qid": "Q76280",
+      "name": "Tench",
+      "class": "fish",
+      "summary": "The tench or doctor fish (Tinca tinca) is a fresh- and brackish-water fish of the order Cypriniformes found throughout Eurasia from Western Europe including Britain and Ireland east into Asia as far as the Ob and Yenisei Rivers. It is also found in Lake Baikal. It normally inhabits slow-moving freshwater habitats, particularly lakes and lowland rivers.",
+      "colours": [
+        "green"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-nuthatch",
+      "qid": "Q156767",
+      "name": "Eurasian nuthatch",
+      "class": "bird",
+      "summary": "The Eurasian nuthatch, wood nuthatch (Sitta europaea), or simply nuthatch, is a small passerine bird found throughout the Palearctic and in Eurasia. Like other nuthatches, it is a short-tailed bird with a long bill, blue-gray upperparts and a black eye-stripe. It is a vocal bird with a repeated loud dwip call.",
+      "colours": [
+        "grey",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-green-woodpecker",
+      "qid": "Q166171",
+      "name": "Eurasian green woodpecker",
+      "class": "bird",
+      "summary": "The Eurasian green woodpecker (Picus viridis), also known as the yaffle and sometimes called a nickle, is a large green woodpecker with a bright red crown and a black moustache. Males have a red centre to the moustache stripe which is absent in females. It is resident across much of Europe and the western Palearctic but in Spain and Portugal it is replaced by the similar Iberian green woodpecker (Picus sharpei).",
+      "colours": [
+        "green"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "little-bustard",
+      "qid": "Q188601",
+      "name": "Little bustard",
+      "class": "bird",
+      "summary": "The little bustard (Tetrax tetrax) is a bird in the bustard family, the only member of the genus Tetrax. It breeds in Southern Europe and in Western and Central Asia.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "brown-trout",
+      "qid": "Q2857311",
+      "name": "Brown trout",
+      "class": "fish",
+      "summary": "The brown trout (Salmo trutta) is a species of carnivorous ray-finned fish and the most widely distributed species of the salmonid genus Salmo, endemic to most of Europe, West Asia and parts of North Africa, and has been widely introduced globally as a game fish, even becoming one of the world's worst invasive species outside of its native range.\nBrown trout are highly adaptable and have evolved numerous ecotypes/subspecies. These include three main ecotypes: a riverine ecotype S. trutta morpha fario, commonly called river trout; a lacustrine ecotype S. trutta morpha lacustris, also called the lake trout (not to be confused with the lake trout in North America, which is a species of char); and an euryhaline ecotype S. trutta morpha trutta, also known as the sea trout.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-oystercatcher",
+      "qid": "Q25928",
+      "name": "Eurasian oystercatcher",
+      "class": "bird",
+      "summary": "The Eurasian oystercatcher or European oystercatcher (Haematopus ostralegus), also known as the common pied oystercatcher, or (in Europe) just oystercatcher, is a wader in the oystercatcher bird family Haematopodidae. It has striking black and white plumage, a long straight orange-red bill, red eyes and relatively short dull pink legs. The sexes are similar in appearance but the bill of the female is longer than that of the male.",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "bohemian-waxwing",
+      "qid": "Q26135",
+      "name": "Bohemian waxwing",
+      "class": "bird",
+      "summary": "The Bohemian waxwing (Bombycilla garrulus) is a starling-sized passerine bird that breeds in the northern forests of the Palearctic and North America. It has mainly buff-grey plumage, black face markings and a pointed crest. Its wings are patterned with white and bright yellow, and some of the wing feathers have red tips, the resemblance of which to sealing wax gives these birds their common name.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "atlantic-puffin",
+      "qid": "Q26685",
+      "name": "Atlantic puffin",
+      "class": "bird",
+      "summary": "The Atlantic puffin (Fratercula arctica), also known as the common puffin, is a species of seabird in the auk family. It is the only puffin native to the Atlantic Ocean; two related species, the tufted puffin and the horned puffin, are found in the northeastern Pacific. The Atlantic puffin breeds in Russia, Iceland, Ireland, Britain, Norway, Greenland, Newfoundland and Labrador, Nova Scotia, and the Faroe Islands, and as far south as Maine in the west and France (Brittany).",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "saiga-antelope",
+      "qid": "Q126683",
+      "name": "Saiga antelope",
+      "class": "mammal",
+      "summary": "The saiga antelope (Saiga tatarica, ), or simply saiga, is a species of antelope which during antiquity inhabited a vast area of the Eurasian steppe, spanning the foothills of the Carpathian Mountains in the northwest and Caucasus in the southwest into Mongolia in the northeast and Dzungaria in the southeast. During the Pleistocene, it ranged across the mammoth steppe from the British Isles to Beringia. Today, the dominant subspecies (S. t.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "carp-bream",
+      "qid": "Q144534",
+      "name": "Carp bream",
+      "class": "fish",
+      "summary": "The common bream (Abramis brama), also known as the freshwater bream, bream, bronze bream,  carp bream or sweaty bream, is a European species of freshwater fish in the family Leuciscidae. It is now considered to be the only species in the genus Abramis.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-perch",
+      "qid": "Q166812",
+      "name": "European perch",
+      "class": "fish",
+      "summary": "The European perch (Perca fluviatilis), also known as the common perch, redfin perch, big-scaled redfin, English perch, Euro perch, Eurasian perch, Eurasian river perch, Hatch, poor man's rockfish or in Anglophone parts of Europe, simply the perch, is a predatory freshwater fish native to Europe and North Asia. It is the type species of the genus Perca.\nThe perch is a popular predatory game fish for recreational anglers, and has been widely introduced beyond its native Eurasian habitats into Australia, New Zealand and South Africa.",
+      "colours": [
+        "green",
+        "yellow"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eastern-imperial-eagle",
+      "qid": "Q168976",
+      "name": "Eastern imperial eagle",
+      "class": "bird",
+      "summary": "The eastern imperial eagle (Aquila heliaca) is a large bird of prey that breeds in southeastern Europe and extensively through West and Central Asia. Most populations are migratory and winter in northeastern Africa, the Middle East and South and East Asia. Like all eagles, the eastern imperial eagle is a member of the family Accipitridae.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-honey-buzzard",
+      "qid": "Q170466",
+      "name": "European honey buzzard",
+      "class": "bird",
+      "summary": "The European honey buzzard (Pernis apivorus) is an insectivorous bird of prey in the family Accipitridae breeding in Europe and western Asia, and wintering in Africa.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "grass-snake",
+      "qid": "Q170713",
+      "name": "Grass snake",
+      "class": "reptile",
+      "summary": "The grass snake (Natrix natrix), sometimes called the ringed snake or water snake, is a Eurasian semi-aquatic non-venomous colubrid snake. It is often found near water and feeds almost exclusively on amphibians.",
+      "colours": [
+        "green",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "great-bustard",
+      "qid": "Q171655",
+      "name": "Great bustard",
+      "class": "bird",
+      "summary": "The great bustard (Otis tarda) is a bird in the bustard family, and the only living member of the genus Otis. It breeds in open grasslands and farmland from northern Morocco, South and Central Europe to temperate Central and East Asia. European populations are mainly resident, but Asian populations migrate farther south in winter.",
+      "colours": [
+        "brown",
+        "grey",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-throated-loon",
+      "qid": "Q184432",
+      "name": "Black-throated loon",
+      "class": "bird",
+      "summary": "The black-throated loon (Gavia arctica), also known as the Arctic loon and the black-throated diver, is a migratory aquatic bird found in the Northern Hemisphere, primarily breeding in freshwater lakes in northern Europe and Asia. It winters along sheltered, ice-free coasts of the north-east Atlantic Ocean and the eastern and western Pacific Ocean. This loon was first described by Carl Linnaeus in 1758 and has two subspecies.",
+      "colours": [
+        "black",
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "northern-nutcracker",
+      "qid": "Q184820",
+      "name": "Northern nutcracker",
+      "class": "bird",
+      "summary": "The northern nutcracker (Nucifraga caryocatactes), previously known as the spotted nutcracker and Eurasian nutcracker, is a passerine bird in the crow family Corvidae. It is slightly smaller than the Eurasian jay but has a much larger bill and a slimmer looking head without any crest. The feathering over its body is predominantly chocolate brown with distinct white spots and patches.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "white-throated-dipper",
+      "qid": "Q201831",
+      "name": "White-throated dipper",
+      "class": "bird",
+      "summary": "The white-throated dipper (Cinclus cinclus), also known as the European dipper or just dipper, is an aquatic, passerine bird found in Europe, the Middle East, Central Asia, and the Indian subcontinent. The species is divided into several subspecies, based primarily on colour differences, particularly of the pectoral band.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-mole",
+      "qid": "Q209067",
+      "name": "European mole",
+      "class": "mammal",
+      "summary": "The European mole (Talpa europaea) is a mammal of the order Eulipotyphla. It is also known as the common mole and the northern mole.\nThis mole lives in a tunnel system, which it constantly extends.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-greenshank",
+      "qid": "Q18840",
+      "name": "Common greenshank",
+      "class": "bird",
+      "summary": "The common greenshank (Tringa nebularia) is a wader in the large family Scolopacidae, the typical waders. The genus name Tringa is the Neo-Latin name given to the green sandpiper by Aldrovandus in 1599 based on Ancient Greek trungas, a thrush-sized, white-rumped, tail-bobbing wading bird mentioned by Aristotle. The specific nebularia is from Latin nebula \"mist\".",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-tern",
+      "qid": "Q18875",
+      "name": "Common tern",
+      "class": "bird",
+      "summary": "The common tern (Sterna hirundo) is a seabird in the family Laridae. This bird has a circumpolar distribution, its four subspecies breeding in temperate and subarctic regions of Europe, Asia and North America. It is strongly migratory, wintering in coastal tropical and subtropical regions.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-gull",
+      "qid": "Q26427",
+      "name": "Common gull",
+      "class": "bird",
+      "summary": "The common gull (Larus canus) is a medium-sized gull that breeds in cool temperate regions of the Palearctic from Iceland and Scotland east to Kamchatka in the Russian Far East. Most common gulls migrate further south in winter, reaching the Mediterranean Sea, the southern Caspian Sea, and the seas around China and Japan; northwest European populations are at least partly resident. The closely related short-billed gull was formerly often included in this species, which was then sometimes known collectively as \"mew gull\".",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "taiga-bean-goose",
+      "qid": "Q26452",
+      "name": "Taiga bean goose",
+      "class": "bird",
+      "summary": "The taiga bean goose (Anser fabalis) is a species of goose that breeds in northern Europe and Asia. It is migratory and winters further south in Europe and Asia. This and the tundra bean goose were recognised as separate species by the International Ornithologists' Union and the American Ornithological Society from 2007, but are still considered a single species by some other authorities (collectively called bean goose), notably BirdLife International and the IUCN. The taiga and tundra bean goose diverged about 2.5 million years ago and established secondary contact c.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "long-tailed-duck",
+      "qid": "Q26597",
+      "name": "Long-tailed duck",
+      "class": "bird",
+      "summary": "The long-tailed duck (Clangula hyemalis) is a medium-sized sea duck that breeds in the tundra and taiga regions of the arctic and winters along the northern coastlines of the Atlantic and Pacific Oceans. It is the only member of the genus Clangula.",
+      "colours": [
+        "white",
+        "brown",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "indian-rhinoceros",
+      "qid": "Q47910",
+      "name": "Indian rhinoceros",
+      "class": "mammal",
+      "summary": "The Indian rhinoceros (Rhinoceros unicornis), also known as the greater one-horned rhinoceros, great Indian rhinoceros or Indian rhino, is a rhinoceros species native to the Indian subcontinent. It is the second largest living rhinoceros and the largest in Asia, with adult males weighing 2.07–2.2 t (2.04–2.17 long tons; 2.28–2.43 short tons) and adult females 1.6 t (1.6 long tons; 1.8 short tons). Its thick skin is grey-brown with pinkish skin folds and it has a single horn on its snout that grows up to 57.2–61.6 cm (22.5–24.3 in) long.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "rhesus-macaque",
+      "qid": "Q156606",
+      "name": "Rhesus macaque",
+      "class": "mammal",
+      "summary": "The rhesus macaque (Macaca mulatta), colloquially rhesus monkey, is a species of Old World monkey in the Macaca genus. There are between six and nine recognised subspecies split between two groups, the Chinese-derived and the Indian-derived. Generally brown or grey in colour, it is 47–53 cm (19–21 in) in length with a 20.7–22.9 cm (8.1–9.0 in) tail and weighs 5.3–7.7 kg (12–17 lb).",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "vicuna",
+      "qid": "Q167797",
+      "name": "Vicuña",
+      "class": "mammal",
+      "summary": "The vicuña (Lama vicugna) or vicuna (both , very rarely spelled vicugna, its Latin specific name) is a wild South American camelid which lives in high alpine areas of the Andes. It is a relative of the llama, the domesticated descendant of the guanaco, the only other still wild South American camelid.\nThe vicuña is believed to be the ancestor of domesticated alpaca, which is raised for its coat.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "long-tailed-tit",
+      "qid": "Q170831",
+      "name": "Long-tailed tit",
+      "class": "bird",
+      "summary": "The long-tailed tit or long-tailed bushtit (Aegithalos caudatus) is a common bird species belonging to the bushtit family found throughout Eurasia. An insectivore, it inhabits deciduous and mixed woodlands as well as scrub, heathland, farmland, parks and gardens. The plumage of this small long-tailed bird is predominantly black and white with varying amounts of pink and grey.",
+      "colours": [
+        "pink",
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "gaur",
+      "qid": "Q174296",
+      "name": "Gaur",
+      "class": "mammal",
+      "summary": "The gaur (Bos gaurus; ), also known as the Indian bison, is a large bovine native to the Indian subcontinent and Southeast Asia, and has been listed as Vulnerable on the IUCN Red List since 1986. The global population was estimated at a maximum of 21,000 mature individuals in 2016, with the majority of those existing in India.\nIt is the largest species among the wild cattle and the Bovidae.",
+      "colours": [
+        "black",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "gyrfalcon",
+      "qid": "Q177688",
+      "name": "Gyrfalcon",
+      "class": "bird",
+      "summary": "The gyrfalcon ( or ) (Falco rusticolus), also abbreviated as gyr, is a bird of prey and the largest species in the falcon family, Falconidae. A high-latitude species, the gyrfalcon breeds on the Arctic coasts and tundra, the islands of northern North America and Siberia, where it is mainly a resident species. Some gyrfalcons disperse more widely after the breeding season or in winter, and individual vagrancy can take birds for long distances.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "spotted-hyena",
+      "qid": "Q178089",
+      "name": "Spotted hyena",
+      "class": "mammal",
+      "summary": "The spotted hyena (Crocuta crocuta), also known as the laughing hyena, is a hyena species, currently classed as the sole extant member of the genus Crocuta, native to sub-Saharan Africa. It is listed as being of least concern by the IUCN due to its widespread range and large numbers estimated between 27,000 and 47,000 individuals. The species is, however, experiencing declines outside of protected areas due to habitat loss and poaching.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-roller",
+      "qid": "Q179367",
+      "name": "European roller",
+      "class": "bird",
+      "summary": "The European roller (Coracias garrulus) is the only member of the roller family Coraciidae breeding in Europe. Its range extends into the Maghreb, West Asia and Central Asia. It winters in southern Africa, primarily in dry wooded savanna and bushy plains.",
+      "colours": [
+        "blue",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": "structural",
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-necked-grebe",
+      "qid": "Q185183",
+      "name": "Black-necked grebe",
+      "class": "bird",
+      "summary": "The black-necked grebe or eared grebe (Podiceps nigricollis) is a member of the grebe family of water birds. It was described in 1831 by Christian Ludwig Brehm. Its breeding plumage features distinctive ochre-coloured feathers which extend behind its eye and over its ear coverts.",
+      "colours": [
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "atlantic-salmon",
+      "qid": "Q188879",
+      "name": "Atlantic salmon",
+      "class": "fish",
+      "summary": "The Atlantic salmon (Salmo salar) is a species of ray-finned fish in the family Salmonidae. It is the third largest of the Salmonidae, behind Siberian taimen and Pacific Chinook salmon, growing up to 1 m (3.3 ft) in length. Atlantic salmon are found in the northern Atlantic Ocean and in rivers that flow into it.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "bar-headed-goose",
+      "qid": "Q191125",
+      "name": "Bar-headed goose",
+      "class": "bird",
+      "summary": "The bar-headed goose (Anser indicus) is a goose that breeds in Central Asia in colonies of thousands near mountain lakes and winters in South Asia, as far south as peninsular India. It lays three to eight eggs at a time in a ground nest. It is known for the extreme altitudes it reaches when migrating across the Himalayas.",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": [
+        "bands"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-tailed-godwit",
+      "qid": "Q18841",
+      "name": "Black-tailed godwit",
+      "class": "bird",
+      "summary": "The black-tailed godwit (Limosa limosa) is a large, long-legged, long-billed shorebird first described by Carl Linnaeus in 1758. It is a member of the godwit genus, Limosa. There are four subspecies, all with orange head, neck and chest in breeding plumage and dull grey-brown winter coloration, and distinctive black and white wingbar at all times.",
+      "colours": [
+        "brown",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "northern-wheatear",
+      "qid": "Q26420",
+      "name": "Northern wheatear",
+      "class": "bird",
+      "summary": "The northern wheatear or wheatear (Oenanthe oenanthe) is a small passerine bird in the Old World flycatcher family. It is the most widespread member of the wheatear genus Oenanthe in Europe and North and Central Asia. The northern wheatear is a migratory insectivorous species breeding in open stony country in Europe and east across the Palearctic  with footholds in northeastern Canada and Greenland as well as in northwestern Canada and Alaska.",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wild-yak",
+      "qid": "Q26547",
+      "name": "Wild yak",
+      "class": "mammal",
+      "summary": "The wild yak (Bos mutus) is a large, wild bovine native to the Himalayas. It is the ancestor of the domestic yak (Bos grunniens).",
+      "colours": [
+        "black",
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-throated-loon",
+      "qid": "Q26691",
+      "name": "Red-throated loon",
+      "class": "bird",
+      "summary": "The red-throated loon (North America) or red-throated diver (Britain and Ireland) (Gavia stellata) is a migratory aquatic bird found in the Northern Hemisphere. The most widely distributed member of the loon or diver family, it breeds primarily in Arctic regions, and it winters in northern coastal waters. Ranging from 55 to 67 centimetres (22 to 26 in) in length, the red-throated loon is the smallest and lightest of the world's loons.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "jack-snipe",
+      "qid": "Q26711",
+      "name": "Jack snipe",
+      "class": "bird",
+      "summary": "The jack snipe or jacksnipe (Lymnocryptes minimus) is a small stocky wader. It is the smallest snipe, and the only member of the genus Lymnocryptes. Features such as its sternum and its continuous 'bobbing up and down' make it quite distinct from other snipes or woodcocks.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "black-redstart",
+      "qid": "Q26755",
+      "name": "Black redstart",
+      "class": "bird",
+      "summary": "The black redstart (Phoenicurus ochruros) is a small passerine bird in the Old World flycatcher family. It is a widespread breeder in rocky habitats across Eurasia and North Africa, from the British Isles south to Morocco and east to central China. It is resident in the milder parts of its range, but northern and eastern birds migrate.",
+      "colours": [
+        "black",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "atlantic-mackerel",
+      "qid": "Q30153",
+      "name": "Atlantic mackerel",
+      "class": "fish",
+      "summary": "The Atlantic mackerel (Scomber scombrus), also known as Boston mackerel, Norwegian mackerel, Scottish mackerel or just mackerel, is a species of mackerel found in the temperate waters of the Mediterranean Sea, the Black Sea, and the northern Atlantic Ocean, where it is extremely common and occurs in huge shoals in the epipelagic zone down to about 200 m (660 ft). It spends the warmer months close to shore and near the ocean surface, appearing along the coast in spring and departing with the arrival of colder weather in the fall and winter months. During the fall and winter, it migrates out into deeper and more southern water, seeking warmer temperatures.",
+      "colours": [
+        "blue",
+        "green"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "canada-lynx",
+      "qid": "Q146457",
+      "name": "Canada lynx",
+      "class": "mammal",
+      "summary": "The Canada lynx (Lynx canadensis) or Canadian lynx is one of the four living species in the genus Lynx. It is a medium-sized wild cat characterized by long, dense fur, triangular ears with black tufts at the tips, and broad, snowshoe-like paws. Its hindlimbs are longer than the forelimbs, so its back slopes downward to the front.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-scops-owl",
+      "qid": "Q171563",
+      "name": "Eurasian scops owl",
+      "class": "bird",
+      "summary": "The Eurasian scops owl (Otus scops), also known as the European scops owl, common scops owl or just scops owl, is a small owl in the typical owl family Strigidae. Its breeding range extends from southern Europe eastwards to southern Siberia and the western Himalayas. It is migratory, wintering in Africa south of the Sahara, although it is resident year-round in parts of Mediterranean Europe.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "mistle-thrush",
+      "qid": "Q178942",
+      "name": "Mistle thrush",
+      "class": "bird",
+      "summary": "The mistle thrush (Turdus viscivorus) is a bird common to much of Europe, temperate Asia and North Africa. It is a year-round resident in a large part of its range, but northern and eastern populations migrate south for the winter, often in small flocks. It is a large thrush with pale grey-brown upper parts, a greyish-white chin and throat, and black spots on its pale yellow and off-white under parts.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-footed-falcon",
+      "qid": "Q179625",
+      "name": "Red-footed falcon",
+      "class": "bird",
+      "summary": "The red-footed falcon (Falco vespertinus), formerly the western red-footed falcon, is a bird of prey. It belongs to the family Falconidae, the falcons. This bird is found in eastern Europe and Asia although its numbers are dwindling rapidly due to habitat loss and hunting.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-slow-worm",
+      "qid": "Q183660",
+      "name": "Common slow worm",
+      "class": "reptile",
+      "summary": "The common slow worm (Anguis fragilis) is a non-venomous species of legless lizard native to Europe. It is also called a deaf adder, blindworm, or regionally, a long-cripple, steelworm, and hazelworm.\nDespite its name, the common slow worm is neither a worm nor a snake.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "dalmatian-pelican",
+      "qid": "Q184751",
+      "name": "Dalmatian pelican",
+      "class": "bird",
+      "summary": "The Dalmatian pelican (Pelecanus crispus), also known as the curly-headed pelican, is the largest member of the pelican family and among the heaviest flying birds in the world. With a wingspan typically ranging between 2.7 and 3.2 metres (8 ft 10 in and 10 ft 6 in), it ranks among the largest soaring birds. These pelicans are known for their graceful flight and often travel in synchronised flocks.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-stone-curlew",
+      "qid": "Q184834",
+      "name": "Eurasian stone-curlew",
+      "class": "bird",
+      "summary": "The Eurasian stone-curlew, Eurasian thick-knee, or simply stone-curlew (Burhinus oedicnemus), is a northern species of the Burhinidae (stone-curlew) bird family.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "water-rail",
+      "qid": "Q185099",
+      "name": "Water rail",
+      "class": "bird",
+      "summary": "The water rail, western water rail or European water rail (Rallus aquaticus) is a bird of the rail family which breeds in well-vegetated wetlands across Europe, Asia and North Africa. Northern and eastern populations are migratory, but this species is a permanent resident in the warmer parts of its breeding range. The adult is 23–28 cm (9–11 in) long, and, like other rails, has a body that is flattened laterally, allowing it easier passage through the reed beds it inhabits.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "nutria",
+      "qid": "Q187704",
+      "name": "Nutria",
+      "class": "mammal",
+      "summary": "The nutria () or coypu () (Myocastor coypus) is an herbivorous, semiaquatic rodent native to South America.\nClassified for a long time as the only member of the family Myocastoridae, Myocastor has since been included within Echimyidae, the family of the spiny rats.\nThe nutria lives in burrows alongside stretches of water and feeds mainly on aquatic and riparian vegetation.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "rosy-starling",
+      "qid": "Q20823352",
+      "name": "Rosy starling",
+      "class": "bird",
+      "summary": "The rosy starling (Pastor roseus), also known as the rose-coloured starling, is a passerine bird in the starling family Sturnidae. The species was restored to its own monotypic genus Pastor in 2008, formerly being included in a wide interpretation of the genus Sturnus. This split is supported by further studies, with its closest relative now thought to be the wattled starling (Creatophora cinerea) of tropical Africa, with these two then closest to a large group of Asian starlings and mynas.",
+      "colours": [
+        "pink",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-whimbrel",
+      "qid": "Q18858",
+      "name": "Eurasian whimbrel",
+      "class": "bird",
+      "summary": "The Eurasian whimbrel (Numenius phaeopus), historically known as the white-rumped whimbrel in North America, is a wader in the large family Scolopacidae. It is one of the most widespread of the curlews, breeding across much of subarctic Palearctic region and Europe as far south as Scotland. This species and the Hudsonian whimbrel were split in 2019, although some taxonomic authorities still consider them to be conspecific.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "stock-dove",
+      "qid": "Q26140",
+      "name": "Stock dove",
+      "class": "bird",
+      "summary": "The stock dove (Columba oenas) is a species of bird in the family Columbidae, the doves and pigeons. It is widely distributed in the western Palearctic, north to central Scandinavia and south to northwest Africa. Western and southern populations are resident, while northeastern populations are migratory to avoid the colder winters there.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "goldcrest",
+      "qid": "Q26657",
+      "name": "Goldcrest",
+      "class": "bird",
+      "summary": "The goldcrest (Regulus regulus) is a very small passerine bird in the kinglet family. Its colourful golden crest feathers, as well as being called the \"king of the birds\" in European folklore, gives rise to its English and scientific names. The scientific name, R. regulus, means 'petty king' or prince.",
+      "colours": [
+        "green"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "cabbage-butterfly",
+      "qid": "Q26764",
+      "name": "Cabbage butterfly",
+      "class": "insect",
+      "summary": "Pieris brassicae, the large white, also called cabbage butterfly, cabbage white, cabbage moth (erroneously), or in India the large cabbage white, is a butterfly in the family Pieridae. It is a close relative of the small white, Pieris rapae.\nThe large white is common throughout Europe, North Africa and Asia.",
+      "colours": [
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "american-mink",
+      "qid": "Q27179",
+      "name": "American mink",
+      "class": "mammal",
+      "summary": "The American mink (Neogale vison) is a semiaquatic species of mustelid native to North America, though human introduction has expanded its range to many parts of Europe, Asia, and South America. Because of range expansion, the American mink is classed as a least-concern species by the IUCN. The American mink was formerly thought to be the only extant member of the genus Neovison following the extinction of the sea mink (N. macrodon), but recent studies, followed by taxonomic authorities, have reclassified it and the sea mink within the genus Neogale, which also contains a few New World weasel species. The American mink is a carnivore that feeds on rodents, fish, crustaceans, frogs, and birds.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "green-sandpiper",
+      "qid": "Q28450",
+      "name": "Green sandpiper",
+      "class": "bird",
+      "summary": "The green sandpiper (Tringa ochropus) is a small wader (shorebird) of the Old World.\nThe green sandpiper represents an ancient lineage of the genus Tringa; its only close living relative is the solitary sandpiper (T. solitaria). They both have brown wings with little light dots and a delicate but contrasting neck and chest pattern.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "javan-rhinoceros",
+      "qid": "Q170311",
+      "name": "Javan rhinoceros",
+      "class": "mammal",
+      "summary": "The Javan rhinoceros (Rhinoceros sondaicus), also called Javan rhino, Sunda rhinoceros and lesser one-horned rhinoceros is a critically endangered member of the genus Rhinoceros of the family Rhinocerotidae, and one of the five remaining extant rhinoceros species. It has a plate-like skin with protective folds and is one of the smallest rhinoceros species with a body length of 3.1–3.2 m (10.2–10.5 ft) and a 1.4–1.7 m (4.6–5.6 ft) long tail. The heaviest specimens weigh around 2,300 kg (5,100 lb).",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "greater-white-fronted-goose",
+      "qid": "Q172093",
+      "name": "Greater white-fronted goose",
+      "class": "bird",
+      "summary": "The greater white-fronted goose (Anser albifrons) is a species of goose, closely related to the smaller lesser white-fronted goose (A. erythropus). The greater white-fronted goose is migratory, breeding in northern Canada, Alaska, Greenland, and Russia, and winters farther south in North America, Europe, and Asia. It is named for the patch of white feathers bordering the base of its bill;  its specific name albifrons comes from the Latin albus \"white\" and frons \"forehead\".",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wild-goat",
+      "qid": "Q178228",
+      "name": "Wild goat",
+      "class": "mammal",
+      "summary": "The wild goat (Capra aegagrus) is a goat species, inhabiting forests, shrublands and rocky areas ranging from Turkey and the Caucasus in the west to  Iran, Turkmenistan, Afghanistan, and Pakistan in the east. It has been listed as near threatened on the IUCN Red List and is threatened by habitat destruction and degradation.\nIt is thought to be the ancestor of the domestic goat (C. hircus).",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "hazel-grouse",
+      "qid": "Q182761",
+      "name": "Hazel grouse",
+      "class": "bird",
+      "summary": "The hazel grouse (Tetrastes bonasia), sometimes called the hazel hen, is one of the smaller members of the grouse tribe of birds. It is a sedentary species, breeding across the Palearctic as far east as Hokkaido, and as far west as central Europe, in dense, damp, mixed coniferous woodland, preferably with some spruce. The bird is sometimes referred to as \"rabchick\" (from рябчик) by early 20th century English speaking travellers to Russia.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "booted-eagle",
+      "qid": "Q182971",
+      "name": "Booted eagle",
+      "class": "bird",
+      "summary": "The booted eagle (Hieraaetus pennatus) is a medium-sized mostly migratory bird of prey with a wide distribution in the Palearctic and southern Asia, wintering in the tropics of Africa and Asia, with a small, disjunct breeding population in south-western Africa. Like all eagles, it belongs to the family Accipitridae.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "blackbuck",
+      "qid": "Q183339",
+      "name": "Blackbuck (Antilope cervicapra)",
+      "class": "mammal",
+      "summary": "The blackbuck (Antilope cervicapra) is a medium-sized antelope native to India and Nepal. It inhabits grassy plains and lightly forested areas with perennial water sources. \nIt stands up to 74–84 cm (29–33 in) high at the shoulder.",
+      "colours": [
+        "black",
+        "white",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "hoatzin",
+      "qid": "Q188660",
+      "name": "Hoatzin",
+      "class": "bird",
+      "summary": "The hoatzin ( WAHT-sin, -⁠seen; also  HO-tsin and  hoh-AT-sin) (Opisthocomus hoazin) is a species of tropical bird found in swamps, riparian forests, and mangroves of the Amazon and Orinoco Basins in South America. It is the only extant species in the genus Opisthocomus which is the only extant genus in the family Opisthocomidae under the order Opisthocomiformes. Despite being the subject of intense debate by specialists, the taxonomic position of this family is still far from clear.",
+      "colours": [
+        "brown",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "fishing-cat",
+      "qid": "Q190674",
+      "name": "Fishing cat",
+      "class": "mammal",
+      "summary": "The fishing cat (Prionailurus viverrinus) is a medium-sized wild cat of South and Southeast Asia. It has a deep yellowish-grey fur with black lines and spots. Adults have a head-to-body length of 57 to 78 cm (22 to 31 in), with a 20 to 30 cm (8 to 12 in) long tail.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "african-golden-cat",
+      "qid": "Q192231",
+      "name": "African golden cat",
+      "class": "mammal",
+      "summary": "The African golden cat (Caracal aurata) is a wild cat endemic to the rainforests of West and Central Africa. It is threatened due to deforestation and bushmeat hunting and listed as Vulnerable on the IUCN Red List. It is a close relative of both the caracal and the serval.",
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "green-sea-turtle",
+      "qid": "Q199458",
+      "name": "Green sea turtle",
+      "class": "reptile",
+      "summary": "The green sea turtle (Chelonia mydas), also known as the green turtle, black sea turtle, and Pacific green turtle, is a species of large sea turtle of the family Cheloniidae. It is the only species in the genus Chelonia. Its range extends throughout tropical and subtropical seas around the world, with two distinct populations in the Atlantic and Pacific Oceans, but it is also found in the Indian Ocean.",
+      "colours": [
+        "green",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "springbok",
+      "qid": "Q213084",
+      "name": "Springbok",
+      "class": "mammal",
+      "summary": "The springbok or springbuck (Antidorcas marsupialis) is an antelope found mainly in south and southwest Africa. The sole living member of the genus Antidorcas, this bovid was first described by the German zoologist Eberhard August Wilhelm von Zimmermann in 1780. Three subspecies are identified.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "lesser-kestrel",
+      "qid": "Q229408",
+      "name": "Lesser kestrel",
+      "class": "bird",
+      "summary": "The lesser kestrel (Falco naumanni) is a small falcon. This species breeds from the Mediterranean across Afghanistan and Central Asia, to China and Mongolia. It is a summer migrant, wintering in Africa and Pakistan and sometimes even to India and Iraq.",
+      "colours": [
+        "brown",
+        "orange",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-crossbill",
+      "qid": "Q26552",
+      "name": "Red crossbill",
+      "class": "bird",
+      "summary": "The red crossbill or common crossbill (Loxia curvirostra) is a small passerine bird in the finch family Fringillidae. Crossbills have distinctive mandibles, crossed at the tips, which enable them to extract seeds from conifer cones and other fruits.\nAdults are often brightly coloured, with red or orange males and green or yellow females, but there is wide variation in beak size and shape, and call types, leading to different classifications of variants, some of which have been named as subspecies.",
+      "colours": [
+        "red",
+        "green"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "european-mink",
+      "qid": "Q26559",
+      "name": "European mink",
+      "class": "mammal",
+      "summary": "The European mink (Mustela lutreola), also known as the Russian mink and Eurasian mink, is a semiaquatic species of mustelid native to Europe.\nIt is similar in colour to the American mink, but is slightly smaller and has a less specialized skull. Despite having a similar name, build and behaviour, the European mink is not closely related to the American mink, being much closer to the European polecat and Siberian weasel (kolonok).",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "arctic-tern",
+      "qid": "Q26800",
+      "name": "Arctic tern",
+      "class": "bird",
+      "summary": "The Arctic tern (Sterna paradisaea) is a tern in the family Laridae. This bird has a circumpolar breeding distribution covering the Arctic and subarctic regions of Europe (as far south as Brittany), Asia, and North America (as far south as Massachusetts). The species is strongly migratory, seeing two summers each year as it migrates along a convoluted route from its northern breeding grounds to the Antarctic coast for the southern summer and back again about six months later.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "lesser-black-backed-gull",
+      "qid": "Q27160",
+      "name": "Lesser black-backed gull",
+      "class": "bird",
+      "summary": "The lesser black-backed gull (Larus fuscus) is a large gull that breeds on the Atlantic and Arctic coasts of Europe. It is migratory, wintering from the British Isles south to West Africa. However, it has increased dramatically in North America, especially along the east coast.",
+      "colours": [
+        "white",
+        "grey",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-goldeneye",
+      "qid": "Q29865",
+      "name": "Common goldeneye",
+      "class": "bird",
+      "summary": "The common goldeneye or simply goldeneye (Bucephala clangula) is a medium-sized sea duck of the genus Bucephala, the goldeneyes. Its closest relative is the similar Barrow's goldeneye. The genus name is derived from the Ancient Greek boukephalos (\"bullheaded\", from bous, \"bull\" and kephale, \"head\"), a reference to the bulbous head shape of the bufflehead.",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-myna",
+      "qid": "Q116667",
+      "name": "Common myna",
+      "class": "bird",
+      "summary": "The common myna or Indian myna (Acridotheres tristis), sometimes spelled mynah, is a bird in the family Sturnidae, native to Asia. An omnivorous open woodland bird with a strong territorial instinct, the common myna has adapted extremely well to urban environments.\nThe range of the common myna is increasing at such a rapid rate that in 2000 the IUCN Species Survival Commission declared it one of the world's most invasive species and one of only three birds listed among \"100 of the World's Worst Invasive Species\" that pose a threat to biodiversity, agriculture and human interests.",
+      "colours": [
+        "brown",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "leatherback-turtle",
+      "qid": "Q120043",
+      "name": "Leatherback sea turtle",
+      "class": "reptile",
+      "summary": "The leatherback sea turtle (Dermochelys coriacea), sometimes called the lute turtle, leathery turtle or simply the luth, is a large species of sea turtle. The largest of all living turtles and the heaviest non-crocodilian reptile, it reaches lengths of up to 2.7 metres (8 ft 10 in) and weights of 500 kilograms (1,100 lb). It is the only living species in the genus Dermochelys and family Dermochelyidae.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "burbot",
+      "qid": "Q144700",
+      "name": "Burbot",
+      "class": "fish",
+      "summary": "The burbot (Lota lota), also known as bubbot, mariah, loche, cusk, freshwater cod, freshwater ling, freshwater cusk, the lawyer, coney-fish, lingcod, or eelpout, is a species of coldwater ray-finned fish native to the subarctic regions of the Northern Hemisphere. It is the only member of the genus Lota, and is the only freshwater species of the order Gadiformes. The species is closely related to marine fish such as the common ling and cusk, all of which belong to the family Lotidae (rocklings).",
+      "colours": [
+        "brown",
+        "green"
+      ],
+      "pattern": [
+        "mottled"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "saker-falcon",
+      "qid": "Q165974",
+      "name": "Saker falcon",
+      "class": "bird",
+      "summary": "The saker falcon (Falco cherrug) is a large falcon species. It breeds from Central Europe eastwards across the Palearctic to Manchuria. It is a partial migrant, which means that some part of the population is migratory, some part is not.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "mountain-hare",
+      "qid": "Q180035",
+      "name": "Mountain hare",
+      "class": "mammal",
+      "summary": "The mountain hare or arctic hare (Lepus timidus), also known as blue hare, tundra hare, variable hare, white hare, snow hare, alpine hare, and Irish hare, is a species of hare that is largely adapted to polar and mountainous habitats in the Palearctic realm. It is a large hare, slightly smaller than the European hare and identifiable by its tail, which is completely white throughout the year. Mountain hares have a brown coat in summer and white to grey in winter.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "jaguarundi",
+      "qid": "Q182304",
+      "name": "Jaguarundi",
+      "class": "mammal",
+      "summary": "The jaguarundi (Herpailurus yagouaroundi;  or ) is a wild cat native to the Americas. Its range extends from central Argentina in the south and much of South America east of the Andes, through Central America, and into northern Mexico. It occurred in the Lower Rio Grande Valley in south Texas as recently as the early 1990s but is now believed to be extirpated from the US. The jaguarundi is a medium-sized cat of slender build.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-roach",
+      "qid": "Q182976",
+      "name": "Common roach",
+      "class": "fish",
+      "summary": "The roach, or rutilus roach (Rutilus rutilus), also known as the common roach, is a fresh- and brackish-water fish of the family Cyprinidae, native to most of Europe and western Asia. Fish called roach can be any species of the genera Rutilus, Leucos and Hesperoleucus, depending on locality. The plural of the term is also roach.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "eurasian-blackcap",
+      "qid": "Q188446",
+      "name": "Eurasian blackcap",
+      "class": "bird",
+      "summary": "The Eurasian blackcap (Sylvia atricapilla) is a bird usually known simply as the blackcap. It is a common and widespread warbler. It has mainly olive-grey upperparts and pale grey underparts, and differences across the five subspecies are small.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "striped-hyena",
+      "qid": "Q188657",
+      "name": "Striped hyena",
+      "class": "mammal",
+      "summary": "The striped hyena (Hyaena hyaena) is a species of hyena native to North and East Africa, the Middle East, the Caucasus, Central Asia, and the Indian subcontinent. It is the only extant species in the genus Hyaena. It is listed on the IUCN Red List as near-threatened, as the global population is estimated to be under 10,000 mature individuals which continues to experience deliberate and incidental persecution along with a decrease in its prey base such that it may come close to meeting a continuing decline of 10% over the next three generations.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-breasted-merganser",
+      "qid": "Q189609",
+      "name": "Red-breasted merganser",
+      "class": "bird",
+      "summary": "The red-breasted merganser (Mergus serrator) is a duck species that is native to much of the temperate to subarctic Northern Hemisphere. The red breast that gives the species its common name is only displayed by males in breeding plumage. Individuals fly rapidly, and feed by diving from the surface to pursue aquatic animals underwater, using serrated bills to capture slippery fish.",
+      "colours": [
+        "grey",
+        "white",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sika-deer",
+      "qid": "Q190516",
+      "name": "Sika deer",
+      "class": "mammal",
+      "summary": "The sika deer (Cervus nippon), also known as the northern spotted deer or the Japanese deer, is a species of deer native to much of East Asia and introduced to other parts of the world. Previously found from northern Vietnam in the south to the Russian Far East in the north, it was overhunted to the brink of extinction in the 19th century. Protection laws were enacted in the mid-20th century, leading to a rapid recovery of their population from the 1950s to the 1980s.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "spotted-crake",
+      "qid": "Q194024",
+      "name": "Spotted crake",
+      "class": "bird",
+      "summary": "The spotted crake (Porzana porzana) is a small waterbird of the family Rallidae. The scientific name is derived from Venetian terms for small rails.\nThe spotted crake's breeding habitat is marshes and sedge beds across temperate Europe into western Asia.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "blue-jay",
+      "qid": "Q199758",
+      "name": "Blue jay",
+      "class": "bird",
+      "summary": "The blue jay (Cyanocitta cristata) is a passerine bird in the family Corvidae, native to eastern North America. It lives in most of the eastern and central United States; some eastern populations may be migratory. Resident populations are also in Newfoundland, Canada; breeding populations are found across southern Canada.",
+      "colours": [
+        "blue",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": "structural",
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "atlantic-cod",
+      "qid": "Q199788",
+      "name": "Atlantic cod",
+      "class": "fish",
+      "summary": "The Atlantic cod (pl.: cod; Gadus morhua) is a fish of the family Gadidae, widely consumed by humans. It is also commercially known as cod or codling.\nIn the western Atlantic Ocean, cod has a distribution north of Cape Hatteras, North Carolina, and around both coasts of Greenland and the Labrador Sea; in the eastern Atlantic, it is found from the Bay of Biscay north to the Arctic Ocean, including the Baltic Sea, the North Sea, Sea of the Hebrides, areas around Iceland and the Barents Sea.",
+      "colours": [
+        "brown",
+        "green"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "electric-eel",
+      "qid": "Q201235",
+      "name": "Electric eel",
+      "class": "fish",
+      "summary": "Electrophorus electricus is the best-known species of electric eel. It is a South American electric fish. Until the discovery of two additional species in 2019, Electrophorus was classified as monotypic, with E. electricus as the sole species.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "bar-tailed-godwit",
+      "qid": "Q18864",
+      "name": "Bar-tailed godwit",
+      "class": "bird",
+      "summary": "The bar-tailed godwit (Limosa lapponica) is a large and strongly migratory wader in the family Scolopacidae, which feeds on bristle-worms and shellfish on coastal mudflats and estuaries. It has distinctive red breeding plumage, long legs, and a long upturned bill. Bar-tailed godwits breed on Arctic coasts and tundra from Scandinavia to Alaska, and overwinter on coasts in temperate and tropical regions of Australia and New Zealand.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "dunnock",
+      "qid": "Q26698",
+      "name": "Dunnock",
+      "class": "bird",
+      "summary": "The dunnock (Prunella modularis) is a small passerine, or perching bird, found throughout temperate Europe and into Asian Russia. Dunnocks have also been introduced and become common in New Zealand. It is the most widespread member of the accentor family; most other accentors are limited to mountain habitats.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wild-turkey",
+      "qid": "Q26844",
+      "name": "Wild turkey",
+      "class": "bird",
+      "summary": "The wild turkey (Meleagris gallopavo) is an upland game bird native to North America, one of two extant species of turkey and the heaviest member of the order Galliformes. It is the ancestor to the domestic turkey (M. g. domesticus), which was originally derived from a southern Mexican subspecies of wild turkey (not the related ocellated turkey).",
+      "colours": [
+        "brown",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "harbour-seal",
+      "qid": "Q26913",
+      "name": "Harbor seal",
+      "class": "mammal",
+      "summary": "The harbor (or harbour) seal (Phoca vitulina), also known as the common seal, is a true seal found along temperate and Arctic marine coastlines of the Northern Hemisphere. The most widely distributed species of pinniped (walruses, eared seals, and true seals), they are found in coastal waters of the northern Atlantic and Pacific oceans, Baltic and North seas. \nHarbor seals are brown, silvery white, tan, and sometimes  grey, depending on where they are from  with distinctive V-shaped nostrils.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "caspian-tern",
+      "qid": "Q27129",
+      "name": "Caspian tern",
+      "class": "bird",
+      "summary": "The Caspian tern (Hydroprogne caspia) is the world's largest species of tern, with a subcosmopolitan but scattered distribution. Despite its extensive range, it is monotypic of its genus, and has no accepted subspecies. The genus name is from Ancient Greek hudro-, \"water-\", and Latin progne, \"swallow\".",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sumatran-rhinoceros",
+      "qid": "Q29220",
+      "name": "Sumatran rhinoceros",
+      "class": "mammal",
+      "summary": "The Sumatran rhinoceros (Dicerorhinus sumatrensis), also known as the Sumatran rhino, hairy rhinoceros or Asian two-horned rhinoceros, is a rare member of the family Rhinocerotidae and one of five extant species of rhinoceros; it is the only extant species of the genus Dicerorhinus. It is the smallest rhinoceros, although it is still a large mammal; it stands 112–145 cm (44–57 in) high at the shoulder, with a head-and-body length of 2.36–3.18 m (7 ft 9 in – 10 ft 5 in) and a tail of 35–70 cm (14–28 in). The weight is reported to range from 500–1,000 kg (1,100–2,200 lb), averaging 700–800 kg (1,540–1,760 lb).",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sanderling",
+      "qid": "Q58958",
+      "name": "Sanderling",
+      "class": "bird",
+      "summary": "The sanderling (Calidris alba) is a small wading bird. It is a circumpolar Arctic breeder, being among the most extreme northern breeding birds in the world, nesting only on the coldest tundra, north of the 5°C July isotherm; in Europe, its southernmost breeding locality is Svalbard, where only a handful (5–15) pairs breed. It is a long-distance migrant, wintering south to South America, western and southern Europe, Africa, and Australia.",
+      "colours": [
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "alpine-ibex",
+      "qid": "Q168327",
+      "name": "Alpine ibex",
+      "class": "mammal",
+      "summary": "The Alpine ibex (Capra ibex), also known as the steinbock, is a European species of goat which lives in the Alps. It is one of ten species in the genus Capra, and its closest living relative is the Iberian ibex. The Alpine ibex is a sexually dimorphic species; males are much larger and carry much larger, longer horns than females.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "bottlenose-dolphin",
+      "qid": "Q174199",
+      "name": "Common bottlenose dolphin",
+      "class": "mammal",
+      "summary": "The common bottlenose dolphin or Atlantic bottlenose dolphin (Tursiops truncatus) is one of three species of bottlenose dolphin in the genus Tursiops. While formerly known simply as the bottlenose dolphin, this term is now applied to the genus Tursiops as a whole. As considerable genetic variation has been described within this species, even between neighboring populations, many experts think additional species may be recognized and split out.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-necked-grebe",
+      "qid": "Q179919",
+      "name": "Red-necked grebe",
+      "class": "bird",
+      "summary": "The red-necked grebe (Podiceps grisegena) is an aquatic bird found in the temperate regions of the northern hemisphere. A migratory bird, its wintering habitat is largely restricted to calm waters just beyond the waves around ocean coasts, although some birds may winter on large lakes. Grebes prefer shallow bodies of fresh water such as lakes, marshes or fish-ponds as breeding sites.",
+      "colours": [
+        "grey",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "onager",
+      "qid": "Q180960",
+      "name": "Onager",
+      "class": "mammal",
+      "summary": "The onager (, ) (Equus hemionus), also known as hemione or Asiatic wild ass, is a species of the family Equidae native to Asia. A member of the subgenus Asinus, the onager was described and given its binomial name by German zoologist Peter Simon Pallas in 1775. Six subspecies are accepted.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-merganser",
+      "qid": "Q180991",
+      "name": "Common merganser",
+      "class": "bird",
+      "summary": "The common merganser or goosander (Mergus merganser) is a large sea duck of rivers and lakes in forested areas of Europe, Asia, and North America. The common merganser eats mainly fish. It nests in holes in trees.",
+      "colours": [
+        "white",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "king-penguin",
+      "qid": "Q182209",
+      "name": "King penguin",
+      "class": "bird",
+      "summary": "The king penguin (Aptenodytes patagonicus) is the second largest species of penguin, smaller than but somewhat similar in appearance to the emperor penguin.\nKing penguins mainly eat lanternfish, squid, and krill. On foraging trips, king penguins repeatedly dive to over 100 metres (300 ft), and have been recorded at depths greater than 300 metres (1,000 ft).",
+      "colours": [
+        "black",
+        "white",
+        "orange"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "rainbow-trout",
+      "qid": "Q187986",
+      "name": "Rainbow trout",
+      "class": "fish",
+      "summary": "The rainbow trout (Oncorhynchus mykiss) is a species of trout native to cold-water tributaries of the Pacific Ocean in North America and Asia. The steelhead (sometimes called steelhead trout) is an anadromous (sea-run) form of the coastal rainbow trout (O. m. irideus) or Columbia River redband trout (O. m.",
+      "colours": [
+        "green",
+        "pink"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "ferruginous-duck",
+      "qid": "Q191723",
+      "name": "Ferruginous duck",
+      "class": "bird",
+      "summary": "The ferruginous duck (Aythya nyroca), also known as the ferruginous pochard, common white-eye or white-eyed pochard,  is a medium-sized diving duck native to the Palearctic. The scientific name is derived from the Ancient Greek word, αἴθυιᾰ (aithuia), an unknown seabird mentioned by authors including Hesychius and Aristotle, and the Russian word, нырок (nyrok), the Russian word for pochard, which occurs in the bird's Russian common name.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "horned-grebe",
+      "qid": "Q192058",
+      "name": "Horned grebe",
+      "class": "bird",
+      "summary": "The horned grebe or Slavonian grebe (Podiceps auritus) is a relatively small and threatened species of waterbird in the family Podicipedidae. There are two subspecies, P. a. auritus (Slavonian grebe), which breeds in Eurasia, and P. a.",
+      "colours": [
+        "black",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-eland",
+      "qid": "Q216815",
+      "name": "Common eland",
+      "class": "mammal",
+      "summary": "The common eland (Tragelaphus oryx), also known as the southern eland or eland antelope, is a large savannah and plains antelope found in East and Southern Africa. An adult male is around 1.6 m (5.2 ft) tall at the shoulder and can weigh up to 942 kg (2,077 lb) with a typical range of 500–600 kg (1,100–1,300 lb). Females are around 1.4 m (4.6 ft) tall and weigh 340–445 kg (750–981 lb).",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "flathead-grey-mullet",
+      "qid": "Q234014",
+      "name": "Flathead grey mullet",
+      "class": "fish",
+      "summary": "The striped mullet (Mugil cephalus) is an important food fish species in the mullet family Mugilidae. It is found in coastal temperate, subtropical, and tropical waters worldwide.  Its length is typically 30 to 75 centimetres (12 to 30 in).",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "little-bittern",
+      "qid": "Q25587867",
+      "name": "Little bittern",
+      "class": "bird",
+      "summary": "The little bittern (Botaurus minutus) is a wading bird in the heron family, Ardeidae.  This species was formerly placed in the genus Ixobrychus.",
+      "colours": [
+        "brown",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "wood-sandpiper",
+      "qid": "Q18837",
+      "name": "Wood sandpiper",
+      "class": "bird",
+      "summary": "The wood sandpiper (Tringa glareola) is a small wader belonging to the sandpiper family Scolopacidae. A Eurasian species, it is the smallest of the shanks, a genus of mid-sized, long-legged waders that largely inhabit freshwater and wetland environments, as opposed to the maritime or coastal habitats of other, similar species.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "fire-salamander",
+      "qid": "Q26395",
+      "name": "Fire salamander",
+      "class": "amphibian",
+      "summary": "The fire salamander (Salamandra salamandra) is a common species of salamander found in Europe.\nIt is black with yellow spots or stripes to a varying degree; some specimens can be nearly completely black while on others the yellow is dominant. Shades of red and orange may sometimes appear, either replacing or mixing with the yellow according to subspecies.",
+      "colours": [
+        "black",
+        "yellow"
+      ],
+      "pattern": [
+        "spots"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "snow-bunting",
+      "qid": "Q26416",
+      "name": "Snow bunting",
+      "class": "bird",
+      "summary": "The snow bunting (Plectrophenax nivalis) is a passerine bird in the family Calcariidae. It is an Arctic specialist, with a circumpolar Arctic breeding range throughout the northern hemisphere. There are small isolated populations on a few high mountain tops south of the Arctic region, including the Cairngorms in central Scotland and the Saint Elias Mountains on the southern Alaska-Yukon border, as well as the Cape Breton Highlands.",
+      "colours": [
+        "white",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "ruddy-turnstone",
+      "qid": "Q26892",
+      "name": "Ruddy turnstone",
+      "class": "bird",
+      "summary": "The ruddy turnstone (Arenaria interpres) is a small cosmopolitan wading bird, one of two species of turnstone in the genus Arenaria.\nIt is now classified in the sandpiper family Scolopacidae but was formerly sometimes placed in the plover family Charadriidae. It is a highly migratory bird, breeding in northern parts of Eurasia and North America, and flying south to winter on coastlines almost worldwide.",
+      "colours": [
+        "brown",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "spectacled-bear",
+      "qid": "Q137641",
+      "name": "Spectacled bear",
+      "class": "mammal",
+      "summary": "The spectacled bear (Tremarctos ornatus), also known as the Andean bear, is a species of bear native to the Andes Mountains in northern and western South America. It is the only living species of bear native to South America, and the last remaining short-faced bear (subfamily Tremarctinae). Unlike other omnivorous bears, the diet of the spectacled bear is mostly herbivorous.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "mask"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "sloth-bear",
+      "qid": "Q145016",
+      "name": "Sloth bear",
+      "class": "mammal",
+      "summary": "The sloth bear (Melursus ursinus), also known as the Indian bear, is a myrmecophagous bear species native to the Indian subcontinent. It feeds on fruits, ants and termites. It is listed as vulnerable on the IUCN Red List, mainly because of habitat loss and degradation.",
+      "colours": [
+        "black"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "red-admiral",
+      "qid": "Q156454",
+      "name": "Red Admiral",
+      "class": "insect",
+      "summary": "Vanessa atalanta, the red admiral or, previously, the red admirable, is a well-characterized, medium-sized butterfly with black wings, red bands, and white spots. It has a wingspan of about 2 inches (5 cm). It was first described by Carl Linnaeus in his 1758 10th edition of Systema Naturae.",
+      "colours": [
+        "black",
+        "red"
+      ],
+      "pattern": [
+        "bands"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "megalodon",
+      "qid": "Q163873",
+      "name": "Megalodon",
+      "class": "fish",
+      "summary": "Otodus megalodon ( MEG-əl-ə-don; meaning \"big tooth\"), commonly known as megalodon, is an extinct species of giant mackerel shark that lived approximately 23 to 3.58 million years ago (Mya), from the Early Miocene to the Early Pliocene epochs. It was once considered a member of the family Lamnidae and a close relative of the great white shark (Carcharodon carcharias), but is now classified in the extinct family Otodontidae, which diverged from the lineage leading to modern great white sharks during the Early Cretaceous.\nMegalodon is regarded as one of the largest and most powerful predators to have ever lived, although its fragmentary fossil record leaves its appearance and maximum size uncertain.",
+      "colours": null,
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "aardwolf",
+      "qid": "Q185295",
+      "name": "Aardwolf",
+      "class": "mammal",
+      "summary": "The aardwolf (Proteles cristatus) is an insectivorous hyaenid species, native to East and Southern Africa. Its name means \"earth-wolf\" in Afrikaans and Dutch. It is also called the maanhaarjakkals (Afrikaans for 'mane-jackal'), termite-eating hyena and civet hyena, based on its habit of secreting substances from its anal gland, a characteristic shared with the African civet.",
+      "colours": [
+        "yellow",
+        "brown"
+      ],
+      "pattern": [
+        "stripes"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "ring-tailed-lemur",
+      "qid": "Q185385",
+      "name": "Ring-tailed lemur",
+      "class": "mammal",
+      "summary": "The ring-tailed lemur (Lemur catta) is a medium- to larger-sized strepsirrhine (wet-nosed) primate and the most internationally recognized lemur species, owing to its long, black-and-white, ringed tail. It belongs to Lemuridae, one of five lemur families, and is the only member of the Lemur genus. Like all lemurs, it is endemic to the island of Madagascar, where it is endangered.",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": [
+        "bands"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-chiffchaff",
+      "qid": "Q185784",
+      "name": "Common chiffchaff",
+      "class": "bird",
+      "summary": "The common chiffchaff (Phylloscopus collybita), or simply the chiffchaff, is a common and widespread leaf warbler which breeds in open woodlands throughout northern and temperate Europe and the Palearctic.\nIt is a migratory passerine which winters in southern and western Europe, southern Asia and north Africa. Greenish-brown above and off-white below, it is named onomatopoeically for its simple chiff-chaff song.",
+      "colours": [
+        "green",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "aye-aye",
+      "qid": "Q186778",
+      "name": "Aye-aye (Daubentonia madagascariensis)",
+      "class": "mammal",
+      "summary": "The aye-aye (, Daubentonia madagascariensis) is a long-fingered lemur, a strepsirrhine primate native to Madagascar with rodent-like teeth that grow perpetually and a special thin middle finger that it can use to extract grubs and larvae from tree trunks.\nIt is the world's largest nocturnal primate. It is characterized by its unusual method of finding food: It taps on trees and listens for echoes that signal hollows inside them, which are often infested by grubs, then gnaws holes into the wood using its forward-slanting incisors to create a small hole into which it inserts its narrow middle finger to pull the grubs out.",
+      "colours": [
+        "black",
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "coal-tit",
+      "qid": "Q191096",
+      "name": "Coal tit",
+      "class": "bird",
+      "summary": "The coal tit (Periparus ater) is a passerine bird in the tit family, Paridae. It is a widespread and common resident breeder in forests throughout the temperate to subtropical Palearctic, including North Africa. The black-crested tit is now included in this species.",
+      "colours": [
+        "grey",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "demoiselle-crane",
+      "qid": "Q191683",
+      "name": "Demoiselle crane",
+      "class": "bird",
+      "summary": "The demoiselle crane (Grus virgo) is a species of crane found in central Eurosiberia, ranging from the Black Sea to Mongolia and Northeast China. There is also a small breeding population in Turkey. These cranes are migratory birds.",
+      "colours": [
+        "grey",
+        "black"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "garden-warbler",
+      "qid": "Q202478",
+      "name": "Garden warbler",
+      "class": "bird",
+      "summary": "The garden warbler (Sylvia borin) is a common and widespread small bird that breeds in most of Europe and in the Palearctic to western Siberia. It is a plain, long-winged and long-tailed warbler with brown upperparts and dull white underparts; the sexes are similar and juveniles resemble the adults. Its two subspecies differ only slightly and interbreed where their ranges overlap.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "citrine-wagtail",
+      "qid": "Q206540",
+      "name": "Citrine wagtail",
+      "class": "bird",
+      "summary": "The citrine wagtail (Motacilla citreola) is a small songbird in the family Motacillidae.",
+      "colours": [
+        "yellow",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "pallid-harrier",
+      "qid": "Q230837",
+      "name": "Pallid harrier",
+      "class": "bird",
+      "summary": "The pallid harrier (Circus macrourus) is a species of harrier, a bird of prey in the family Accipitridae. It breeds in southern parts of eastern Europe and central Asia and Iran and winters mainly in India and southeast Asia. It is a rare but increasing vagrant to Great Britain and western Europe.",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "cockatiel",
+      "qid": "Q514809",
+      "name": "Cockatiel",
+      "class": "bird",
+      "summary": "The cockatiel (Nymphicus hollandicus), also known as the weero/weiro or quarrion, is a species of small- to medium-sized parrot belonging to the cockatoo family (Cacatuidae), of which it is the smallest member. Native to Australia, it is the sole member of the genus Nymphicus. \nCockatiels are widely recognized for their bright orange cheek patches, long tail feathers, and sociable, playful nature.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "greater-spotted-eagle",
+      "qid": "Q21090684",
+      "name": "Greater spotted eagle",
+      "class": "bird",
+      "summary": "The greater spotted eagle (Clanga clanga), also called the spotted eagle, is a large migratory bird of prey in the family Accipitridae.\nIt is a member of the subfamily Aquilinae, commonly known as \"booted eagles\". It was once classified as a member of the genus Aquila, but has been reclassified to the distinct genus Clanga, along with the two other species of spotted eagle.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "snow-goose",
+      "qid": "Q27074540",
+      "name": "Snow goose",
+      "class": "bird",
+      "summary": "The snow goose (Anser caerulescens) is a species of goose native to North America. Both white and dark morphs exist, the latter often known as blue goose. Its name derives from the typically white plumage.",
+      "colours": [
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "grey-plover",
+      "qid": "Q18835",
+      "name": "Grey plover",
+      "class": "bird",
+      "summary": "The grey plover or black-bellied plover (Pluvialis squatarola) is a large plover breeding in Arctic regions. It is a long-distance migrant, with a nearly worldwide coastal distribution when not breeding.",
+      "colours": [
+        "grey",
+        "white"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "spotted-flycatcher",
+      "qid": "Q26607",
+      "name": "Spotted flycatcher",
+      "class": "bird",
+      "summary": "The spotted flycatcher (Muscicapa striata) is a small passerine bird in the Old World flycatcher family.  It breeds in most of Europe and in the Palearctic to Siberia, and is migratory, wintering in Africa and south western Asia. It is declining in parts of its range.",
+      "colours": [
+        "brown",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "greater-scaup",
+      "qid": "Q26635",
+      "name": "Greater scaup",
+      "class": "bird",
+      "summary": "The greater scaup (Aythya marila), just scaup in Europe or, colloquially, \"bluebill\" in North America, is a mid-sized diving duck, larger than the closely related lesser scaup and tufted duck. It spends the summer months breeding in Iceland, east across Scandinavia, northern Russia and Siberia, Alaska, and northern Canada. During the winter, it migrates south to the coasts of Europe, eastern Asia, and North America.",
+      "colours": [
+        "black",
+        "white",
+        "grey"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "silverfish",
+      "qid": "Q26842",
+      "name": "Silverfish (Lepisma saccharina)",
+      "class": "insect",
+      "summary": "The silverfish (Lepisma saccharinum) is a species of small, primitive, wingless insect in the order Zygentoma (formerly Thysanura). Its common name derives from the insect's silvery light grey colour, combined with the fish-like appearance of its movements. The scientific name (L. saccharinum) indicates that the silverfish's diet consists of carbohydrates such as sugar or starches.",
+      "colours": [
+        "grey"
+      ],
+      "pattern": [
+        "plain"
+      ],
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    },
+    {
+      "id": "common-toad",
+      "qid": "Q146375",
+      "name": "Common toad",
+      "class": "amphibian",
+      "summary": "The common toad, also known as European toad or simply the toad in Anglophone parts of Europe (Bufo bufo, from Latin bufo \"toad\"), is a toad found throughout most of Europe (excluding Iceland, Ireland, parts of Scandinavia, and some Mediterranean islands), western North Asia and a small part of Northwest Africa. It belongs to a group of closely related species descended from a common ancestral line of toads and forming a species complex. The toad is an inconspicuous animal, usually lying hidden during the day.",
+      "colours": [
+        "brown"
+      ],
+      "pattern": null,
+      "blueSource": null,
+      "source": "ai-draft",
+      "reviewed": false
+    }
+  ]
+}

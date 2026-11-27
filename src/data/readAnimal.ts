@@ -3,10 +3,14 @@ import {
   ACTIVE_TIMES,
   ANIMAL_CLASSES,
   ANIMAL_KINDS,
+  BLUE_SOURCES,
   BODY_SIZES,
+  COLOURS,
   CONTINENTS,
   DIETS,
   HABITATS,
+  IUCN_CODES,
+  PATTERNS,
   SOCIAL,
 } from '@/config/traits';
 import type { Animal, AnimalTraits, MetreRange } from '@/core/types';
@@ -81,6 +85,15 @@ const TRAIT_READERS: { readonly [K in keyof AnimalTraits]-?: Reader<AnimalTraits
   altitudeM: range,
   depthM: range,
   size: one(BODY_SIZES),
+  colours: many(COLOURS),
+  pattern: many(PATTERNS),
+  blueSource: one(BLUE_SOURCES),
+  iucn: one(IUCN_CODES),
+  longLegs: flag,
+  venomous: flag,
+  nocturnal: flag,
+  hibernates: flag,
+  migrates: flag,
 };
 
 /** Every trait key, in table order: for reports over the data. */
@@ -88,7 +101,7 @@ export const TRAIT_KEYS = Object.keys(TRAIT_READERS) as readonly (keyof AnimalTr
 
 const isTrait = (key: string): key is keyof AnimalTraits => Object.hasOwn(TRAIT_READERS, key);
 
-function readTraits(r: JsonReader, value: unknown, path: string): AnimalTraits {
+export function readTraits(r: JsonReader, value: unknown, path: string): AnimalTraits {
   const o = r.object(value, path);
   const traits: Record<string, unknown> = {};
   for (const [key, v] of Object.entries(o)) {

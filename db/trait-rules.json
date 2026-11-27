@@ -1,0 +1,567 @@
+{
+  "Q7377": {
+    "scientific": "Mammalia",
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "gills": false,
+      "eggs": false,
+      "pouch": false,
+      "tail": true,
+      "legs": 4,
+      "flies": false,
+      "shell": false
+    }
+  },
+  "Q21790": {
+    "scientific": "Monotremata",
+    "traits": {
+      "eggs": true,
+      "continent": ["oceania"]
+    }
+  },
+  "Q25336": {
+    "scientific": "Marsupialia",
+    "traits": {
+      "pouch": true
+    }
+  },
+  "Q26332": {
+    "scientific": "Diprotodontia",
+    "traits": {
+      "continent": ["oceania"]
+    }
+  },
+  "Q213333": {
+    "scientific": "Dasyuromorphia",
+    "traits": {
+      "continent": ["oceania"]
+    }
+  },
+  "Q244587": {
+    "scientific": "Peramelemorphia",
+    "traits": {
+      "continent": ["oceania"]
+    }
+  },
+  "Q6584653": {
+    "scientific": "Didelphimorphia",
+    "traits": {
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q28425": {
+    "scientific": "Chiroptera",
+    "traits": {
+      "flies": true,
+      "legs": 2,
+      "nocturnal": true
+    }
+  },
+  "Q160": {
+    "scientific": "Cetacea",
+    "traits": {
+      "legs": 0,
+      "gills": false,
+      "habitat": ["ocean"]
+    }
+  },
+  "Q25431": {
+    "scientific": "Sirenia",
+    "traits": {
+      "legs": 0,
+      "diet": ["herbivore"]
+    }
+  },
+  "Q102470": {
+    "scientific": "Hominoidea",
+    "traits": {
+      "tail": false
+    }
+  },
+  "Q1192405": {
+    "scientific": "Lemuroidea",
+    "traits": {
+      "continent": ["africa"]
+    }
+  },
+  "Q237157": {
+    "scientific": "Platyrrhini",
+    "traits": {
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q25265": {
+    "scientific": "Felidae",
+    "traits": {
+      "diet": ["carnivore"]
+    }
+  },
+  "Q25497": {
+    "scientific": "Bovidae",
+    "traits": {
+      "horns": true,
+      "diet": ["herbivore"]
+    }
+  },
+  "Q34718": {
+    "scientific": "Rhinocerotidae",
+    "traits": {
+      "horns": true,
+      "diet": ["herbivore"]
+    }
+  },
+  "Q186154": {
+    "scientific": "Giraffidae",
+    "traits": {
+      "longLegs": true,
+      "diet": ["herbivore"],
+      "continent": ["africa"]
+    }
+  },
+  "Q165115": {
+    "scientific": "Equidae",
+    "traits": {
+      "diet": ["herbivore"]
+    }
+  },
+  "Q23390": {
+    "scientific": "Cervidae",
+    "traits": {
+      "diet": ["herbivore"]
+    }
+  },
+  "Q2191516": {
+    "scientific": "Pholidota",
+    "traits": {
+      "diet": ["insectivore"]
+    }
+  },
+  "Q972452": {
+    "scientific": "Vermilingua",
+    "traits": {
+      "diet": ["insectivore"],
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q5113": {
+    "scientific": "Aves",
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "legs": 2,
+      "eggs": true,
+      "tail": true,
+      "gills": false,
+      "pouch": false,
+      "horns": false,
+      "shell": false,
+      "flies": true,
+      "blueSource": "structural"
+    }
+  },
+  "Q19166": {
+    "scientific": "Palaeognathae",
+    "traits": {
+      "flies": false
+    }
+  },
+  "Q19172": {
+    "scientific": "Tinamidae",
+    "traits": {
+      "flies": true,
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q3621064": {
+    "scientific": "Apterygidae",
+    "traits": {
+      "continent": ["oceania"],
+      "nocturnal": true
+    }
+  },
+  "Q12198609": {
+    "scientific": "Sphenisciformes",
+    "traits": {
+      "flies": false,
+      "diet": ["piscivore"]
+    }
+  },
+  "Q25222": {
+    "scientific": "Strigiformes",
+    "traits": {
+      "nocturnal": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q27244": {
+    "scientific": "Caprimulgidae",
+    "traits": {
+      "nocturnal": true,
+      "diet": ["insectivore"]
+    }
+  },
+  "Q25510": {
+    "scientific": "Accipitridae",
+    "traits": {
+      "diet": ["carnivore"]
+    }
+  },
+  "Q21744": {
+    "scientific": "Falconidae",
+    "traits": {
+      "diet": ["carnivore"]
+    }
+  },
+  "Q43624": {
+    "scientific": "Trochilidae",
+    "traits": {
+      "diet": ["nectarivore"],
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q3901583": {
+    "scientific": "Phoenicopteridae",
+    "traits": {
+      "longLegs": true,
+      "diet": ["filter-feeder"]
+    }
+  },
+  "Q18789": {
+    "scientific": "Ardeidae",
+    "traits": {
+      "longLegs": true
+    }
+  },
+  "Q28507": {
+    "scientific": "Ciconiidae",
+    "traits": {
+      "longLegs": true
+    }
+  },
+  "Q25365": {
+    "scientific": "Gruidae",
+    "traits": {
+      "longLegs": true
+    }
+  },
+  "Q1325045": {
+    "scientific": "Ramphastidae",
+    "traits": {
+      "continent": ["north-america", "south-america"]
+    }
+  },
+  "Q179333": {
+    "scientific": "Paradisaeidae",
+    "traits": {
+      "continent": ["oceania"]
+    }
+  },
+  "Q10811": {
+    "scientific": "Reptilia",
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "gills": false,
+      "pouch": false,
+      "flies": false,
+      "tail": true
+    }
+  },
+  "Q25537662": {
+    "scientific": "Serpentes",
+    "traits": {
+      "legs": 0,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q163656": {
+    "scientific": "Viperidae",
+    "traits": {
+      "venomous": true
+    }
+  },
+  "Q186554": {
+    "scientific": "Elapidae",
+    "traits": {
+      "venomous": true
+    }
+  },
+  "Q184018": {
+    "scientific": "Pythonidae",
+    "traits": {
+      "venomous": false
+    }
+  },
+  "Q45556": {
+    "scientific": "Boidae",
+    "traits": {
+      "venomous": false
+    }
+  },
+  "Q13417716": {
+    "scientific": "Helodermatidae",
+    "traits": {
+      "venomous": true
+    }
+  },
+  "Q223044": {
+    "scientific": "Testudines",
+    "traits": {
+      "shell": true,
+      "legs": 4,
+      "eggs": true
+    }
+  },
+  "Q25363": {
+    "scientific": "Crocodilia",
+    "traits": {
+      "legs": 4,
+      "eggs": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q10908": {
+    "scientific": "Amphibia",
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "eggs": true,
+      "flies": false,
+      "shell": false
+    }
+  },
+  "Q53636": {
+    "scientific": "Anura",
+    "traits": {
+      "legs": 4,
+      "tail": false
+    }
+  },
+  "Q53663": {
+    "scientific": "Caudata",
+    "traits": {
+      "legs": 4,
+      "tail": true
+    }
+  },
+  "Q4758": {
+    "scientific": "Gymnophiona",
+    "traits": {
+      "legs": 0
+    }
+  },
+  "Q127282": {
+    "scientific": "Actinopterygii",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0,
+      "feathers": false,
+      "tail": true
+    }
+  },
+  "Q25371": {
+    "scientific": "Chondrichthyes",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0,
+      "feathers": false,
+      "tail": true
+    }
+  },
+  "Q2637499": {
+    "scientific": "Actinistia",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0
+    }
+  },
+  "Q168422": {
+    "scientific": "Dipnoi",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0
+    }
+  },
+  "Q15100334": {
+    "scientific": "Myxini",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0,
+      "habitat": ["ocean"]
+    }
+  },
+  "Q188549": {
+    "scientific": "Hyperoartia",
+    "traits": {
+      "class": "fish",
+      "gills": true,
+      "legs": 0
+    }
+  },
+  "Q1390": {
+    "scientific": "Insecta",
+    "traits": {
+      "class": "insect",
+      "legs": 6,
+      "feathers": false,
+      "gills": false,
+      "eggs": true
+    }
+  },
+  "Q28319": {
+    "scientific": "Lepidoptera",
+    "traits": {
+      "flies": true,
+      "blueSource": "structural"
+    }
+  },
+  "Q25375": {
+    "scientific": "Odonata",
+    "traits": {
+      "flies": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q25312": {
+    "scientific": "Diptera",
+    "traits": {
+      "flies": true
+    }
+  },
+  "Q131250": {
+    "scientific": "Mantodea",
+    "traits": {
+      "diet": ["carnivore"]
+    }
+  },
+  "Q7391": {
+    "scientific": "Anthophila",
+    "traits": {
+      "venomous": true
+    }
+  },
+  "Q7037230": {
+    "scientific": "Vespidae",
+    "traits": {
+      "venomous": true
+    }
+  },
+  "Q1358": {
+    "scientific": "Arachnida",
+    "traits": {
+      "class": "arachnid",
+      "legs": 8,
+      "feathers": false,
+      "eggs": true,
+      "flies": false
+    }
+  },
+  "Q1357": {
+    "scientific": "Araneae",
+    "traits": {
+      "venomous": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q19125": {
+    "scientific": "Scorpiones",
+    "traits": {
+      "venomous": true,
+      "tail": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q182978": {
+    "scientific": "Malacostraca",
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    }
+  },
+  "Q4610": {
+    "scientific": "Decapoda",
+    "traits": {
+      "legs": 10
+    }
+  },
+  "Q188360": {
+    "scientific": "Branchiopoda",
+    "traits": {
+      "class": "crustacean"
+    }
+  },
+  "Q150628": {
+    "scientific": "Thecostraca",
+    "traits": {
+      "class": "crustacean"
+    }
+  },
+  "Q189973": {
+    "scientific": "Copepoda",
+    "traits": {
+      "class": "crustacean"
+    }
+  },
+  "Q276412": {
+    "scientific": "Ostracoda",
+    "traits": {
+      "class": "crustacean"
+    }
+  },
+  "Q25326": {
+    "scientific": "Mollusca",
+    "traits": {
+      "class": "mollusc",
+      "feathers": false
+    }
+  },
+  "Q25368": {
+    "scientific": "Bivalvia",
+    "traits": {
+      "shell": true,
+      "legs": 0
+    }
+  },
+  "Q128257": {
+    "scientific": "Cephalopoda",
+    "traits": {
+      "shell": false,
+      "habitat": ["ocean"]
+    }
+  },
+  "Q43447": {
+    "scientific": "Chilopoda",
+    "traits": {
+      "venomous": true,
+      "diet": ["carnivore"]
+    }
+  },
+  "Q25441": {
+    "scientific": "Cnidaria",
+    "traits": {
+      "venomous": true,
+      "legs": 0,
+      "feathers": false
+    }
+  },
+  "Q44631": {
+    "scientific": "Echinodermata",
+    "traits": {
+      "habitat": ["ocean"],
+      "feathers": false
+    }
+  },
+  "Q18960": {
+    "scientific": "Porifera",
+    "traits": {
+      "legs": 0,
+      "habitat": ["ocean"]
+    }
+  }
+}

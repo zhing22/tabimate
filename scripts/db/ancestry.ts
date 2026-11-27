@@ -32,3 +32,24 @@ export function speciesCounts(
       if (groups.has(up)) counts.set(up, (counts.get(up) ?? 0) + 1);
   return counts;
 }
+
+/**
+ * Every ancestor of `qid`, nearest first: its parents, then theirs (breadth
+ * first, lower QID first on a level), for inheritance where the nearest wins.
+ */
+export function ancestorsNearestFirst(qid: string, parents: Parents): string[] {
+  const out: string[] = [];
+  const seen = new Set([qid]);
+  let level = [qid];
+  while (level.length > 0) {
+    const next = level
+      .flatMap((q) => parents.get(q) ?? [])
+      .filter((q) => !seen.has(q))
+      .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    for (const q of next) seen.add(q);
+    const unique = [...new Set(next)];
+    out.push(...unique);
+    level = unique;
+  }
+  return out;
+}
