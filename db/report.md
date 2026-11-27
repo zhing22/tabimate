@@ -2,51 +2,53 @@
 
 Generated 2026-11-27 by `npm run db:build`. Do not edit; rerun the build.
 
-81515 records: 77154 species, 4361 groups. 29941 kept without a P1843 name (on their English label or Wikipedia title alone).
+81176 records: 75567 species, 5609 groups. 31487 kept without a P1843 name (on their English label or Wikipedia title alone).
 
 ## Counts per class and rank
 
-| Root (class)    | species | genus | family | order | root | extinct |
-| --------------- | ------: | ----: | -----: | ----: | ---: | ------: |
-| Insecta         |   24955 |   968 |    451 |    22 |    1 |     106 |
-| Porifera        |     201 |    13 |      7 |     3 |    1 |       2 |
-| Mammalia        |    7024 |   458 |     80 |    22 |    1 |     363 |
-| Reptilia        |    5970 |   284 |     35 |    10 |    1 |     125 |
-| Actinopterygii  |   11704 |   280 |    200 |    12 |    1 |      93 |
-| Amphibia        |    4959 |   178 |     23 |     4 |    1 |      44 |
-| Mollusca        |    3282 |    84 |     36 |    15 |    0 |     172 |
-| Echinodermata   |     570 |    13 |      3 |     4 |    1 |       1 |
-| Arachnida       |     807 |   107 |     84 |    12 |    1 |      19 |
-| Aves            |   13394 |   447 |    148 |    11 |    1 |     365 |
-| Chondrichthyes  |    1192 |    25 |     21 |     7 |    0 |      13 |
-| Copepoda        |     287 |     6 |      3 |     4 |    1 |       0 |
-| Platyhelminthes |     220 |    10 |      7 |     3 |    1 |       0 |
-| Malacostraca    |    1425 |    53 |     39 |     4 |    0 |      11 |
-| Cnidaria        |     662 |    21 |      7 |    10 |    0 |       2 |
-| Brachiopoda     |       4 |     6 |      1 |     2 |    1 |       0 |
-| Annelida        |     203 |    13 |      5 |     2 |    1 |       2 |
-| Diplopoda       |      62 |    12 |      2 |     5 |    1 |       0 |
-| Nematoda        |      35 |     8 |      2 |     2 |    1 |       0 |
-| Branchiopoda    |      70 |     2 |      2 |     2 |    0 |       0 |
-| Chilopoda       |      28 |     3 |      2 |     4 |    1 |       0 |
-| Tardigrada      |       5 |     1 |      1 |     1 |    1 |       1 |
-| Cephalochordata |       2 |     0 |      1 |     1 |    1 |       0 |
-| Ostracoda       |      28 |     5 |      1 |     0 |    1 |       2 |
-| Ctenophora      |       5 |     1 |      0 |     0 |    1 |       0 |
-| Dipnoi          |       7 |     2 |      1 |     0 |    1 |       0 |
-| Myxini          |      24 |     0 |      1 |     0 |    0 |       0 |
-| Merostomata     |       7 |     1 |      1 |     0 |    1 |       1 |
-| Actinistia      |       7 |     2 |      0 |     1 |    0 |       3 |
-| Tunicata        |       9 |     2 |      3 |     0 |    1 |       0 |
-| Thecostraca     |       5 |     2 |      0 |     1 |    0 |       1 |
-| Hyperoartia     |       1 |     0 |      0 |     0 |    0 |       1 |
-| **Total**       |   77154 |  3007 |   1167 |   164 |   23 |    1327 |
+| Root (class)    | species | genus | family | order | other | root | extinct |
+| --------------- | ------: | ----: | -----: | ----: | ----: | ---: | ------: |
+| Insecta         |   24772 |   905 |    434 |    22 |  1016 |    1 |     104 |
+| Porifera        |     203 |    14 |      7 |     3 |    11 |    1 |       3 |
+| Mammalia        |    6933 |   347 |     74 |    21 |   127 |    1 |     367 |
+| Reptilia        |    5957 |   234 |     35 |    10 |    68 |    1 |     174 |
+| Mollusca        |    3569 |   104 |     40 |    15 |   128 |    0 |     174 |
+| Actinopterygii  |   11489 |   238 |    191 |    12 |    68 |    1 |      95 |
+| Amphibia        |    4798 |   147 |     22 |     2 |     7 |    1 |      44 |
+| Echinodermata   |     568 |    15 |      3 |     4 |    11 |    1 |       1 |
+| Arachnida       |     793 |   102 |     81 |    12 |    63 |    1 |      19 |
+| Aves            |   12339 |   354 |    140 |    11 |    76 |    1 |     358 |
+| Chondrichthyes  |    1172 |    24 |     20 |     7 |     5 |    0 |      16 |
+| Copepoda        |     287 |     6 |      3 |     4 |     1 |    1 |       0 |
+| Platyhelminthes |     221 |    15 |      8 |     3 |     4 |    1 |       0 |
+| Malacostraca    |    1414 |    49 |     37 |     4 |    32 |    0 |      11 |
+| Cnidaria        |     445 |    21 |      7 |    10 |     3 |    0 |       2 |
+| Thecostraca     |      13 |     3 |      1 |     1 |     2 |    0 |       1 |
+| Brachiopoda     |       4 |     6 |      1 |     2 |     2 |    1 |       0 |
+| Annelida        |     289 |    17 |      7 |     2 |    11 |    1 |       4 |
+| Diplopoda       |      61 |    12 |      2 |     4 |     3 |    1 |       0 |
+| (no root)       |       0 |     0 |      0 |     0 |     1 |    0 |       0 |
+| Nematoda        |      37 |     8 |      2 |     2 |     4 |    1 |       0 |
+| Branchiopoda    |      62 |     1 |      2 |     2 |     7 |    0 |       0 |
+| Actinistia      |      10 |     2 |      1 |     1 |     0 |    0 |       6 |
+| Chilopoda       |      27 |     2 |      2 |     3 |     0 |    1 |       0 |
+| Tardigrada      |       5 |     1 |      1 |     1 |     1 |    1 |       1 |
+| Cephalochordata |       2 |     0 |      1 |     1 |     0 |    1 |       0 |
+| Ostracoda       |      25 |     5 |      1 |     0 |     3 |    1 |       2 |
+| Tunicata        |      12 |     3 |      6 |     0 |     2 |    1 |       0 |
+| Ctenophora      |       5 |     1 |      0 |     0 |     0 |    1 |       0 |
+| Dipnoi          |      12 |     0 |      0 |     0 |     0 |    1 |       3 |
+| Myxini          |      24 |     0 |      1 |     0 |     0 |    0 |       0 |
+| Merostomata     |       7 |     1 |      1 |     0 |     0 |    1 |       1 |
+| Onychophora     |      11 |     2 |      0 |     0 |     0 |    0 |       1 |
+| Hyperoartia     |       1 |     1 |      0 |     0 |     0 |    0 |       1 |
+| **Total**       |   75567 |  2640 |   1131 |   159 |  1656 |   23 |    1388 |
 
 ## Old animals.json ids
 
-Matched by their Wikipedia article's item: 505; by scientific name: 0; by display name: 7; unmatched: 38.
+Matched by their Wikipedia article's item: 503; by scientific name: 1; by display name: 13; unmatched: 33.
 
-- `sea-turtle` (group, "Sea turtle", _Chelonioidea_)
+- `giraffe` (species, "Giraffe", _Giraffa_): candidates Q15083, Q862089
 - `elephant` (group, "Elephant", _Elephantidae_)
 - `whale` (group, "Whale")
 - `dolphin` (group, "Dolphin")
@@ -56,28 +58,23 @@ Matched by their Wikipedia article's item: 505; by scientific name: 0; by displa
 - `rabbit` (group, "Rabbit")
 - `mouse` (group, "Mouse")
 - `gorilla` (group, "Gorilla", _Gorilla_)
-- `lemur` (group, "Lemur", _Lemuroidea_)
-- `zebra` (group, "Zebra", _Hippotigris_)
 - `peafowl` (group, "Peafowl")
 - `condor` (group, "Condor")
-- `magpie` (group, "Magpie"): candidates Q163996, Q1813704
+- `magpie` (group, "Magpie"): candidates Q163996
 - `duck` (group, "Duck")
 - `sea-cow` (group, "Sea cow", _Sirenia_)
-- `lizard` (group, "Lizard", _Lacertilia_)
 - `antelope` (group, "Antelope")
 - `monkey` (group, "Monkey")
 - `hawk` (group, "Hawk")
-- `gull` (group, "Gull", _Larinae_)
 - `goose` (group, "Goose")
 - `ray` (group, "Ray", _Batomorphi_)
 - `jellyfish` (group, "Jellyfish")
 - `crab` (group, "Crab")
-- `bee` (group, "Bee", _Anthophila_)
-- `otter` (group, "Otter", _Lutrinae_)
+- `butterfly` (group, "Butterfly", _Papilionoformes_): candidates Q2165517
 - `vulture` (group, "Vulture")
 - `red-wolf` (species, "Red wolf", _Canis lupus rufus_)
 - `boa-constrictor` (species, "Boa constrictor", _Boa constrictor_)
-- `box-jellyfish` (species, "Box jellyfish", _Chironex fleckeri_)
+- `box-jellyfish` (species, "Box jellyfish", _Chironex fleckeri_): candidates Q273179
 - `menelaus-blue-morpho` (species, "Menelaus blue morpho", _Morpho menelaus_)
 - `sacred-scarab` (species, "Sacred scarab", _Scarabaeus sacer_)
 - `peacock-spider` (species, "Peacock spider", _Maratus volans_)
@@ -85,93 +82,201 @@ Matched by their Wikipedia article's item: 505; by scientific name: 0; by displa
 - `blobfish` (species, "Blobfish", _Psychrolutes marcidus_)
 - `peacock-mantis-shrimp` (species, "Peacock mantis shrimp", _Odontodactylus scyllarus_)
 
-## Groups without a representative (1380)
+## Groups without a representative (2566)
 
 No species with a common name below them.
 
 - `aaaba-bellamy-2002-non-de-laubenfels-1936` Aaaba Bellamy (2002) non de Laubenfels (1936) (genus, _Aaaba_)
 - `aaba` Aaba (genus, _Aabe_)
 - `abantiades-broun-1914` Abantiades Broun (1914) (genus, _Abantiades_)
+- `abax` Abax (other, _Abax (Abax)_)
+- `abelisaur` Abelisaur (other, _Abelisauroidea_)
 - `abropus-carnifex` Abropus carnifex (genus, _Abropus_)
 - `abrytasites` Abrytasites (genus, _Abrytusites_)
 - `acaerus-loginova-1976-non-pascoe-1882` Acaerus Loginova (1976) non Pascoe (1882) (genus, _Acaerus_)
 - `acanthomys-tokuda-1941` Acanthomys Tokuda, 1941 (genus, _Acanthomys_)
+- `acanthopini` Acanthopini (other, _Acanthopinae_)
+- `acarna` Acarna (other, _Acarnana_)
 - `acaropsis-moquin-tandon-1863` Acaropsis Moquin-Tandon, 1863 (genus, _Acaropsis_)
 - `achagua-campos-2001` Achagua Campos, 2001 (genus, _Achagua_)
+- `achatina` Achatina (other, _Lissachatina_)
 - `acidalia-treitschke-1825-non-hubner-1819` Acidalia Treitschke (1825) non Hübner (1819) (genus, _Acidalia_)
+- `acipenser-ruthenus-x-huso-huso` Acipenser ruthenus x Huso huso (other, _?_)
+- `acledra` Acledra (other, _Neoacledra_)
+- `acontia-emmelia` Acontia (Emmelia) (other, _Emmelia_)
 - `acrolepididae` Acrolepididae (family, _Acrolepidae_)
+- `acrostoma-brot-1871` Acrostoma Brot, 1871 (genus, _Acrostoma_)
 - `acus-chun-liang-chen-1989-non-lacepede-1803` Acus Chun Liang Chen (1989) non Lacepède (1803) (genus, _Acus_)
 - `acutiramus-harris-robertson-1994-nec-ruedemann-1994` Acutiramus Harris & Robertson (1994) nec Ruedemann (1994) (genus, _Acutiramus_)
+- `adapantus-neoadapantus` Adapantus (Neoadapantus) (other, _Neoadapantus_)
 - `adenogasterian` Adenogasterian (genus, _Adenogasteria_)
+- `adesmia-macradesmia` Adesmia (Macradesmia) (other, _Macradesmia_)
+- `adesmia-macropodesmia` Adesmia (Macropodesmia) (other, _Macropodesmia_)
+- `adesmia-oteroscelopsis` Adesmia (Oteroscelopsis) (other, _Oteroscelopsis_)
 - `adzebill` Adzebill (genus, _Aptornis_)
-- `aedes` Aedes (genus, _Abraedes_)
+- `aedeomyia` Aedeomyia (other, _Lepiothauma_)
+- `aedes` Aedes (Abraedes) (genus, _Abraedes_)
+- `aedes-coetzeemyia` Aedes (Coetzeemyia) (other, _Coetzeemyia_)
+- `aedes-crjkp` Aedes (other, _Alanstonea_)
+- `aedes-fredwardsius` Aedes (Fredwardsius) (other, _Fredwardsius_)
+- `aedes-kompia` Aedes (Kompia) (other, _Kompia_)
+- `aedes-leptosomatomyia` Aedes (Leptosomatomyia) (other, _Leptosomatomyia_)
+- `aedes-rhinoskusea` Aedes (Rhinoskusea) (other, _Rhinoskusea_)
+- `aedes-scutomyia` Aedes (Scutomyia) (other, _Scutomyia_)
+- `aedes-skusea` Aedes (Skusea) (other, _Skusea_)
 - `aegoceras` Aegoceras (genus, _Beaniceras_)
 - `aellopes` Aellopes (genus, _Aellopus_)
+- `aelurillina` Aelurillina (other, _Aelurillinae_)
 - `aenigma-wesolowska-haddad-2009` Aenigma Wesolowska & Haddad (2009) (genus, _Aenigma_)
 - `aerobiotrematidae` Aerobiotrematidae (family, _Areobiotrematidae_)
+- `aethina` Aethina (other, _Circopes_)
+- `aetosaur` Aetosaur (other, _Aetosauria_)
 - `african-dune-cricket` African dune cricket (genus, _Comicus_)
 - `african-painted-frogs` African Painted Frogs (genus, _Callixalus_)
+- `afrius-afrius` Afrius (Afrius) (other, _Afrius_)
+- `afrius-subafrius` Afrius (Subafrius) (other, _Subafrius_)
 - `afrosoma-mazur-1999` Afrosoma Mazur, 1999 (genus, _Afrosoma_)
 - `aga-albomarginalis` Aga albomarginalis (genus, _Aga_)
 - `agaedioxenis` Agaedioxenis (genus, _Gaedioxenis_)
+- `agaleid` Agaleid (family, _Agaleidae_)
 - `agassizodontidae` Agassizodontidae (family, _Helicoprionidae_)
+- `agathidium-neoceble` Agathidium (Neoceble) (other, _Neoceble_)
 - `agathomyia-reinhard-1959-non-verrall-1901` Agathomyia Reinhard (1959) non Verrall (1901) (genus, _Agathomyia_)
 - `agonia-weise-1905-non-forster-1862` Agonia Weise (1905) non Förster (1862) (genus, _Agonia_)
+- `agonopterix-subagonopterix` Agonopterix (Subagonopterix) (other, _Subagonopterix_)
+- `agrilus-dentagrilus` Agrilus (Dentagrilus) (other, _Dentagrilus_)
+- `agrilus-duttus` Agrilus (Duttus) (other, _Duttus_)
+- `agyrtes-subg-agyrtes` Agyrtes subg. Agyrtes (other, _Agyrtes_)
+- `ahrenserica` Ahrenserica (other, _?_)
+- `aiceona` Aiceona (other, _Subaiceona_)
 - `ainia` Ainia (genus, _Callopterus_)
+- `ainu-ainu` Ainu (Ainu) (other, _Ainu_)
 - `aka-de-laubenfels-1936-non-white-1879` Aka de Laubenfels (1936) non White (1879) (genus, _Aka_)
 - `akalyptoischiid-scavenger-beetles` Akalyptoischiid Scavenger Beetles (family, _Akalyptoischiidae_)
 - `akreiodesmus-attems-1940` Akreiodesmus Attems, 1940 (genus, _Akreiodesmus_)
+- `alacantina-chicken` Alacantina chicken (other, _?_)
 - `alasia-enderlein-1936` Alasia Enderlein, 1936 (genus, _Alasia_)
+- `aleiodes-athacryvac` Aleiodes (Athacryvac) (other, _Athacryvac_)
+- `aleiodes-chelonorhogas` Aleiodes (Chelonorhogas) (other, _Chelonorhogas_)
+- `aleiodes-hemigyroneuron` Aleiodes (Hemigyroneuron) (other, _Hemigyroneuron_)
 - `alienus-galileo-martins-2010` Alienus Galileo & Martins, 2010 (genus, _Alienus_)
+- `allolimosina` Allolimosina (other, _Allolimosin_)
 - `allopogon-horn-1880-non-schiner-1866` Allopogon Horn (1880) non Schiner (1866) (genus, _Allopogon_)
+- `allopsontus-kaplinilis` Allopsontus (Kaplinilis) (other, _Kaplinilis_)
+- `alloteratura-meconemopsis` Alloteratura (Meconemopsis) (other, _Meconemopsis_)
+- `alpa` Alpa (other, _Cortodera (Alpa)_)
 - `alphachoristites` Alphachoristites (genus, _Altaethyrella_)
 - `alpine-porina` Alpine porina (genus, _Dioxycanus_)
+- `altispinax-dunkeri` Altispinax dunkeri (genus, _Becklespinax_)
 - `amabilis-uchoensis` Amabilis uchoensis (genus, _Amabilis_)
 - `amaura-brunner-von-wattenwyl-1878` Amaura Brunner von Wattenwyl, 1878 (genus, _Amaura_)
+- `amaura-geyer-1837` Amaura Geyer, 1837 (other, _Amaura_)
+- `amaura-m-ller-1842` Amaura Møller, 1842 (genus, _Amaura_)
 - `amazonella-lundblad` Amazonella Lundblad (genus, _Amazonella_)
 - `amazula-keyserling-1886` Amazula Keyserling, 1886 (genus, _Amazula_)
 - `amblyopus-saussure-1878` Amblyopus Saussure, 1878 (genus, _Amblyopus_)
+- `amegilla` Amegilla (other, _Asaropoda_)
+- `amegilla-zonamegilla` Amegilla (Zonamegilla) (other, _Zonamegilla_)
 - `american-giant-salamanders` American Giant Salamanders (family, _Dicamptodontidae_)
-- `american-legskate-1ng9h1` American legskate (genus, _Schroederobatis_)
+- `american-legskate-1ng9h1` American legskate (Schroederobatis) (genus, _Schroederobatis_)
 - `amerinus-linearis` Amerinus linearis (genus, _Amerinus_)
+- `ammatho-ammathella` Ammatho (Ammathella) (other, _Ammathella_)
+- `ammatho-ammatho` Ammatho (Ammatho) (other, _Ammatho_)
+- `ammatho-composine` Ammatho (Composine) (other, _Composine_)
+- `ammatho-conicornuta` Ammatho (Conicornuta) (other, _Conicornuta_)
+- `ammatho-delineatia` Ammatho (Delineatia) (other, _Delineatia_)
+- `ammatho-idopterum` Ammatho (Idopterum) (other, _Idopterum_)
+- `ammatho-rugosine` Ammatho (Rugosine) (other, _Rugosine_)
+- `ammatho-striatella` Ammatho (Striatella) (other, _Striatella_)
+- `ammoplanidae` Ammoplanidae (other, _Ammoplanina_)
+- `amphicosmus-amphicosmus` Amphicosmus (Amphicosmus) (other, _Amphicosmus_)
+- `amphicosmus-glycophorba` Amphicosmus (Glycophorba) (other, _Glycophorba_)
 - `amphidasys-sodoffsky` Amphidasys (Sodoffsky) (genus, _Amphidasys_)
+- `amphithalamus` Amphithalamus (other, _Notoscrobs_)
+- `amphylaeus` Amphylaeus (other, _Agogenohylaeus_)
+- `amytornis` Amytornis (other, _Cryptamytis_)
+- `amytornis-magnamytis` Amytornis (Magnamytis) (other, _Magnamytis_)
+- `amytornis-maluropsis` Amytornis (Maluropsis) (other, _Maluropsis_)
 - `anacanthotermites` Anacanthotermites (genus, _Anacanthotermes_)
+- `anacroneuriini` Anacroneuriini (other, _Anacroneurini_)
+- `anadara` Anadara (other, _Tosarca_)
 - `anagalida` Anagalida (order, _Anagaloidea_)
 - `anaglyptus-milne-edwards-1873-non-mulsant-1839` Anaglyptus Milne-Edwards, 1873 non Mulsant, 1839 (genus, _Anaglyptus_)
+- `anamini` Anamini (other, _Teylini_)
+- `anaphes-anaphes` Anaphes (Anaphes) (other, _Anaphes_)
+- `anaphes-patasson` Anaphes (Patasson) (other, _Patasson_)
 - `ancient-barklice` Ancient Barklice (family, _Archipsocidae_)
 - `ancistrodes-turner` Ancistrodes Turner (genus, _Ancistrodes_)
 - `ancistronychus` Ancistronychus (genus, _Ancistorhynchus_)
 - `ancora-sidaravichiene-1975` Ancora Sidaravichiene, 1975 (genus, _Ancora_)
+- `ancyloenemidini` Ancyloenemidini (other, _Ancylocnemidini_)
+- `andrena-aenandrena` Andrena (Aenandrena) (other, _Aenandrena_)
+- `andrena-agandrena` Andrena (Agandrena) (other, _Agandrena_)
+- `andrena-anchandrena` Andrena (Anchandrena) (other, _Anchandrena_)
+- `andrena-biareolina` Andrena (Biareolina) (other, _Biareolina_)
+- `andrena-iomelissa` Andrena (Iomelissa) (other, _Iomelissa_)
 - `andrewsarchids` Andrewsarchids (family, _Andrewsarchidae_)
+- `anebolura-deharvengina` Anebolura (Deharvengina) (other, _Deharvengina_)
+- `anemozara-anemozara` Anemozara (Anemozara) (other, _Anemozara_)
+- `aneurus-subg-aneurus` Aneurus subg. Aneurus (other, _Aneurus_)
 - `angolasaurus` Angolasaurus (genus, _Anglosaurus_)
+- `angubahita-angubahita` Angubahita (Angubahita) (other, _Angubahita_)
+- `angubahita-mairana` Angubahita (Mairana) (other, _Mairana_)
 - `angustella-li-1986` Angustella Li (1986) (genus, _Angustella_)
 - `animantarx-living-citadel` Animantarx ("living citadel") (genus, _Animantarx_)
+- `anisomysis-anisomysis` Anisomysis (Anisomysis) (other, _Anisomysis_)
+- `anomalous-crickets` Anomalous Crickets (other, _Pentacentrinae_)
+- `anopheles` Anopheles (other, _Stethomyia_)
+- `anopheles-kerteszia` Anopheles (Kerteszia) (other, _Kerteszia_)
 - `anoplocis-kawanabe-1996` Anoplocis Kawanabe, 1996 (genus, _Anoplocis_)
 - `anoplocis-lea-1913` Anoplocis Lea, 1913 (genus, _Anoplocis_)
 - `anoplosaurus-unarmored-lizard` Anoplosaurus ("unarmored lizard") (genus, _Anoplosaurus_)
 - `anoxic-beetles` Anoxic beetles (genus, _Anoxia_)
 - `ant-decapitating-flies` Ant-decapitating Flies (genus, _Apocephalus_)
+- `ant-nest-beetle` Ant nest beetle (other, _Paussinae_)
 - `anteater-scarab-beetles` Anteater Scarab Beetles (genus, _Cremastocheilus_)
+- `anthia-anthia` Anthia (Anthia) (other, _Anthia_)
+- `anthophora-anthophoroides` Anthophora (Anthophoroides) (other, _Anthophoroides_)
+- `anthophora-caranthophora` Anthophora (Caranthophora) (other, _Caranthophora_)
+- `anthophora-dasymegilla` Anthophora (Dasymegilla) (other, _Dasymegilla_)
 - `antipathipolyeunoa` Antipathipolyeunoa (genus, _Antipathypolyeunoa_)
+- `antlike-weevils` Antlike Weevils (other, _Otidocephalini_)
+- `antlions-and-owlflies` Antlions and Owlflies (other, _Myrmeleontiformia_)
 - `anyhops` Anyhops (genus, _Anyphops_)
 - `aoa-affinis` Aoa affinis (genus, _Aoa_)
 - `aper-pallas-1766` Aper Pallas, 1766 (genus, _Aper_)
+- `apetaenus` Apetaenus (other, _Macrocanace_)
 - `aphantites` Aphantites (genus, _Aphanites_)
+- `aphelenchoididea` Aphelenchoididea (other, _Aphelenchoidea_)
 - `aphilodontinae` Aphilodontinae (family, _Aphilodontidae_)
+- `aphis` Aphis (other, _Protaphis_)
 - `aphonus-leconte-1856` Aphonus LeConte, 1856 (genus, _Aphonus_)
 - `aphonus-saussure-1874` Aphonus Saussure, 1874 (genus, _Aphonus_)
 - `aphthoroblattina` Aphthoroblattina (genus, _Apthoroblattina_)
+- `aphyosemion-paraphyosemion` Aphyosemion (Paraphyosemion) (other, _Paraphyosemion_)
+- `apionsoma` Apionsoma (other, _Apionosoma_)
 - `apistinae` Apistinae (family, _Apistidae_)
+- `aplonis` Aplonis (other, _Lamprocorax_)
+- `apoprogones` Apoprogones (other, _Apoprogoninae_)
 - `appalachian-mimic-millipedes` Appalachian Mimic Millipedes (genus, _Brachoria_)
+- `appendicularia-animal-genus` Appendicularia (animal genus) (genus, _Appendicularia_)
+- `appias` Appias (other, _Phrissura_)
 - `aprion-serville-1838` Aprion Serville, 1838 (genus, _Aprion_)
 - `apseudella` Apseudella (family, _Apseudellidae_)
+- `aptinus-aptinidius` Aptinus (Aptinidius) (other, _Aptinidius_)
+- `aptinus-aptinus` Aptinus (Aptinus) (other, _Aptinus_)
+- `aquila` Aquila (other, _Uroaetus_)
+- `arachnocampa` Arachnocampa (other, _Campara_)
 - `arachnopsis-saussure-1878` Arachnopsis Saussure, 1878 (genus, _Arachnopsis_)
+- `araeocerus` Araeocerus (other, _Scotocerus_)
 - `araucania-chilensis` Araucania chilensis (genus, _Araucania_)
 - `arboreal-click-beetles` Arboreal Click Beetles (genus, _Euthysanius_)
 - `archaeolepidae` Archaeolepidae (family, _Archaeolepiidae_)
 - `archaeoprepona-chromus` Archaeoprepona chromus (genus, _Noreppa_)
 - `archduke` Archduke (genus, _Lexias_)
+- `archichauliodes` Archichauliodes (other, _Riekochauliodes_)
 - `archipelago-frogs` Archipelago Frogs (genus, _Mantophryne_)
+- `arcoppia-dysarcoppia` Arcoppia (Dysarcoppia) (other, _Dysarcoppia_)
 - `arctopsis-athias-henriot-1973-non-lamarck-1801` Arctopsis Athias-Henriot (1973) non Lamarck (1801) (genus, _Arctopsis_)
 - `arctopsis-lamarck-1801` Arctopsis Lamarck, 1801 (genus, _Arctopsis_)
 - `arctornis-jonasii` Arctornis jonasii (genus, _Topomesoides_)
@@ -181,117 +286,9 @@ No species with a common name below them.
 - `aridulodrilus` Aridulodrilus (genus, _Androdrilus_)
 - `armania-gabunia-dashzeveg-1988-non-dlusskiy-1983` Armania Gabunia & Dashzeveg (1988) non Dlusskiy (1983) (genus, _Armania_)
 - `armoured-scale-insects` Armoured scale insects (genus, _Semelaspidus_)
-- `arthrotardigrades` Arthrotardigrades (order, _Arthrotardigrada_)
-- `arthuria-klautau-azevedo-condor-lujan-rapp-collins-russo-2013-non-dall-1882` Arthuria Klautau, Azevedo, Cóndor-Luján, Rapp, Collins & Russo, 2013 non Dall, 1882 (genus, _Arthuria_)
-- `ash-gray-leaf-bugs` Ash-gray Leaf Bugs (family, _Piesmatidae_)
-- `ash-seed-weevils` Ash Seed Weevils (genus, _Lignyodes_)
-- `asphalt-miniature-owl` Asphalt miniature owl (genus, _Asphaltoglaux_)
-- `aspidimorphs` Aspidimorphs (genus, _Aspidimorpha_)
-- `astigs` Astigs (order, _Astigmata_)
-- `astyanax-tarpon` Astyanax tarpon (genus, _Genycharax_)
-- `ateas` Ateas (genus, _Atheas_)
-- `atkinson-leafhoppers` Atkinson leafhoppers (genus, _Atkinsoniella_)
-- `atlantians` Atlantians (genus, _Atlantia_)
-- `atlascopcosaurus-atlas-copco-lizard` Atlascopcosaurus ("Atlas Copco lizard") (genus, _Atlascopcosaurus_)
-- `atsabitinae` Atsabitinae (family, _Atsabitidae_)
-- `auricula-irfan-zhang-peng-2022` Auricula Irfan, Zhang & Peng, 2022 (genus, _Auricula_)
-- `austral-storm-petrel` Austral storm petrel (family, _Oceanitidae_)
-- `autumn-silk-moths` Autumn silk moths (family, _Lemoniidae_)
-- `avakubia-lessert-1927` Avakubia Lessert, 1927 (genus, _Avakubia_)
-- `avakubia-pilsbry-1919` Avakubia Pilsbry, 1919 (genus, _Avakubia_)
-- `axiagasta-meyrick-1930` Axiagasta Meyrick, 1930 (genus, _Axiagasta_)
-- `azhdarcho` Αζντάρχω (genus, _Azhdarcho_)
-- `bacteria-baculus-olivier-1792` Bacteria baculus (Olivier, 1792) (genus, _Bacteria baculus_)
-- `bactridium-leconte-1861` Bactridium LeConte, 1861 (genus, _Bactridium_)
-- `bactridium-saussure-1868` Bactridium Saussure, 1868 (genus, _Bactridium_)
-- `bahia-yellow-frogs` Bahia Yellow Frogs (genus, _Hyophryne_)
-- `bainoceratops-mountain-horned-face` Bainoceratops ("mountain horned face") (genus, _Bainoceratops_)
-- `balboana-banks` Balboana Banks (genus, _Balboana_)
-- `baldlegged-spiders` Baldlegged Spiders (family, _Paratropididae_)
-- `ball-beetle` Ball beetle (family, _Ceratocanthidae_)
-- `balloon-flies` Balloon Flies (genus, _Hilara_)
-- `balloon-winged-katydids` Balloon-winged Katydids (genus, _Tympanophora_)
-- `balsam-beast` Balsam Beast (genus, _Anthophiloptera_)
-- `bamboo-aphids` Bamboo Aphids (genus, _Takecallis_)
-- `banana-slug` Banana slug (genus, _Ariolimax_)
-- `bar-faced-ground-crickets` Bar-Faced Ground Crickets (genus, _Pictonemobius_)
-- `barbourofelinae` Barbourofelinae (family, _Barbourofelidae_)
-- `bark-crab-spiders` Bark Crab Spiders (genus, _Bassaniana_)
-- `basedowia-basicollis` Basedowia basicollis (genus, _Basedowia_)
-- `bat-flies` Bat Flies (family, _Streblidae_)
-- `batella-dallasta-1981-non-holthuis-1955` Batella Dall'Asta (1981) non Holthuis (1955) (genus, _Batella_)
-- `beach-beetles` Beach beetles (family, _Phycosecidae_)
-- `bearded-eelpout` Bearded eelpout (genus, _Lyconema_)
-- `beckerella-thiaucourt` Beckerella (Thiaucourt) (genus, _Beckerella_)
-- `bee-like-robber-flies` Bee-like Robber Flies (genus, _Laphria_)
-- `beeria-hartig-1963` Beeria Hartig, 1963 (genus, _Beeria_)
-- `beetle-mites` Beetle mites (order, _Oribatida_)
-- `benedenius` Benedenius (genus, _Bendenius_)
-- `berlandiella-davis-1939-non-mello-leitao-1929` Berlandiella Davis, 1939 non Mello-Leitão, 1929 (genus, _Berlandiella_)
-- `betsi` Betsi (genus, _Betsimisaraka_)
-- `big-headed-flies` Big-headed flies (family, _Pipunculidae_)
-- `billbugs` Billbugs (genus, _Sphenophorus_)
-- `binghamia-parr-1937` Binghamia Parr, 1937 (genus, _Binghamia_)
-- `binghamia-tutt-1908` Binghamia Tutt, 1908 (genus, _Binghamia_)
-- `biokoviella` Biokoviella (family, _Biokoviellidae_)
-- `bird-nest-barklice` Bird Nest Barklice (family, _Psoquillidae_)
-- `bizarre-caddisflies` Bizarre Caddisflies (family, _Lepidostomatidae_)
-- `black-collared-snake` Black-collared Snake (genus, _Drepanoides_)
-- `black-mabuya` Black mabuya (genus, _Exila_)
-- `black-scavenger-flies` Black Scavenger Flies (family, _Sepsidae_)
-- `black-swamp-snakes` Black Swamp Snakes (genus, _Seminatrix_)
-- `blackfin-stonefish` Blackfin stonefish (genus, _Pseudosynanceia_)
-- `bleninae` Bleninae (genus, _Blenina_)
-- `blue-black-spider-wasps` Blue-Black Spider Wasps (genus, _Anoplius_)
-- `blue-winged-olives` Blue-winged Olives (genus, _Fallceon_)
-- `bluebarred-prickleback` Bluebarred prickleback (genus, _Plectobranchus_)
-- `bogus-yucca-moths` Bogus yucca moths (genus, _Prodoxus_)
-- `boipeba-tayasuensis` Boipeba tayasuensis (genus, _Boipeba_)
-- `bolbocheta` Bolbocheta (genus, _Bolbochaeta_)
-- `bolttsia` Bolttsia (family, _Bolttsiidae_)
-- `boreas-cumberlidge-von-sternberg-2002` Boreas Cumberlidge & von Sternberg, 2002 (genus, _Boreas_)
-- `borneo-narrowmouth-toads` Borneo Narrowmouth Toads (genus, _Gastrophrynoides_)
-- `boscia-h-milne-edwards-1837` Boscia H. Milne Edwards, 1837 (genus, _Boscia_)
-- `bostra-stal-1875-non-walker-1863` Bostra Stål. (1875) non Walker (1863) (genus, _Bostra_)
-- `boualitominae` Boualitominae (family, _Boualitomidae_)
-- `bougisia` Bougisia (family, _Bougisidae_)
-- `bourbonella` Bourbonella (genus, _Burbonella_)
-- `box-kite-spider` Box kite spider (genus, _Isoxya_)
-- `brachylepis-karpenko-gulyaev-1999` Brachylepis Karpenko & Gulyaev 1999 (genus, _Brachylepis_)
-- `brachypus-schonherr` Brachypus Schönherr (genus, _Brachypus_)
-- `brachyrhamphus-carl-1915` Brachyrhamphus Carl, 1915 (genus, _Brachyrhamphus_)
-- `brachyurus-spix-1823` Brachyurus Spix, 1823 (genus, _Brachyurus_)
-- `bradybaeninae` Bradybaeninae (family, _Bradybaenidae_)
-- `branchiostoma-newport-1845` Branchiostoma Newport, 1845 (genus, _Branchiostoma_)
-- `brasiliana-fusca` Brasiliana fusca (genus, _Brasiliana_)
-- `brasilogovea` Brasilogovea (genus, _Brasiliogovea_)
-- `bristle-legged-moths` Bristle-legged Moths (family, _Schreckensteiniidae_)
-- `bristlebirds` Bristlebirds (family, _Dasyornithidae_)
-- `bristletails` Bristletails (order, _Microcoryphia_)
-- `broadtail-royal` Broadtail royal (genus, _Creon_)
-- `brouweria` Brouweria (genus, _Broweria_)
-- `brown-wireworm` Brown Wireworm (genus, _Mulsanteus_)
-- `brushleg-mayflies` Brushleg Mayflies (family, _Oligoneuriidae_)
-- `brushlegged-mayflies` Brushlegged Mayflies (family, _Isonychiidae_)
-- `buettneria` Buettneria (genus, _Buettnerella_)
-- `bumblebee-catfishes` Bumblebee Catfishes (family, _Pseudopimelodidae_)
-- `buotus` Buotus (family, _Buotidae_)
-- `burckhardites` Burckhardites (genus, _Burckhardtites_)
-- `burmocoleus` Burmocoleus (genus, _Burmocoelus_)
-- `burnaia-helicochorda` Burnaia helicochorda (genus, _Burnaia_)
-- `burrowing-wolf-spiders` Burrowing Wolf Spiders (genus, _Geolycosa_)
-- `bush-antlered-deer` Bush-antlered deer (genus, _Eucladoceros_)
-- `bush-coconut` Bush coconut (genus, _Cystococcus_)
-- `bushtailed-caddisflies` Bushtailed Caddisflies (family, _Sericostomatidae_)
-- `caccobians` Caccobians (genus, _Caccobius_)
-- `cactus-weevils` Cactus Weevils (genus, _Gerstaeckeria_)
-- `caenoptychia` Caenoptychia (genus, _Coenoptychia_)
-- `calamus-saussure-1862` Calamus Saussure, 1862 (genus, _Calamus_)
-- `calantica-zeller-1847` Calantica Zeller, 1847 (genus, _Calantica_)
-- `callizonan` Callizonan (genus, _Callizona_)
-- …and 1180 more
+- …and 2366 more
 
-## Ambiguous names (4075, 4075 unresolved)
+## Ambiguous names (4087, 4087 unresolved)
 
 Shared by two or more species, so no species uses them as an alias. Resolve one in
 db/ambiguous.json by setting `use` to the QID that may keep it.
@@ -496,7 +493,214 @@ db/ambiguous.json by setting `use` to the QID that may keep it.
 - "banded pipefish": Q304699 _Dunckerocampus dactyliophorus_, Q2157134 _Micrognathus crinitus_, Q15673019 _Doryrhamphus dactyliophorus_
 - "banded tail coral cod": Q15079925 _Cephalopholis nigripinnis_, Q1906676 _Cephalopholis urodeta_
 - "banded toadfish": Q2389994 _Aphos porosus_, Q3463112 _Torquigener pleurogramma_, Q2188691 _Marilyna pleurosticta_
-- …and 3875 more
+- …and 3887 more
+
+## Left out so every name is unique (2740)
+
+A duplicate species item (the one with an English Wikipedia article and the most
+sitelinks keeps the name), a group named like its only species, or a group inside a group of its name.
+
+- Q1938792 "Ant" _Pheidole oculata_: duplicate species, kept by Q59141
+- Q4847665 "Ant" _Formica dirksi_: duplicate species, kept by Q59141
+- Q4847774 "Ant" _Formica talbotae_: duplicate species, kept by Q59141
+- Q1949496 "Ant" _Formicoxenus quebecensis_: duplicate species, kept by Q59141
+- Q4038927 "Ant" _Formicoxenus chamberlini_: duplicate species, kept by Q59141
+- Q5461852 "Ant" _Pheidole elecebra_: duplicate species, kept by Q59141
+- Q5461854 "Ant" _Pheidole inquilina_: duplicate species, kept by Q59141
+- Q7386 "Ant" _Formicidae_: group inside a group of its name, kept by Q4038925
+- Q7375 "Camel" _Camelus_: group inside a group of its name, kept by Q135022
+- Q9147 "Penguin" _Spheniscidae_: group inside a group of its name, kept by Q12198609
+- Q25693242 "Scorpion" _Buthacus yotvatensis_: duplicate species, kept by Q2858327
+- Q3362007 "Scorpion" _Pandinus dictator_: duplicate species, kept by Q2858327
+- Q1303308 "Hyenas" _Hyaeninae_: group inside a group of its name, kept by Q42046
+- Q1401371 "Swallow" _Hirundininae_: group inside a group of its name, kept by Q39861
+- Q1193758 "Woodpeckers" _Piculus_: group inside a group of its name, kept by Q25439
+- Q1080978 "Woodpeckers" _Veniliornis_: group inside a group of its name, kept by Q25439
+- Q12823232 "Snow Leopard" _Uncia uncia_: duplicate species, kept by Q30197
+- Q47542 "Beaver" _Castor_: group inside a group of its name, kept by Q261363
+- Q19413 "Pelican" _Pelecanus_: group inside a group of its name, kept by Q11846678
+- Q123001494 "Larks" _Plocealauda_: group inside a group of its name, kept by Q29858
+- Q148856 "Raccoons" _Procyon_: group inside a group of its name, kept by Q147114
+- Q25407 "Bumblebee" _Bombus_: group inside a group of its name, kept by Q1239779
+- Q3893145 "Ospreys" _Pandion_: group inside a group of its name, kept by Q28240
+- Q1145974 "Centipede" _Scolopendra_: group inside a group of its name, kept by Q43447
+- Q1082523 "Aardvark" _Tubulidentata_: group named like its only species, kept by Q46212
+- Q141988009 "Arctic fox" _Vulpes lagopus_: duplicate species, kept by Q82738
+- Q10416085 "Earthworm" _Aporrectodea limicola_: duplicate species, kept by Q30092
+- Q102857 "Honey bee" _Apis_: group inside a group of its name, kept by Q2858308
+- Q25353 "Eurasian Goshawk" _Accipiter gentilis_: duplicate species, kept by Q137474876
+- Q133565 "Tit" _Cyanistes_: group inside a group of its name, kept by Q168473
+- Q10803279 "European Rabbit" _Oryctolagus_: group named like its only species, kept by Q25851
+- Q122181742 "Alpaca" _Lama pacos_: duplicate species, kept by Q81564
+- Q115661 "Thrush" _Turdus_: group inside a group of its name, kept by Q26050
+- Q52175200 "American Bison" _Bos bison_: duplicate species, kept by Q82728
+- Q42797 "Manatee" _Trichechus_: group inside a group of its name, kept by Q10827895
+- Q53663 "Salamander" _Caudata_: group inside a group of its name, kept by Q28208678
+- Q19891296 "Salamanders" _Urodela_: group inside a group of its name, kept by Q53663
+- Q26381 "Cuckoo" _Cuculidae_: group inside a group of its name, kept by Q183364
+- Q25889 "Gadwall" _Anas strepera_: duplicate species, kept by Q28106966
+- Q132669 "Western Cattle Egret" _Bubulcus ibis_: duplicate species, kept by Q106447604
+- Q10792667 "Budgerigar" _Melopsittacus_: group named like its only species, kept by Q121221
+- Q1408044 "Sea cucumber" _Holothuria_: group inside a group of its name, kept by Q127470
+- Q25644 "Garganey" _Anas querquedula_: duplicate species, kept by Q28106902
+- Q128001 "Tapir" _Tapirus_: group inside a group of its name, kept by Q3745367
+- Q12771348 "Humpback Whales" _Megaptera_: group named like its only species, kept by Q132905
+- Q185194 "True foxes" _Vulpes_: group inside a group of its name, kept by Q30223
+- Q10821959 "Kakapo" _Strigops_: group named like its only species, kept by Q179959
+- Q662672 "Vipers" _Vipera_: group inside a group of its name, kept by Q163656
+- Q14564444 "King Cobra" _Ophiophagus_: group named like its only species, kept by Q48186
+- Q25691279 "Black grouse" _Tetrao tetrix_: duplicate species, kept by Q155878
+- Q11762767 "Colugo" _Cynocephalidae_: group inside a group of its name, kept by Q183383
+- Q10751360 "Colugo" _Cynocephalus_: group inside a group of its name, kept by Q183383
+- Q26411 "Ruff" _Philomachus pugnax_: duplicate species, kept by Q28122714
+- Q15872 "Gecko" _Gekkonidae_: group inside a group of its name, kept by Q1008888
+- Q2388549 "Hyrax" _Procaviidae_: group inside a group of its name, kept by Q53099
+- Q278114 "True toad" _Adenomus dasi_: duplicate species, kept by Q2236348
+- Q2213006 "True toad" _Ingerophrynus kumquat_: duplicate species, kept by Q2236348
+- Q21968112 "True toad" _Incilius leucomyos_: duplicate species, kept by Q2236348
+- Q130433 "True Toads" _Adenomus_: group inside a group of its name, kept by Q55372
+- Q589693 "Catfish" _Synodontis nigrita_: duplicate species, kept by Q2636666
+- Q3015251 "Catfish" _Spatuloricaria evansii_: duplicate species, kept by Q2636666
+- Q5467596 "Catfish" _Zaireichthys wamiensis_: duplicate species, kept by Q2636666
+- Q6431161 "Catfish" _Rineloricaria lima_: duplicate species, kept by Q2636666
+- Q946262 "Catfish" _Rineloricaria thrissoceps_: duplicate species, kept by Q2636666
+- Q5582178 "Catfish" _Glyptothorax indicus_: duplicate species, kept by Q2636666
+- Q6430154 "Catfish" _Clarias agboyiensis_: duplicate species, kept by Q2636666
+- Q10750855 "Spotted Hyena" _Crocuta_: group named like its only species, kept by Q178089
+- Q23752930 "African Golden Cat" _Caracal aurata_: duplicate species, kept by Q192231
+- Q10734306 "Springbok" _Antidorcas_: group named like its only species, kept by Q213084
+- Q11693960 "Leatherback Sea Turtle" _Dermochelys_: group named like its only species, kept by Q120043
+- Q15278263 "Burbot" _Lota_: group named like its only species, kept by Q144700
+- Q18926800 "Electric eel" _Electrophorus_: group named like its only species, kept by Q201235
+- Q25660639 "Caspian tern" _Sterna caspia_: duplicate species, kept by Q27129
+- Q15865426 "Moas" _Dinornithidae_: group inside a group of its name, kept by Q452969
+- Q14955734 "Caddisflies" _Hydropsychoidea_: group inside a group of its name, kept by Q184616
+- Q40657440 "Coal tit" _Parus ater_: duplicate species, kept by Q191096
+- Q23759614 "Demoiselle Crane" _Grus virgo_: duplicate species, kept by Q191683
+- Q389600 "Longclaw" _Macronyx_: group inside a group of its name, kept by Q205943
+- Q1041349 "Wrens" _Microcerculus_: group inside a group of its name, kept by Q208304
+- Q1187688 "Wrens" _Odontorchilus_: group inside a group of its name, kept by Q208304
+- Q1184603 "Treeshrew" _Tupaiidae_: group inside a group of its name, kept by Q231550
+- Q10801919 "Cockatiel" _Nymphicus_: group named like its only species, kept by Q514809
+- Q228009 "Greater spotted eagle" _Aquila clanga_: duplicate species, kept by Q21090684
+- Q26903 "Snow Goose" _Chen caerulescens_: duplicate species, kept by Q27074540
+- Q1151807 "Anchovy" _Stolephorus_: group inside a group of its name, kept by Q192662
+- Q26092 "Little Tern" _Sterna albifrons_: duplicate species, kept by Q12267692
+- Q15695051 "Blue Shark" _Prionace_: group named like its only species, kept by Q26337
+- Q21313575 "Mullet" _Mugil margaritae_: duplicate species, kept by Q2034871
+- Q132998 "Hammerhead shark" _Sphyrna_: group inside a group of its name, kept by Q208490
+- Q23759697 "Lesser spotted eagle" _Aquila pomarina_: duplicate species, kept by Q232523
+- Q40651640 "Alpine swift" _Apus melba_: duplicate species, kept by Q321267
+- Q10819547 "Quokka" _Setonix_: group named like its only species, kept by Q726151
+- Q25647470 "Corn Bunting" _Miliaria calandra_: duplicate species, kept by Q27220
+- Q15734727 "King Vulture" _Sarcoramphus_: group named like its only species, kept by Q192705
+- Q10792772 "Smew" _Mergellus_: group named like its only species, kept by Q200646
+- Q190520 "Siberian Crane" _Grus leucogeranus_: duplicate species, kept by Q21949185
+- Q202241 "Pygmy Hippopotamus" _Hexaprotodon liberiensis_: duplicate species, kept by Q22110899
+- Q26822131 "Bonelli’s eagle" _Hieraaetus fasciatus_: duplicate species, kept by Q234722
+- Q10747776 "Maned Wolf" _Chrysocyon_: group named like its only species, kept by Q184389
+- Q48681 "Broad-billed Sandpiper" _Limicola falcinellus_: duplicate species, kept by Q28114227
+- Q10795875 "Giant Anteater" _Myrmecophaga_: group named like its only species, kept by Q203033
+- Q40657494 "Marsh tit" _Parus palustris_: duplicate species, kept by Q207838
+- Q133320 "Rorquals" _Balaenoptera_: group inside a group of its name, kept by Q232829
+- Q1076176 "Social Wasps" _Vespinae_: group inside a group of its name, kept by Q7037230
+- Q311683 "Cichlid" _Maylandia estherae_: duplicate species, kept by Q252473
+- Q138547 "Cichlid" _Maylandia callainos_: duplicate species, kept by Q252473
+- Q306503 "Cichlid" _Haplochromis latifasciatus_: duplicate species, kept by Q252473
+- Q1525341 "Cichlid" _Maylandia pyrsonotos_: duplicate species, kept by Q252473
+- Q1934183 "Cichlid" _Labidochromis mylodon_: duplicate species, kept by Q252473
+- Q1383315 "Cichlid" _Maylandia aurora_: duplicate species, kept by Q252473
+- Q1386851 "Cichlid" _Labidochromis chisumulae_: duplicate species, kept by Q252473
+- Q1525368 "Cichlid" _Maylandia hajomaylandi_: duplicate species, kept by Q252473
+- Q2236249 "Cichlid" _Oreochromis karongae_: duplicate species, kept by Q252473
+- Q2258307 "Cichlid" _Paretroplus polyactis_: duplicate species, kept by Q252473
+- Q2258902 "Cichlid" _Oreochromis variabilis_: duplicate species, kept by Q252473
+- Q2975189 "Cichlid" _Labidochromis heterodon_: duplicate species, kept by Q252473
+- Q3231400 "Cichlid" _Melanochromis chipokae_: duplicate species, kept by Q252473
+- Q3318169 "Cichlid" _Labidochromis pallidus_: duplicate species, kept by Q252473
+- Q3318261 "Cichlid" _Labidochromis zebroides_: duplicate species, kept by Q252473
+- Q139130 "Cichlid" _Pseudotropheus flavus_: duplicate species, kept by Q252473
+- Q305869 "Cichlid" _Haplochromis barbarae_: duplicate species, kept by Q252473
+- Q326686 "Cichlid" _Haplochromis aeneocolor_: duplicate species, kept by Q252473
+- Q1940926 "Cichlid" _Oreochromis squamipinnis_: duplicate species, kept by Q252473
+- Q497703 "Cichlid" _Haplochromis ishmaeli_: duplicate species, kept by Q252473
+- Q719760 "Cichlid" _Haplochromis petronius_: duplicate species, kept by Q252473
+- Q3753813 "Cichlid" _Otopharynx lithobates_: duplicate species, kept by Q252473
+- Q307067 "Cichlid" _Haplochromis obliquidens_: duplicate species, kept by Q252473
+- Q333517 "Cichlid" _Haplochromis chilotes_: duplicate species, kept by Q252473
+- Q392392 "Cichlid" _Haplochromis chromogynos_: duplicate species, kept by Q252473
+- Q498562 "Cichlid" _Haplochromis labiatus_: duplicate species, kept by Q252473
+- Q719871 "Cichlid" _Haplochromis paraguiarti_: duplicate species, kept by Q252473
+- Q1151560 "Cichlid" _Lethrinops macrophthalmus_: duplicate species, kept by Q252473
+- Q1310188 "Cichlid" _Astatotilapia tweddlei_: duplicate species, kept by Q252473
+- Q2258328 "Cichlid" _Paretroplus dambabe_: duplicate species, kept by Q252473
+- Q2259107 "Cichlid" _Paretroplus maromandia_: duplicate species, kept by Q252473
+- Q3005441 "Cichlid" _Pelmatochromis buettikoferi_: duplicate species, kept by Q252473
+- Q2208341 "Cichlid" _Paretroplus loisellei_: duplicate species, kept by Q252473
+- Q7136164 "Cichlid" _Paratilapia typus_: duplicate species, kept by Q252473
+- Q1187295 "Cichlid" _Melanochromis interruptus_: duplicate species, kept by Q252473
+- Q2257993 "Cichlid" _Pelvicachromis humilis_: duplicate species, kept by Q252473
+- Q6407684 "Cichlid" _Steatocranus irvinei_: duplicate species, kept by Q252473
+- Q5545320 "Cichlid" _Haplochromis antleter_: duplicate species, kept by Q252473
+- Q5587964 "Cichlid" _Haplochromis bwathondii_: duplicate species, kept by Q252473
+- Q5607209 "Cichlid" _Haplochromis katunzii_: duplicate species, kept by Q252473
+- Q5681214 "Cichlid" _Haplochromis sphex_: duplicate species, kept by Q252473
+- Q6413202 "Cichlid" _Haplochromis vanoijeni_: duplicate species, kept by Q252473
+- Q6414541 "Cichlid" _Haplochromis pancitrinus_: duplicate species, kept by Q252473
+- Q1186982 "Cichlid" _Melanochromis cyaneorhabdos_: duplicate species, kept by Q252473
+- Q21964243 "Cichlid" _Mbipia lutea_: duplicate species, kept by Q252473
+- Q25648867 "Cichlid" *http://www.wikidata.org/.well-known/genid/7b82bf9d0447617eb7d5ec104220b985*: duplicate species, kept by Q252473
+- Q10965236 "Jerboa" _?_: group inside a group of its name, kept by Q273071
+- Q189014 "Chub" _Leuciscus cephalus_: duplicate species, kept by Q26821893
+- Q206089 "Lesser Whitethroat" _Sylvia curruca_: duplicate species, kept by Q110257504
+- Q26821762 "Little gull" _Larus minutus_: duplicate species, kept by Q164467
+- Q203472 "Frigatebird" _Fregata_: group inside a group of its name, kept by Q15631713
+- Q50407550 "Pygmy cormorant" _Phalacrocorax pygmeus_: duplicate species, kept by Q244319
+- Q10808340 "Kinkajou" _Potos_: group named like its only species, kept by Q254630
+- Q25671505 "Mediterranean Gull" _Larus melanocephalus_: duplicate species, kept by Q276189
+- Q3758978 "Loon" _Gavia_: group inside a group of its name, kept by Q21666
+- Q206701 "Common Redpoll" _Carduelis flammea_: duplicate species, kept by Q20754771
+- Q20782441 "Sandwich tern" _Sterna sandvicensis_: duplicate species, kept by Q27547
+- Q50407492 "Ruffe" _Gymnocephalus cernuus_: duplicate species, kept by Q187981
+- Q192272 "Mastodon" _Mammut_: group inside a group of its name, kept by Q13424536
+- Q12139554 "Marbled Polecat" _Vormela_: group named like its only species, kept by Q70529
+- Q208940 "Waxwing" _Bombycilla_: group inside a group of its name, kept by Q11897625
+- Q14786570 "American Black Vulture" _Coragyps_: group named like its only species, kept by Q213366
+- Q214508 "Elephant bird" _Aepyornithidae_: group named like its only species, kept by Q11179834
+- Q14089322 "Lesser Flamingo" _Phoeniconaias_: group named like its only species, kept by Q242369
+- Q1944845 "Perch" _Hermosilla azurea_: duplicate species, kept by Q21274605
+- Q206648 "Twite" _Carduelis flavirostris_: duplicate species, kept by Q10965357
+- Q333166 "Sarus Crane" _Grus antigone_: duplicate species, kept by Q28114126
+- Q10809475 "Giant otter" _Pteronura_: group named like its only species, kept by Q83774
+- Q12902259 "Short-beaked Echidna" _Tachyglossus_: group named like its only species, kept by Q193182
+- Q141278490 "Asian Small-clawed Otter" _Aonyx cinereus_: duplicate species, kept by Q244277
+- Q244429 "King Quail" _Coturnix chinensis_: duplicate species, kept by Q27043839
+- Q27043853 "King Quail" _Excalfactoria chinensis_: duplicate species, kept by Q27043839
+- Q330710 "Baikal Teal" _Anas formosa_: duplicate species, kept by Q27461190
+- Q10770117 "Water deer" _Hydropotes_: group named like its only species, kept by Q192573
+- Q21245936 "European Green Toad" _Bufotes viridis_: duplicate species, kept by Q243242
+- Q215214 "Barred Warbler" _Sylvia nisoria_: duplicate species, kept by Q104867606
+- Q23340 "Tenrec" _Tenrecidae_: group inside a group of its name, kept by Q15614736
+- Q1093835 "Wrasse" _Stethojulis maculata_: duplicate species, kept by Q1043525
+- Q1043400 "Wrasse" _Oxycheilinus rhodochrous_: duplicate species, kept by Q1043525
+- Q40657480 "Willow tit" _Parus montanus_: duplicate species, kept by Q215211
+- Q10767564 "Harlequin Ducks" _Histrionicus_: group named like its only species, kept by Q331179
+- Q25658117 "Laughing dove" _Stigmatopelia senegalensis_: duplicate species, kept by Q391198
+- Q10808617 "Palm Cockatoo" _Probosciger_: group named like its only species, kept by Q31501
+- Q193921 "Barracuda" _Sphyraena_: group inside a group of its name, kept by Q13166704
+- Q12811045 "Milkfish" _Chanidae_: group named like its only species, kept by Q465261
+- Q11234198 "Drongo" _Dicrurus_: group inside a group of its name, kept by Q839526
+- Q138437 "Spiny Lobsters" _Panulirus_: group inside a group of its name, kept by Q916760
+- Q13458593 "Tarsiers" _Tarsius_: group inside a group of its name, kept by Q1114471
+- Q25664540 "Slender-billed gull" _Larus genei_: duplicate species, kept by Q391421
+- Q25702821 "Rove beetle" _Thinobius newberyi_: duplicate species, kept by Q25697917
+- Q23351 "Golden mole" _Chrysochloridae_: group inside a group of its name, kept by Q15614721
+- Q137989 "Golden moles" _Cryptochloris_: group inside a group of its name, kept by Q23351
+- Q2549315 "Click beetle" _Ampedus quadrisignatus_: duplicate species, kept by Q2184309
+- Q2249627 "Click beetle" _Ampedus brunnicornis_: duplicate species, kept by Q2184309
+- Q25695949 "Click beetle" _Lacon quercus_: duplicate species, kept by Q2184309
+- Q15729751 "Sabine’s gull" _Larus sabini_: duplicate species, kept by Q212047
+- …and 2540 more
 
 ## Subtrees not fetched (0)
 

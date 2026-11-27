@@ -3,18 +3,21 @@ import { REPORT_LIST_MAX } from '../../src/config/db.ts';
 import type { AmbiguousFile } from './assemble.ts';
 import type { OldMatch } from './ids.ts';
 import type { DbRecord } from './types.ts';
+import type { Dropped } from './unique.ts';
 
 export interface ReportInput {
   readonly records: readonly DbRecord[];
   readonly oldMatch: OldMatch;
   readonly ambiguous: AmbiguousFile;
+  /** Taxa left out so every name is unique (unique.ts). */
+  readonly dropped: readonly Dropped[];
   /** Subtrees the query service never answered, even split. */
   readonly skipped: readonly string[];
   readonly generated: string;
   readonly pageviews: boolean;
 }
 
-const RANK_COLUMNS = ['species', 'genus', 'family', 'order', 'root'] as const;
+const RANK_COLUMNS = ['species', 'genus', 'family', 'order', 'other', 'root'] as const;
 
 const capped = (lines: readonly string[]): string[] =>
   lines.length <= REPORT_LIST_MAX
@@ -93,6 +96,18 @@ export function renderReport(input: ReportInput): string {
       unresolved.map(
         ([key, a]) =>
           `- "${key}": ${a.taxa.map((t) => `${t.qid} *${t.scientific ?? '?'}*`).join(', ')}`,
+      ),
+    ),
+    '',
+    `## Left out so every name is unique (${input.dropped.length})`,
+    '',
+    'A duplicate species item (the one with an English Wikipedia article and the most',
+    'sitelinks keeps the name), a group named like its only species, or a group inside a group of its name.',
+    '',
+    ...capped(
+      input.dropped.map(
+        (d) =>
+          `- ${d.qid} "${d.display}" *${d.scientific ?? '?'}*: ${d.reason}, kept by ${d.keptBy}`,
       ),
     ),
     '',

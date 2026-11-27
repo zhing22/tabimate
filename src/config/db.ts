@@ -68,7 +68,13 @@ export const RANKS = {
   family: 'Q35409',
   order: 'Q36602',
 } as const;
-export type Rank = keyof typeof RANKS | 'root';
+/**
+ * A record's rank: these four, a root (DB_ROOTS), or 'other' for any other named
+ * higher taxon (suborder, superfamily, subfamily, an unranked clade...): every
+ * higher taxon with a common name is a group (Serpentes is "Snake", Selachimorpha
+ * "Shark").
+ */
+export type Rank = keyof typeof RANKS | 'root' | 'other';
 
 /** Ranks below species: never fetched, not even as links in the tree. */
 export const BELOW_SPECIES = ['Q68947', 'Q767728', 'Q279749'] as const;

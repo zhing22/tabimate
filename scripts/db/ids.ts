@@ -56,10 +56,11 @@ export function matchOldIds(olds: readonly OldAnimal[], taxa: readonly IdCandida
   const how = new Map<string, 'qid' | 'scientific' | 'name'>();
   const unmatched: { old: OldAnimal; candidates: string[] }[] = [];
   const free = (c: IdCandidate) => !byQid.has(c.qid);
+  // Never across kinds: an old species only ever keeps a species, a group a
+  // group. A match of the other kind goes on the unmatched list for a person.
+  const sameKind = (c: IdCandidate, old: OldAnimal) => c.kind === old.kind;
   const pick = (list: readonly IdCandidate[], old: OldAnimal) => {
-    const open = list.filter(free);
-    const sameKind = open.filter((c) => c.kind === old.kind);
-    const pool = sameKind.length > 0 ? sameKind : open;
+    const pool = list.filter((c) => free(c) && sameKind(c, old));
     if (pool.length === 1) return pool[0];
     const exact = pool.filter((c) => nameKey(c.display) === nameKey(old.display));
     return exact.length === 1 ? exact[0] : undefined;
@@ -70,7 +71,7 @@ export function matchOldIds(olds: readonly OldAnimal[], taxa: readonly IdCandida
   const sciPass: OldAnimal[] = [];
   for (const old of olds) {
     const own = old.qid === null ? undefined : taxonByQid.get(old.qid);
-    if (own && free(own)) {
+    if (own && free(own) && sameKind(own, old)) {
       byQid.set(own.qid, old.id);
       how.set(old.id, 'qid');
     } else sciPass.push(old);

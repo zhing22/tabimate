@@ -83,7 +83,7 @@ const build = () =>
   });
 
 describe('assemble (fixture rows)', () => {
-  const { records, ambiguous, oldMatch } = build();
+  const { records, ambiguous, oldMatch, dropped } = build();
   const byQid = new Map(records.map((r) => [r.qid, r]));
 
   it('keeps named species and named groups only', () => {
@@ -128,6 +128,7 @@ describe('assemble (fixture rows)', () => {
       records,
       oldMatch,
       ambiguous,
+      dropped,
       skipped: [],
       generated: '2026-11-26',
       pageviews: false,

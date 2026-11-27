@@ -1,6 +1,7 @@
 // Fetched rows -> the database's records: what is kept, the tree, names,
 // popularity and ids. Pure: index.ts does the fetching and the files.
 import { DB_ROOTS, RANKS, type DbRoot, type Rank } from '../../src/config/db.ts';
+import { ancestors } from './ancestry.ts';
 import { buildTree } from './buildTree.ts';
 import type { FetchedTaxa } from './fetchTaxa.ts';
 import { assignIds, matchOldIds, type OldAnimal, type OldMatch } from './ids.ts';
@@ -9,6 +10,7 @@ import { comparePopularity } from './popularity.ts';
 import type { TaxonRow } from './queries.ts';
 import { candidateOf, toRecord, type Kept } from './records.ts';
 import type { DbRecord } from './types.ts';
+import { uniqueNames, type Dropped } from './unique.ts';
 
 /** db/ambiguous.json: each shared name, its species, and the one a person allowed (`use`). */
 export type AmbiguousFile = Record<
@@ -34,20 +36,28 @@ export interface Assembled {
   readonly records: DbRecord[];
   readonly ambiguous: AmbiguousFile;
   readonly oldMatch: OldMatch;
+  /** Kept taxa left out so every name is unique (unique.ts), for the report. */
+  readonly dropped: readonly Dropped[];
 }
 
 const RANK_OF = new Map<string, Rank>(Object.entries(RANKS).map(([k, v]) => [v, k as Rank]));
 
-const rankOf = (row: TaxonRow, roots: ReadonlySet<string>): Rank | null =>
-  roots.has(row.qid) ? 'root' : row.rank === null ? null : (RANK_OF.get(row.rank) ?? null);
+/** Its rank: a root, a species, or a group at any rank ('other' outside RANKS). */
+const rankOf = (row: TaxonRow, roots: ReadonlySet<string>): Rank =>
+  roots.has(row.qid) ? 'root' : row.rank === null ? 'other' : (RANK_OF.get(row.rank) ?? 'other');
 
-/** Parent links, with each order hung straight under its root (the taxa between aren't fetched). */
+/**
+ * Parent links as fetched (the taxa between a root and its orders come from
+ * fetchTaxa's upward walk). An order whose links never reach a root hangs
+ * straight under the root it was listed under.
+ */
 function parentLinks(fetched: FetchedTaxa, roots: ReadonlySet<string>) {
   const parents = new Map<string, readonly string[]>();
   for (const row of fetched.rows.values())
     parents.set(row.qid, roots.has(row.qid) ? [] : row.parents);
   for (const [order, root] of fetched.rootOfOrder)
-    if (!roots.has(order)) parents.set(order, [root]);
+    if (!roots.has(order) && ![...ancestors(order, parents)].some((up) => roots.has(up)))
+      parents.set(order, [root]);
   return parents;
 }
 
@@ -73,8 +83,8 @@ function keptTaxa(
   const out: Kept[] = [];
   for (const row of input.fetched.rows.values()) {
     const rank = rankOf(row, roots);
-    const naming = rank === null ? null : chooseNames(row, rules);
-    if (rank === null || naming === null) continue;
+    const naming = chooseNames(row, rules);
+    if (naming === null) continue;
     const views = row.enwiki === null ? undefined : input.pageviews.get(row.enwiki);
     const popularity = {
       qid: row.qid,
@@ -92,10 +102,11 @@ export function assemble(input: AssembleInput): Assembled {
   const rows = [...input.fetched.rows.values()];
   const species = rows.filter((r) => rankOf(r, roots) === 'species' && commonNames(r).length > 0);
   const ambiguous = ambiguityFile(species, input.previousAmbiguous);
-  const kept = keptTaxa(input, roots, ambiguous);
+  const parents = parentLinks(input.fetched, roots);
+  const { kept, dropped } = uniqueNames(keptTaxa(input, roots, ambiguous), parents);
   const popularity = new Map(kept.map((k) => [k.row.qid, k.popularity]));
   const tree = buildTree({
-    parents: parentLinks(input.fetched, roots),
+    parents,
     groups: new Set(kept.filter((k) => k.rank !== 'species').map((k) => k.row.qid)),
     species: new Set(kept.filter((k) => k.rank === 'species').map((k) => k.row.qid)),
     roots,
@@ -112,5 +123,5 @@ export function assemble(input: AssembleInput): Assembled {
   const records = kept
     .map((k) => toRecord(k, tree, ids, rootList))
     .sort((a, b) => a.id.localeCompare(b.id));
-  return { records, ambiguous, oldMatch };
+  return { records, ambiguous, oldMatch, dropped };
 }

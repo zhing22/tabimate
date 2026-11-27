@@ -93,7 +93,12 @@ export async function childRows(
  * DB_FETCH.levelBatch taxa per query, then theirs. Species are never expanded
  * (below them is only subspecies), so the walk costs one query per batch of higher taxa.
  */
-async function walkDown(walk: Walk, root: string): Promise<void> {
+async function walkDown(
+  walk: Walk,
+  root: string,
+  /** Taxa never expanded: below a root, the orders (fetched on their own). */
+  stopAt: ReadonlySet<string> = new Set(),
+): Promise<void> {
   keep(walk, (await walk.client.select(itemsQuery([root]))).map(readTaxonRow));
   const seen = new Set([root]);
   let level = [root];
@@ -103,7 +108,7 @@ async function walkDown(walk: Walk, root: string): Promise<void> {
       const rows = await childRows(walk, batch);
       keep(walk, rows);
       for (const row of rows) {
-        if (seen.has(row.qid) || row.rank === RANKS.species) continue;
+        if (seen.has(row.qid) || row.rank === RANKS.species || stopAt.has(row.qid)) continue;
         seen.add(row.qid);
         next.push(row.qid);
       }
@@ -141,6 +146,12 @@ export async function fetchTaxa(
       );
     }
   }
+  // The taxa between each root and its orders (superorders, subclasses, clades:
+  // Selachimorpha is "Shark"), level by level, never into an order again.
+  const orderSet = new Set(orders);
+  log('Walking from each root down to its orders...');
+  for (const root of roots) await walkDown(walk, root.qid, orderSet);
+  log(`  ${walk.rows.size} taxa, ${client.requests()} requests`);
   await fetchTitledSpecies(walk, log);
   return { rows: walk.rows, rootOfOrder, skipped: walk.skipped };
 }

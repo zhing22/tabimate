@@ -26,6 +26,23 @@ describe('matchOldIds', () => {
   });
   const penguins = taxon('Q9147', 'Penguins', { kind: 'group', scientific: 'Spheniscidae' });
 
+  it('never matches across kinds: the other kind goes on the unmatched list', () => {
+    const moth = taxon('Q5', 'Shark', { scientific: 'Cucullia umbratica' });
+    const genus = taxon('Q6', 'Giraffe', { kind: 'group', scientific: 'Giraffa' });
+    const match = matchOldIds(
+      [
+        old('shark', 'Shark', { kind: 'group' }),
+        old('giraffe', 'Giraffe', { qid: 'Q6', scientific: 'Giraffa' }),
+      ],
+      [moth, genus],
+    );
+    expect(match.byQid.size).toBe(0);
+    expect(match.unmatched.map((u) => [u.old.id, u.candidates])).toEqual([
+      ['shark', ['Q5']],
+      ['giraffe', ['Q6']],
+    ]);
+  });
+
   it("matches the old record's own Wikipedia item first, even past a duplicate item", () => {
     const fox = taxon('Q82738', 'Arctic fox', { scientific: 'Vulpes lagopus' });
     const copy = taxon('Q141988009', 'Arctic fox', { scientific: 'Vulpes lagopus' });
