@@ -4,7 +4,7 @@
 //   db/taxa.jsonl.gz  generated records, one per line; never edit by hand
 //   db/curated.json   hand-written fields, which always win (seeded from animals.json once)
 //   db/ambiguous.json names shared by 2+ species; set "use" to let one species keep it
-//   db/report.md      counts, unmatched old ids, groups without representatives
+//   db/report.md      counts, unmatched old ids, what needs a person
 // Every response is cached in db/cache/, so a rerun is offline and quick.
 // --pageviews adds 12 months of English Wikipedia pageviews for the
 // PAGEVIEWS.top taxa by sitelinks. Set TABIMATE_CONTACT for the User-Agent.
@@ -14,14 +14,14 @@ import { format } from 'prettier';
 import { DB_PATHS, DB_ROOTS, PAGEVIEWS } from '../../src/config/db.ts';
 import { createFetcher } from '../lib/fetcher.ts';
 import { readJson, writeJson } from '../lib/jsonFile.ts';
-import { assemble, type AmbiguousFile } from './assemble.ts';
+import { assemble, type AmbiguousFile, type Assembled } from './assemble.ts';
 import { fetchTaxa, type FetchedTaxa } from './fetchTaxa.ts';
 import { readJsonOr, readTaxa, writeTaxa } from './files.ts';
-import { seedCurated, type Curated } from './merge.ts';
+import { curatedDrift, seedCurated, type Curated } from './merge.ts';
 import { loadOldAnimals, type AnimalsJsonEntry } from './oldAnimals.ts';
 import { fetchPageviews } from './popularity.ts';
 import { renderReport } from './report.ts';
-import { createSparqlClient } from './wikidata.ts';
+import { createSparqlClient, type SparqlClient } from './wikidata.ts';
 
 const { values } = parseArgs({ options: { pageviews: { type: 'boolean', default: false } } });
 
@@ -33,39 +33,39 @@ const topTitles = (fetched: FetchedTaxa): string[] =>
     .slice(0, PAGEVIEWS.top)
     .map((r) => r.enwiki!);
 
-async function main() {
-  const client = createSparqlClient({ cacheDir: DB_PATHS.cache });
-  const fetched = await fetchTaxa(client, DB_ROOTS);
-  console.log(`${fetched.rows.size} taxa fetched (${client.requests()} SPARQL requests).`);
-
-  const pageviews = values.pageviews
-    ? await fetchPageviews(
+const pageviewsFor = async (fetched: FetchedTaxa): Promise<Map<string, number>> =>
+  values.pageviews
+    ? fetchPageviews(
         createFetcher({ cacheDir: DB_PATHS.cache, intervalMs: 0 }),
         topTitles(fetched),
         new Date(),
       )
-    : new Map<string, number>();
+    : new Map();
 
-  const animals = readJson<AnimalsJsonEntry[]>(DB_PATHS.animals);
-  const olds = await loadOldAnimals(animals, createFetcher({ cacheDir: DB_PATHS.cache }), client);
-  const previousIds = new Map(readTaxa(DB_PATHS.taxa).map((r) => [r.qid, r.id]));
+/** Everything fetched and assembled into records, before anything is written. */
+async function build(client: SparqlClient, animals: readonly AnimalsJsonEntry[]) {
+  const fetched = await fetchTaxa(client, DB_ROOTS);
+  console.log(`${fetched.rows.size} taxa fetched (${client.requests()} SPARQL requests).`);
   const built = assemble({
     fetched,
-    pageviews,
-    olds,
-    previousIds,
+    pageviews: await pageviewsFor(fetched),
+    olds: await loadOldAnimals(animals, createFetcher({ cacheDir: DB_PATHS.cache }), client),
+    previousIds: new Map(readTaxa(DB_PATHS.taxa).map((r) => [r.qid, r.id])),
     previousAmbiguous: readJsonOr<AmbiguousFile>(DB_PATHS.ambiguous, {}),
   });
+  return { fetched, built };
+}
 
+/** db/: the taxa, ambiguous names, curated.json (only appended to) and the report. */
+async function write(fetched: FetchedTaxa, built: Assembled, animals: readonly AnimalsJsonEntry[]) {
   const bytes = writeTaxa(DB_PATHS.taxa, built.records);
   await writeJson(DB_PATHS.ambiguous, built.ambiguous);
-  const seeded = seedCurated(
-    readJson<(Record<string, unknown> & { id: string })[]>(DB_PATHS.animals),
-    readJsonOr<Curated | null>(DB_PATHS.curated, null),
-  );
+  const games = animals as unknown as readonly (Record<string, unknown> & { id: string })[];
+  const seeded = seedCurated(games, readJsonOr<Curated | null>(DB_PATHS.curated, null));
   if (seeded.added.length > 0) await writeJson(DB_PATHS.curated, seeded.curated);
   const report = renderReport({
     ...built,
+    drift: curatedDrift(games, seeded.curated),
     skipped: fetched.skipped,
     generated: new Date().toISOString().slice(0, 10),
     pageviews: values.pageviews ?? false,
@@ -80,4 +80,6 @@ async function main() {
   console.log(`See ${DB_PATHS.report}.`);
 }
 
-await main();
+const animals = readJson<AnimalsJsonEntry[]>(DB_PATHS.animals);
+const { fetched, built } = await build(createSparqlClient({ cacheDir: DB_PATHS.cache }), animals);
+await write(fetched, built, animals);

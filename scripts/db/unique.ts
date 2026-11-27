@@ -10,6 +10,7 @@
 //     others take their next free common name, else add their scientific name.
 //  4. Aliases: never another record's display name, and for species, never a
 //     group's name or alias.
+import { cleanAliases } from './aliases.ts';
 import { contains, speciesCounts, type Parents } from './ancestry.ts';
 import { nameKey } from './names.ts';
 import { comparePopularity } from './popularity.ts';
@@ -39,10 +40,35 @@ const byDisplay = (kept: readonly Kept[]) => {
   return out;
 };
 
+type Drop = (k: Kept, reason: Dropped['reason'], by: Kept) => void;
+
+/**
+ * Step 2 for one shared name: a group of one species named like it (a genus of
+ * one, "Aardvark") folds into it; of two nested groups, the broader keeps it.
+ */
+function foldGroups(
+  same: readonly Kept[],
+  winner: Kept | undefined,
+  inside: ReadonlyMap<string, number>,
+  parents: Parents,
+  drop: Drop,
+): void {
+  const groups = same.filter((k) => !isSpecies(k));
+  for (const group of groups) {
+    const only =
+      winner !== undefined &&
+      inside.get(group.row.qid) === 1 &&
+      contains(group.row.qid, winner.row.qid, parents);
+    const outer = groups.find((g) => g !== group && contains(g.row.qid, group.row.qid, parents));
+    if (only) drop(group, 'group named like its only species', winner);
+    else if (outer) drop(group, 'group inside a group of its name', outer);
+  }
+}
+
 /** Steps 1 and 2: who keeps each shared name, and who is dropped. */
 function dropClashes(kept: readonly Kept[], parents: Parents) {
   const dropped: Dropped[] = [];
-  const drop = (k: Kept, reason: Dropped['reason'], by: Kept) =>
+  const drop: Drop = (k, reason, by) =>
     dropped.push({
       qid: k.row.qid,
       display: k.naming.display,
@@ -62,22 +88,22 @@ function dropClashes(kept: readonly Kept[], parents: Parents) {
   for (const same of clashes) {
     const species = same.filter(isSpecies).sort(speciesFirst);
     for (const extra of species.slice(1)) drop(extra, 'duplicate species', species[0]!);
-    const winner = species[0];
-    const groups = same.filter((k) => !isSpecies(k));
-    for (const group of groups) {
-      // A group of one species named like it (a genus of one, "Aardvark") folds
-      // into it; of two nested groups of one name, the broader keeps it.
-      const only =
-        winner !== undefined &&
-        inside.get(group.row.qid) === 1 &&
-        contains(group.row.qid, winner.row.qid, parents);
-      const outer = groups.find((g) => g !== group && contains(g.row.qid, group.row.qid, parents));
-      if (only) drop(group, 'group named like its only species', winner);
-      else if (outer) drop(group, 'group inside a group of its name', outer);
-    }
+    foldGroups(same, species[0], inside, parents, drop);
   }
   const gone = new Set(dropped.map((d) => d.qid));
   return { kept: kept.filter((k) => !gone.has(k.row.qid)), dropped };
+}
+
+/** A new name for a taxon that lost its shared one: its next common name nobody shows, else with its scientific name. */
+function rename(k: Kept, taken: Set<string>): Kept['naming'] {
+  const scientific = k.row.scientific === null ? null : nameKey(k.row.scientific);
+  const alternative = k.naming.aliases.find(
+    (a) => nameKey(a) !== scientific && !taken.has(nameKey(a)),
+  );
+  let display = alternative ?? `${k.naming.display} (${k.row.scientific ?? k.rank})`;
+  if (taken.has(nameKey(display))) display = `${display} ${k.row.qid}`;
+  taken.add(nameKey(display));
+  return { ...k.naming, display, aliases: k.naming.aliases.filter((a) => a !== alternative) };
 }
 
 /**
@@ -98,45 +124,11 @@ function disambiguate(kept: readonly Kept[], parents: Parents): Kept[] {
       (a, b) =>
         Number(holds(b)) - Number(holds(a)) || comparePopularity(a.popularity, b.popularity),
     );
-    for (const k of order.slice(1)) {
-      const scientific = k.row.scientific === null ? null : nameKey(k.row.scientific);
-      const alternative = k.naming.aliases.find(
-        (a) => nameKey(a) !== scientific && !taken.has(nameKey(a)),
-      );
-      let display = alternative ?? `${k.naming.display} (${k.row.scientific ?? k.rank})`;
-      if (taken.has(nameKey(display))) display = `${display} ${k.row.qid}`;
-      taken.add(nameKey(display));
-      renamed.set(k.row.qid, {
-        ...k.naming,
-        display,
-        aliases: k.naming.aliases.filter((a) => a !== alternative),
-      });
-    }
+    for (const k of order.slice(1)) renamed.set(k.row.qid, rename(k, taken));
   }
   return kept.map((k) => {
     const naming = renamed.get(k.row.qid);
     return naming === undefined ? k : { ...k, naming };
-  });
-}
-
-/** Step 4: aliases that never point at another record. */
-function cleanAliases(kept: readonly Kept[]): Kept[] {
-  const displays = new Map(kept.map((k) => [nameKey(k.naming.display), k.row.qid]));
-  const groupNames = new Set(
-    kept
-      .filter((k) => !isSpecies(k))
-      .flatMap((k) => [k.naming.display, ...k.naming.aliases].map(nameKey)),
-  );
-  return kept.map((k) => {
-    const aliases = k.naming.aliases.filter((alias) => {
-      const key = nameKey(alias);
-      const owner = displays.get(key);
-      if (owner !== undefined && owner !== k.row.qid) return false;
-      return !(isSpecies(k) && groupNames.has(key));
-    });
-    return aliases.length === k.naming.aliases.length
-      ? k
-      : { ...k, naming: { ...k.naming, aliases } };
   });
 }
 

@@ -79,11 +79,16 @@ export type Rank = keyof typeof RANKS | 'root' | 'other';
 /** Ranks below species: never fetched, not even as links in the tree. */
 export const BELOW_SPECIES = ['Q68947', 'Q767728', 'Q279749'] as const;
 
-/** IUCN status items (P141) to their codes. */
+/**
+ * IUCN status items (P141) to their codes. Wikidata's endangered status is
+ * Q96377276 (Q11394 is "endangered species", the general idea). A status not
+ * listed here is stored as nothing and listed in db/report.md.
+ */
 export const IUCN: Readonly<Record<string, string>> = {
   Q211005: 'LC',
   Q719675: 'NT',
   Q278113: 'VU',
+  Q96377276: 'EN',
   Q11394: 'EN',
   Q219127: 'CR',
   Q239509: 'EW',

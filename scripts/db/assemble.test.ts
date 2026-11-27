@@ -19,6 +19,7 @@ const row = (qid: string, extra: Partial<TaxonRow>): TaxonRow => ({
   sitelinks: 1,
   enwiki: null,
   iucn: null,
+  unknownStatuses: [],
   extinct: false,
   ...extra,
 });
@@ -129,6 +130,8 @@ describe('assemble (fixture rows)', () => {
       oldMatch,
       ambiguous,
       dropped,
+      unknownStatuses: new Map([['Q158862', 1]]),
+      drift: [{ id: 'lion', field: 'palette' }],
       skipped: [],
       generated: '2026-11-26',
       pageviews: false,

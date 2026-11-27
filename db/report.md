@@ -46,7 +46,7 @@ Generated 2026-11-27 by `npm run db:build`. Do not edit; rerun the build.
 
 ## Old animals.json ids
 
-Matched by their Wikipedia article's item: 503; by scientific name: 1; by display name: 13; unmatched: 33.
+Kept from the previous build: 517; matched by their Wikipedia article's item: 0; by scientific name: 0; by display name: 0; unmatched: 33.
 
 - `giraffe` (species, "Giraffe", _Giraffa_): candidates Q15083, Q862089
 - `elephant` (group, "Elephant", _Elephantidae_)
@@ -701,6 +701,21 @@ sitelinks keeps the name), a group named like its only species, or a group insid
 - Q25695949 "Click beetle" _Lacon quercus_: duplicate species, kept by Q2184309
 - Q15729751 "Sabine’s gull" _Larus sabini_: duplicate species, kept by Q212047
 - …and 2540 more
+
+## IUCN statuses not stored (2)
+
+Status items (P141) config/db.ts IUCN does not list: the taxa have no stored status.
+Add a code there to keep one.
+
+- Q158862: 1 taxa
+- Q3350324: 2 taxa
+
+## curated.json differs from animals.json (0 fields)
+
+animals.json is the source of truth until the game reads the database; curated.json is
+a seeded copy that always wins once it does. Bring these fields into line by hand.
+
+None.
 
 ## Subtrees not fetched (0)
 

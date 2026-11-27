@@ -33,6 +33,14 @@ const restrictImports = (layers, message, packages = []) => ({
 // core/ and config/ must run anywhere (tests in Node, future server validation),
 // so they get no browser globals, no hidden clock and no hidden randomness.
 const PURE_FILES = ['src/core/**/*.ts', 'src/config/**/*.ts'];
+
+// config/db.ts holds the offline database build's settings (scripts/db): the
+// game never imports it. A syntax rule, as every src/ group already uses
+// no-restricted-imports for its layer; pure files get it in pureRules too.
+const dbConfigImport = {
+  selector: 'ImportDeclaration[source.value=/(^|\\W)db(\\Wts)?$/]',
+  message: 'config/db.ts is for npm run db:build (scripts/db) only; the game never imports it.',
+};
 const injected = 'Inject it (Clock, Scheduler, StorageAdapter, PuzzleSource) instead.';
 const pureRules = {
   'no-restricted-globals': [
@@ -71,6 +79,7 @@ const pureRules = {
       selector: "NewExpression[callee.name='Date'][arguments.length=0]",
       message: `new Date() reads the real clock. ${injected}`,
     },
+    dbConfigImport,
   ],
 };
 
@@ -110,6 +119,7 @@ export default tseslint.config(
     files: ['src/**/*.ts'],
     ignores: PURE_FILES,
     languageOptions: { globals: { ...globals.browser } },
+    rules: { 'no-restricted-syntax': ['error', dbConfigImport] },
   },
   {
     files: PURE_FILES,

@@ -15,8 +15,10 @@ export interface TaxonRow {
   readonly parents: readonly string[];
   readonly sitelinks: number;
   readonly enwiki: string | null;
-  /** IUCN code (config/db.ts IUCN), or the status item when it isn't listed. */
+  /** IUCN code (config/db.ts IUCN), the most severe; null without a listed status. */
   readonly iucn: string | null;
+  /** Status items (P141) config/db.ts IUCN doesn't list: never stored, only reported. */
+  readonly unknownStatuses: readonly string[];
   readonly extinct: boolean;
 }
 
@@ -109,10 +111,11 @@ const severity = (code: string) => {
   const i = SEVERITY.indexOf(code);
   return i < 0 ? SEVERITY.length : i;
 };
-const iucnOf = (statuses: readonly string[]): string | null =>
+/** The most severe listed IUCN code among some status items, or null. */
+export const iucnOf = (statuses: readonly string[]): string | null =>
   statuses
-    .map((s) => IUCN[s] ?? s)
-    .sort((a, b) => severity(a) - severity(b) || a.localeCompare(b))[0] ?? null;
+    .flatMap((s) => (IUCN[s] === undefined ? [] : [IUCN[s]]))
+    .sort((a, b) => severity(a) - severity(b))[0] ?? null;
 
 /** One row of subtreeQuery or itemsQuery. */
 export function readTaxonRow(b: Binding): TaxonRow {
@@ -129,6 +132,7 @@ export function readTaxonRow(b: Binding): TaxonRow {
     sitelinks: Number(text(b, 'sitelinks') ?? 0),
     enwiki: text(b, 'enwiki'),
     iucn: iucnOf(statuses),
+    unknownStatuses: statuses.filter((s) => IUCN[s] === undefined),
     extinct:
       statuses.some((s) => (EXTINCT_MARKERS.statuses as readonly string[]).includes(s)) ||
       types.some((t) => (EXTINCT_MARKERS.types as readonly string[]).includes(t)),

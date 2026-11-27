@@ -4,7 +4,7 @@
 // It asks under every genus and subgenus already fetched, DB_FETCH.titleBatch
 // at a time, with a plain child query (no transitive path), so it stays cheap.
 import { DB_FETCH, SPECIES_PARENT_RANKS } from '../../src/config/db.ts';
-import { childRows, chunk, keep, type Log, type Walk } from './fetchTaxa.ts';
+import { childRows, chunk, keep, type Log, type Walk } from './walk.ts';
 import { titledSpeciesQuery } from './queries.ts';
 
 /** Adds the titled species under the walk's genera and subgenera; returns how many were new. */

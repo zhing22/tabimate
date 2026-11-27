@@ -56,3 +56,31 @@ export function seedCurated(
   }
   return { curated: out, added };
 }
+
+/** A field where curated.json and animals.json disagree for one id. */
+export interface Drift {
+  readonly id: string;
+  readonly field: string;
+}
+
+/**
+ * Until the game reads the database, animals.json is the source of truth and
+ * curated.json only a seeded copy (seedCurated never updates an entry). The
+ * fields where the two now differ, so the report shows what an animals.json
+ * edit didn't reach (curated always wins once the game switches).
+ */
+export function curatedDrift(
+  animals: readonly (Record<string, unknown> & { id: string })[],
+  curated: Curated,
+): Drift[] {
+  const out: Drift[] = [];
+  for (const { id, ...fields } of animals) {
+    const entry = curated[id];
+    if (entry === undefined) continue;
+    const keys = [...new Set([...Object.keys(fields), ...Object.keys(entry)])].sort();
+    for (const field of keys) {
+      if (JSON.stringify(fields[field]) !== JSON.stringify(entry[field])) out.push({ id, field });
+    }
+  }
+  return out;
+}

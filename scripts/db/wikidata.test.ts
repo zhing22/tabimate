@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readTaxonRow } from './queries';
+import { iucnOf, readTaxonRow } from './queries';
 import { QueryTimeout, createSparqlClient } from './wikidata';
 
 const dirs: string[] = [];
@@ -103,6 +103,7 @@ describe('readTaxonRow', () => {
       sitelinks: 300,
       enwiki: 'Lion',
       iucn: 'VU',
+      unknownStatuses: [],
       extinct: false,
     });
   });
@@ -112,5 +113,23 @@ describe('readTaxonRow', () => {
     expect(readTaxonRow({ ...base, statuses: v('Q237350') }).extinct).toBe(true);
     expect(readTaxonRow({ ...base, types: v('Q23038290') }).extinct).toBe(true);
     expect(readTaxonRow({ ...base, statuses: v('Q211005|Q237350') }).iucn).toBe('EX');
+  });
+
+  it("reads Wikidata's endangered item as EN, and never stores a status it doesn't know", () => {
+    const base = { taxon: v('x/Q1'), sitelinks: v('1') };
+    expect(readTaxonRow({ ...base, statuses: v('Q96377276') }).iucn).toBe('EN');
+    const odd = readTaxonRow({ ...base, statuses: v('Q158862|Q211005') });
+    expect(odd.iucn).toBe('LC');
+    expect(odd.unknownStatuses).toEqual(['Q158862']);
+    expect(readTaxonRow({ ...base, statuses: v('Q3350324') }).iucn).toBeNull();
+  });
+});
+
+describe('iucnOf', () => {
+  it('takes the most severe listed status and ignores the rest', () => {
+    expect(iucnOf(['Q211005', 'Q219127'])).toBe('CR');
+    expect(iucnOf(['Q96377276'])).toBe('EN');
+    expect(iucnOf(['Q3350324'])).toBeNull();
+    expect(iucnOf([])).toBeNull();
   });
 });

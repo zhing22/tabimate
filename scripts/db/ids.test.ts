@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { assignIds, idSuffix, matchOldIds, slug, type IdCandidate, type OldAnimal } from './ids';
+import { assignIds, idSuffix, slug, type IdCandidate, type OldAnimal } from './ids';
+import { matchOldIds } from './oldIdMatch';
 
 const taxon = (qid: string, display: string, extra: Partial<IdCandidate> = {}): IdCandidate => ({
   qid,
@@ -153,5 +154,36 @@ describe('assignIds', () => {
       new Set(['robin']),
     );
     expect(ids.get('Q100')).toBe(`robin-${idSuffix('Q100')}`);
+  });
+});
+
+describe('ids never move', () => {
+  it('keeps an old id on the taxon the previous build gave it, over a better name match', () => {
+    const before = taxon('Q10', 'Grey wolf', { scientific: 'Canis lupus' });
+    const better = taxon('Q11', 'Wolf', { scientific: 'Canis lupus' });
+    const match = matchOldIds(
+      [old('wolf', 'Wolf', { scientific: 'Canis lupus' })],
+      [better, before],
+      new Map([['Q10', 'wolf']]),
+    );
+    expect(match.byQid.get('Q10')).toBe('wolf');
+    expect(match.how.get('wolf')).toBe('previous');
+  });
+
+  it("never gives a gone taxon's id to another, nor reuses an old id a previous build misplaced", () => {
+    const newcomer = taxon('Q20', 'Quoll');
+    const moth = taxon('Q21', 'Shark moth');
+    const ids = assignIds(
+      [newcomer, moth],
+      new Map(),
+      // Q99 (gone, merged in Wikidata) had "quoll"; the moth once had "shark".
+      new Map([
+        ['Q99', 'quoll'],
+        ['Q21', 'shark'],
+      ]),
+      new Set(['shark']),
+    );
+    expect(ids.get('Q20')).not.toBe('quoll');
+    expect(ids.get('Q21')).toBe('shark-moth');
   });
 });

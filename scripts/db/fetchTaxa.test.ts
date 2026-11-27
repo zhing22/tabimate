@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fetchSubtree, keep, type Walk } from './fetchTaxa';
+import { fetchSubtree } from './fetchTaxa';
+import { keep, type Walk } from './walk';
 import { readTaxonRow } from './queries';
 import { fetchTitledSpecies } from './titledSpecies';
 import { QueryTimeout, type Binding, type SparqlClient } from './wikidata';

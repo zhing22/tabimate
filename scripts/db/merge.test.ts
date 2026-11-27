@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mergeAll, mergeAnimal, seedCurated } from './merge';
+import { curatedDrift, mergeAll, mergeAnimal, seedCurated } from './merge';
 import type { DbRecord } from './types';
 
 const source = (id: string, extra: Partial<DbRecord> = {}): DbRecord => ({
@@ -73,5 +73,23 @@ describe('seedCurated', () => {
     expect(curated.lion).toEqual({ display: 'Hand-edited lion' });
     expect(curated.tiger).toEqual({ display: 'Tiger' });
     expect(added).toEqual(['tiger']);
+  });
+});
+
+describe('curatedDrift', () => {
+  it('lists each field where curated.json no longer matches animals.json', () => {
+    const animals = [
+      { id: 'lion', display: 'Lion', palette: 'lion-new', traits: { class: 'mammal' } },
+      { id: 'tiger', display: 'Tiger' },
+      { id: 'new-one', display: 'New' },
+    ];
+    const curated = {
+      lion: { display: 'Lion', palette: 'lion', traits: { class: 'mammal' }, note: 'x' },
+      tiger: { display: 'Tiger' },
+    };
+    expect(curatedDrift(animals, curated)).toEqual([
+      { id: 'lion', field: 'note' },
+      { id: 'lion', field: 'palette' },
+    ]);
   });
 });

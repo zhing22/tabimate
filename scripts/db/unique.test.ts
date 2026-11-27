@@ -25,6 +25,7 @@ const kept = (
     sitelinks: extra.sitelinks ?? 1,
     enwiki: extra.enwiki ?? null,
     iucn: null,
+    unknownStatuses: [],
     extinct: false,
   } satisfies TaxonRow,
   rank,

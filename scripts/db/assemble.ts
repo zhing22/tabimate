@@ -4,7 +4,8 @@ import { DB_ROOTS, RANKS, type DbRoot, type Rank } from '../../src/config/db.ts'
 import { ancestors } from './ancestry.ts';
 import { buildTree } from './buildTree.ts';
 import type { FetchedTaxa } from './fetchTaxa.ts';
-import { assignIds, matchOldIds, type OldAnimal, type OldMatch } from './ids.ts';
+import { assignIds, type OldAnimal, type OldMatch } from './ids.ts';
+import { matchOldIds } from './oldIdMatch.ts';
 import { chooseNames, commonNames, findAmbiguous } from './names.ts';
 import { comparePopularity } from './popularity.ts';
 import type { TaxonRow } from './queries.ts';
@@ -38,6 +39,8 @@ export interface Assembled {
   readonly oldMatch: OldMatch;
   /** Kept taxa left out so every name is unique (unique.ts), for the report. */
   readonly dropped: readonly Dropped[];
+  /** IUCN status items config/db.ts doesn't list, with how many kept taxa have each. */
+  readonly unknownStatuses: ReadonlyMap<string, number>;
 }
 
 const RANK_OF = new Map<string, Rank>(Object.entries(RANKS).map(([k, v]) => [v, k as Rank]));
@@ -96,6 +99,14 @@ function keptTaxa(
   return out.sort((a, b) => comparePopularity(a.popularity, b.popularity));
 }
 
+/** Each unlisted IUCN status among the kept taxa, with how many have it. */
+function statusCounts(kept: readonly Kept[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const { row } of kept)
+    for (const s of row.unknownStatuses) counts.set(s, (counts.get(s) ?? 0) + 1);
+  return counts;
+}
+
 export function assemble(input: AssembleInput): Assembled {
   const rootList = input.roots ?? DB_ROOTS;
   const roots = new Set(rootList.map((r) => r.qid));
@@ -113,7 +124,7 @@ export function assemble(input: AssembleInput): Assembled {
     compare: (a, b) => comparePopularity(popularity.get(a)!, popularity.get(b)!),
   });
   const candidates = kept.map(candidateOf);
-  const oldMatch = matchOldIds(input.olds, candidates);
+  const oldMatch = matchOldIds(input.olds, candidates, input.previousIds);
   const ids = assignIds(
     candidates,
     oldMatch.byQid,
@@ -123,5 +134,5 @@ export function assemble(input: AssembleInput): Assembled {
   const records = kept
     .map((k) => toRecord(k, tree, ids, rootList))
     .sort((a, b) => a.id.localeCompare(b.id));
-  return { records, ambiguous, oldMatch, dropped };
+  return { records, ambiguous, oldMatch, dropped, unknownStatuses: statusCounts(kept) };
 }
