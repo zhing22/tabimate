@@ -1,0 +1,83 @@
+// npm run db:build [-- --pageviews]
+//
+// Builds the offline animal database in db/ from Wikidata (v3 Step 4):
+//   db/taxa.jsonl.gz  generated records, one per line; never edit by hand
+//   db/curated.json   hand-written fields, which always win (seeded from animals.json once)
+//   db/ambiguous.json names shared by 2+ species; set "use" to let one species keep it
+//   db/report.md      counts, unmatched old ids, groups without representatives
+// Every response is cached in db/cache/, so a rerun is offline and quick.
+// --pageviews adds 12 months of English Wikipedia pageviews for the
+// PAGEVIEWS.top taxa by sitelinks. Set TABIMATE_CONTACT for the User-Agent.
+import { writeFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { format } from 'prettier';
+import { DB_PATHS, DB_ROOTS, PAGEVIEWS } from '../../src/config/db.ts';
+import { createFetcher } from '../lib/fetcher.ts';
+import { readJson, writeJson } from '../lib/jsonFile.ts';
+import { assemble, type AmbiguousFile } from './assemble.ts';
+import { fetchTaxa, type FetchedTaxa } from './fetchTaxa.ts';
+import { readJsonOr, readTaxa, writeTaxa } from './files.ts';
+import { seedCurated, type Curated } from './merge.ts';
+import { loadOldAnimals, type AnimalsJsonEntry } from './oldAnimals.ts';
+import { fetchPageviews } from './popularity.ts';
+import { renderReport } from './report.ts';
+import { createSparqlClient } from './wikidata.ts';
+
+const { values } = parseArgs({ options: { pageviews: { type: 'boolean', default: false } } });
+
+/** English Wikipedia titles of the PAGEVIEWS.top taxa by sitelinks. */
+const topTitles = (fetched: FetchedTaxa): string[] =>
+  [...fetched.rows.values()]
+    .filter((r) => r.enwiki !== null)
+    .sort((a, b) => b.sitelinks - a.sitelinks)
+    .slice(0, PAGEVIEWS.top)
+    .map((r) => r.enwiki!);
+
+async function main() {
+  const client = createSparqlClient({ cacheDir: DB_PATHS.cache });
+  const fetched = await fetchTaxa(client, DB_ROOTS);
+  console.log(`${fetched.rows.size} taxa fetched (${client.requests()} SPARQL requests).`);
+
+  const pageviews = values.pageviews
+    ? await fetchPageviews(
+        createFetcher({ cacheDir: DB_PATHS.cache, intervalMs: 0 }),
+        topTitles(fetched),
+        new Date(),
+      )
+    : new Map<string, number>();
+
+  const animals = readJson<AnimalsJsonEntry[]>(DB_PATHS.animals);
+  const olds = await loadOldAnimals(animals, createFetcher({ cacheDir: DB_PATHS.cache }), client);
+  const previousIds = new Map(readTaxa(DB_PATHS.taxa).map((r) => [r.qid, r.id]));
+  const built = assemble({
+    fetched,
+    pageviews,
+    olds,
+    previousIds,
+    previousAmbiguous: readJsonOr<AmbiguousFile>(DB_PATHS.ambiguous, {}),
+  });
+
+  const bytes = writeTaxa(DB_PATHS.taxa, built.records);
+  await writeJson(DB_PATHS.ambiguous, built.ambiguous);
+  const seeded = seedCurated(
+    readJson<(Record<string, unknown> & { id: string })[]>(DB_PATHS.animals),
+    readJsonOr<Curated | null>(DB_PATHS.curated, null),
+  );
+  if (seeded.added.length > 0) await writeJson(DB_PATHS.curated, seeded.curated);
+  const report = renderReport({
+    ...built,
+    skipped: fetched.skipped,
+    generated: new Date().toISOString().slice(0, 10),
+    pageviews: values.pageviews ?? false,
+  });
+  writeFileSync(DB_PATHS.report, await format(report, { parser: 'markdown' }));
+  console.log(
+    `Wrote ${DB_PATHS.taxa}: ${built.records.length} records, ${(bytes / 1024).toFixed(0)} KB.`,
+  );
+  console.log(
+    `curated.json: ${seeded.added.length} entries added. Unmatched old ids: ${built.oldMatch.unmatched.length}.`,
+  );
+  console.log(`See ${DB_PATHS.report}.`);
+}
+
+await main();

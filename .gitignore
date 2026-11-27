@@ -31,3 +31,6 @@ data-drafts/cache/
 
 # Screen audit output (npm run audit:screens).
 art/audit/
+
+# Animal database build (npm run db:build): the query cache is not committed.
+db/cache/

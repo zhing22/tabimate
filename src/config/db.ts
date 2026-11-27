@@ -1,0 +1,136 @@
+// The offline animal database (v3 Step 4, scripts/db/, npm run db:build).
+// Build-time settings only: nothing here ships to players.
+import type { AnimalClass } from './traits';
+
+/** Where the build writes and caches (relative to the repo root). */
+export const DB_PATHS = {
+  dir: 'db',
+  cache: 'db/cache',
+  taxa: 'db/taxa.jsonl.gz',
+  curated: 'db/curated.json',
+  ambiguous: 'db/ambiguous.json',
+  report: 'db/report.md',
+  animals: 'public/data/animals.json',
+} as const;
+
+export interface DbRoot {
+  readonly qid: string;
+  readonly name: string;
+  /** Our class trait, where the root maps onto one (config/traits.ts). */
+  readonly class?: AnimalClass;
+}
+
+/**
+ * The taxa the build lists orders under. Order matters: an order found under
+ * two roots (Wikidata nests Aves in Reptilia, tetrapods in Sarcopterygii)
+ * belongs to the first, so specific roots come before the ones that hold them.
+ */
+export const DB_ROOTS: readonly DbRoot[] = [
+  { qid: 'Q7377', name: 'Mammalia', class: 'mammal' },
+  { qid: 'Q5113', name: 'Aves', class: 'bird' },
+  { qid: 'Q10811', name: 'Reptilia', class: 'reptile' },
+  { qid: 'Q10908', name: 'Amphibia', class: 'amphibian' },
+  { qid: 'Q127282', name: 'Actinopterygii', class: 'fish' },
+  { qid: 'Q25371', name: 'Chondrichthyes', class: 'fish' },
+  { qid: 'Q2637499', name: 'Actinistia', class: 'fish' },
+  { qid: 'Q168422', name: 'Dipnoi', class: 'fish' },
+  { qid: 'Q15100334', name: 'Myxini', class: 'fish' },
+  { qid: 'Q188549', name: 'Hyperoartia', class: 'fish' },
+  { qid: 'Q1390', name: 'Insecta', class: 'insect' },
+  { qid: 'Q1358', name: 'Arachnida', class: 'arachnid' },
+  { qid: 'Q182978', name: 'Malacostraca', class: 'crustacean' },
+  { qid: 'Q188360', name: 'Branchiopoda', class: 'crustacean' },
+  { qid: 'Q150628', name: 'Thecostraca', class: 'crustacean' },
+  { qid: 'Q189973', name: 'Copepoda', class: 'crustacean' },
+  { qid: 'Q276412', name: 'Ostracoda', class: 'crustacean' },
+  { qid: 'Q19105', name: 'Merostomata' },
+  { qid: 'Q43447', name: 'Chilopoda' },
+  { qid: 'Q167367', name: 'Diplopoda' },
+  { qid: 'Q25326', name: 'Mollusca', class: 'mollusc' },
+  { qid: 'Q25441', name: 'Cnidaria' },
+  { qid: 'Q44631', name: 'Echinodermata' },
+  { qid: 'Q18960', name: 'Porifera' },
+  { qid: 'Q25522', name: 'Annelida' },
+  { qid: 'Q102778', name: 'Ctenophora' },
+  { qid: 'Q124900', name: 'Platyhelminthes' },
+  { qid: 'Q165118', name: 'Tunicata' },
+  { qid: 'Q123252', name: 'Cephalochordata' },
+  { qid: 'Q178272', name: 'Brachiopoda' },
+  { qid: 'Q5191', name: 'Onychophora' },
+  { qid: 'Q5194', name: 'Tardigrada' },
+  { qid: 'Q5185', name: 'Nematoda' },
+];
+
+/** Wikidata rank items (P105). */
+export const RANKS = {
+  species: 'Q7432',
+  genus: 'Q34740',
+  family: 'Q35409',
+  order: 'Q36602',
+} as const;
+export type Rank = keyof typeof RANKS | 'root';
+
+/** Ranks below species: never fetched, not even as links in the tree. */
+export const BELOW_SPECIES = ['Q68947', 'Q767728', 'Q279749'] as const;
+
+/** IUCN status items (P141) to their codes. */
+export const IUCN: Readonly<Record<string, string>> = {
+  Q211005: 'LC',
+  Q719675: 'NT',
+  Q278113: 'VU',
+  Q11394: 'EN',
+  Q219127: 'CR',
+  Q239509: 'EW',
+  Q237350: 'EX',
+  Q3245245: 'DD',
+};
+
+/** Markers that make a taxon extinct: an IUCN status (P141) or a kind of item (P31). */
+export const EXTINCT_MARKERS = {
+  statuses: ['Q237350'],
+  types: ['Q23038290', 'Q98961713'],
+} as const;
+
+/** Ranks a species hangs off (genus, subgenus): the parents the titled-species pass asks under. */
+export const SPECIES_PARENT_RANKS: readonly string[] = ['Q34740', 'Q3238261'];
+
+export const DB_FETCH = {
+  sparql: 'https://query.wikidata.org/sparql',
+  /** Minimum gap between SPARQL requests. */
+  intervalMs: 1000,
+  /** Taxa whose children one query asks for, walking down a subtree too big for one query. */
+  levelBatch: 100,
+  /** Levels the walk goes down at most (order to species is rarely more than 12). */
+  maxLevels: 30,
+  /** QIDs per VALUES list in the small lookups (scientific names of old ids). */
+  lookupBatch: 200,
+  /** Parents per query in the pass for species named only by their Wikipedia title (titledSpecies.ts). */
+  titleBatch: 1000,
+} as const;
+
+/**
+ * An English label that differs from the scientific name counts as a common
+ * name too: many well-known species have a label ("Siberian weasel") but no
+ * P1843. Set false to keep only taxa with a P1843 name.
+ */
+export const LABEL_COUNTS_AS_COMMON_NAME = true;
+
+/**
+ * Whether the English Wikipedia article's title (its qualifier stripped) counts
+ * as a common name when it differs from the scientific name. Wikipedia titles
+ * taxa by their common name, and many higher taxa have no P1843 and only the
+ * scientific name as their label (Strigiformes is "Owl", Cervidae "Deer").
+ * Species without any other English name were already left out by the query.
+ */
+export const WIKI_TITLE_COUNTS_AS_COMMON_NAME = true;
+
+export const PAGEVIEWS = {
+  api: 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user',
+  /** How many of the most-linked taxa get pageviews. */
+  top: 20_000,
+  months: 12,
+  parallel: 10,
+} as const;
+
+/** Report sizes: lists longer than this show the first entries and a count. */
+export const REPORT_LIST_MAX = 200;

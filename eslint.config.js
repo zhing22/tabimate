@@ -75,7 +75,7 @@ const pureRules = {
 };
 
 export default tseslint.config(
-  { ignores: ['dist/', 'coverage/', 'node_modules/', 'art/', '.wrangler/'] },
+  { ignores: ['dist/', 'coverage/', 'node_modules/', 'art/', '.wrangler/', 'db/'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

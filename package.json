@@ -20,6 +20,7 @@
     "pixelate": "tsx scripts/pixelate.ts",
     "art:sample": "tsx scripts/drawSampleSheet.ts",
     "art:placeholders": "tsx scripts/drawPlaceholderSheets.ts",
+    "db:build": "tsx scripts/db/index.ts",
     "seed-traits": "tsx scripts/seed-traits.ts",
     "draft-descriptions": "tsx scripts/draft-descriptions.ts",
     "content-report": "tsx scripts/content-report.ts",
