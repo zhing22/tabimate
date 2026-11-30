@@ -1,26 +1,21 @@
 // Fetched rows -> the database's records: what is kept, the tree, names,
 // popularity and ids. Pure: index.ts does the fetching and the files.
-import { DB_ROOTS, RANKS, type DbRoot, type Rank } from '../../src/config/db.ts';
-import { ancestors } from './ancestry.ts';
+import { DB_EXCLUDE, DB_ROOTS, RANKS, type DbRoot, type Rank } from '../../src/config/db.ts';
+import { ancestors, excludedTaxa } from './ancestry.ts';
 import { buildTree } from './buildTree.ts';
 import type { FetchedTaxa } from './fetchTaxa.ts';
 import { assignIds, type OldAnimal, type OldMatch } from './ids.ts';
 import { matchOldIds } from './oldIdMatch.ts';
-import { chooseNames, commonNames, findAmbiguous } from './names.ts';
+import { ambiguityFile, type AmbiguousFile } from './ambiguous.ts';
+import { checkName, type NameFlag } from './nameCheck.ts';
+import { chooseNames, commonNames } from './names.ts';
 import { comparePopularity } from './popularity.ts';
 import type { TaxonRow } from './queries.ts';
 import { candidateOf, toRecord, type Kept } from './records.ts';
 import type { DbRecord } from './types.ts';
 import { uniqueNames, type Dropped } from './unique.ts';
 
-/** db/ambiguous.json: each shared name, its species, and the one a person allowed (`use`). */
-export type AmbiguousFile = Record<
-  string,
-  {
-    readonly taxa: readonly { qid: string; scientific: string | null }[];
-    readonly use: string | null;
-  }
->;
+export type { AmbiguousFile } from './ambiguous.ts';
 
 export interface AssembleInput {
   readonly fetched: FetchedTaxa;
@@ -31,6 +26,10 @@ export interface AssembleInput {
   /** The last build's ids by QID, so ids never change. */
   readonly previousIds: ReadonlyMap<string, string>;
   readonly previousAmbiguous: AmbiguousFile;
+  /** Ids a person pinned in curated.json (entry with a qid): by QID. They win over every match. */
+  readonly pinned?: ReadonlyMap<string, string>;
+  /** Taxa never kept, nor anything below them (config/db.ts DB_EXCLUDE). */
+  readonly exclude?: readonly string[];
 }
 
 export interface Assembled {
@@ -41,6 +40,10 @@ export interface Assembled {
   readonly dropped: readonly Dropped[];
   /** IUCN status items config/db.ts doesn't list, with how many kept taxa have each. */
   readonly unknownStatuses: ReadonlyMap<string, number>;
+  /** Displays that look like bad labels (nameCheck.ts). */
+  readonly nameFlags: readonly NameFlag[];
+  /** Kept taxa left out because they are, or are below, an excluded taxon. */
+  readonly excluded: number;
 }
 
 const RANK_OF = new Map<string, Rank>(Object.entries(RANKS).map(([k, v]) => [v, k as Rank]));
@@ -64,29 +67,17 @@ function parentLinks(fetched: FetchedTaxa, roots: ReadonlySet<string>) {
   return parents;
 }
 
-function ambiguityFile(rows: readonly TaxonRow[], previous: AmbiguousFile): AmbiguousFile {
-  const byQid = new Map(rows.map((r) => [r.qid, r]));
-  const out: AmbiguousFile = {};
-  for (const [key, qids] of [...findAmbiguous(rows)].sort(([a], [b]) => a.localeCompare(b))) {
-    const kept = previous[key]?.use;
-    out[key] = {
-      taxa: qids.map((qid) => ({ qid, scientific: byQid.get(qid)?.scientific ?? null })),
-      use: kept !== undefined && kept !== null && qids.includes(kept) ? kept : null,
-    };
-  }
-  return out;
-}
-
 function keptTaxa(
   input: AssembleInput,
   roots: ReadonlySet<string>,
   ambiguous: AmbiguousFile,
+  excluded: ReadonlySet<string>,
 ): Kept[] {
   const rules = { ambiguous: new Map(Object.entries(ambiguous).map(([k, v]) => [k, v.use])) };
   const out: Kept[] = [];
   for (const row of input.fetched.rows.values()) {
     const rank = rankOf(row, roots);
-    const naming = chooseNames(row, rules);
+    const naming = excluded.has(row.qid) ? null : chooseNames(row, rules);
     if (naming === null) continue;
     const views = row.enwiki === null ? undefined : input.pageviews.get(row.enwiki);
     const popularity = {
@@ -114,7 +105,8 @@ export function assemble(input: AssembleInput): Assembled {
   const species = rows.filter((r) => rankOf(r, roots) === 'species' && commonNames(r).length > 0);
   const ambiguous = ambiguityFile(species, input.previousAmbiguous);
   const parents = parentLinks(input.fetched, roots);
-  const { kept, dropped } = uniqueNames(keptTaxa(input, roots, ambiguous), parents);
+  const excluded = excludedTaxa(rows, parents, input.exclude ?? DB_EXCLUDE.map((e) => e.qid));
+  const { kept, dropped } = uniqueNames(keptTaxa(input, roots, ambiguous, excluded), parents);
   const popularity = new Map(kept.map((k) => [k.row.qid, k.popularity]));
   const tree = buildTree({
     parents,
@@ -124,15 +116,30 @@ export function assemble(input: AssembleInput): Assembled {
     compare: (a, b) => comparePopularity(popularity.get(a)!, popularity.get(b)!),
   });
   const candidates = kept.map(candidateOf);
-  const oldMatch = matchOldIds(input.olds, candidates, input.previousIds);
+  const pinned = input.pinned ?? new Map<string, string>();
+  const pinnedIds = new Set(pinned.values());
+  const oldMatch = matchOldIds(
+    input.olds.filter((o) => !pinnedIds.has(o.id)),
+    candidates.filter((c) => !pinned.has(c.qid)),
+    input.previousIds,
+  );
   const ids = assignIds(
     candidates,
-    oldMatch.byQid,
+    new Map([...pinned, ...oldMatch.byQid]),
     input.previousIds,
-    new Set(input.olds.map((o) => o.id)),
+    new Set([...input.olds.map((o) => o.id), ...pinnedIds]),
   );
   const records = kept
     .map((k) => toRecord(k, tree, ids, rootList))
     .sort((a, b) => a.id.localeCompare(b.id));
-  return { records, ambiguous, oldMatch, dropped, unknownStatuses: statusCounts(kept) };
+  return {
+    records,
+    ambiguous,
+    oldMatch,
+    dropped,
+    unknownStatuses: statusCounts(kept),
+    nameFlags: kept.flatMap((k) => checkName(ids.get(k.row.qid)!, k.naming.display, k.row) ?? []),
+    excluded: rows.filter((r) => excluded.has(r.qid) && chooseNames(r, { ambiguous: new Map() }))
+      .length,
+  };
 }

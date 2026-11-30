@@ -49,12 +49,14 @@ describe('sources', () => {
     const sources = sourcesFor(r, {
       elton: new Map([['tyto alba', { nocturnal: true }]]),
       ranges: new Map([['Q1', ['europe', 'africa']]]),
+      gbif: new Map([['Q1', ['europe', 'asia']]]),
       colours: new Map([['barn-owl', { colours: ['white', 'brown'] }]]),
     });
     expect(sources.map((s) => s.source)).toEqual([
       'wikidata',
       'eltontraits',
       'wikidata-range',
+      'gbif',
       'ai-draft',
     ]);
   });
@@ -101,7 +103,7 @@ describe('resolveAll and the coverage report', () => {
     parents,
     rules,
     curated: new Map([['pigeon', { legs: 2, colours: ['grey'] }]]),
-    sources: { elton: new Map(), ranges: new Map(), colours: new Map() },
+    sources: { elton: new Map(), ranges: new Map(), gbif: new Map(), colours: new Map() },
   });
 
   it('inherits rules, keeps curated first, and says where each trait came from', () => {

@@ -184,4 +184,100 @@ export const DB_TRAITS = {
   summariesPerRequest: 20,
   /** Popularity bands for the coverage report: the top N by popularity, then the rest. */
   bands: [1000, 5000, 20000],
+  /**
+   * GBIF occurrence counts per continent (gbif.ts). Only wild records count (no
+   * living specimens: zoos, pets; no fossils), and a continent counts only with
+   * at least minRecords records and minShare of the species' records, so strays
+   * and misidentified sightings never add one.
+   */
+  gbif: {
+    api: 'https://api.gbif.org/v1/occurrence/search',
+    /**
+     * Field observations first. Museum specimens and samples can be of captive
+     * animals filed where the museum is (4,441 Asian elephant records from one US
+     * collection), so they count only for a species with fewer than
+     * specimensBelow observations (rarely seen insects, extinct animals).
+     */
+    observations: ['HUMAN_OBSERVATION', 'OBSERVATION', 'MACHINE_OBSERVATION'],
+    specimens: ['PRESERVED_SPECIMEN', 'MATERIAL_SAMPLE', 'OCCURRENCE'],
+    specimensBelow: 50,
+    minRecords: 10,
+    minShare: 0.05,
+    /**
+     * Or this many records, whatever the share: observers crowd Europe and North
+     * America, so a real range elsewhere can be a small share (the barn swallow's
+     * African winter range is 528,000 records, 3% of its total). No stray or zoo
+     * makes this many wild, georeferenced records.
+     */
+    minAbsolute: 1000,
+    /** GBIF's standard quality filters: coordinates, and no geospatial issue. */
+    quality: { has_coordinate: 'true', has_geospatial_issue: 'false' },
+    /** One request at a time, this far apart. */
+    intervalMs: 200,
+    /** Species per Wikidata query for their GBIF taxon keys (P846). */
+    keyBatch: 250,
+    continents: {
+      AFRICA: 'africa',
+      ASIA: 'asia',
+      EUROPE: 'europe',
+      NORTH_AMERICA: 'north-america',
+      SOUTH_AMERICA: 'south-america',
+      OCEANIA: 'oceania',
+      ANTARCTICA: 'antarctica',
+    },
+  },
 } as const;
+
+/**
+ * Taxa left out of the database with everything below them. Humans (and the
+ * extinct ones, labelled "Caveman", "Dali Man"...) make awkward answers in an
+ * animal game.
+ */
+export const DB_EXCLUDE: readonly { readonly qid: string; readonly scientific: string }[] = [
+  { qid: 'Q171283', scientific: 'Homo' },
+];
+
+/**
+ * The display-name check (scripts/db/nameCheck.ts, db/report.md): first words
+ * that make a display look like a person's name or nickname ("Don Hugo").
+ * Possessives ("Steller's sea eagle") never count.
+ */
+export const PERSON_NAMES = [
+  'bob',
+  'bill',
+  'charlie',
+  'david',
+  'don',
+  'george',
+  'hugo',
+  'james',
+  'jane',
+  'jenny',
+  'john',
+  'jose',
+  'juan',
+  'maria',
+  'mary',
+  'michael',
+  'mr',
+  'mrs',
+  'miss',
+  'paul',
+  'peter',
+  'sir',
+  'uncle',
+  'aunt',
+] as const;
+/** Words that make a display a nickname rather than an animal's name. */
+export const NICKNAME_WORDS = [
+  'man',
+  'woman',
+  'men',
+  'guy',
+  'boy',
+  'girl',
+  'caveman',
+  'mister',
+] as const;
+/** A display at least this similar to the Wikipedia title (0..1, by letters) counts as close. */
+export const TITLE_SIMILARITY = 0.75;

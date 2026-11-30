@@ -53,3 +53,23 @@ export function ancestorsNearestFirst(qid: string, parents: Parents): string[] {
   }
   return out;
 }
+
+/** The `exclude` taxa and everything below them among `rows` (walking the parent links down). */
+export function excludedTaxa(
+  rows: readonly { readonly qid: string }[],
+  parents: Parents,
+  exclude: readonly string[],
+): Set<string> {
+  const children = new Map<string, string[]>();
+  for (const { qid } of rows)
+    for (const p of parents.get(qid) ?? []) children.set(p, [...(children.get(p) ?? []), qid]);
+  const out = new Set<string>();
+  const queue = [...exclude];
+  while (queue.length > 0) {
+    const next = queue.pop()!;
+    if (out.has(next)) continue;
+    out.add(next);
+    queue.push(...(children.get(next) ?? []));
+  }
+  return out;
+}

@@ -11,6 +11,8 @@ export interface SourceData {
   readonly elton: ReadonlyMap<string, AnimalTraits>;
   /** Wikidata ranges, by QID. */
   readonly ranges: ReadonlyMap<string, readonly Continent[]>;
+  /** GBIF continents (gbif.ts), by QID. */
+  readonly gbif: ReadonlyMap<string, readonly Continent[]>;
   /** Drafted colours and patterns, by record id. */
   readonly colours: ReadonlyMap<string, AnimalTraits>;
 }
@@ -35,6 +37,7 @@ export function wikidataTraits(r: Pick<DbRecord, 'iucn' | 'extinct'>): AnimalTra
 /** The record's sources, in precedence order; empty ones are left out. */
 export function sourcesFor(r: DbRecord, data: SourceData): Source[] {
   const continents = data.ranges.get(r.qid);
+  const gbif = data.gbif.get(r.qid);
   const candidates: Source[] = [
     { source: 'wikidata', traits: wikidataTraits(r) },
     {
@@ -42,6 +45,7 @@ export function sourcesFor(r: DbRecord, data: SourceData): Source[] {
       traits: r.scientific ? (data.elton.get(nameKey(r.scientific)) ?? {}) : {},
     },
     { source: 'wikidata-range', traits: continents ? { continent: continents } : {} },
+    { source: 'gbif', traits: gbif ? { continent: gbif } : {} },
     { source: 'ai-draft', traits: data.colours.get(r.id) ?? {} },
   ];
   return candidates.filter((s) => Object.keys(s.traits).length > 0);

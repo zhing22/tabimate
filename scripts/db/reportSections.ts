@@ -1,6 +1,7 @@
 // db/report.md's sections after the summary, in order (report.ts joins them).
 // A registry: a new section is one more entry. Pure.
 import { REPORT_LIST_MAX } from '../../src/config/db.ts';
+import { NAME_FLAG_REASONS, type NameFlag } from './nameCheck.ts';
 import type { ReportInput } from './report.ts';
 
 export interface Section {
@@ -50,6 +51,18 @@ function oldIdLines({ oldMatch }: ReportInput): string[] {
     ),
   ];
 }
+
+const flagLine = (f: NameFlag) =>
+  `- \`${f.id}\` "${f.display}"` + (f.hint ? `; try "${f.hint}"` : '');
+
+/** The flags grouped by reason, strongest first, each most popular first. */
+const flagGroups = (flags: readonly NameFlag[]): string[] =>
+  NAME_FLAG_REASONS.flatMap((reason) => {
+    const group = flags.filter((f) => f.reason === reason);
+    return group.length === 0
+      ? []
+      : ['', `### ${reason} (${group.length})`, '', ...capped(group.map(flagLine))];
+  });
 
 const noRepresentative = ({ records }: ReportInput) =>
   records.filter((r) => r.kind === 'group' && r.representative === undefined);
@@ -117,6 +130,23 @@ export const SECTIONS: readonly Section[] = [
       'a seeded copy that always wins once it does. Bring these fields into line by hand.',
       '',
       ...orNone(i.drift.map((d) => `- \`${d.id}\`: ${d.field}`)),
+    ],
+  },
+  {
+    title: (i) => `Display names to check (${i.nameFlags.length})`,
+    lines: (i) => [
+      'Neither a listed English common name nor close to the Wikipedia title (nameCheck.ts),',
+      'strongest first: like a person or a nickname; different from a common-name title;',
+      'nothing to confirm it (the article is under the scientific name). Most popular first.',
+      'Fix one in curated.json: a display and aliases, or a new id pinned with its qid while',
+      'it is in no released day.',
+      ...(i.nameFlags.length === 0 ? ['', 'None.'] : flagGroups(i.nameFlags)),
+    ],
+  },
+  {
+    title: () => 'Excluded taxa',
+    lines: (i) => [
+      `${i.excluded} named taxa left out as, or below, a config/db.ts DB_EXCLUDE taxon.`,
     ],
   },
   {

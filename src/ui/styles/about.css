@@ -1,0 +1,47 @@
+/* The About page (screens/about.ts): every source with its credit and licence. */
+.about .card__body {
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.credits {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit {
+  display: grid;
+  gap: 2px;
+}
+
+.credit__name {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.credit__use,
+.credit__line,
+.credit__licence,
+.about__note {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.credit__line,
+.about__note {
+  color: var(--ink-soft);
+}
+
+.credit__licence a {
+  color: var(--hint);
+}
+
+/* "How to play" and "About", side by side under the tiles. */
+.start__links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}

@@ -52,8 +52,18 @@ async function build(client: SparqlClient, animals: readonly AnimalsJsonEntry[])
     olds: await loadOldAnimals(animals, createFetcher({ cacheDir: DB_PATHS.cache }), client),
     previousIds: new Map(readTaxa(DB_PATHS.taxa).map((r) => [r.qid, r.id])),
     previousAmbiguous: readJsonOr<AmbiguousFile>(DB_PATHS.ambiguous, {}),
+    pinned: pinnedIds(readJsonOr<Curated>(DB_PATHS.curated, {})),
   });
   return { fetched, built };
+}
+
+/** Ids a person pinned in curated.json: an entry with a qid keeps that taxon's id. */
+function pinnedIds(curated: Curated): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [id, entry] of Object.entries(curated)) {
+    if (typeof entry['qid'] === 'string') out.set(entry['qid'], id);
+  }
+  return out;
 }
 
 /** db/: the taxa, ambiguous names, curated.json (only appended to) and the report. */
@@ -63,8 +73,10 @@ async function write(fetched: FetchedTaxa, built: Assembled, animals: readonly A
   const games = animals as unknown as readonly (Record<string, unknown> & { id: string })[];
   const seeded = seedCurated(games, readJsonOr<Curated | null>(DB_PATHS.curated, null));
   if (seeded.added.length > 0) await writeJson(DB_PATHS.curated, seeded.curated);
+  const fixed = (id: string) => typeof seeded.curated[id]?.['display'] === 'string';
   const report = renderReport({
     ...built,
+    nameFlags: built.nameFlags.filter((f) => !fixed(f.id)),
     drift: curatedDrift(games, seeded.curated),
     skipped: fetched.skipped,
     generated: new Date().toISOString().slice(0, 10),

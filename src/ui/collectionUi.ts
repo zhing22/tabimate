@@ -21,6 +21,7 @@ const loadJournal = () => Promise.all([import('./screens/journal'), import('./jo
 const loadAchievements = () =>
   Promise.all([import('./screens/achievements'), import('./achievementsView')]);
 const loadHistory = () => import('./screens/history');
+const loadAbout = () => import('./screens/about');
 
 export interface CollectionUiDeps {
   readonly host: ScreenHost;
@@ -114,6 +115,10 @@ export function createCollectionUi(deps: CollectionUiDeps) {
         ),
       );
     },
+    /** Opens the About page (sources and credits); `back` as for the journal. */
+    openAbout(back: () => void) {
+      open(loadAbout, ({ aboutScreen }) => host.show(aboutScreen, {}, { close: back }));
+    },
     /**
      * The start, results and summary screens' Journal, Achievements and History
      * tiles: closing a page returns to `back`.
@@ -124,6 +129,7 @@ export function createCollectionUi(deps: CollectionUiDeps) {
         journal: () => ui.openJournal(back),
         achievements: () => ui.openAchievements(back),
         history: () => ui.openHistory(back),
+        about: () => ui.openAbout(back),
       };
     },
     /** A first-ever find: not in the saved journal, nor answered earlier today. */

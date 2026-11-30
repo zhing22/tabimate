@@ -18,6 +18,15 @@ const input: ReportInput = {
   dropped: [],
   unknownStatuses: new Map([['Q158862', 2]]),
   drift: [{ id: 'lion', field: 'palette' }],
+  nameFlags: [
+    {
+      id: 'don-hugo',
+      display: 'Don Hugo',
+      reason: 'looks like a person or nickname',
+      hint: 'Bombyx mori',
+    },
+  ],
+  excluded: 12,
   skipped: [],
   generated: '2026-11-27',
   pageviews: false,
@@ -32,6 +41,9 @@ describe('renderReport', () => {
     expect(md).toContain('"robin": Q1 *Erithacus rubecula*');
     expect(md).toContain('- Q158862: 2 taxa');
     expect(md).toContain('- `lion`: palette');
+    expect(md).toContain('### looks like a person or nickname (1)');
+    expect(md).toContain('- `don-hugo` "Don Hugo"; try "Bombyx mori"');
+    expect(md).toContain('12 named taxa left out');
     expect(md).toContain('## Subtrees not fetched (0)');
   });
 });

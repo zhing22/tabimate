@@ -66,7 +66,7 @@ const rows = [
   row('Q3', { scientific: 'Felis nameless', label: 'Felis nameless', parents: ['Q25265'] }),
 ];
 
-const build = () =>
+const build = (extra: Partial<Parameters<typeof assemble>[0]> = {}) =>
   assemble({
     fetched: {
       rows: new Map(rows.map((r) => [r.qid, r])),
@@ -81,6 +81,7 @@ const build = () =>
     ],
     previousIds: new Map([['Q19939', 'tiger-old']]),
     previousAmbiguous: { wildcat: { taxa: [], use: 'Q1' } },
+    ...extra,
   });
 
 describe('assemble (fixture rows)', () => {
@@ -132,11 +133,28 @@ describe('assemble (fixture rows)', () => {
       dropped,
       unknownStatuses: new Map([['Q158862', 1]]),
       drift: [{ id: 'lion', field: 'palette' }],
+      nameFlags: [],
+      excluded: 0,
       skipped: [],
       generated: '2026-11-26',
       pageviews: false,
     });
     expect(md).toContain('`big-cat`');
     expect(md).toContain('| Mammalia |');
+  });
+});
+
+describe('assemble: exclusions and pinned ids', () => {
+  it('leaves out an excluded taxon and everything below it', () => {
+    const { records, excluded } = build({ exclude: ['Q127960'] });
+    expect(records.map((r) => r.qid)).not.toContain('Q140');
+    expect(records.map((r) => r.qid)).not.toContain('Q19939');
+    expect(excluded).toBe(2);
+  });
+
+  it('gives a pinned taxon its curated id over any match, and keeps the old id it replaces reserved', () => {
+    const { records } = build({ pinned: new Map([['Q140', 'african-lion']]) });
+    expect(records.find((r) => r.qid === 'Q140')?.id).toBe('african-lion');
+    expect(records.map((r) => r.id)).not.toContain('lion');
   });
 });

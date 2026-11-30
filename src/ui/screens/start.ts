@@ -30,6 +30,17 @@ export interface StartProps {
 
 export interface StartActions extends CollectionLinks {
   play(): void;
+  /** Opens the About page (sources and credits). */
+  about?: () => void;
+}
+
+/** "About": a link-style button beside "How to play" (sources and credits). */
+function aboutLink(actions: StartActions): HTMLButtonElement | null {
+  if (!actions.about) return null;
+  const open = actions.about;
+  const link = h('button', { class: 'link-button', type: 'button' }, 'About');
+  link.addEventListener('click', () => open());
+  return link;
 }
 
 /** One line under the chip: the theme's tagline, or what the game is. */
@@ -73,7 +84,10 @@ export const startScreen: Screen<StartProps, StartActions> = (root, props, actio
       lazyInstallHint(props.install),
       help.rules,
     ],
-    footer: [collectionLinks(actions), help.toggle],
+    footer: [
+      collectionLinks(actions),
+      h('div', { class: 'start__links' }, help.toggle, aboutLink(actions)),
+    ],
   });
   root.append(shown.el);
   const bubble = h('p', { class: 'stage-bubble' }, 'Ready?');

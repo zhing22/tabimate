@@ -3,6 +3,7 @@
 import type { AmbiguousFile } from './assemble.ts';
 import type { OldMatch } from './ids.ts';
 import type { Drift } from './merge.ts';
+import type { NameFlag } from './nameCheck.ts';
 import { SECTIONS } from './reportSections.ts';
 import type { DbRecord } from './types.ts';
 import type { Dropped } from './unique.ts';
@@ -17,6 +18,10 @@ export interface ReportInput {
   readonly unknownStatuses: ReadonlyMap<string, number>;
   /** Fields where curated.json no longer matches animals.json (merge.ts curatedDrift). */
   readonly drift: readonly Drift[];
+  /** Displays that look like bad labels, less those curated.json already fixes. */
+  readonly nameFlags: readonly NameFlag[];
+  /** Kept taxa left out as, or below, a config/db.ts DB_EXCLUDE taxon. */
+  readonly excluded: number;
   /** Subtrees the query service never answered, even split. */
   readonly skipped: readonly string[];
   readonly generated: string;

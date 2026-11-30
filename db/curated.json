@@ -12,7 +12,11 @@
     "description": "A large cat of the genus Panthera, currently ranging only in sub-Saharan Africa and India.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lion",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "lion",
     "shinyPalette": "white-lion"
   },
@@ -29,7 +33,11 @@
     "description": "A large cat and a member of the genus Panthera native to Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tiger",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "tiger",
     "shinyPalette": "white-tiger"
   },
@@ -46,7 +54,11 @@
     "description": "A felid species in the genus Panthera.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Snow_leopard",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "snow-leopard",
     "shinyPalette": "golden-snow-leopard"
   },
@@ -63,7 +75,11 @@
     "description": "A large feline and the only living member of the genus Acinonyx.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Cheetah",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "cheetah",
     "shinyPalette": "king-cheetah"
   },
@@ -80,7 +96,10 @@
     "description": "Members of the genus Loxodonta comprising two living elephant species, the African bush elephant.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_elephant",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "african-elephant"
   },
   "asian-elephant": {
@@ -96,7 +115,11 @@
     "description": "The only living species in the genus Elephas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Asian_elephant",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "asian-elephant"
   },
   "giant-panda": {
@@ -112,7 +135,12 @@
     "description": "A bear species endemic to China.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giant_panda",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "giant-panda"
   },
   "red-panda": {
@@ -127,7 +155,12 @@
     "description": "A small mammal native to the eastern Himalayas and southwestern China.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_panda",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "red-panda"
   },
   "polar-bear": {
@@ -164,7 +197,11 @@
     "description": "A large bear native to Eurasia and North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Brown_bear",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "brown-bear"
   },
   "grey-wolf": {
@@ -221,7 +258,12 @@
     "description": "An arboreal herbivorous marsupial native to Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Koala",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "koala"
   },
   "red-kangaroo": {
@@ -237,7 +279,11 @@
     "description": "The largest of all kangaroos, the largest terrestrial mammal native to Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_kangaroo",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-kangaroo"
   },
   "tasmanian-devil": {
@@ -252,7 +298,12 @@
     "description": "A carnivorous marsupial of the family Dasyuridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tasmanian_devil",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "tasmanian-devil"
   },
   "platypus": {
@@ -267,7 +318,12 @@
     "description": "A semiaquatic, egg-laying mammal endemic to eastern Australia, including Tasmania.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Platypus",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "platypus"
   },
   "short-beaked-echidna": {
@@ -304,7 +360,11 @@
     "description": "A hedgehog species native to Europe from Iberia and Italy northwards into Scandinavia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/European_hedgehog",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "european-hedgehog"
   },
   "european-rabbit": {
@@ -320,7 +380,11 @@
     "description": "A rabbit native to the Iberian Peninsula and southwestern France.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/European_rabbit",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "european-rabbit"
   },
   "house-mouse": {
@@ -357,7 +421,12 @@
     "description": "One of the three orangutans.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sumatran_orangutan",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "sumatran-orangutan"
   },
   "bornean-orangutan": {
@@ -373,7 +442,12 @@
     "description": "An orangutan species endemic to the island of Borneo.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bornean_orangutan",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "bornean-orangutan"
   },
   "eastern-gorilla": {
@@ -389,7 +463,11 @@
     "description": "A critically endangered genus Gorilla and the largest living primate.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eastern_gorilla",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "eastern-gorilla"
   },
   "chimpanzee": {
@@ -404,7 +482,11 @@
     "description": "A medium-sized great ape species found in the forests and savannas of equatorial Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Chimpanzee",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "chimpanzee"
   },
   "ruffed-lemur": {
@@ -420,7 +502,12 @@
     "description": "An endangered ruffed lemur, one of two which are endemic to the island of Madagascar.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black-and-white_ruffed_lemur",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "ruffed-lemur"
   },
   "black-rhino": {
@@ -436,7 +523,11 @@
     "description": "A rhinoceros native to East and Southern Africa, including Angola, Botswana, Eswatini, Kenya, Lesotho, Malawi.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black_rhinoceros",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "black-rhino"
   },
   "white-rhino": {
@@ -452,7 +543,11 @@
     "description": "The largest extant rhinoceros.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/White_rhinoceros",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "white-rhino"
   },
   "giraffe": {
@@ -467,7 +562,10 @@
     "description": "Large African hoofed mammals.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giraffe",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "giraffe"
   },
   "plains-zebra": {
@@ -483,7 +581,11 @@
     "description": "The most common and geographically widespread zebra.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Plains_zebra",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "plains-zebra"
   },
   "hippo": {
@@ -498,7 +600,11 @@
     "description": "A large semiaquatic mammal native to sub-Saharan Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hippopotamus",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "hippo"
   },
   "malayan-tapir": {
@@ -514,7 +620,11 @@
     "description": "The only living tapir species outside of the Americas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Malayan_tapir",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "malayan-tapir"
   },
   "sunda-pangolin": {
@@ -530,7 +640,11 @@
     "description": "A pangolin.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sunda_pangolin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "sunda-pangolin"
   },
   "komodo-dragon": {
@@ -568,7 +682,11 @@
     "description": "A crocodilian native to saltwater habitats, brackish wetlands.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "saltwater-crocodile"
   },
   "emu": {
@@ -692,7 +810,12 @@
     "description": "A mole salamander.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Axolotl",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false, "size": "small" },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false,
+      "size": "small"
+    },
     "palette": "axolotl"
   },
   "chinese-giant-salamander": {
@@ -708,7 +831,12 @@
     "description": "The largest salamander and the largest amphibian in the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Chinese_giant_salamander",
-    "traits": { "class": "amphibian", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "chinese-giant-salamander"
   },
   "bald-eagle": {
@@ -766,7 +894,11 @@
     "description": "A critically endangered eagle of the family Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Philippine_eagle",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "philippine-eagle"
   },
   "california-condor": {
@@ -824,7 +956,11 @@
     "description": "A large, white owl of the true owl family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Snowy_owl",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "snowy-owl"
   },
   "african-grey-parrot": {
@@ -840,7 +976,12 @@
     "description": "An African parrot in the family Psittacidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Grey_parrot",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "african-grey-parrot"
   },
   "greater-flamingo": {
@@ -878,7 +1019,11 @@
     "description": "A large Northeast Asian crane among the rarest cranes in the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red-crowned_crane",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "red-crowned-crane"
   },
   "white-stork": {
@@ -894,7 +1039,12 @@
     "description": "A large bird in the stork family, Ciconiidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/White_stork",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "white-stork"
   },
   "northern-lapwing": {
@@ -910,7 +1060,12 @@
     "description": "A bird in the lapwing subfamily.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Northern_lapwing",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "northern-lapwing"
   },
   "ruby-throated-hummingbird": {
@@ -926,7 +1081,11 @@
     "description": "A hummingbird that generally spends the winter in Central America, Mexico, and Florida.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "ruby-throated-hummingbird"
   },
   "common-kingfisher": {
@@ -984,7 +1143,12 @@
     "description": "A dabbling duck that breeds throughout temperate and subtropical North America, Eurasia, and North Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mallard",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "mallard"
   },
   "atlantic-puffin": {
@@ -1000,7 +1164,12 @@
     "description": "A seabird in the auk family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Atlantic_puffin",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "atlantic-puffin"
   },
   "wandering-albatross": {
@@ -1037,7 +1206,12 @@
     "description": "A megabat native to Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Grey-headed_flying_fox",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "grey-headed-flying-fox"
   },
   "killer-whale": {
@@ -1117,7 +1291,11 @@
     "description": "A porpoise endemic to the northern end of the Gulf of California in Baja California.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Vaquita",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "vaquita"
   },
   "bottlenose-dolphin": {
@@ -1133,7 +1311,10 @@
     "description": "A toothed whale in the genus Tursiops.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bottlenose_dolphin",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "bottlenose-dolphin"
   },
   "great-white-shark": {
@@ -1149,7 +1330,12 @@
     "description": "A large shark.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Great_white_shark",
-    "traits": { "class": "fish", "feathers": false, "extinct": false, "size": "huge" },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false,
+      "size": "huge"
+    },
     "palette": "great-white-shark"
   },
   "whale-shark": {
@@ -1229,7 +1415,11 @@
     "description": "A large sea turtle.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "leatherback-turtle"
   },
   "common-octopus": {
@@ -1266,7 +1456,11 @@
     "description": "A marine mammal.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Dugong",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "dugong"
   },
   "west-indian-manatee": {
@@ -1282,7 +1476,11 @@
     "description": "A large, aquatic mammal native to warm coastal areas of the Caribbean.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/West_Indian_manatee",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "west-indian-manatee"
   },
   "sea-otter": {
@@ -1320,7 +1518,11 @@
     "description": "A true seal found along temperate and Arctic marine coastlines of the Northern Hemisphere.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Harbor_seal",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "harbour-seal"
   },
   "emperor-penguin": {
@@ -1380,7 +1582,12 @@
     "description": "Flightless semi-aquatic sea birds which live almost exclusively in the Southern Hemisphere.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Penguin",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"], "flies": false }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"],
+      "flies": false
+    }
   },
   "bear": {
     "display": "Bear",
@@ -1395,7 +1602,10 @@
     "description": "Carnivoran mammals of the family Ursidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bear",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "big-cat": {
     "display": "Big cat",
@@ -1410,7 +1620,10 @@
     "description": "Sometimes used to mean any of the five living members of the genus Panthera.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Big_cat",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "sea-turtle": {
     "display": "Sea turtle",
@@ -1425,7 +1638,10 @@
     "description": "Reptiles of the order Testudines and of the suborder Cryptodira.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sea_turtle",
-    "traits": { "class": "reptile", "feathers": false }
+    "traits": {
+      "class": "reptile",
+      "feathers": false
+    }
   },
   "crocodile": {
     "display": "Crocodile",
@@ -1440,7 +1656,10 @@
     "description": "A large, semiaquatic reptile that lives throughout the tropics in Africa, Asia, the Americas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Crocodile",
-    "traits": { "class": "reptile", "feathers": false }
+    "traits": {
+      "class": "reptile",
+      "feathers": false
+    }
   },
   "seal": {
     "display": "Seal",
@@ -1455,7 +1674,10 @@
     "description": "One of the three main groups of mammals within the seal lineage, Pinnipedia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Earless_seal",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "elephant": {
     "display": "Elephant",
@@ -1470,7 +1692,10 @@
     "description": "The largest living land animals.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Elephant",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "rhinoceros": {
     "display": "Rhinoceros",
@@ -1485,7 +1710,10 @@
     "description": "A member of any of the five extant odd-toed ungulates in the family Rhinocerotidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Rhinoceros",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "orangutan": {
     "display": "Orangutan",
@@ -1500,7 +1728,10 @@
     "description": "Great apes native to the rainforests of Indonesia and Malaysia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Orangutan",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "whale": {
     "display": "Whale",
@@ -1515,7 +1746,10 @@
     "description": "Widely distributed and diverse fully aquatic placental marine mammals.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Whale",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "dolphin": {
     "display": "Dolphin",
@@ -1530,7 +1764,10 @@
     "description": "Any one of the 40 extant aquatic mammal from the cetacean families Delphinidae, Platanistidae, Iniidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Dolphin",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "shark": {
     "display": "Shark",
@@ -1545,7 +1782,10 @@
     "description": "Elasmobranch cartilaginous fishes characterized by a ribless endoskeleton, dermal denticles.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Shark",
-    "traits": { "class": "fish", "feathers": false }
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    }
   },
   "eagle": {
     "display": "Eagle",
@@ -1560,7 +1800,10 @@
     "description": "The common name for certain large predatory birds of prey within the Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eagle",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "owl": {
     "display": "Owl",
@@ -1575,7 +1818,11 @@
     "description": "Birds from the order Strigiformes, which includes over 200 mostly solitary.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Owl",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "parrot": {
     "display": "Parrot",
@@ -1590,7 +1837,11 @@
     "description": "Birds with a strong curved beak, upright stance, and clawed feet.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Parrot",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "salamander": {
     "display": "Salamander",
@@ -1605,7 +1856,10 @@
     "description": "Amphibians typically characterized by their lizard-like appearance, with slender bodies, blunt snouts.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Salamander",
-    "traits": { "class": "amphibian", "feathers": false }
+    "traits": {
+      "class": "amphibian",
+      "feathers": false
+    }
   },
   "wolf": {
     "display": "Wolf",
@@ -1620,7 +1874,10 @@
     "description": "A Caninae which includes multiple extant species, such as wolves, dogs, coyotes, and golden jackals.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Canis",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "fox": {
     "display": "Fox",
@@ -1635,7 +1892,10 @@
     "description": "Small-to-medium-sized omnivorous mammals belonging to several genera of the family Canidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Fox",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "kangaroo": {
     "display": "Kangaroo",
@@ -1650,7 +1910,11 @@
     "description": "Marsupials from the subfamily Macropodinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kangaroo",
-    "traits": { "continent": ["oceania"], "class": "mammal", "feathers": false }
+    "traits": {
+      "continent": ["oceania"],
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "echidna": {
     "display": "Echidna",
@@ -1665,7 +1929,10 @@
     "description": "Quill-covered monotremes belonging to the family Tachyglossidae, living in Australia and New Guinea.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Echidna",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "hedgehog": {
     "display": "Hedgehog",
@@ -1680,7 +1947,10 @@
     "description": "A spiny mammal of the subfamily Erinaceinae, in the eulipotyphlan family Erinaceidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hedgehog",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "rabbit": {
     "display": "Rabbit",
@@ -1695,7 +1965,10 @@
     "description": "Small mammals in the family Leporidae, which is in the order Lagomorpha.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Rabbit",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "mouse": {
     "display": "Mouse",
@@ -1710,7 +1983,10 @@
     "description": "A small rodent, characteristically known to have a pointed snout, small rounded ears.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mouse",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "gorilla": {
     "display": "Gorilla",
@@ -1725,7 +2001,10 @@
     "description": "Large, primarily herbivorous, great apes that live in the tropical forests of equatorial Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gorilla",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "lemur": {
     "display": "Lemur",
@@ -1740,7 +2019,11 @@
     "description": "Wet-nosed primates of the superfamily Lemuroidea, divided into eight families and consisting of 15 genera.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lemur",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"] }
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"]
+    }
   },
   "zebra": {
     "display": "Zebra",
@@ -1755,7 +2038,10 @@
     "description": "African equines with distinctive black-and-white striped coats.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Zebra",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "tapir": {
     "display": "Tapir",
@@ -1770,7 +2056,10 @@
     "description": "Large herbivorous mammals belonging to the family Tapiridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tapir",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "pangolin": {
     "display": "Pangolin",
@@ -1785,7 +2074,10 @@
     "description": "Mammals of the order Pholidota.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pangolin",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "kiwi": {
     "display": "Kiwi",
@@ -1800,7 +2092,12 @@
     "description": "Flightless birds endemic to New Zealand of the order Apterygiformes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "flies": false }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "flies": false
+    }
   },
   "ostrich": {
     "display": "Ostrich",
@@ -1815,7 +2112,11 @@
     "description": "Large flightless birds.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ostrich",
-    "traits": { "class": "bird", "feathers": true, "flies": false }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "flies": false
+    }
   },
   "peafowl": {
     "display": "Peafowl",
@@ -1830,7 +2131,10 @@
     "description": "A common name for two bird genus Pavo.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Peafowl",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "giant-salamander": {
     "display": "Giant salamander",
@@ -1846,7 +2150,10 @@
     "description": "Large salamanders that are fully aquatic.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giant_salamander",
-    "traits": { "class": "amphibian", "feathers": false }
+    "traits": {
+      "class": "amphibian",
+      "feathers": false
+    }
   },
   "falcon": {
     "display": "Falcon",
@@ -1861,7 +2168,11 @@
     "description": "Birds of prey in the genus Falco, which includes about 40 species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Falcon",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "condor": {
     "display": "Condor",
@@ -1876,7 +2187,10 @@
     "description": "The common name for two genera of New World vultures, each with one extant species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Condor",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "flamingo": {
     "display": "Flamingo",
@@ -1891,7 +2205,11 @@
     "description": "Wading bird in the family Phoenicopteridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Flamingo",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "crane": {
     "display": "Crane",
@@ -1906,7 +2224,10 @@
     "description": "Large bird with long legs.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Crane_(bird)",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "stork": {
     "display": "Stork",
@@ -1921,7 +2242,10 @@
     "description": "Large, long-legged, long-necked wading birds with long, stout bills.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Stork",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "lapwing": {
     "display": "Lapwing",
@@ -1936,7 +2260,10 @@
     "description": "Any of various ground-nesting birds akin to plovers and dotterels.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lapwing",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "hummingbird": {
     "display": "Hummingbird",
@@ -1951,7 +2278,11 @@
     "description": "Birds native to the Americas and comprise the biological family Trochilidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hummingbird",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "kingfisher": {
     "display": "Kingfisher",
@@ -1966,7 +2297,11 @@
     "description": "Family, the Alcedinidae, of small to medium-sized, brightly coloured birds in the order Coraciiformes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kingfisher",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "magpie": {
     "display": "Magpie",
@@ -1981,7 +2316,10 @@
     "description": "Birds of various family Corvidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Magpie",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "duck": {
     "display": "Duck",
@@ -1996,7 +2334,10 @@
     "description": "The common name for numerous waterfowl in the family Anatidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Duck",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "puffin": {
     "display": "Puffin",
@@ -2011,7 +2352,10 @@
     "description": "Any of three small alcids in the bird genus Fratercula.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Puffin",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "albatross": {
     "display": "Albatross",
@@ -2026,7 +2370,11 @@
     "description": "Large seabirds related to the procellariids, storm petrels, and diving petrels in the order Procellariiformes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Albatross",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "flying-fox": {
     "display": "Flying fox",
@@ -2042,7 +2390,10 @@
     "description": "A megabats which are among the largest bats in the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pteropus",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "hammerhead-shark": {
     "display": "Hammerhead shark",
@@ -2058,7 +2409,10 @@
     "description": "Sharks that form the family Sphyrnidae, named for the unusual.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hammerhead_shark",
-    "traits": { "class": "fish", "feathers": false }
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    }
   },
   "octopus": {
     "display": "Octopus",
@@ -2073,7 +2427,10 @@
     "description": "A soft-bodied, eight-limbed mollusc of the order Octopoda.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Octopus",
-    "traits": { "class": "mollusc", "feathers": false }
+    "traits": {
+      "class": "mollusc",
+      "feathers": false
+    }
   },
   "sea-cow": {
     "display": "Sea cow",
@@ -2088,7 +2445,10 @@
     "description": "Fully aquatic, herbivorous mammals that inhabit swamps, rivers, estuaries, marine wetlands, and coastal marine waters.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sirenia",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "manatee": {
     "display": "Manatee",
@@ -2104,7 +2464,10 @@
     "description": "Large, fully aquatic, mostly herbivorous marine mammals sometimes known as sea cows.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Manatee",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "frog": {
     "display": "Frog",
@@ -2119,7 +2482,10 @@
     "description": "Any member of a diverse and largely semiaquatic short-bodied.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Frog",
-    "traits": { "class": "amphibian", "feathers": false }
+    "traits": {
+      "class": "amphibian",
+      "feathers": false
+    }
   },
   "snake": {
     "display": "Snake",
@@ -2134,7 +2500,10 @@
     "description": "Limbless reptiles of the squamate suborder Serpentes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Snake",
-    "traits": { "class": "reptile", "feathers": false }
+    "traits": {
+      "class": "reptile",
+      "feathers": false
+    }
   },
   "lizard": {
     "display": "Lizard",
@@ -2149,7 +2518,10 @@
     "description": "The common name used for all squamate reptiles that are not snakes, encompassing over 7.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lizard",
-    "traits": { "class": "reptile", "feathers": false }
+    "traits": {
+      "class": "reptile",
+      "feathers": false
+    }
   },
   "tortoise": {
     "display": "Tortoise",
@@ -2164,7 +2536,10 @@
     "description": "Reptiles of the family Testudinidae of the order Testudines.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tortoise",
-    "traits": { "class": "reptile", "feathers": false }
+    "traits": {
+      "class": "reptile",
+      "feathers": false
+    }
   },
   "deer": {
     "display": "Deer",
@@ -2179,7 +2554,10 @@
     "description": "A hoofed ruminant ungulate of the family Cervidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Deer",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "antelope": {
     "display": "Antelope",
@@ -2194,7 +2572,10 @@
     "description": "Any of the extant or recently extinct ruminant artiodactyl family Bovidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Antelope",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "monkey": {
     "display": "Monkey",
@@ -2223,7 +2604,10 @@
     "description": "Members of the family Sciuridae, a family that includes small or medium-sized rodents.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Squirrel",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "hawk": {
     "display": "Hawk",
@@ -2238,7 +2622,10 @@
     "description": "Birds of prey of the family Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hawk",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "gull": {
     "display": "Gull",
@@ -2253,7 +2640,10 @@
     "description": "Seabirds of the subfamily Larinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gull",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "heron": {
     "display": "Heron",
@@ -2268,7 +2658,11 @@
     "description": "Long-legged, long-necked, freshwater and coastal birds in the family Ardeidae, with 75 recognised species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Heron",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "swan": {
     "display": "Swan",
@@ -2283,7 +2677,10 @@
     "description": "Birds of the genus Cygnus within the family Anatidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Swan",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "goose": {
     "display": "Goose",
@@ -2298,7 +2695,10 @@
     "description": "A bird of any of several waterfowl species in the family Anatidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Goose",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "woodpecker": {
     "display": "Woodpecker",
@@ -2313,7 +2713,11 @@
     "description": "Part of the bird family Picidae, which also includes the piculets, wrynecks, and sapsuckers.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Woodpecker",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "hornbill": {
     "display": "Hornbill",
@@ -2328,7 +2732,10 @@
     "description": "Birds found in tropical and subtropical Africa, Asia and Melanesia of the family Bucerotidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hornbill",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "toucan": {
     "display": "Toucan",
@@ -2343,7 +2750,11 @@
     "description": "Neotropical birds in the family Ramphastidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Toucan",
-    "traits": { "class": "bird", "feathers": true, "continent": ["south-america"] }
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["south-america"]
+    }
   },
   "ray": {
     "display": "Ray",
@@ -2358,7 +2769,10 @@
     "description": "A division of cartilaginous fishes, commonly known as rays.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Batomorphi",
-    "traits": { "class": "fish", "feathers": false }
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    }
   },
   "jellyfish": {
     "display": "Jellyfish",
@@ -2387,7 +2801,10 @@
     "description": "Decapod crustaceans, either the Brachyura or various groups within the closely related Anomura.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Crab",
-    "traits": { "class": "crustacean", "feathers": false }
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    }
   },
   "butterfly": {
     "display": "Butterfly",
@@ -2402,7 +2819,10 @@
     "description": "Winged insects from the lepidopteran superfamily Papilionoidea, characterised by large, often brightly coloured wings.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Butterfly",
-    "traits": { "class": "insect", "feathers": false }
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    }
   },
   "bee": {
     "display": "Bee",
@@ -2417,7 +2837,10 @@
     "description": "Winged insects that form a monophyletic clade Anthophila within the superfamily Apoidea of the order.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bee",
-    "traits": { "class": "insect", "feathers": false }
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    }
   },
   "beetle": {
     "display": "Beetle",
@@ -2432,7 +2855,10 @@
     "description": "Insects that form the order Coleoptera, in the superorder Holometabola.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Beetle",
-    "traits": { "class": "insect", "feathers": false }
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    }
   },
   "ant": {
     "display": "Ant",
@@ -2447,7 +2873,10 @@
     "description": "Eusocial insects of the family Formicidae and, along with the related wasps and bees.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ant",
-    "traits": { "class": "insect", "feathers": false }
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    }
   },
   "spider": {
     "display": "Spider",
@@ -2462,7 +2891,10 @@
     "description": "Air-breathing arthropods that have eight limbs, chelicerae with fangs generally able to inject venom.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Spider",
-    "traits": { "class": "arachnid", "feathers": false }
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    }
   },
   "scorpion": {
     "display": "Scorpion",
@@ -2477,7 +2909,10 @@
     "description": "Predatory arachnids with eight legs, a pair of grasping pincers and a narrow, segmented tail.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Scorpion",
-    "traits": { "class": "arachnid", "feathers": false }
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    }
   },
   "otter": {
     "display": "Otter",
@@ -2492,7 +2927,10 @@
     "description": "Carnivorous mammals in the subfamily Lutrinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Otter",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "camel": {
     "display": "Camel",
@@ -2507,7 +2945,10 @@
     "description": "An even-toed ungulate in the genus Camelus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Camel",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "bat": {
     "display": "Bat",
@@ -2522,7 +2963,10 @@
     "description": "Winged mammals, the only mammals capable of true and sustained flight.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bat",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "hare": {
     "display": "Hare",
@@ -2537,7 +2981,10 @@
     "description": "Mammals belonging to the genus Lepus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hare",
-    "traits": { "class": "mammal", "feathers": false }
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    }
   },
   "gibbon": {
     "display": "Gibbon",
@@ -2552,7 +2999,11 @@
     "description": "Apes in the family Hylobatidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gibbon",
-    "traits": { "class": "mammal", "feathers": false, "size": "medium" }
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "size": "medium"
+    }
   },
   "pelican": {
     "display": "Pelican",
@@ -2567,7 +3018,10 @@
     "description": "Large water birds that make up the family Pelecanidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pelican",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "vulture": {
     "display": "Vulture",
@@ -2582,7 +3036,10 @@
     "description": "A bird of prey that scavenges on carrion.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Vulture",
-    "traits": { "class": "bird", "feathers": true }
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    }
   },
   "king-penguin": {
     "display": "King penguin",
@@ -2817,7 +3274,12 @@
     "description": "A bear species in the family Ursidae found in the tropical forests of Southeast Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sun_bear",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "sun-bear"
   },
   "sloth-bear": {
@@ -2833,7 +3295,11 @@
     "description": "A myrmecophagous bear species native to the Indian subcontinent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sloth_bear",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "sloth-bear"
   },
   "american-black-bear": {
@@ -2849,7 +3315,11 @@
     "description": "A medium-sized bear which is endemic to North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/American_black_bear",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "american-black-bear"
   },
   "asian-black-bear": {
@@ -2907,7 +3377,11 @@
     "description": "One of the five extant cat species in the genus Panthera.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Leopard",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "leopard"
   },
   "jaguar": {
@@ -2944,7 +3418,11 @@
     "description": "A wild cat that has large dusky-grey blotches and irregular spots.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Clouded_leopard",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "clouded-leopard"
   },
   "green-sea-turtle": {
@@ -3023,7 +3501,11 @@
     "description": "A turtle in the family Cheloniidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kemp's_ridley_sea_turtle",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "kemps-ridley-sea-turtle"
   },
   "nile-crocodile": {
@@ -3039,7 +3521,11 @@
     "description": "A large crocodilian native to freshwater habitats in Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Nile_crocodile",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "nile-crocodile"
   },
   "american-crocodile": {
@@ -3055,7 +3541,11 @@
     "description": "A crocodilian found in the Neotropics.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/American_crocodile",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "american-crocodile"
   },
   "mugger-crocodile": {
@@ -3071,7 +3561,11 @@
     "description": "A medium-sized broad-snouted crocodile, also known as mugger and marsh crocodile.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mugger_crocodile",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "mugger-crocodile"
   },
   "grey-seal": {
@@ -3087,7 +3581,11 @@
     "description": "A large seal of the family Phocidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Grey_seal",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "grey-seal"
   },
   "leopard-seal": {
@@ -3187,7 +3685,10 @@
     "description": "A vulnerable earless seal in the family Phocidae that is endemic to the Hawaiian Islands.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hawaiian_monk_seal",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "hawaiian-monk-seal"
   },
   "african-forest-elephant": {
@@ -3203,7 +3704,11 @@
     "description": "An elephant species native to humid tropical forests in West Africa and the Congo Basin.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_forest_elephant",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "african-forest-elephant"
   },
   "indian-rhinoceros": {
@@ -3219,7 +3724,11 @@
     "description": "A rhinoceros species native to the Indian subcontinent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Indian_rhinoceros",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "indian-rhinoceros"
   },
   "sumatran-rhinoceros": {
@@ -3235,7 +3744,12 @@
     "description": "A rare member of the family Rhinocerotidae and one of five extant rhinoceros.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sumatran_rhinoceros",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "sumatran-rhinoceros"
   },
   "javan-rhinoceros": {
@@ -3251,7 +3765,12 @@
     "description": "A critically endangered member of the genus Rhinoceros of the family Rhinocerotidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Javan_rhinoceros",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "javan-rhinoceros"
   },
   "tapanuli-orangutan": {
@@ -3267,7 +3786,12 @@
     "description": "An orangutan restricted to South Tapanuli in the island of Sumatra in Indonesia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tapanuli_orangutan",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "tapanuli-orangutan"
   },
   "fin-whale": {
@@ -3325,7 +3849,11 @@
     "description": "A minke whale within the suborder of baleen whales.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_minke_whale",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "common-minke-whale"
   },
   "bowhead-whale": {
@@ -3341,7 +3869,11 @@
     "description": "A baleen whale belonging to the family Balaenidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bowhead_whale",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "bowhead-whale"
   },
   "north-atlantic-right-whale": {
@@ -3357,7 +3889,11 @@
     "description": "A baleen whale, one of three right whale species belonging to the genus Eubalaena.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/North_Atlantic_right_whale",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "north-atlantic-right-whale"
   },
   "gray-whale": {
@@ -3373,7 +3909,11 @@
     "description": "A baleen whale that migrates between feeding and breeding grounds yearly.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gray_whale",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "gray-whale"
   },
   "beluga-whale": {
@@ -3389,7 +3929,11 @@
     "description": "An Arctic and sub-Arctic cetacean.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Beluga_whale",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "beluga-whale"
   },
   "narwhal": {
@@ -3405,7 +3949,11 @@
     "description": "A toothed whale native to the Arctic.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Narwhal",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "narwhal"
   },
   "short-beaked-common-dolphin": {
@@ -3442,7 +3990,11 @@
     "description": "A toothed whale endemic to South America and is classified in the family Iniidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "amazon-river-dolphin"
   },
   "rissos-dolphin": {
@@ -3479,7 +4031,11 @@
     "description": "One of six dolphin species belonging to the genus Cephalorhynchus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hector's_dolphin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "hectors-dolphin"
   },
   "spinner-dolphin": {
@@ -3495,7 +4051,11 @@
     "description": "A small dolphin found in off-shore tropical waters around the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Spinner_dolphin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "spinner-dolphin"
   },
   "tiger-shark": {
@@ -3637,7 +4197,11 @@
     "description": "A large shark of the family Somniosidae, closely related to the Pacific.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Greenland_shark",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "greenland-shark"
   },
   "scalloped-hammerhead": {
@@ -3716,7 +4280,11 @@
     "description": "A large bird of prey, widely distributed across temperate Eurasia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/White-tailed_eagle",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "white-tailed-eagle"
   },
   "stellers-sea-eagle": {
@@ -3732,7 +4300,11 @@
     "description": "A very large diurnal bird of prey in the family Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Steller's_sea_eagle",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "stellers-sea-eagle"
   },
   "martial-eagle": {
@@ -3748,7 +4320,12 @@
     "description": "A large eagle native to sub-Saharan Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Martial_eagle",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "martial-eagle"
   },
   "great-horned-owl": {
@@ -3848,7 +4425,12 @@
     "description": "A bird that inhabits much of the temperate and warmer parts of Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Little_owl",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "little-owl"
   },
   "scarlet-macaw": {
@@ -3948,7 +4530,12 @@
     "description": "A relatively large white cockatoo found in wooded habitats in Australia, New Guinea.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sulphur-crested_cockatoo",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "sulphur-crested-cockatoo"
   },
   "kea": {
@@ -3964,7 +4551,12 @@
     "description": "A large parrot in the family Strigopidae that is endemic to the forested.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kea",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "kea"
   },
   "rainbow-lorikeet": {
@@ -3980,7 +4572,12 @@
     "description": "A parrot found in Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Rainbow_lorikeet",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "rainbow-lorikeet"
   },
   "fire-salamander": {
@@ -3996,7 +4593,11 @@
     "description": "A common salamander found in Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Fire_salamander",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "fire-salamander"
   },
   "japanese-giant-salamander": {
@@ -4012,7 +4613,11 @@
     "description": "A fully aquatic giant salamander endemic to Japan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Japanese_giant_salamander",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "japanese-giant-salamander"
   },
   "hellbender": {
@@ -4049,7 +4654,11 @@
     "description": "The nine species in the genus Proteus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Olm",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "olm"
   },
   "great-crested-newt": {
@@ -4065,7 +4674,11 @@
     "description": "A newt species native to Great Britain, northern and central continental Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Northern_crested_newt",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "great-crested-newt"
   },
   "ethiopian-wolf": {
@@ -4103,7 +4716,10 @@
     "description": "A canine native to the southeastern United States.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_wolf",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "red-wolf"
   },
   "arctic-fox": {
@@ -4140,7 +4756,11 @@
     "description": "A small fox native to the deserts of North Africa, ranging from Western Sahara.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Fennec_fox",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "fennec-fox"
   },
   "kit-fox": {
@@ -4156,7 +4776,11 @@
     "description": "A fox species that inhabits arid and semi-arid regions of the Southwestern United States.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Kit_fox",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "kit-fox"
   },
   "gray-fox": {
@@ -4193,7 +4817,12 @@
     "description": "A marsupial found in the eastern third of Australia, with a population of several million.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eastern_grey_kangaroo",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "eastern-grey-kangaroo"
   },
   "western-grey-kangaroo": {
@@ -4209,7 +4838,12 @@
     "description": "A large and very common kangaroo found across almost the entire southern part of Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Western_grey_kangaroo",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "western-grey-kangaroo"
   },
   "western-long-beaked-echidna": {
@@ -4225,7 +4859,11 @@
     "description": "One of the four extant echidnas and one of three Zaglossus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Western_long-beaked_echidna",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "western-long-beaked-echidna"
   },
   "four-toed-hedgehog": {
@@ -4241,7 +4879,11 @@
     "description": "A hedgehog found throughout much of central and eastern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Four-toed_hedgehog",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "four-toed-hedgehog"
   },
   "pygmy-rabbit": {
@@ -4257,7 +4899,11 @@
     "description": "A rabbit species native to the United States.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pygmy_rabbit",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "pygmy-rabbit"
   },
   "wood-mouse": {
@@ -4273,7 +4919,11 @@
     "description": "A murid rodent native to Europe and northwestern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Wood_mouse",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "wood-mouse"
   },
   "western-gorilla": {
@@ -4289,7 +4939,11 @@
     "description": "A great ape found in Africa, one of two hominine genus Gorilla.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Western_gorilla",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "western-gorilla"
   },
   "ring-tailed-lemur": {
@@ -4305,7 +4959,12 @@
     "description": "A medium- to larger-sized strepsirrhine primate and the most internationally recognized lemur species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ring-tailed_lemur",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "ring-tailed-lemur"
   },
   "red-ruffed-lemur": {
@@ -4321,7 +4980,12 @@
     "description": "One of two species in the genus Varecia, the ruffed lemurs.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_ruffed_lemur",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "red-ruffed-lemur"
   },
   "gray-mouse-lemur": {
@@ -4337,7 +5001,12 @@
     "description": "A small lemur, a strepsirrhine primate, found only on the island of Madagascar.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gray_mouse_lemur",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "gray-mouse-lemur"
   },
   "aye-aye": {
@@ -4353,7 +5022,12 @@
     "description": "A long-fingered lemur, a strepsirrhine primate native to Madagascar with rodent-like teeth that grow perpetually.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Aye-aye",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "aye-aye"
   },
   "grevys-zebra": {
@@ -4369,7 +5043,11 @@
     "description": "The largest living wild equid and the most threatened of the three zebras.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gr%C3%A9vy's_zebra",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "grevys-zebra"
   },
   "mountain-zebra": {
@@ -4385,7 +5063,12 @@
     "description": "A zebra species in the family Equidae, native to southwestern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mountain_zebra",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "mountain-zebra"
   },
   "bairds-tapir": {
@@ -4422,7 +5105,11 @@
     "description": "One of the four recognized species in the tapir family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/South_American_tapir",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "south-american-tapir"
   },
   "mountain-tapir": {
@@ -4459,7 +5146,11 @@
     "description": "A pangolin native to the northern Indian subcontinent, northern parts of Southeast Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Chinese_pangolin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "chinese-pangolin"
   },
   "giant-pangolin": {
@@ -4475,7 +5166,11 @@
     "description": "A pangolin from genus Smutsia of subfamily Smutsiinae within the family Manidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giant_pangolin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "giant-pangolin"
   },
   "ground-pangolin": {
@@ -4491,7 +5186,11 @@
     "description": "A pangolin from genus Smutsia of subfamily Smutsiinae the within family Manidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ground_pangolin",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "ground-pangolin"
   },
   "great-spotted-kiwi": {
@@ -4573,7 +5272,12 @@
     "description": "A peafowl species native to the tropical forests of Southeast Asia and Southern China.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Green_peafowl",
-    "traits": { "class": "bird", "feathers": true, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "green-peafowl"
   },
   "congo-peafowl": {
@@ -4589,7 +5293,12 @@
     "description": "A species native to the Congo Basin.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Congo_peafowl",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "congo-peafowl"
   },
   "gyrfalcon": {
@@ -4605,7 +5314,11 @@
     "description": "A bird of prey and the largest species in the falcon family, Falconidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gyrfalcon",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "gyrfalcon"
   },
   "common-kestrel": {
@@ -4705,7 +5418,12 @@
     "description": "A flamingo occurring in sub-Saharan Africa and western India.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lesser_flamingo",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "lesser-flamingo"
   },
   "chilean-flamingo": {
@@ -4742,7 +5460,11 @@
     "description": "An endangered crane species, native to North America, named for its \"whooping\" calls.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Whooping_crane",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "whooping-crane"
   },
   "sarus-crane": {
@@ -4758,7 +5480,10 @@
     "description": "A large nonmigratory crane found in parts of the Indian subcontinent, Southeast Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sarus_crane",
-    "traits": { "class": "bird", "feathers": true },
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    },
     "palette": "sarus-crane"
   },
   "grey-crowned-crane": {
@@ -4774,7 +5499,12 @@
     "description": "A large crane species native to Sub-Saharan Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Grey_crowned_crane",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "grey-crowned-crane"
   },
   "common-crane": {
@@ -4790,7 +5520,12 @@
     "description": "A bird of the family Gruidae, the cranes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_crane",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "common-crane"
   },
   "marabou-stork": {
@@ -4806,7 +5541,12 @@
     "description": "A large wading bird in the stork family Ciconiidae native to sub-Saharan Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Marabou_stork",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "marabou-stork"
   },
   "black-stork": {
@@ -4822,7 +5562,12 @@
     "description": "A large bird in the stork family Ciconiidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black_stork",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "black-stork"
   },
   "saddle-billed-stork": {
@@ -4838,7 +5583,12 @@
     "description": "A large wading bird in the stork family, Ciconiidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Saddle-billed_stork",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "saddle-billed-stork"
   },
   "southern-lapwing": {
@@ -4875,7 +5625,11 @@
     "description": "A large, common and conspicuous bird native to Australia, New Zealand and New Guinea.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Masked_lapwing",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "masked-lapwing"
   },
   "annas-hummingbird": {
@@ -4891,7 +5645,11 @@
     "description": "A North American hummingbird named after Anna Masséna, Duchess of Rivoli.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Anna's_hummingbird",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "annas-hummingbird"
   },
   "bee-hummingbird": {
@@ -4949,7 +5707,12 @@
     "description": "A bird in the kingfisher subfamily Halcyoninae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Laughing_kookaburra",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "laughing-kookaburra"
   },
   "belted-kingfisher": {
@@ -4986,7 +5749,11 @@
     "description": "A medium-sized woodland kingfisher that inhabits mangroves, woodlands, forests and river valleys in Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sacred_kingfisher",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "sacred-kingfisher"
   },
   "black-billed-magpie": {
@@ -5002,7 +5769,11 @@
     "description": "A bird in the corvid family found in the western half of North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black-billed_magpie",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "black-billed-magpie"
   },
   "red-billed-blue-magpie": {
@@ -5018,7 +5789,12 @@
     "description": "A bird in the crow family, Corvidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red-billed_blue_magpie",
-    "traits": { "class": "bird", "feathers": true, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "red-billed-blue-magpie"
   },
   "mandarin-duck": {
@@ -5055,7 +5831,12 @@
     "description": "A partially migratory perching duck found in North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Wood_duck",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "wood-duck"
   },
   "common-eider": {
@@ -5071,7 +5852,11 @@
     "description": "A large sea-duck that is distributed over the northern coasts of Europe, North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_eider",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "common-eider"
   },
   "northern-pintail": {
@@ -5129,7 +5914,11 @@
     "description": "An auk found in the North Pacific Ocean, including the coasts of Alaska, Siberia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Horned_puffin",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "horned-puffin"
   },
   "tufted-puffin": {
@@ -5145,7 +5934,11 @@
     "description": "A relatively abundant medium-sized pelagic seabird in the auk family found throughout the North Pacific.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tufted_puffin",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "tufted-puffin"
   },
   "black-browed-albatross": {
@@ -5182,7 +5975,11 @@
     "description": "A large seabird that ranges across the North Pacific.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Laysan_albatross",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "laysan-albatross"
   },
   "southern-royal-albatross": {
@@ -5219,7 +6016,11 @@
     "description": "A flying fox native to the Indian subcontinent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Indian_flying_fox",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "indian-flying-fox"
   },
   "large-flying-fox": {
@@ -5235,7 +6036,11 @@
     "description": "A southeast Asian megabat in the family Pteropodidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Large_flying_fox",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "large-flying-fox"
   },
   "giant-pacific-octopus": {
@@ -5251,7 +6056,11 @@
     "description": "A large marine cephalopod belonging to the genus Enteroctopus and Enteroctopodidae family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giant_Pacific_octopus",
-    "traits": { "class": "mollusc", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mollusc",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "giant-pacific-octopus"
   },
   "greater-blue-ringed-octopus": {
@@ -5267,7 +6076,11 @@
     "description": "One of four extremely venomous blue-ringed octopuses belonging to the family Octopodidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Greater_blue-ringed_octopus",
-    "traits": { "class": "mollusc", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mollusc",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "greater-blue-ringed-octopus"
   },
   "mimic-octopus": {
@@ -5283,7 +6096,11 @@
     "description": "An octopus from the Indo-Pacific region.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mimic_octopus",
-    "traits": { "class": "mollusc", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mollusc",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "mimic-octopus"
   },
   "amazonian-manatee": {
@@ -5320,7 +6137,11 @@
     "description": "A manatee that inhabits much of Western Africa – from Senegal to Angola.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_manatee",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "west-african-manatee"
   },
   "stellers-sea-cow": {
@@ -5336,7 +6157,11 @@
     "description": "An extinct sirenian described by Georg Wilhelm Steller in 1741.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Steller's_sea_cow",
-    "traits": { "class": "mammal", "feathers": false, "extinct": true },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": true
+    },
     "palette": "stellers-sea-cow"
   },
   "american-bullfrog": {
@@ -5352,7 +6177,10 @@
     "description": "A large frog in the family Ranidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/American_bullfrog",
-    "traits": { "class": "amphibian", "feathers": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false
+    },
     "palette": "american-bullfrog"
   },
   "strawberry-poison-dart-frog": {
@@ -5368,7 +6196,11 @@
     "description": "A small poison dart frog found in Central America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Strawberry_poison_dart_frog",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "strawberry-poison-dart-frog"
   },
   "red-eyed-tree-frog": {
@@ -5384,7 +6216,11 @@
     "description": "A tree frog in the subfamily Phyllomedusinae native to forests of Central America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Agalychnis_callidryas",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-eyed-tree-frog"
   },
   "common-frog": {
@@ -5400,7 +6236,11 @@
     "description": "The common frog or grass frog, also known as the European common frog.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_frog",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "common-frog"
   },
   "african-clawed-frog": {
@@ -5416,7 +6256,11 @@
     "description": "An African aquatic frog of the family Pipidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_clawed_frog",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "african-clawed-frog"
   },
   "goliath-frog": {
@@ -5432,7 +6276,11 @@
     "description": "A frog in the family Conrauidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Goliath_frog",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "goliath-frog"
   },
   "cane-toad": {
@@ -5469,7 +6317,11 @@
     "description": "A toad found throughout most of Europe, western North Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_toad",
-    "traits": { "class": "amphibian", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "amphibian",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "common-toad"
   },
   "king-cobra": {
@@ -5485,7 +6337,12 @@
     "description": "A species complex of snakes endemic to Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/King_cobra",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "king-cobra"
   },
   "black-mamba": {
@@ -5501,7 +6358,11 @@
     "description": "A highly venomous snake belonging to the family Elapidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black_mamba",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "black-mamba"
   },
   "reticulated-python": {
@@ -5517,7 +6378,11 @@
     "description": "A python species native to South and Southeast Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Reticulated_python",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "reticulated-python"
   },
   "green-anaconda": {
@@ -5533,7 +6398,11 @@
     "description": "A snake in the family Boidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Green_anaconda",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "green-anaconda"
   },
   "inland-taipan": {
@@ -5549,7 +6418,12 @@
     "description": "An extremely venomous snake in the family Elapidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Inland_taipan",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "inland-taipan"
   },
   "eastern-diamondback-rattlesnake": {
@@ -5607,7 +6481,12 @@
     "description": "An Eurasian semi-aquatic non-venomous colubrid snake.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Grass_snake",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "grass-snake"
   },
   "green-iguana": {
@@ -5644,7 +6523,11 @@
     "description": "An iguana found only on the Galápagos Islands.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Marine_iguana",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "marine-iguana"
   },
   "gila-monster": {
@@ -5660,7 +6543,11 @@
     "description": "A venomous lizard native to the Southwestern United States.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gila_monster",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "gila-monster"
   },
   "frilled-lizard": {
@@ -5676,7 +6563,12 @@
     "description": "A lizard in the family Agamidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Frilled_lizard",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "frilled-lizard"
   },
   "thorny-devil": {
@@ -5692,7 +6584,12 @@
     "description": "A lizard in the family Agamidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Thorny_devil",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "thorny-devil"
   },
   "veiled-chameleon": {
@@ -5708,7 +6605,11 @@
     "description": "A chameleon native to the Arabian Peninsula in Yemen and Saudi Arabia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Veiled_chameleon",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "veiled-chameleon"
   },
   "panther-chameleon": {
@@ -5724,7 +6625,11 @@
     "description": "A chameleon found in the eastern.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Panther_chameleon",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "panther-chameleon"
   },
   "leopard-gecko": {
@@ -5740,7 +6645,11 @@
     "description": "A ground-dwelling gecko native primarily to the rocky dry grassland and desert regions of Afghanistan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Leopard_gecko",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "leopard-gecko"
   },
   "tokay-gecko": {
@@ -5756,7 +6665,12 @@
     "description": "A nocturnal arboreal gecko in the genus Gekko, the true geckos.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tokay_gecko",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false, "size": "tiny" },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false,
+      "size": "tiny"
+    },
     "palette": "tokay-gecko"
   },
   "galapagos-tortoise": {
@@ -5772,7 +6686,11 @@
     "description": "A very large tortoise in the genus Chelonoidis.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "galapagos-tortoise"
   },
   "aldabra-giant-tortoise": {
@@ -5788,7 +6706,11 @@
     "description": "A tortoise in the family Testudinidae and genus Aldabrachelys.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Aldabra_giant_tortoise",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["africa"] },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["africa"]
+    },
     "palette": "aldabra-giant-tortoise"
   },
   "african-spurred-tortoise": {
@@ -5804,7 +6726,12 @@
     "description": "An endangered tortoise inhabiting the southern edge of the Sahara Desert and the Sahel.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_spurred_tortoise",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "african-spurred-tortoise"
   },
   "hermanns-tortoise": {
@@ -5820,7 +6747,11 @@
     "description": "A tortoise native to Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hermann's_tortoise",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "hermanns-tortoise"
   },
   "gopher-tortoise": {
@@ -5857,7 +6788,11 @@
     "description": "A deer in the genus Cervus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_deer",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-deer"
   },
   "moose": {
@@ -5978,7 +6913,11 @@
     "description": "A deer species native to the Indian subcontinent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Chital",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "chital"
   },
   "springbok": {
@@ -5994,7 +6933,11 @@
     "description": "An antelope found mainly in south and southwest Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Springbok",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "springbok"
   },
   "impala": {
@@ -6010,7 +6953,11 @@
     "description": "A medium-sized antelope found in eastern and southern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Impala",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "impala"
   },
   "blue-wildebeest": {
@@ -6026,7 +6973,11 @@
     "description": "A large antelope and one of the two wildebeest.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Blue_wildebeest",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "blue-wildebeest"
   },
   "greater-kudu": {
@@ -6042,7 +6993,11 @@
     "description": "A large woodland antelope, found throughout eastern and southern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Greater_kudu",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "greater-kudu"
   },
   "gemsbok": {
@@ -6058,7 +7013,11 @@
     "description": "A large antelope in the genus Oryx.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gemsbok",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "gemsbok"
   },
   "saiga-antelope": {
@@ -6074,7 +7033,11 @@
     "description": "An antelope which during antiquity inhabited a vast area of the Eurasian steppe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Saiga_antelope",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "saiga-antelope"
   },
   "sable-antelope": {
@@ -6090,7 +7053,11 @@
     "description": "A large antelope which inhabits wooded savanna in East and Southern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sable_antelope",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "sable-antelope"
   },
   "addax": {
@@ -6106,7 +7073,11 @@
     "description": "An antelope native to the Sahara.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Addax",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "addax"
   },
   "japanese-macaque": {
@@ -6122,7 +7093,12 @@
     "description": "A terrestrial Old World monkey species that is native to Japan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Japanese_macaque",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "japanese-macaque"
   },
   "proboscis-monkey": {
@@ -6138,7 +7114,12 @@
     "description": "An arboreal Old World monkey with an unusually large nose, a reddish-brown skin color.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Proboscis_monkey",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "proboscis-monkey"
   },
   "mandrill": {
@@ -6154,7 +7135,11 @@
     "description": "A large Old World monkey native to west central Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Mandrill",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "mandrill"
   },
   "golden-snub-nosed-monkey": {
@@ -6170,7 +7155,12 @@
     "description": "An Old World monkey in the subfamily Colobinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Golden_snub-nosed_monkey",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "golden-snub-nosed-monkey"
   },
   "mantled-howler": {
@@ -6243,7 +7233,11 @@
     "description": "An Old World monkey in the Macaca genus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Rhesus_macaque",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "rhesus-macaque"
   },
   "red-squirrel": {
@@ -6259,7 +7253,11 @@
     "description": "A tree squirrel in the genus Sciurus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_squirrel",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-squirrel"
   },
   "eastern-gray-squirrel": {
@@ -6275,7 +7273,11 @@
     "description": "A tree squirrel in the genus Sciurus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eastern_gray_squirrel",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "eastern-gray-squirrel"
   },
   "siberian-flying-squirrel": {
@@ -6291,7 +7293,11 @@
     "description": "An Old World flying squirrel ranging from the Baltic Sea in the west.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Siberian_flying_squirrel",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "siberian-flying-squirrel"
   },
   "black-tailed-prairie-dog": {
@@ -6307,7 +7313,11 @@
     "description": "A rodent of the family Sciuridae found in the Great Plains of North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black-tailed_prairie_dog",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "black-tailed-prairie-dog"
   },
   "alpine-marmot": {
@@ -6323,7 +7333,11 @@
     "description": "A large ground-dwelling squirrel, from the marmots.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Alpine_marmot",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "alpine-marmot"
   },
   "red-tailed-hawk": {
@@ -6381,7 +7395,10 @@
     "description": "A medium-large bird of prey in the family Accipitridae, a family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eurasian_goshawk",
-    "traits": { "class": "bird", "feathers": true },
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    },
     "palette": "eurasian-goshawk"
   },
   "harriss-hawk": {
@@ -6481,7 +7498,11 @@
     "description": "A medium-sized gull of North and South America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Laughing_gull",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa", "south-america"] },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa", "south-america"]
+    },
     "palette": "laughing-gull"
   },
   "grey-heron": {
@@ -6624,7 +7645,12 @@
     "description": "A large waterbird, a swan which breeds mainly in the southeast.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Black_swan",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "black-swan"
   },
   "trumpeter-swan": {
@@ -6640,7 +7666,11 @@
     "description": "A swan found in North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Trumpeter_swan",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "trumpeter-swan"
   },
   "whooper-swan": {
@@ -6656,7 +7686,11 @@
     "description": "A large northern hemisphere swan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Whooper_swan",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "whooper-swan"
   },
   "canada-goose": {
@@ -6672,7 +7706,12 @@
     "description": "A large goose with a black head and neck, white cheeks, white under its chin.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Canada_goose",
-    "traits": { "class": "bird", "feathers": true, "extinct": false, "size": "medium" },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false,
+      "size": "medium"
+    },
     "palette": "canada-goose"
   },
   "greylag-goose": {
@@ -6709,7 +7748,12 @@
     "description": "A goose that breeds in Central Asia in colonies of thousands near mountain lakes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bar-headed_goose",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "bar-headed-goose"
   },
   "nene": {
@@ -6725,7 +7769,12 @@
     "description": "A bird endemic to the Hawaiian Islands.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Nene_(bird)",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "nene"
   },
   "great-spotted-woodpecker": {
@@ -6741,7 +7790,12 @@
     "description": "A medium-sized woodpecker with pied black and white plumage.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "great-spotted-woodpecker"
   },
   "pileated-woodpecker": {
@@ -6757,7 +7811,10 @@
     "description": "A large, crow-sized woodpecker with a prominent red crest, white neck stripe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pileated_woodpecker",
-    "traits": { "class": "bird", "feathers": true },
+    "traits": {
+      "class": "bird",
+      "feathers": true
+    },
     "palette": "pileated-woodpecker"
   },
   "european-green-woodpecker": {
@@ -6773,7 +7830,12 @@
     "description": "A large green woodpecker with a bright red crown and a black moustache.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eurasian_green_woodpecker",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "european-green-woodpecker"
   },
   "acorn-woodpecker": {
@@ -6810,7 +7872,11 @@
     "description": "One of the larger members of the hornbill family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Great_hornbill",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "great-hornbill"
   },
   "southern-ground-hornbill": {
@@ -6826,7 +7892,12 @@
     "description": "One of two ground hornbill, both of which are found solely within Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Southern_ground_hornbill",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "southern-ground-hornbill"
   },
   "rhinoceros-hornbill": {
@@ -6842,7 +7913,12 @@
     "description": "A large forest hornbill.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Rhinoceros_hornbill",
-    "traits": { "class": "bird", "feathers": true, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "rhinoceros-hornbill"
   },
   "toco-toucan": {
@@ -6942,7 +8018,11 @@
     "description": "A stingray in the family Dasyatidae, found in the northeastern Atlantic Ocean and the Mediterranean.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_stingray",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "common-stingray"
   },
   "smalltooth-sawfish": {
@@ -7024,7 +8104,10 @@
     "description": "A king crab native to cold waters in the North Pacific Ocean and adjacent seas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_king_crab",
-    "traits": { "class": "crustacean", "feathers": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    },
     "palette": "red-king-crab"
   },
   "japanese-spider-crab": {
@@ -7040,7 +8123,10 @@
     "description": "A marine crab and is the largest crab found in the waters around Japan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Japanese_spider_crab",
-    "traits": { "class": "crustacean", "feathers": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    },
     "palette": "japanese-spider-crab"
   },
   "coconut-crab": {
@@ -7056,7 +8142,11 @@
     "description": "A terrestrial giant hermit crab.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Coconut_crab",
-    "traits": { "class": "crustacean", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "coconut-crab"
   },
   "blue-crab": {
@@ -7072,7 +8162,10 @@
     "description": "A crab native to the waters of the western Atlantic Ocean.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Callinectes_sapidus",
-    "traits": { "class": "crustacean", "feathers": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    },
     "palette": "blue-crab"
   },
   "monarch-butterfly": {
@@ -7088,7 +8181,12 @@
     "description": "A milkweed butterfly in the family Nymphalidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Monarch_butterfly",
-    "traits": { "class": "insect", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "monarch-butterfly"
   },
   "queen-alexandras-birdwing": {
@@ -7104,7 +8202,11 @@
     "description": "The largest butterfly in the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Queen_Alexandra's_birdwing",
-    "traits": { "class": "insect", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "queen-alexandras-birdwing"
   },
   "menelaus-blue-morpho": {
@@ -7120,7 +8222,10 @@
     "description": "One of 30 butterfly in the subfamily Morphinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Morpho_menelaus",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "menelaus-blue-morpho"
   },
   "painted-lady": {
@@ -7136,7 +8241,11 @@
     "description": "The most widespread of all butterfly species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Vanessa_cardui",
-    "traits": { "class": "insect", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "painted-lady"
   },
   "western-honey-bee": {
@@ -7173,7 +8282,11 @@
     "description": "One of the most numerous bumblebee species in Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bombus_terrestris",
-    "traits": { "class": "insect", "feathers": false, "continent": ["africa", "asia", "europe"] },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "continent": ["africa", "asia", "europe"]
+    },
     "palette": "buff-tailed-bumblebee"
   },
   "hercules-beetle": {
@@ -7189,7 +8302,10 @@
     "description": "A rhinoceros beetle native to the tropical forests of southern Mexico, Central America, South America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Hercules_beetle",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "hercules-beetle"
   },
   "european-stag-beetle": {
@@ -7205,7 +8321,10 @@
     "description": "One of the best-known stag beetle in Western Europe.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lucanus_cervus",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "european-stag-beetle"
   },
   "seven-spot-ladybird": {
@@ -7221,7 +8340,10 @@
     "description": "A carnivorous beetle native to Europe, most of Asia, and North Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Coccinella_septempunctata",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "seven-spot-ladybird"
   },
   "sacred-scarab": {
@@ -7237,7 +8359,10 @@
     "description": "The type genus Scarabaeus and the family Scarabaeidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Scarabaeus_sacer",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "sacred-scarab"
   },
   "bullet-ant": {
@@ -7253,7 +8378,10 @@
     "description": "An ant known for its extremely painful sting.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Paraponera_clavata",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "bullet-ant"
   },
   "red-wood-ant": {
@@ -7269,7 +8397,11 @@
     "description": "A boreal member of the Formica rufa ants, and is the type species.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Formica_rufa",
-    "traits": { "class": "insect", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-wood-ant"
   },
   "goliath-birdeater": {
@@ -7285,7 +8417,11 @@
     "description": "A large spider that belongs to the tarantula family Theraphosidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Goliath_birdeater",
-    "traits": { "class": "arachnid", "feathers": false, "size": "small" },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false,
+      "size": "small"
+    },
     "palette": "goliath-birdeater"
   },
   "southern-black-widow": {
@@ -7301,7 +8437,10 @@
     "description": "A venomous spider in the genus Latrodectus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Latrodectus_mactans",
-    "traits": { "class": "arachnid", "feathers": false },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    },
     "palette": "southern-black-widow"
   },
   "peacock-spider": {
@@ -7317,7 +8456,11 @@
     "description": "A species in the jumping spider family, belonging to the genus Maratus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Maratus_volans",
-    "traits": { "class": "arachnid", "feathers": false, "continent": ["oceania"] },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false,
+      "continent": ["oceania"]
+    },
     "palette": "peacock-spider"
   },
   "european-garden-spider": {
@@ -7333,7 +8476,10 @@
     "description": "Commonly called the European garden spider, cross orbweaver, diadem spider, orangie, cross spider.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Araneus_diadematus",
-    "traits": { "class": "arachnid", "feathers": false },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    },
     "palette": "european-garden-spider"
   },
   "emperor-scorpion": {
@@ -7349,7 +8495,10 @@
     "description": "A scorpion native to rainforests and savannas in West Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Emperor_scorpion",
-    "traits": { "class": "arachnid", "feathers": false },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    },
     "palette": "emperor-scorpion"
   },
   "deathstalker": {
@@ -7365,7 +8514,10 @@
     "description": "A scorpion, a member of the family Buthidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Deathstalker",
-    "traits": { "class": "arachnid", "feathers": false },
+    "traits": {
+      "class": "arachnid",
+      "feathers": false
+    },
     "palette": "deathstalker"
   },
   "eurasian-otter": {
@@ -7381,7 +8533,12 @@
     "description": "A semiaquatic mammal native to Eurasia and the Maghreb.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eurasian_otter",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "eurasian-otter"
   },
   "giant-otter": {
@@ -7418,7 +8575,11 @@
     "description": "A semiaquatic mammal that is endemic to the North American continent throughout most of Canada.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/North_American_river_otter",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "north-american-river-otter"
   },
   "dromedary": {
@@ -7434,7 +8595,10 @@
     "description": "A large camel of the genus Camelus with one hump on its back.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Dromedary",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "dromedary"
   },
   "bactrian-camel": {
@@ -7450,7 +8614,10 @@
     "description": "A camel native to the steppes of Central Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bactrian_camel",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "bactrian-camel"
   },
   "common-vampire-bat": {
@@ -7487,7 +8654,11 @@
     "description": "An endangered mouse-eared microbat found in North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Little_brown_bat",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "little-brown-bat"
   },
   "mexican-free-tailed-bat": {
@@ -7524,7 +8695,12 @@
     "description": "A hare native to Europe and parts of Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/European_hare",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["europe"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["europe"],
+      "extinct": false
+    },
     "palette": "european-hare"
   },
   "arctic-hare": {
@@ -7540,7 +8716,11 @@
     "description": "A hare highly adapted to living in the Arctic tundra and other icy biomes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Arctic_hare",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "arctic-hare"
   },
   "snowshoe-hare": {
@@ -7556,7 +8736,11 @@
     "description": "A hare found in North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Snowshoe_hare",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "snowshoe-hare"
   },
   "lar-gibbon": {
@@ -7572,7 +8756,12 @@
     "description": "An endangered primate in the gibbon family, Hylobatidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Lar_gibbon",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "lar-gibbon"
   },
   "siamang": {
@@ -7588,7 +8777,12 @@
     "description": "An endangered arboreal, black-furred gibbon native to the tropical rainforests of Indonesia, Malaysia, and Thailand.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Siamang",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "siamang"
   },
   "australian-pelican": {
@@ -7604,7 +8798,12 @@
     "description": "A large waterbird in the family Pelecanidae, widespread on the inland.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Australian_pelican",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "australian-pelican"
   },
   "brown-pelican": {
@@ -7641,7 +8840,12 @@
     "description": "A bird in the pelican family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Great_white_pelican",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "great-white-pelican"
   },
   "bearded-vulture": {
@@ -7657,7 +8861,12 @@
     "description": "A very large bird of prey in the monotypic genus Gypaetus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bearded_vulture",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "bearded-vulture"
   },
   "turkey-vulture": {
@@ -7694,7 +8903,12 @@
     "description": "A large Old World vulture in the bird of prey family Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eurasian_griffon_vulture",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "griffon-vulture"
   },
   "cougar": {
@@ -7749,7 +8963,11 @@
     "description": "A wild small cat native to Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Serval",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "serval"
   },
   "caracal": {
@@ -7764,7 +8982,11 @@
     "description": "A wild cat native to Africa, the Middle East, Central Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Caracal",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "caracal"
   },
   "ocelot": {
@@ -7799,7 +9021,11 @@
     "description": "A small wild cat that inhabits sandy and stony deserts far from water sources.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sand_cat",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "sand-cat"
   },
   "gharial": {
@@ -7814,7 +9040,11 @@
     "description": "A crocodilian in the family Gavialidae and among the longest of all living crocodilians.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Gharial",
-    "traits": { "class": "reptile", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "gharial"
   },
   "american-alligator": {
@@ -7869,7 +9099,11 @@
     "description": "A reptile endemic to New Zealand.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Tuatara",
-    "traits": { "class": "reptile", "feathers": false, "continent": ["oceania"] },
+    "traits": {
+      "class": "reptile",
+      "feathers": false,
+      "continent": ["oceania"]
+    },
     "palette": "tuatara"
   },
   "walrus": {
@@ -7884,7 +9118,11 @@
     "description": "A large pinniped marine mammal.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Walrus",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "walrus"
   },
   "california-sea-lion": {
@@ -7899,7 +9137,11 @@
     "description": "A coastal eared seal native to western North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/California_sea_lion",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "california-sea-lion"
   },
   "bonobo": {
@@ -7914,7 +9156,11 @@
     "description": "The smallest great ape and one of the two making up the genus Pan.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Bonobo",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "bonobo"
   },
   "sunda-slow-loris": {
@@ -7929,7 +9175,12 @@
     "description": "A strepsirrhine primate and a slow loris native to Indonesia, West Malaysia, southern Thailand.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sunda_slow_loris",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "sunda-slow-loris"
   },
   "philippine-tarsier": {
@@ -7944,7 +9195,11 @@
     "description": "A tarsier endemic to the Philippines.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Philippine_tarsier",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "philippine-tarsier"
   },
   "capybara": {
@@ -7999,7 +9254,11 @@
     "description": "A burrowing rodent native to the Horn of Africa and parts of Kenya.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Naked_mole-rat",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "naked-mole-rat"
   },
   "long-tailed-chinchilla": {
@@ -8034,7 +9293,11 @@
     "description": "A large quill-covered rodent in the New World porcupine family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/North_American_porcupine",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "north-american-porcupine"
   },
   "guinea-pig": {
@@ -8049,7 +9312,10 @@
     "description": "A rodent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Guinea_pig",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "guinea-pig"
   },
   "brown-rat": {
@@ -8064,7 +9330,11 @@
     "description": "A widespread, common rat.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Brown_rat",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "brown-rat"
   },
   "golden-hamster": {
@@ -8079,7 +9349,12 @@
     "description": "A rodent belonging to the hamster subfamily, Cricetinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Golden_hamster",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "golden-hamster"
   },
   "giant-anteater": {
@@ -8114,7 +9389,11 @@
     "description": "An armadillo native to South America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Nine-banded_armadillo",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "nine-banded-armadillo"
   },
   "brown-throated-sloth": {
@@ -8129,7 +9408,11 @@
     "description": "A three-toed sloth found in the Neotropical realm of Central and South America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Brown-throated_sloth",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "brown-throated-sloth"
   },
   "aardvark": {
@@ -8144,7 +9427,12 @@
     "description": "A medium-sized, burrowing, nocturnal mammal native to Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Aardvark",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "aardvark"
   },
   "okapi": {
@@ -8159,7 +9447,11 @@
     "description": "An artiodactyl mammal that is endemic to the northeast Democratic Republic of the Congo.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Okapi",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "okapi"
   },
   "meerkat": {
@@ -8174,7 +9466,11 @@
     "description": "A small mongoose found in southern Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Meerkat",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "meerkat"
   },
   "spotted-hyena": {
@@ -8189,7 +9485,11 @@
     "description": "A hyena species, currently classed as the sole extant member of the genus Crocuta.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Spotted_hyena",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "spotted-hyena"
   },
   "african-wild-dog": {
@@ -8204,7 +9504,11 @@
     "description": "A wild canine native to sub-Saharan Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/African_wild_dog",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "african-wild-dog"
   },
   "raccoon": {
@@ -8259,7 +9563,11 @@
     "description": "A mammal widely distributed across Africa, Southwest Asia, and the Indian subcontinent.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Honey_badger",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "honey-badger"
   },
   "european-badger": {
@@ -8274,7 +9582,11 @@
     "description": "A badger in the family Mustelidae native to Europe and West Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/European_badger",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "european-badger"
   },
   "american-bison": {
@@ -8310,7 +9622,12 @@
     "description": "A large, wild bovine native to the Himalayas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Wild_yak",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["asia"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["asia"],
+      "extinct": false
+    },
     "palette": "wild-yak"
   },
   "muskox": {
@@ -8365,7 +9682,11 @@
     "description": "A wild member of the pig family found in grassland, savanna.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_warthog",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "common-warthog"
   },
   "pygmy-hippopotamus": {
@@ -8380,7 +9701,11 @@
     "description": "A small hippopotamid which is native to the forests and swamps of West Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Pygmy_hippopotamus",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "pygmy-hippopotamus"
   },
   "dingo": {
@@ -8395,7 +9720,10 @@
     "description": "A lineage of dog found in Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Dingo",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "dingo"
   },
   "common-wombat": {
@@ -8410,7 +9738,12 @@
     "description": "A marsupial, one of three extant wombats.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Common_wombat",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "common-wombat"
   },
   "sugar-glider": {
@@ -8425,7 +9758,11 @@
     "description": "A small, omnivorous, arboreal, and nocturnal gliding possum.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Sugar_glider",
-    "traits": { "class": "mammal", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "sugar-glider"
   },
   "quokka": {
@@ -8440,7 +9777,12 @@
     "description": "A macropod native to Australia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Quokka",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "quokka"
   },
   "numbat": {
@@ -8455,7 +9797,12 @@
     "description": "An insectivorous marsupial.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Numbat",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "numbat"
   },
   "llama": {
@@ -8470,7 +9817,11 @@
     "description": "A domesticated South American camelid, widely used as a meat.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Llama",
-    "traits": { "class": "mammal", "feathers": false, "continent": ["south-america"] },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "continent": ["south-america"]
+    },
     "palette": "llama"
   },
   "alpaca": {
@@ -8485,7 +9836,10 @@
     "description": "A domesticated South American camelid.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Alpaca",
-    "traits": { "class": "mammal", "feathers": false },
+    "traits": {
+      "class": "mammal",
+      "feathers": false
+    },
     "palette": "alpaca"
   },
   "vicuna": {
@@ -8561,7 +9915,11 @@
     "description": "An extinct mammoth that lived from the Middle Pleistocene until its extinction in the Holocene.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Woolly_mammoth",
-    "traits": { "class": "mammal", "feathers": false, "extinct": true },
+    "traits": {
+      "class": "mammal",
+      "feathers": false,
+      "extinct": true
+    },
     "palette": "woolly-mammoth"
   },
   "osprey": {
@@ -8596,7 +9954,12 @@
     "description": "A large bird of prey that is endemic to Africa.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Secretarybird",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "secretarybird"
   },
   "red-kite": {
@@ -8611,7 +9974,11 @@
     "description": "A bird of prey in the family Accipitridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_kite",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"] },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"]
+    },
     "palette": "red-kite"
   },
   "southern-cassowary": {
@@ -8688,7 +10055,12 @@
     "description": "An Australian passerine songbird, one of two species from the family Menuridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Superb_lyrebird",
-    "traits": { "class": "bird", "feathers": true, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "superb-lyrebird"
   },
   "resplendent-quetzal": {
@@ -8703,7 +10075,11 @@
     "description": "A small bird found in Central America and southern Mexico that lives in tropical forests.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Resplendent_quetzal",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "resplendent-quetzal"
   },
   "victoria-crowned-pigeon": {
@@ -8718,7 +10094,11 @@
     "description": "A large, bluish-grey pigeon with elegant blue lace-like crests, maroon breast and red irises.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Victoria_crowned_pigeon",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "victoria-crowned-pigeon"
   },
   "dodo": {
@@ -8754,7 +10134,12 @@
     "description": "An extinct pigeon that was endemic to North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Passenger_pigeon",
-    "traits": { "class": "bird", "feathers": true, "extinct": true, "size": "small" },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": true,
+      "size": "small"
+    },
     "palette": "passenger-pigeon"
   },
   "great-auk": {
@@ -8769,7 +10154,12 @@
     "description": "An extinct flightless alcid that first appeared around 400,000 years ago.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Great_auk",
-    "traits": { "class": "bird", "feathers": true, "extinct": true, "size": "medium" },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": true,
+      "size": "medium"
+    },
     "palette": "great-auk"
   },
   "barn-swallow": {
@@ -8824,7 +10214,11 @@
     "description": "A migratory bird of the true thrush genus and Turdidae, the wider thrush family.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/American_robin",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "american-robin"
   },
   "house-sparrow": {
@@ -8880,7 +10274,11 @@
     "description": "A passerine bird in the family Corvidae, native to eastern North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Blue_jay",
-    "traits": { "class": "bird", "feathers": true, "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false
+    },
     "palette": "blue-jay"
   },
   "northern-cardinal": {
@@ -8895,7 +10293,12 @@
     "description": "A bird in the genus Cardinalis.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Northern_cardinal",
-    "traits": { "class": "bird", "feathers": true, "extinct": false, "size": "small" },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "extinct": false,
+      "size": "small"
+    },
     "palette": "northern-cardinal"
   },
   "common-raven": {
@@ -8931,7 +10334,12 @@
     "description": "A small passerine bird in the tit family, Paridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Eurasian_blue_tit",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "eurasian-blue-tit"
   },
   "arctic-tern": {
@@ -9006,7 +10414,12 @@
     "description": "A large long-legged wading bird.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Shoebill",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "shoebill"
   },
   "hoatzin": {
@@ -9041,7 +10454,12 @@
     "description": "An upland game bird native to North America, one of two extant turkey.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Wild_turkey",
-    "traits": { "class": "bird", "feathers": true, "continent": ["africa"], "extinct": false },
+    "traits": {
+      "class": "bird",
+      "feathers": true,
+      "continent": ["africa"],
+      "extinct": false
+    },
     "palette": "wild-turkey"
   },
   "ocellaris-clownfish": {
@@ -9056,7 +10474,11 @@
     "description": "A marine fish belonging to the family Pomacentridae, which includes clownfishes and damselfishes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ocellaris_clownfish",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "ocellaris-clownfish"
   },
   "great-barracuda": {
@@ -9091,7 +10513,11 @@
     "description": "A ray-finned fish in the family Salmonidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Atlantic_salmon",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "atlantic-salmon"
   },
   "west-indian-ocean-coelacanth": {
@@ -9106,7 +10532,9 @@
     "description": "A crossopterygian, one of two extant coelacanth, a rare vertebrates more closely related to lungfish.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/West_Indian_Ocean_coelacanth",
-    "traits": { "extinct": false },
+    "traits": {
+      "extinct": false
+    },
     "palette": "west-indian-ocean-coelacanth"
   },
   "ocean-sunfish": {
@@ -9121,7 +10549,11 @@
     "description": "One of the largest ray-finned fish in the world.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Ocean_sunfish",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "ocean-sunfish"
   },
   "atlantic-bluefin-tuna": {
@@ -9136,7 +10568,11 @@
     "description": "A tuna in the family Scombridae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "atlantic-bluefin-tuna"
   },
   "red-bellied-piranha": {
@@ -9151,7 +10587,10 @@
     "description": "A freshwater ray-finned fish belonging to the family Serrasalmidae, which includes the pacus, piranhas.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red-bellied_piranha",
-    "traits": { "class": "fish", "feathers": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    },
     "palette": "red-bellied-piranha"
   },
   "electric-eel": {
@@ -9166,7 +10605,10 @@
     "description": "Genus, Electrophorus, of neotropical freshwater fish from South America in the family Gymnotidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Electric_eel",
-    "traits": { "class": "fish", "feathers": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    },
     "palette": "electric-eel"
   },
   "red-lionfish": {
@@ -9181,7 +10623,11 @@
     "description": "A venomous coral reef fish in the family Scorpaenidae, order Scorpaeniformes.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Red_lionfish",
-    "traits": { "class": "fish", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "red-lionfish"
   },
   "atlantic-cod": {
@@ -9196,7 +10642,10 @@
     "description": "A fish of the family Gadidae, widely consumed by humans.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Atlantic_cod",
-    "traits": { "extinct": false, "size": "medium" },
+    "traits": {
+      "extinct": false,
+      "size": "medium"
+    },
     "palette": "atlantic-cod"
   },
   "goldfish": {
@@ -9251,7 +10700,12 @@
     "description": "A marine fish.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Leafy_seadragon",
-    "traits": { "class": "fish", "feathers": false, "continent": ["oceania"], "extinct": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false,
+      "continent": ["oceania"],
+      "extinct": false
+    },
     "palette": "leafy-seadragon"
   },
   "humpback-anglerfish": {
@@ -9286,7 +10740,10 @@
     "description": "A deep-sea fish of the family Psychrolutidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Psychrolutes_marcidus",
-    "traits": { "class": "fish", "feathers": false },
+    "traits": {
+      "class": "fish",
+      "feathers": false
+    },
     "palette": "blobfish"
   },
   "portuguese-man-o-war": {
@@ -9315,7 +10772,11 @@
     "description": "A lobster found on the Atlantic coast of North America.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/American_lobster",
-    "traits": { "class": "crustacean", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "american-lobster"
   },
   "antarctic-krill": {
@@ -9350,7 +10811,10 @@
     "description": "A large odontodactylid stomatopod native to the epipelagic seabed across the Indo-Pacific.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Odontodactylus_scyllarus",
-    "traits": { "class": "crustacean", "feathers": false },
+    "traits": {
+      "class": "crustacean",
+      "feathers": false
+    },
     "palette": "peacock-mantis-shrimp"
   },
   "atlas-moth": {
@@ -9365,7 +10829,10 @@
     "description": "A large saturniid moth endemic to the forests of Asia.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Attacus_atlas",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "atlas-moth"
   },
   "luna-moth": {
@@ -9380,7 +10847,10 @@
     "description": "A Nearctic moth in the family Saturniidae, subfamily Saturniinae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Luna_moth",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "luna-moth"
   },
   "european-mantis": {
@@ -9395,7 +10865,11 @@
     "description": "A large hemimetabolic insect in the family Mantidae, which is the largest order Mantodea.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/European_mantis",
-    "traits": { "class": "insect", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "european-mantis"
   },
   "desert-locust": {
@@ -9410,7 +10884,10 @@
     "description": "A locust in the grasshopper family, Acrididae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Desert_locust",
-    "traits": { "class": "insect", "feathers": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false
+    },
     "palette": "desert-locust"
   },
   "emperor-dragonfly": {
@@ -9425,7 +10902,11 @@
     "description": "A large hawker dragonfly of the family Aeshnidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Emperor_dragonfly",
-    "traits": { "class": "insect", "feathers": false, "extinct": false },
+    "traits": {
+      "class": "insect",
+      "feathers": false,
+      "extinct": false
+    },
     "palette": "emperor-dragonfly"
   },
   "giant-squid": {
@@ -9440,7 +10921,12 @@
     "description": "A deep-ocean dwelling squid in the family Architeuthidae.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Giant_squid",
-    "traits": { "class": "mollusc", "feathers": false, "extinct": false, "size": "large" },
+    "traits": {
+      "class": "mollusc",
+      "feathers": false,
+      "extinct": false,
+      "size": "large"
+    },
     "palette": "giant-squid"
   },
   "chambered-nautilus": {
@@ -9455,7 +10941,10 @@
     "description": "The best-known nautilus.",
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Chambered_nautilus",
-    "traits": { "class": "mollusc", "feathers": false },
+    "traits": {
+      "class": "mollusc",
+      "feathers": false
+    },
     "palette": "chambered-nautilus"
   },
   "crown-of-thorns-starfish": {
@@ -9471,5 +10960,10 @@
     "descriptionReviewed": false,
     "wiki": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
     "palette": "crown-of-thorns-starfish"
+  },
+  "domestic-silk-moth": {
+    "qid": "Q134747",
+    "display": "Domestic silk moth",
+    "aliases": ["silkworm"]
   }
 }

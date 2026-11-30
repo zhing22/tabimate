@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ancestors, ancestorsNearestFirst, contains, speciesCounts } from './ancestry';
+import {
+  ancestors,
+  ancestorsNearestFirst,
+  contains,
+  excludedTaxa,
+  speciesCounts,
+} from './ancestry';
 
 // Q1 > Q2 > Q3 (species), Q2 > Q4 (species); Q5 and Q6 point at each other (a loop).
 const parents = new Map([
@@ -27,5 +33,13 @@ describe('ancestorsNearestFirst', () => {
   it('lists parents before grandparents, and survives a loop', () => {
     expect(ancestorsNearestFirst('Q4', parents)).toEqual(['Q2', 'Q5', 'Q1', 'Q6']);
     expect(ancestorsNearestFirst('Q1', parents)).toEqual([]);
+  });
+});
+
+describe('excludedTaxa', () => {
+  it('takes an excluded taxon and everything below it, nothing else', () => {
+    const rows = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'].map((qid) => ({ qid }));
+    expect([...excludedTaxa(rows, parents, ['Q2'])].sort()).toEqual(['Q2', 'Q3', 'Q4']);
+    expect([...excludedTaxa(rows, parents, [])]).toEqual([]);
   });
 });

@@ -9,7 +9,8 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { format } from 'prettier';
-import { DB_PATHS, DB_ROOTS } from '../../../src/config/db.ts';
+import { DB_PATHS, DB_ROOTS, DB_TRAITS } from '../../../src/config/db.ts';
+import { createFetcher } from '../../lib/fetcher.ts';
 import type { AnimalTraits } from '../../../src/core/types.ts';
 import { fetchTaxa } from '../fetchTaxa.ts';
 import { readJsonOr, readTaxa } from '../files.ts';
@@ -17,6 +18,7 @@ import type { Curated } from '../merge.ts';
 import { createSparqlClient } from '../wikidata.ts';
 import { colourTraits, type ColourBatch } from './colourBatches.ts';
 import { fetchContinents } from './continents.ts';
+import { fetchGbifContinents, fetchGbifKeys } from './gbif.ts';
 import { renderCoverage } from './coverage.ts';
 import { eltonTraits, parseElton } from './elton.ts';
 import { bandLabels, resolveAll } from './resolveAll.ts';
@@ -51,6 +53,17 @@ const curatedTraits = (curated: Curated): Map<string, AnimalTraits> =>
     ),
   );
 
+/** GBIF continents for every species with a GBIF key (gbif.ts; cached after the first run). */
+async function gbifContinents(species: readonly string[]) {
+  const keys = await fetchGbifKeys(client, species);
+  const fetcher = createFetcher({
+    cacheDir: DB_PATHS.cache,
+    intervalMs: DB_TRAITS.gbif.intervalMs,
+  });
+  const ordered = species.flatMap((q) => (keys.has(q) ? [[q, keys.get(q)!] as const] : []));
+  return fetchGbifContinents(fetcher, ordered, console.log);
+}
+
 const client = createSparqlClient({ cacheDir: DB_PATHS.cache });
 const fetched = await fetchTaxa(client, DB_ROOTS, () => {});
 const records = readTaxa(DB_PATHS.taxa);
@@ -58,6 +71,7 @@ const species = records.filter((r) => r.kind === 'species').map((r) => r.qid);
 const sources: SourceData = {
   elton: readElton(),
   ranges: await fetchContinents(client, species, console.log),
+  gbif: await gbifContinents(species),
   colours: readColours(),
 };
 const { lines, rows, unusedRules } = resolveAll({
