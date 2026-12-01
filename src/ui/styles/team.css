@@ -115,3 +115,10 @@
   font-size: var(--text-2xs);
   color: var(--ink-soft);
 }
+
+/* "Rarest: Okapi" under the player's answer (v3 Step 7): the prompt's top answer. */
+.team-card__rarest {
+  font-size: var(--text-caption);
+  font-weight: 400;
+  color: var(--ink-soft);
+}

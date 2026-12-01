@@ -114,8 +114,11 @@ export const resultsScreen: Screen<ResultsProps, ResultsActions> = (root, props,
       ),
       collectionLinks(actions),
       lazyInstallHint(props.install),
-      h('h2', { class: 'section-title' }, 'Your team'),
+      // The Review (v3 Step 7): every prompt with your answer and its rarest, each
+      // opening to all its answers; encounters (Step 9) will join it below.
+      h('h2', { class: 'section-title' }, 'Review'),
       team.el,
+      h('div', { class: 'review__encounters', hidden: true, 'data-slot': 'encounters' }),
       h('p', { class: 'meta next-puzzle' }, 'Next puzzle in ', timer.el),
       props.tomorrowTheme
         ? h('p', { class: 'meta tomorrow' }, 'Tomorrow: ', h('strong', {}, props.tomorrowTheme))

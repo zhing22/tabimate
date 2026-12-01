@@ -185,8 +185,16 @@ export const MATCHER_CONFIG = {
 export const RESULTS_LIST = {
   /** A search box appears when a prompt has more answers than this. */
   searchFrom: 20,
-  /** Rows rendered at a time; more are added as the box scrolls. */
-  renderWindow: 300,
+  /**
+   * Past this many answers (v3 Step 7: a compiled prompt has thousands) the
+   * list renders only the rows in view (components/virtualRows.ts) and pins the
+   * player's own answer above it.
+   */
+  virtualFrom: 300,
+  /** A closed row's height before it is measured, in px. */
+  rowEstimatePx: 30,
+  /** Rows rendered beyond each edge of the view, so a quick scroll shows no gap. */
+  overscan: 12,
 } as const;
 
 /** The loading screen (ui/screens/loading.ts). */

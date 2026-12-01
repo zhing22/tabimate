@@ -145,3 +145,51 @@
   font-weight: 400;
   color: var(--ink-soft);
 }
+
+/*
+ * v3 Step 7: long lists. A virtual list (virtualRows.ts) places its rows
+ * absolutely, out of DOM order, so each row draws the line under itself.
+ */
+.answer-list__rows--virtual > .answer + .answer {
+  border-top: 0;
+}
+
+.answer-list__rows--virtual > .answer {
+  border-bottom: 1px solid rgb(143 106 63 / 0.25);
+}
+
+/* The player's own answer above a long list, so it is always in view. */
+.answer-list__pinned {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--paper-edge);
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+/* One toggle per level the list has: none pressed shows every level. */
+.level-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.level-chip {
+  min-width: 44px;
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: inherit;
+  background: color-mix(in srgb, var(--answer-tint) 18%, #fff);
+  border: 2px solid var(--paper-edge);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+}
+
+.level-chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--answer-tint) 55%, #fff);
+  border-color: var(--ink);
+}

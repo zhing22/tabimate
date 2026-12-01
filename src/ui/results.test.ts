@@ -70,11 +70,15 @@ describe('answerLines', () => {
 });
 
 describe('answerList', () => {
-  it('is a labelled region that says how many answers there are', () => {
+  it('is a labelled region that says how many answers there are, and how many you found', () => {
     const { el } = answerList(answers(3, 1), { question: 'Q3' });
     expect(el.getAttribute('role')).toBe('region');
     expect(el.getAttribute('aria-label')).toBe('All answers to Q3');
-    expect(el.querySelector('.answer-list__summary')?.textContent).toBe('3 possible answers');
+    expect(el.querySelector('.answer-list__summary')?.textContent).toBe('You found 1 of 3');
+    const missed = answerList(answers(2143), { question: 'Q3' }).el;
+    expect(missed.querySelector('.answer-list__summary')?.textContent).toBe(
+      '2,143 possible answers',
+    );
     expect(answerList(answers(1), { question: 'Q1' }).el.textContent).toContain(
       '1 possible answer',
     );
@@ -168,16 +172,64 @@ describe('answerList', () => {
     expect(rows(el)[120]!.classList.contains('answer--picked')).toBe(true);
   });
 
-  it(`renders ${RESULTS_LIST.renderWindow} rows at a time past that, always including yours`, () => {
-    const n = RESULTS_LIST.renderWindow * 2 + 50;
-    const { el } = answerList(answers(n, RESULTS_LIST.renderWindow + 10), { question: 'Q1' });
-    expect(rows(el)).toHaveLength(RESULTS_LIST.renderWindow + 11);
-    const box = el.querySelector<HTMLElement>('.answer-list__box')!;
-    Object.defineProperty(box, 'scrollHeight', { value: 1000 });
-    Object.defineProperty(box, 'clientHeight', { value: 220 });
-    box.scrollTop = 1000 - 220;
-    box.dispatchEvent(new Event('scroll'));
-    expect(rows(el)).toHaveLength(RESULTS_LIST.renderWindow * 2 + 11);
+  describe(`past ${RESULTS_LIST.virtualFrom} answers (a compiled prompt)`, () => {
+    const n = 2000;
+    const listRows = (el: HTMLElement) => [
+      ...el.querySelectorAll<HTMLLIElement>('.answer-list__rows > .answer'),
+    ];
+
+    it('renders only the rows in view, and pins your answer above them', () => {
+      const { el } = answerList(answers(n, 1500), { question: 'Q1' });
+      expect(listRows(el).length).toBeGreaterThan(0);
+      expect(listRows(el).length).toBeLessThan(100);
+      const pinned = el.querySelector('.answer-list__pinned .answer--picked');
+      expect(pinned?.textContent).toContain('Animal 1500 (your answer)');
+      const list = el.querySelector<HTMLElement>('.answer-list__rows')!;
+      expect(list.style.height).toBe(`${n * RESULTS_LIST.rowEstimatePx}px`);
+      // Scrolled to the end: the last rows are rendered, the first are gone.
+      const box = el.querySelector<HTMLElement>('.answer-list__box')!;
+      box.scrollTop = n * RESULTS_LIST.rowEstimatePx - 300;
+      box.dispatchEvent(new Event('scroll'));
+      const names = listRows(el).map((r) => r.querySelector('.answer__name')!.textContent);
+      expect(names).toContain(`Animal ${n - 1}`);
+      expect(names).not.toContain('Animal 0');
+    });
+
+    it('moves the keyboard past the rendered rows, scrolling as it goes', () => {
+      const { el } = answerList(answers(n), { question: 'Q1' });
+      document.body.append(el);
+      el.querySelector<HTMLButtonElement>('.answer-list__rows .answer__row')!.focus();
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
+      );
+      expect(document.activeElement?.textContent).toContain(`Animal ${n - 1}`);
+      el.remove();
+    });
+
+    it('filters by level with the chips, together with the search', () => {
+      const list = answers(n).map((a, i) => (i % 2 ? { ...a, level: 4 as const } : a));
+      const { el } = answerList(list, { question: 'Q1' });
+      const chip = (code: string) =>
+        [...el.querySelectorAll<HTMLButtonElement>('.level-chip')].find(
+          (c) => c.textContent === code,
+        )!;
+      expect([...el.querySelectorAll('.level-chip')].map((c) => c.textContent)).toEqual([
+        'CR',
+        'EN',
+        'NT',
+      ]);
+      chip('CR').click();
+      expect(chip('CR').getAttribute('aria-pressed')).toBe('true');
+      expect(listRows(el).map((r) => r.querySelector('button')!.textContent)).toEqual([
+        'Animal 0CR · 100',
+      ]);
+      chip('CR').click(); // none pressed: every level again
+      const search = el.querySelector<HTMLInputElement>('input[type=search]')!;
+      search.value = 'animal 1999';
+      search.dispatchEvent(new Event('input'));
+      chip('NT').click();
+      expect(el.querySelector('.answer-list__empty')?.textContent).toBe('No answers match.');
+    });
   });
 });
 
@@ -201,6 +253,16 @@ describe('teamCard', () => {
           ? { level, animalId: animal.id, strategy: 'exact', input: animal.display }
           : { level: 0, animalId: null, strategy: null, input: '' },
     },
+  });
+
+  it("names each prompt's rarest answer under yours, marked when it was yours", () => {
+    const card = teamCard([
+      round(tiger, 2, [line(0, { name: 'Okapi', level: 5, points: 100 }), line(1)]),
+      round(tiger, 5, [line(0, { name: 'Tiger', level: 5, points: 100, picked: true })]),
+      round(null, 0, [line(1)]),
+    ]);
+    const rarest = [...card.el.querySelectorAll('.team-card__rarest')].map((r) => r.textContent);
+    expect(rarest).toEqual(['Rarest: Okapi', 'Rarest: Tiger (yours!)']);
   });
 
   it('shows the question over the animal, with level and points in their own column', () => {
