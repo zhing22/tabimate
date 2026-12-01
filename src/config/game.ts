@@ -145,6 +145,24 @@ export interface MatcherConfig {
    * so "sea" alone does not count as "sea otter".
    */
   readonly partialMinCoverage: number;
+  /**
+   * Big lists (v3 Step 7: a compiled prompt has thousands of answers). From this
+   * many candidates the rules below tighten, so a vague guess finds no answer
+   * rather than a random one of many.
+   */
+  readonly bigListFrom: number;
+  /** 'partial' needs this many letters on a big list ("bea" fits hundreds of names). */
+  readonly bigPartialMinLength: number;
+  /** 'loose' needs this much more similarity for every tenfold past bigListFrom ... */
+  readonly looseRisePerTenfold: number;
+  /** ... up to this. */
+  readonly looseMaxSimilarity: number;
+  /**
+   * On a big list, a typo, partial or loose suggestion whose runner-up is this
+   * close in confidence is no suggestion: a coin flip between two animals helps
+   * nobody. Not when a deliberate tie rule decided it (whole word, group).
+   */
+  readonly ambiguityMargin: number;
 }
 
 export const MATCHER_CONFIG = {
@@ -156,6 +174,11 @@ export const MATCHER_CONFIG = {
   typoMaxShare: 0.3,
   partialMinLength: 3,
   partialMinCoverage: 0.4,
+  bigListFrom: 1000,
+  bigPartialMinLength: 4,
+  looseRisePerTenfold: 0.15,
+  looseMaxSimilarity: 0.6,
+  ambiguityMargin: 0.05,
 } as const satisfies MatcherConfig;
 
 /** The results screen's answer lists (ui/components/answerList.ts). */

@@ -17,3 +17,16 @@ export const BUNDLE_BUDGET = {
   /** The loading kit's PNG (config/loadingKit.ts), inlined into index.html: not gzipped, KB. */
   loadingKitKb: 4,
 } as const;
+
+/**
+ * Matching against a compiled prompt (v3 Step 7): the average time per guess
+ * with MATCH_BUDGET.candidates answers, in ms, checked by the matcher's
+ * benchmark test. CI machines are slower and shared, so there it is allowed
+ * ciFactor times as long.
+ */
+export const MATCH_BUDGET = {
+  candidates: 10_000,
+  guesses: 1_000,
+  msPerGuess: 15,
+  ciFactor: 4,
+} as const;

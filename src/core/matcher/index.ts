@@ -4,9 +4,24 @@ import { buildCandidates } from './candidates';
 import { namesSeveralAnimals } from './lists';
 import { normalize } from './normalize';
 import { STRATEGIES } from './strategies';
-import type { Candidate, Hit, NormalizedInput, Strategy } from './types';
+import type { Candidate, Found, Hit, NormalizedInput, Strategy, TieReason } from './types';
 
-/** Runs the strategies in order and returns the first hit. */
+/** Tie rules that choose for a reason (pick.ts), not by chance: their winner stands. */
+const DELIBERATE: ReadonlySet<TieReason> = new Set(['whole-word', 'group']);
+
+/**
+ * A suggestion on a big list whose runner-up is about as likely
+ * (MatcherConfig.ambiguityMargin), unless a deliberate tie rule chose it.
+ */
+export const tooClose = (found: Found, cfg: MatcherConfig): boolean =>
+  found.runnerUp !== undefined &&
+  found.runnerUp >= found.confidence - cfg.ambiguityMargin &&
+  !(found.tie && DELIBERATE.has(found.tie.reason));
+
+/**
+ * Runs the strategies in order and returns the first hit. A coin flip between
+ * two animals on a big list (tooClose) is no hit at all: the pipeline stops.
+ */
 export function runStrategies(
   input: NormalizedInput,
   candidates: readonly Candidate[],
@@ -15,6 +30,7 @@ export function runStrategies(
 ): Hit | null {
   for (const strategy of strategies) {
     const found = strategy.match(input, candidates, cfg);
+    if (found && tooClose(found, cfg)) return null;
     if (found) {
       const { animalId, level } = found.candidate;
       const { confidence, tie } = found;

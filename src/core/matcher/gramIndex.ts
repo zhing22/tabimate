@@ -12,6 +12,8 @@ interface GramIndex {
   readonly names: readonly IndexedName[];
   /** Trigram -> positions in `names` of the names containing it. */
   readonly postings: ReadonlyMap<string, readonly number[]>;
+  /** Name length -> positions in `names` of the names that long ('typo' only looks near the guess's). */
+  readonly byLength: ReadonlyMap<number, readonly number[]>;
 }
 
 export interface GramOverlap {
@@ -21,6 +23,8 @@ export interface GramOverlap {
   /** Like shared, but counting only inner trigrams (see isInnerGram). */
   readonly sharedInner: Int32Array;
   readonly inputGramCount: number;
+  /** Positions of the names sharing at least one trigram with the input: all a strategy need visit. */
+  readonly touched: readonly number[];
 }
 
 /**
@@ -39,6 +43,7 @@ function indexOf(candidates: readonly Candidate[]): GramIndex {
   if (cached) return cached;
   const names: IndexedName[] = [];
   const postings = new Map<string, number[]>();
+  const byLength = new Map<number, number[]>();
   for (const candidate of candidates) {
     candidate.grams.forEach((grams, n) => {
       for (const gram of grams) {
@@ -46,10 +51,14 @@ function indexOf(candidates: readonly Candidate[]): GramIndex {
         if (list) list.push(names.length);
         else postings.set(gram, [names.length]);
       }
-      names.push({ candidate, name: candidate.names[n] ?? '', gramCount: grams.size });
+      const name = candidate.names[n] ?? '';
+      const atLength = byLength.get(name.length);
+      if (atLength) atLength.push(names.length);
+      else byLength.set(name.length, [names.length]);
+      names.push({ candidate, name, gramCount: grams.size });
     });
   }
-  const index = { names, postings };
+  const index = { names, postings, byLength };
   indexes.set(candidates, index);
   return index;
 }
@@ -64,16 +73,30 @@ export function gramOverlap(candidates: readonly Candidate[], text: string): Gra
   const grams = trigrams(text);
   const shared = new Int32Array(names.length);
   const sharedInner = new Int32Array(names.length);
+  const touched: number[] = [];
   for (const gram of grams) {
     const inner = isInnerGram(gram);
     for (const position of postings.get(gram) ?? []) {
+      if (shared[position] === 0) touched.push(position);
       shared[position]!++;
       if (inner) sharedInner[position]!++;
     }
   }
-  const overlap = { names, shared, sharedInner, inputGramCount: grams.size };
+  const overlap = { names, shared, sharedInner, inputGramCount: grams.size, touched };
   last = { candidates, text, overlap };
   return overlap;
+}
+
+/** Positions in gramOverlap's `names` of the names `from` to `to` letters long. */
+export function namesOfLength(
+  candidates: readonly Candidate[],
+  from: number,
+  to: number,
+): number[] {
+  const { byLength } = indexOf(candidates);
+  const out: number[] = [];
+  for (let length = from; length <= to; length++) out.push(...(byLength.get(length) ?? []));
+  return out;
 }
 
 /**

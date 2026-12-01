@@ -49,6 +49,11 @@ export function breakTie(
 export const compareTies = (input: NormalizedInput, a: Candidate, b: Candidate): number =>
   breakTie(input, a, b).order;
 
+export interface PickOptions {
+  /** Also report the runner-up's confidence (Found.runnerUp): set on big lists. */
+  readonly runnerUp?: boolean;
+}
+
 /**
  * The candidate with the highest score; ties go by compareTies. When there was
  * a tie, `tie` says which rule decided it against the runner-up.
@@ -57,16 +62,28 @@ export function pickBest(
   input: NormalizedInput,
   candidates: readonly Candidate[],
   scorer: (candidate: Candidate) => Scored | null,
+  options: PickOptions = {},
 ): Found | null {
   let top: { candidate: Candidate; scored: Scored }[] = [];
+  const all: { candidate: Candidate; scored: Scored }[] = [];
   for (const candidate of candidates) {
     const scored = scorer(candidate);
     if (!scored) continue;
+    if (options.runnerUp) all.push({ candidate, scored });
     const best = top[0]?.scored.score;
     if (best === undefined || scored.score > best) top = [{ candidate, scored }];
     else if (scored.score === best) top.push({ candidate, scored });
   }
   if (top.length === 0) return null;
+  const found = topOf(input, top);
+  if (!options.runnerUp) return found;
+  const others = all.filter((s) => s.candidate !== found.candidate);
+  if (others.length === 0) return found;
+  return { ...found, runnerUp: Math.max(...others.map((s) => s.scored.confidence)) };
+}
+
+/** The winner of equally scored candidates, and the rule that put it first. */
+function topOf(input: NormalizedInput, top: { candidate: Candidate; scored: Scored }[]): Found {
   top.sort((a, b) => compareTies(input, a.candidate, b.candidate));
   const [winner, runnerUp] = [top[0]!, top[1]];
   const tie: TieBreak | null = runnerUp
