@@ -66,3 +66,10 @@ export const ANIMAL_SHARD_COUNT = 160;
 
 /** The hand-curated animals the Journal lists (silhouettes and set totals). */
 export const CATALOGUE_FILE = 'data/animals.json';
+
+/**
+ * How long a finished run waits for the animal directory (the catalogue and
+ * shards, for the Journal's sets and achievements) before recording the run
+ * with what it has: a slow network must not hold back the results.
+ */
+export const DIRECTORY_WAIT_MS = 3000;

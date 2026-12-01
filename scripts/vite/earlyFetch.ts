@@ -1,10 +1,12 @@
 // index.html starts the day's data before main.js has even downloaded (v3
 // Step 3): a tiny inline script works out today's puzzle key and fetches the
-// puzzle and animals files; data/jsonLoader.ts picks the responses up. The
+// day's files (a compiled day's bundle, or an older day's puzzle and
+// animals.json); data/jsonLoader.ts picks the responses up. The
 // key's rule is core/date.ts dailyKey's, written out here from the same
 // constants (config/game.ts), and a test checks the two agree.
 import type { Plugin } from 'vite';
 import { EARLY_FETCH_GLOBAL } from '../../src/config/data.ts';
+import { V3_FROM } from '../../src/config/days.ts';
 import { RESET_HOUR, TIMEZONE } from '../../src/config/game.ts';
 
 /** The body of function (now) -> "YYYY-MM-DD": the local date of the last reset in `timeZone`. */
@@ -37,7 +39,9 @@ export function earlyFetchScript(
     String.raw`var key=q.get('debug')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:dailyKey(new Date());`,
     `var b=${JSON.stringify(root)},f={};`,
     "var go=function(file){f[b+file]=fetch(b+file,{headers:{Accept:'application/json'}});};",
-    "go('data/puzzles/'+key+'.json');go('data/animals.json');",
+    // A compiled day (v3 Step 6) is one file; older days are the puzzle and animals.json.
+    `if(key>=${JSON.stringify(V3_FROM)})go('data/days/'+key+'.json');`,
+    "else{go('data/puzzles/'+key+'.json');go('data/animals.json');}",
     `window[${JSON.stringify(EARLY_FETCH_GLOBAL)}]=f;`,
     '}catch(e){}})();',
   ].join('');

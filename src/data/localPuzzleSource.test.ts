@@ -41,7 +41,7 @@ describe('createLocalPuzzleSource', () => {
 
   it('adds the trailing slash to the base URL', async () => {
     const fetch = fakeFetch(goodRoutes());
-    await createLocalPuzzleSource({ baseUrl: '/tabimate', fetch }).getAnimals();
+    await createLocalPuzzleSource({ baseUrl: '/tabimate', fetch }).getAnimals(FIXTURE_KEY);
     expect(fetch).toHaveBeenCalledWith(ANIMALS_URL, expect.anything());
   });
 
@@ -68,7 +68,9 @@ describe('createLocalPuzzleSource', () => {
   it('rejects when the network fails', async () => {
     const fetch = vi.fn(() => Promise.reject(new TypeError('offline')));
     const source = createLocalPuzzleSource({ baseUrl: BASE, fetch });
-    await expect(source.getAnimals()).rejects.toThrow(/animals\.json: could not be fetched/);
+    await expect(source.getAnimals(FIXTURE_KEY)).rejects.toThrow(
+      /animals\.json: could not be fetched/,
+    );
   });
 
   it('rejects malformed JSON', async () => {
@@ -106,7 +108,7 @@ describe('createLocalPuzzleSource', () => {
     const source = createLocalPuzzleSource({ loader });
     const loaded = await source.getPuzzle(FIXTURE_KEY);
     expect(loaded?.prompts[0]?.answers.map((a) => a.animalId)).toContain('dodo');
-    expect((await source.getAnimals()).has('dodo')).toBe(true);
+    expect((await source.getAnimals(FIXTURE_KEY)).has('dodo')).toBe(true);
   });
 
   it('rejects when animals.json is missing', async () => {
@@ -119,7 +121,7 @@ describe('createLocalPuzzleSource', () => {
     const fetch = fakeFetch(goodRoutes());
     const source = createLocalPuzzleSource({ baseUrl: BASE, fetch });
 
-    await Promise.all([source.getPuzzle(FIXTURE_KEY), source.getAnimals()]);
+    await Promise.all([source.getPuzzle(FIXTURE_KEY), source.getAnimals(FIXTURE_KEY)]);
     await source.getPuzzle(FIXTURE_KEY);
     const animalCalls = fetch.mock.calls.filter(([url]) => urlOf(url) === ANIMALS_URL);
     expect(animalCalls).toHaveLength(1);
@@ -132,8 +134,8 @@ describe('createLocalPuzzleSource', () => {
     });
     const source = createLocalPuzzleSource({ baseUrl: BASE, fetch });
 
-    await expect(source.getAnimals()).rejects.toThrow(/HTTP 503/);
-    await expect(source.getAnimals()).resolves.toHaveProperty('size', 3);
+    await expect(source.getAnimals(FIXTURE_KEY)).rejects.toThrow(/HTTP 503/);
+    await expect(source.getAnimals(FIXTURE_KEY)).resolves.toHaveProperty('size', 3);
   });
 
   it('rejects a malformed key without fetching', async () => {

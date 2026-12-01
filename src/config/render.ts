@@ -172,3 +172,11 @@ export const SPRITE_SOURCE: 'pixel' | 'emoji' = 'pixel';
 
 /** How long a blink shows its eyes-closed frame. */
 export const BLINK_MS = 140;
+
+/**
+ * The scene prepares every possible answer's sprites up front when a day has
+ * at most this many animals (an older day: about 30). A compiled day (v3
+ * Step 6) can have thousands, so it prepares each one as it is answered
+ * (scene/spriteLoads.ts), during its reveal.
+ */
+export const SPRITE_PRELOAD_MAX = 300;

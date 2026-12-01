@@ -14,6 +14,17 @@ export const VERSIONED_DATA_FILES = [
   'assets/sprites/manifest.json',
 ] as const;
 
+/**
+ * The set a compiled day (v3 Step 6, from V3_FROM) loads with: its bundle
+ * carries its own animals and palettes, so animals.json (the catalogue) is left
+ * out and fetched only when the Journal needs it.
+ */
+export const DAY_BUNDLE_VERSIONED_FILES = [
+  'data/palettes.json',
+  'data/master-palette.json',
+  'assets/sprites/manifest.json',
+] as const;
+
 /** The key a versioned file's payload sits under, beside dataVersion. */
 export const DATA_VERSION_KEY = 'dataVersion';
 
@@ -47,6 +58,8 @@ export const SPRITE_HASH_LENGTH = 10;
 export const RUNTIME_CACHE_ENTRIES = {
   /** Hashed sprite sheets: about 100 archetypes, two files each, and old versions. */
   sprites: 500,
-  /** Days' puzzle and bonus files. */
+  /** Days' puzzle, bonus and compiled bundle files. */
   days: 30,
+  /** Name shards (data/animals/{n}.json, v3 Step 6): every one, with room to spare. */
+  shards: 200,
 } as const;

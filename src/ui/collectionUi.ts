@@ -1,7 +1,9 @@
 // The collection's part of the UI: the Field Journal, Achievements and
 // History screens, and toasts for achievements (tap one to open its page)
 // and new journal animals. Driven by bus events; reads the
-// saved collection through an injected getter (main.ts passes progress).
+// saved collection through an injected getter (main.ts passes progress), and
+// the animals each page shows through the animal directory (core/animalDirectory.ts:
+// the catalogue, today's animals and finds from other days).
 import type { Collection } from '@/core/collection';
 import { dailyKey } from '@/core/date';
 import type { GameBus } from '@/core/events';
@@ -9,6 +11,7 @@ import { isInJournal, journalSize } from '@/core/journal/journal';
 import type { Portraits } from '@/core/portrait';
 import type { Stats } from '@/core/streak';
 import type { Clock } from '@/core/clock';
+import type { AnimalDirectory } from '@/core/animalDirectory';
 import type { AnimalId, AnimalLookup, RoundResult } from '@/core/types';
 import { createToaster } from './components/toaster';
 import type { Delay } from './frames';
@@ -26,7 +29,10 @@ const loadAbout = () => import('./screens/about');
 export interface CollectionUiDeps {
   readonly host: ScreenHost;
   readonly bus: GameBus;
+  /** Today's animals. */
   readonly animals: AnimalLookup;
+  /** Animals beyond today's; without one, the pages show today's animals only. */
+  readonly directory?: AnimalDirectory | undefined;
   readonly getCollection: () => Collection;
   readonly getStats: () => Stats;
   readonly clock: Clock;
@@ -39,7 +45,11 @@ export interface CollectionUiDeps {
 const animalsText = (n: number) => (n === 1 ? '1 new animal' : `${n} new animals`);
 
 export function createCollectionUi(deps: CollectionUiDeps) {
-  const { host, bus, animals } = deps;
+  const { host, bus } = deps;
+  const directory = deps.directory ?? { lookup: () => Promise.resolve(deps.animals) };
+  const journalIds = () => Object.keys(deps.getCollection().journal);
+  const historyIds = () =>
+    deps.getStats().history.flatMap((day) => (day.animalIds ?? []).filter((id) => id !== null));
   // Toasts show over the scene: they wait while a reveal or a pop-up is open,
   // or the scene is hidden.
   const toaster = createToaster(
@@ -75,7 +85,8 @@ export function createCollectionUi(deps: CollectionUiDeps) {
   const ui = {
     /** Opens the journal; closing it (`back`) shows the screen it was opened from. */
     openJournal(back: () => void) {
-      open(loadJournal, ([{ journalScreen }, { journalTabs }]) => {
+      const load = () => Promise.all([loadJournal(), directory.lookup(journalIds())]);
+      open(load, ([[{ journalScreen }, { journalTabs }], animals]) => {
         const collection = deps.getCollection();
         host.show(
           journalScreen,
@@ -91,7 +102,8 @@ export function createCollectionUi(deps: CollectionUiDeps) {
     },
     /** Opens the Achievements page, at one achievement if given; `back` as for the journal. */
     openAchievements(back: () => void, focusId?: string) {
-      open(loadAchievements, ([{ achievementsScreen }, { badgeSections }]) => {
+      const load = () => Promise.all([loadAchievements(), directory.lookup(journalIds())]);
+      open(load, ([[{ achievementsScreen }, { badgeSections }], animals]) => {
         const stats = deps.getStats();
         const record = { history: stats.history, stats, animals };
         host.show(
@@ -103,7 +115,8 @@ export function createCollectionUi(deps: CollectionUiDeps) {
     },
     /** Opens the history calendar; `back` as for the journal. */
     openHistory(back: () => void) {
-      open(loadHistory, ({ historyScreen }) =>
+      const load = () => Promise.all([loadHistory(), directory.lookup(historyIds())]);
+      open(load, ([{ historyScreen }, animals]) =>
         host.show(
           historyScreen,
           {

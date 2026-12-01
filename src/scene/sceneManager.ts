@@ -8,6 +8,7 @@ import { watchCanvasLayout } from './canvasLayout';
 import { createEffectsLayer } from './effects/effectsLayer';
 import { createRenderer } from './renderer';
 import { setupScenery } from './setupScenery';
+import { createSpriteLoads } from './spriteLoads';
 import type { SpriteProvider } from './sprites/spriteProvider';
 import { createWorld } from './world';
 
@@ -76,8 +77,10 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
     deps.reducedMotion ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const world = createWorld({ animals: deps.animals, reducedMotion });
   const sprites = deps.createSprites(k);
+  // Every sprite up front on a small day; on a compiled day, each as it is needed.
+  const loads = createSpriteLoads(sprites, deps.animals);
   let loaded = false;
-  const ready = sprites.load(deps.animals.values()).then(() => {
+  const ready = loads.ready.then(() => {
     loaded = true;
   });
   const effects = createEffectsLayer(k, { reducedMotion });
@@ -103,18 +106,33 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
   // An answer joins the party while its reveal is still up, the moment the
   // card shows its name (same timing config as the UI), so the player sees the
   // animal fall in behind them and the walk, and any new biome, straight away.
+  // A join also waits for its sprite (made during the reveal on a compiled
+  // day); joins stay in answer order. A restore cancels what is pending.
   const joins = new Set<ReturnType<typeof setTimeout>>();
+  let generation = 0;
+  let queue: Promise<void> = Promise.resolve();
   const cancelJoins = () => {
+    generation++;
     for (const timer of joins) clearTimeout(timer);
     joins.clear();
+  };
+  const later = (sprite: Promise<void>, act: () => void) => {
+    const asOf = generation;
+    queue = queue
+      .then(() => sprite)
+      .then(() => {
+        if (asOf === generation) act();
+      });
   };
   // The party as the run stands: every saved answer has been revealed (a
   // reload mid-reveal included), idle effects, no entrances.
   const restore = (state: RunState) => {
     cancelJoins();
-    world.restore(state.results);
-    effects.sync(world.followers, false);
-    if (state.status === 'finished') world.endJourney();
+    later(loads.ensure(state.results.map((r) => r.match.animalId)), () => {
+      world.restore(state.results);
+      effects.sync(world.followers, false);
+      if (state.status === 'finished') world.endJourney();
+    });
   };
   const stops = [
     bus.on('runRestored', ({ state }) => restore(state)),
@@ -123,10 +141,13 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
     bus.on('answerMatched', ({ result }) => {
       // As the reveal shows the name (after the jackpot freeze for a top-level find).
       const at = revealNameMs(result.match.level);
+      const sprite = loads.ensure([result.match.animalId]);
       const timer = setTimeout(() => {
         joins.delete(timer);
-        world.join(result);
-        effects.sync(world.followers, true); // the newcomer makes its entrance
+        later(sprite, () => {
+          world.join(result);
+          effects.sync(world.followers, true); // the newcomer makes its entrance
+        });
       }, at);
       joins.add(timer);
     }),
@@ -139,7 +160,7 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
     ready,
     backdrops: (score) => Promise.resolve(backdrop(score)),
     portraits: (animal, shiny) =>
-      ready.then(
+      (animal ? loads.ensure([animal.id]) : ready).then(
         () => sprites.portrait(animal, shiny),
         () => null,
       ),

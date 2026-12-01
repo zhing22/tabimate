@@ -49,6 +49,15 @@ function namesOf(r: JsonReader, o: JsonObject): Map<string, JsonObject> {
   return names;
 }
 
+/**
+ * A bundle or shard entry as an animals.json one: its class (all a day needs of
+ * its traits, for the Journal's sets) back under traits.
+ */
+export function asAnimalEntry(id: string, fields: JsonObject): JsonObject {
+  const { class: cls, ...rest } = fields;
+  return { id, aliases: [], ...rest, ...(cls === undefined ? {} : { traits: { class: cls } }) };
+}
+
 /** The bundle's animals as animals.json entries, for the shared validators. */
 function animalEntries(r: JsonReader, o: JsonObject): JsonObject[] {
   const names = namesOf(r, o);
@@ -57,8 +66,7 @@ function animalEntries(r: JsonReader, o: JsonObject): JsonObject[] {
     const fields = r.object(value, field('animals', id));
     const named =
       names.get(id) ?? r.fail(field('animals', id), 'is on no prompt and not in related');
-    const { class: cls, ...rest } = fields;
-    return { id, ...named, ...rest, ...(cls === undefined ? {} : { traits: { class: cls } }) };
+    return asAnimalEntry(id, { ...named, ...fields });
   });
 }
 

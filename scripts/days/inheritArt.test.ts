@@ -9,17 +9,16 @@ const beetleArt = {
   tint: '#202020',
   emoji: '🪲',
 } as const;
-const nodes = new Map<string, ArtNode>(
-  [
-    { id: 'insect-order', class: 'insect' },
-    { id: 'beetle', parent: 'insect-order', representative: 'ladybird', own: beetleArt },
-    { id: 'ladybird', parent: 'beetle', own: { ...beetleArt, palette: 'ladybird' } },
-    { id: 'genus', parent: 'beetle' },
-    { id: 'stag-beetle', parent: 'genus', class: 'insect', bodySize: 'medium' },
-    { id: 'lone-bird', class: 'bird' },
-    { id: 'nothing' },
-  ].map((n: ArtNode) => [n.id, n]),
-);
+const list: ArtNode[] = [
+  { id: 'insect-order', class: 'insect' },
+  { id: 'beetle', parent: 'insect-order', representative: 'ladybird', own: beetleArt },
+  { id: 'ladybird', parent: 'beetle', own: { ...beetleArt, palette: 'ladybird' } },
+  { id: 'genus', parent: 'beetle' },
+  { id: 'stag-beetle', parent: 'genus', class: 'insect', bodySize: 'medium' },
+  { id: 'lone-bird', class: 'bird' },
+  { id: 'nothing' },
+];
+const nodes = new Map(list.map((n) => [n.id, n]));
 const art = (id: string) => artFor(nodes.get(id)!, nodes);
 
 describe('artFor', () => {

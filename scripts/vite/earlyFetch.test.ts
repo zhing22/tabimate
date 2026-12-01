@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { EARLY_FETCH_GLOBAL } from '@/config/data';
 import { RESET_HOUR, TIMEZONE } from '@/config/game';
 import { dailyKey } from '@/core/date';
+import { V3_FROM } from '@/config/days';
+import { dayBundleFile } from '@/data/dayBundle';
 import { ANIMALS_FILE, puzzleFile } from '@/data/localPuzzleSource';
 import { dailyKeySource, earlyFetchScript } from './earlyFetch';
 
@@ -43,6 +45,11 @@ describe('the early fetch in index.html', () => {
     vi.useRealTimers();
     expect(fetched).toEqual([`/${puzzleFile('2026-11-26')}`, `/${ANIMALS_FILE}`]);
     expect(Object.keys(early)).toEqual(fetched);
+  });
+
+  it('fetches only the compiled bundle for a day from V3_FROM', () => {
+    const { fetched } = run(`?debug=1&date=${V3_FROM}`);
+    expect(fetched).toEqual([`/${dayBundleFile(V3_FROM)}`]);
   });
 
   it('fetches the debug date instead, only with debug on', () => {

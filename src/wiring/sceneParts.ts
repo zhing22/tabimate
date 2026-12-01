@@ -2,9 +2,10 @@
 // wiring/startScene.ts so none of it is in the first JavaScript.
 import { SPRITE_SOURCE } from '@/config/render';
 import type { GameBus } from '@/core/events';
+import type { DayArt } from '@/core/puzzleSource';
 import type { Animal, AnimalId, Puzzle, RunState } from '@/core/types';
 import type { JsonLoader } from '@/data/jsonLoader';
-import { loadSheetFiles, loadSpriteArt } from '@/data/spriteArtSource';
+import { loadArtWith, loadSheetFiles, loadSpriteArt } from '@/data/spriteArtSource';
 import { createScene, type Scene } from '@/scene/sceneManager';
 import { createEmojiSpriteProvider } from '@/scene/sprites/emojiSpriteProvider';
 import { createPixelSpriteProvider, readSheet } from '@/scene/sprites/pixelSpriteProvider';
@@ -21,6 +22,7 @@ export function createLiveScene(
   animals: ReadonlyMap<AnimalId, Animal>,
   loader: JsonLoader,
   currentRun: () => RunState,
+  dayArt: DayArt | null,
 ): LiveScene | null {
   const container = document.querySelector<HTMLElement>('#scene');
   if (!container) return null;
@@ -33,7 +35,11 @@ export function createLiveScene(
         const emoji = createEmojiSpriteProvider(k);
         if (SPRITE_SOURCE === 'emoji') return emoji;
         return createPixelSpriteProvider(k, {
-          loadArt: () => loadSpriteArt(loader),
+          // A compiled day brings its own colours; older days take animals.json's.
+          loadArt: () =>
+            dayArt
+              ? loadArtWith(loader, { animals: dayArt.art, palettes: dayArt.palettes })
+              : loadSpriteArt(loader),
           loadSheet: async (archetype) => readSheet(await loadSheetFiles(loader, archetype)),
           fallback: emoji,
         });

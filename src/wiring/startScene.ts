@@ -5,7 +5,9 @@
 import { SPRITE_SOURCE } from '@/config/render';
 import type { GameBus } from '@/core/events';
 import type { Backdrops, Portraits } from '@/core/portrait';
+import type { DayArt } from '@/core/puzzleSource';
 import type { Animal, AnimalId, Puzzle, RunState } from '@/core/types';
+import type { Directory } from '@/data/animalDirectory';
 import type { JsonLoader } from '@/data/jsonLoader';
 import type * as ScenePartsModule from './sceneParts';
 
@@ -57,9 +59,10 @@ export function startScene(
   animals: ReadonlyMap<AnimalId, Animal>,
   loader: JsonLoader,
   currentRun: () => RunState,
+  dayArt: DayArt | null,
 ): LazyScene {
   const scene = preloadScene().then(
-    (parts) => parts.createLiveScene(bus, puzzle, animals, loader, currentRun),
+    (parts) => parts.createLiveScene(bus, puzzle, animals, loader, currentRun, dayArt),
     (error: unknown) => {
       console.error('The scene could not load; playing without it', error);
       return null;
@@ -73,15 +76,12 @@ export function startScene(
 }
 
 /**
- * Pixel portraits of any animal for the loading card and the Field Journal
- * (the scene has only today's). Undefined with emoji sprites: emoji show.
+ * Pixel portraits of any animal the directory has (the loading card, the Field
+ * Journal; the scene has only today's). Undefined with emoji sprites: emoji show.
  */
-export function journalPortraits(
-  animals: ReadonlyMap<AnimalId, Animal>,
-  loader: JsonLoader,
-): Portraits | undefined {
+export function journalPortraits(directory: Directory, loader: JsonLoader): Portraits | undefined {
   if (SPRITE_SOURCE === 'emoji') return undefined;
-  const made = stillParts().then((parts) => parts.createJournalPortraits(animals, loader));
+  const made = stillParts().then((parts) => parts.createJournalPortraits(directory, loader));
   return (animal, shiny) =>
     made.then(
       (portraits) => portraits(animal, shiny),

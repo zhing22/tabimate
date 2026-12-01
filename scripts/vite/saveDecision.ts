@@ -1,5 +1,6 @@
 // Whether the dev API may save a day file, and what to tell the editor. Pure,
 // so it is tested without a server (devPuzzleApi.test.ts).
+import { V3_FROM } from '../../src/config/days.ts';
 export interface SaveDecision {
   readonly status: number;
   readonly message: string;
@@ -51,6 +52,13 @@ export function decideSave(req: SaveRequest): SaveDecision & { json?: unknown } 
     return {
       status: 409,
       message: `${req.date} has gone live (today is ${req.today}); released days are frozen`,
+    };
+  }
+  // From V3_FROM a day is a compiled bundle (v3 Step 6): a puzzle file would never be played.
+  if (req.kind === 'puzzles' && req.date >= V3_FROM) {
+    return {
+      status: 409,
+      message: `${req.date} is played from its compiled bundle (from ${V3_FROM}): write puzzles-src/${req.date}.json and run npm run puzzles:compile`,
     };
   }
   let json: unknown;

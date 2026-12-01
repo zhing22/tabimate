@@ -1,16 +1,22 @@
 // Composition root: the only place that picks real implementations and wires
 // config, core, data, services and ui together.
 import './ui/styles/index.css';
-import { EARLY_FETCH_GLOBAL, VERSIONED_DATA_FILES } from '@/config/data';
+import {
+  DAY_BUNDLE_VERSIONED_FILES,
+  EARLY_FETCH_GLOBAL,
+  VERSIONED_DATA_FILES,
+} from '@/config/data';
+import { DIRECTORY_WAIT_MS } from '@/config/days';
 import { dailyKey, msUntilNextReset } from '@/core/date';
 import { createBus, type GameBus, type GameEvents } from '@/core/events';
 import { emitCollected } from '@/core/collectionEvents';
 import { createGameController } from '@/core/gameController';
 import { puzzleAnimals } from '@/core/puzzleAnimals';
-import type { Animal, AnimalId, Puzzle } from '@/core/types';
-import type { Portraits } from '@/core/portrait';
+import type { DayArt } from '@/core/puzzleSource';
+import type { AnimalLookup, Puzzle, RunState } from '@/core/types';
 import { readDebugParams } from '@/debug/debugParams';
-import { createLocalPuzzleSource } from '@/data/localPuzzleSource';
+import { createAnimalDirectory, type Directory } from '@/data/animalDirectory';
+import { createPuzzleSourceByDate, playsFromBundle } from '@/data/puzzleSourceByDate';
 import { createJsonLoader } from '@/data/jsonLoader';
 import { browserScheduler } from '@/services/browserScheduler';
 import { createInstallOffer } from '@/services/install';
@@ -48,40 +54,59 @@ const still = startStillScene();
 void preloadScene().catch(() => {}); // startScene reports a failure
 const host = createScreenHost(root);
 const clock = systemClock;
-// One loader for all of public/, so animals.json is fetched once for puzzles and sprites.
-// index.html has already started the puzzle and animals (scripts/vite/earlyFetch.ts);
-// the files that must come from one build are loaded and checked together.
+// ?debug=1 shows the debug panel; with it, ?date=YYYY-MM-DD plays that day's puzzle.
+const debug = readDebugParams(location.search);
+const key = debug.date ?? dailyKey(clock.now());
+// One loader for all of public/, so each file is fetched once for puzzles and sprites.
+// index.html has already started the day's files (scripts/vite/earlyFetch.ts);
+// the files that must come from one build are loaded and checked together. A
+// compiled day (v3 Step 6) carries its own animals, so its set leaves out animals.json.
 const early = (window as unknown as Record<string, Record<string, Promise<Response>> | undefined>)[
   EARLY_FETCH_GLOBAL
 ];
 const loader = createJsonLoader({
   baseUrl: import.meta.env.BASE_URL,
   early,
-  versionedSet: VERSIONED_DATA_FILES,
+  versionedSet: playsFromBundle(key) ? DAY_BUNDLE_VERSIONED_FILES : VERSIONED_DATA_FILES,
 });
-const source = createLocalPuzzleSource({ loader });
+const source = createPuzzleSourceByDate(loader);
 const storage = createLocalStorageAdapter();
 const progress = createProgressService(storage, clock);
 // Made at load: the browser's install prompt can fire before the game starts.
 const install = createInstallOffer(storage, () => progress.getStats().history.length);
 const reload = () => location.reload();
-// ?debug=1 shows the debug panel; with it, ?date=YYYY-MM-DD plays that day's puzzle.
-const debug = readDebugParams(location.search);
 const shareUrl = () => new URL(import.meta.env.BASE_URL, location.origin).href;
 // Player stats: the API on the live site, nothing in development (a run that
 // failed to send last time is retried once now).
 const playerStats = startStats(storage, shareUrl());
 
-const key = debug.date ?? dailyKey(clock.now());
 // The loading screen goes up at once: the day's number and theme come from the date.
 const loading = startLoading(host, key);
 
 async function load() {
-  const [puzzle, animals] = await Promise.all([source.getPuzzle(key), source.getAnimals()]);
+  const puzzle = await source.getPuzzle(key);
+  const [animals, dayArt]: [AnimalLookup, DayArt | null] = puzzle
+    ? await Promise.all([source.getAnimals(key), source.getDayArt(key)])
+    : [new Map(), null];
+  // Animals beyond today's (the Journal, History, achievements), loaded as asked for.
+  const directory = createAnimalDirectory({ loader, today: animals, todayArt: dayArt });
   // Pixel portraits of any animal: the loading card's walker, then the Journal.
-  const portraits = journalPortraits(animals, loader);
+  const portraits = journalPortraits(directory, loader);
   loading.loaded(animals, portraits);
-  return { puzzle, animals, portraits };
+  return { puzzle, animals, dayArt, directory, portraits };
+}
+
+/**
+ * The catalogue with the journal's animals and this run's finds (for the sets
+ * and achievements), or what the directory has after DIRECTORY_WAIT_MS.
+ */
+function collectionAnimals(directory: Directory, run: RunState): Promise<AnimalLookup> {
+  const found = run.results.flatMap((r) => (r.match.animalId ? [r.match.animalId] : []));
+  const ids = [...Object.keys(progress.getCollection().journal), ...found];
+  const late = new Promise<AnimalLookup>((resolve) =>
+    setTimeout(() => resolve(directory.current(ids)), DIRECTORY_WAIT_MS),
+  );
+  return Promise.race([directory.lookup(ids), late]);
 }
 
 interface Game {
@@ -92,11 +117,10 @@ interface Game {
   begin(): void;
 }
 
-function play(
-  puzzle: Puzzle,
-  animals: ReadonlyMap<AnimalId, Animal>,
-  stills: Portraits | undefined,
-): Game {
+type Loaded = Awaited<ReturnType<typeof load>>;
+
+function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
+  const { puzzle, animals, dayArt, directory, portraits: stills } = day;
   const bus = createBus<GameEvents>({
     onError: (error, type) => console.error(`Listener for "${String(type)}" failed`, error),
   });
@@ -108,11 +132,22 @@ function play(
     scheduler: browserScheduler,
   });
   bus.on('stateChanged', ({ state }) => progress.saveRun(state));
+  // The journal's animals (the catalogue, finds from other days) load once
+  // play is under way, not at start-up, and are ready by the results.
+  const stopPrefetch = bus.on('answerMatched', () => {
+    stopPrefetch();
+    void directory.lookup(Object.keys(progress.getCollection().journal));
+  });
 
   // The scene loads sprites for today's animals only, while the loading screen is up.
   // The results screen shows its sprites; without a scene it uses emoji.
-  const scene = startScene(bus, puzzle, puzzleAnimals(puzzle, animals), loader, () =>
-    controller.getState(),
+  const scene = startScene(
+    bus,
+    puzzle,
+    puzzleAnimals(puzzle, animals),
+    loader,
+    () => controller.getState(),
+    dayArt,
   );
   // The live scene covers the still; once it has its sprites the still goes.
   // Without a scene (no WebGL, or its code failed to load) the still stays.
@@ -140,6 +175,7 @@ function play(
     controller,
     puzzle,
     animals,
+    directory,
     clock,
     getStats: () => progress.getStats(),
     getCollection: () => progress.getCollection(),
@@ -154,16 +190,20 @@ function play(
     dayStats: (dateKey) => playerStats.dayStats(dateKey),
     sound,
   });
-  // One listener, in this order: record the run (streak, journal, achievements),
-  // show results with its streak, then announce what it added to the collection.
+  // One listener, in this order: record the run (streak, journal, achievements:
+  // the sets need the journal's animals, from the directory), show results with
+  // its streak, then announce what it added to the collection.
   bus.on('runFinished', (totals) => {
-    const collected = progress.completeRun(controller.getState(), animals);
     // A reload of a finished run sends it again; the server keeps the first.
     playerStats.submit(puzzle, totals.results);
-    const run = { ...totals, stats: progress.getStats() };
-    app.showResults(run);
-    sharing.prepare(run);
-    if (collected) emitCollected(bus, collected, puzzle.date);
+    const state = controller.getState();
+    void collectionAnimals(directory, state).then((all) => {
+      const collected = progress.completeRun(state, all);
+      const run = { ...totals, stats: progress.getStats() };
+      app.showResults(run);
+      sharing.prepare(run);
+      if (collected) emitCollected(bus, collected, puzzle.date);
+    });
   });
   return {
     bus,
@@ -176,10 +216,12 @@ function play(
 }
 
 load()
-  .then(async ({ puzzle, animals, portraits }) => {
-    const game = puzzle ? play(puzzle, animals, portraits) : undefined;
+  .then(async (day) => {
+    const { puzzle, animals, directory } = day;
+    const game = puzzle ? play({ ...day, puzzle }) : undefined;
     if (debug.enabled) {
-      const fillJournal = () => progress.fillJournal(animals);
+      void directory.lookup([]); // the catalogue, for "Fill journal"
+      const fillJournal = () => progress.fillJournal(directory.current([]));
       // Only with ?debug=1: the panel stays out of everyone else's download.
       void import('@/wiring/startDebug').then(({ startDebug }) =>
         startDebug({ bus: game?.bus, puzzle, animals, storage, dateKey: key, fillJournal }),

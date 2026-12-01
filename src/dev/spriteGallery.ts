@@ -4,6 +4,7 @@
 import '@/ui/styles/index.css';
 import { UI_SPRITE_SCALE } from '@/config/ui';
 import { validateAnimals } from '@/data/validate';
+import { createAnimalDirectory } from '@/data/animalDirectory';
 import { createJsonLoader } from '@/data/jsonLoader';
 import { createJournalPortraits } from '@/wiring/stillParts';
 import { portrait } from '@/ui/components/portrait';
@@ -27,7 +28,10 @@ async function main() {
   watchViewport(); // --dpr for the whole-device-pixel sizes
   const loader = createJsonLoader({ baseUrl: '/' });
   const animals = validateAnimals(await loader.load('data/animals.json'), 'animals.json');
-  const portraits = createJournalPortraits(animals, loader);
+  const portraits = createJournalPortraits(
+    createAnimalDirectory({ loader, today: animals, todayArt: null }),
+    loader,
+  );
   const chosen = onePerArchetype(animals.values());
   $('#grid').replaceChildren(
     ...chosen.map((animal) => {

@@ -1,4 +1,5 @@
 import type { RevealTiming } from '@/config/game';
+import type { AnimalDirectory } from '@/core/animalDirectory';
 import type { Clock } from '@/core/clock';
 import type { Collection } from '@/core/collection';
 import type { InstallOffer } from '@/core/install';
@@ -19,7 +20,10 @@ export interface AppDeps {
   readonly bus: GameBus;
   readonly controller: GameController;
   readonly puzzle: Puzzle;
+  /** Today's animals (the puzzle's answers and what they need). */
   readonly animals: ReadonlyMap<AnimalId, Animal>;
+  /** Animals beyond today's, for the Journal, Achievements and History (default: today's only). */
+  readonly directory?: AnimalDirectory;
   readonly clock: Clock;
   readonly getStats: () => Stats;
   /** Today's streak, and whether a freeze is holding it (the start screen says so). */

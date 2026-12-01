@@ -47,6 +47,7 @@ describe('decideSave', () => {
     ['a bad date', { date: '../animals' }, 400, /not a date/],
     ['today (live)', { date: '2026-11-19' }, 409, /gone live.*frozen/],
     ['a past day', { date: '2026-11-01' }, 409, /gone live/],
+    ['a compiled day (from V3_FROM)', { date: '2026-12-05' }, 409, /puzzles:compile/],
     ['a body that is not JSON', { body: '{oops' }, 400, /not JSON/],
     [
       'a validator error',

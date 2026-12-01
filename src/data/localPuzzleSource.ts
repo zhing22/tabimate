@@ -1,10 +1,11 @@
-import { themeFor } from '@/config/themes';
 import { isDateKey } from '@/core/date';
 import type { AnimalLookup, DateKey } from '@/core/types';
 import type { PuzzleSource } from '@/core/puzzleSource';
+import { loadBonus } from './bonusFile';
 import { createJsonLoader, loadRequired, MISSING, type JsonLoader } from './jsonLoader';
 import { validateAnimals, validatePuzzle } from './validate';
-import { validateBonus } from './validateBonus';
+
+export { bonusFile } from './bonusFile';
 
 export type LocalPuzzleSourceOptions =
   | { readonly baseUrl: string; readonly fetch?: typeof fetch }
@@ -13,9 +14,8 @@ export type LocalPuzzleSourceOptions =
 
 export const ANIMALS_FILE = 'data/animals.json';
 export const puzzleFile = (key: DateKey): string => `data/puzzles/${key}.json`;
-export const bonusFile = (key: DateKey): string => `data/bonus/${key}.json`;
 
-/** Reads puzzles and animals from the static files in public/data. */
+/** Reads puzzles and animals from the static files in public/data (days before V3_FROM). */
 export function createLocalPuzzleSource(options: LocalPuzzleSourceOptions): PuzzleSource {
   const loader = 'loader' in options ? options.loader : createJsonLoader(options);
   const load = (file: string) => loader.load(file);
@@ -30,17 +30,6 @@ export function createLocalPuzzleSource(options: LocalPuzzleSourceOptions): Puzz
         throw error;
       });
     return animals;
-  }
-
-  /**
-   * The day's bonus quiz, on a day whose theme has one. A missing file means
-   * no quiz (validate-data makes sure upcoming quiz days have one).
-   */
-  async function getBonus(key: DateKey) {
-    if (!themeFor(key)?.bonusQuiz) return null;
-    const file = bonusFile(key);
-    const json = await load(file);
-    return json === MISSING ? null : validateBonus(json, file, key);
   }
 
   /**
@@ -62,11 +51,11 @@ export function createLocalPuzzleSource(options: LocalPuzzleSourceOptions): Puzz
   async function getPuzzle(key: DateKey) {
     if (!isDateKey(key)) throw new RangeError(`Invalid puzzle key "${key}"`);
     const file = puzzleFile(key);
-    const [json, , bonus] = await Promise.all([load(file), getAnimals(), getBonus(key)]);
+    const [json, , bonus] = await Promise.all([load(file), getAnimals(), loadBonus(loader, key)]);
     if (json === MISSING) return null;
     const puzzle = await checked(json, file, key);
     return bonus ? { ...puzzle, bonus } : puzzle;
   }
 
-  return { getPuzzle, getAnimals };
+  return { getPuzzle, getAnimals: () => getAnimals(), getDayArt: () => Promise.resolve(null) };
 }

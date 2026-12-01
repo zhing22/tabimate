@@ -27,15 +27,18 @@ const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$
  */
 export const VERSIONED_DATA = new RegExp(`/(${VERSIONED_DATA_FILES.map(escapeRegExp).join('|')})$`);
 
-/** Each day's puzzle and bonus quiz: the date is in the URL. */
-export const DAY_FILES = /\/data\/(puzzles|bonus)\/\d{4}-\d{2}-\d{2}\.json$/;
+/** Each day's puzzle, bonus quiz and compiled bundle (v3 Step 6): the date is in the URL. */
+export const DAY_FILES = /\/data\/(puzzles|bonus|days)\/\d{4}-\d{2}-\d{2}\.json$/;
+
+/** Name shards (v3 Step 6): rewritten only when a new day is compiled. */
+export const SHARD_FILES = /\/data\/animals\/\d+\.json$/;
 
 /**
  * Installable and offline (v3 Step 3). The service worker precaches only the
  * app shell: html, js, css, icons and the font. The rest is cached as used:
  * - sprite sheets, content-hashed by the build: cache first, kept for good;
- * - each day's puzzle and bonus quiz: stale while revalidate, so a revisit
- *   opens at once;
+ * - each day's puzzle, bonus quiz and compiled bundle, and the name shards:
+ *   stale while revalidate, so a revisit opens at once;
  * - animals, palettes and the sprite manifest: network first, the cache after
  *   DATA_NETWORK_TIMEOUT_S. Each file falls back on its own, so the build
  *   stamps one version into each and the loader refuses a mix
@@ -81,6 +84,11 @@ const pwa = VitePWA({
         urlPattern: DAY_FILES,
         handler: 'StaleWhileRevalidate',
         options: { cacheName: 'puzzles', expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.days } },
+      },
+      {
+        urlPattern: SHARD_FILES,
+        handler: 'StaleWhileRevalidate',
+        options: { cacheName: 'shards', expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.shards } },
       },
       {
         urlPattern: VERSIONED_DATA,

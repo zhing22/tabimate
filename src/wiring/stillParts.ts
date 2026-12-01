@@ -2,9 +2,9 @@
 // day loads, and pixel portraits of any animal (the loading card, the Field
 // Journal). Loaded with import() by wiring/startScene.ts.
 import type { Portraits } from '@/core/portrait';
-import type { Animal, AnimalId } from '@/core/types';
+import type { Directory } from '@/data/animalDirectory';
 import type { JsonLoader } from '@/data/jsonLoader';
-import { loadSheetFiles, loadSpriteArt } from '@/data/spriteArtSource';
+import { loadArtWith, loadSheetFiles } from '@/data/spriteArtSource';
 import { readSheet } from '@/scene/sprites/sheetImages';
 import { createStillPortraits } from '@/scene/sprites/stillPortraits';
 import { showStillScene } from '@/scene/stillScene';
@@ -15,13 +15,18 @@ export function showStill(): { dispose(): void } | null {
   return container ? showStillScene(container, 'town') : null;
 }
 
-export function createJournalPortraits(
-  animals: ReadonlyMap<AnimalId, Animal>,
-  loader: JsonLoader,
-): Portraits {
+/**
+ * Portraits of any animal the directory has loaded: its maps grow as the
+ * Journal and History load finds from other days, so one set of portraits
+ * serves them all.
+ */
+export function createJournalPortraits(directory: Directory, loader: JsonLoader): Portraits {
   return createStillPortraits({
-    animals,
-    loadArt: () => loadSpriteArt(loader),
+    animals: directory.known,
+    loadArt: async () => {
+      await directory.artReady();
+      return loadArtWith(loader, { animals: directory.art, palettes: directory.palettes });
+    },
     loadSheet: async (archetype) => readSheet(await loadSheetFiles(loader, archetype)),
   });
 }

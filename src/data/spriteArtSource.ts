@@ -80,6 +80,25 @@ export async function loadSpriteArt(loader: JsonLoader): Promise<SpriteArt> {
   };
 }
 
+/**
+ * Sprite art for animals whose colours come from elsewhere (a compiled day,
+ * v3 Step 6, or the animal directory): the shared master palette and sheet
+ * list with them, but not animals.json. The maps may keep growing.
+ */
+export async function loadArtWith(
+  loader: JsonLoader,
+  own: Pick<SpriteArt, 'animals' | 'palettes'>,
+): Promise<SpriteArt> {
+  const [masterJson, manifestJson] = await Promise.all(
+    [MASTER_PALETTE_FILE, SPRITE_MANIFEST_FILE].map((file) => loadRequired(loader, file)),
+  );
+  return {
+    ...own,
+    master: validateMasterPalette(masterJson, MASTER_PALETTE_FILE),
+    sheets: [...readSheetIndex(manifestJson).keys()],
+  };
+}
+
 /** An archetype's sheet as downloaded: Aseprite JSON plus the decoded image. */
 export interface SheetFiles {
   readonly json: unknown;

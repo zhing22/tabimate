@@ -42,8 +42,13 @@ const ART_KEYS = [
   'paletteOverride',
 ];
 
-const pick = (o: Readonly<Record<string, unknown>>, keys: readonly string[]) =>
-  Object.fromEntries(keys.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+/** The fields of `from` named in `keys` that are set. */
+function pick(from: object, keys: readonly string[]): Record<string, unknown> {
+  const o = from as Readonly<Record<string, unknown>>;
+  return Object.fromEntries(
+    keys.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]),
+  );
+}
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);
 
