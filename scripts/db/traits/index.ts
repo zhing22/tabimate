@@ -18,7 +18,8 @@ import type { Curated } from '../merge.ts';
 import { createSparqlClient } from '../wikidata.ts';
 import { colourTraits, type ColourBatch } from './colourBatches.ts';
 import { fetchContinents } from './continents.ts';
-import { fetchGbifContinents, fetchGbifKeys } from './gbif.ts';
+import type { DbRecord } from '../types.ts';
+import { fetchGbifContinents, fetchGbifKeys, gbifTargets } from './gbif.ts';
 import { renderCoverage } from './coverage.ts';
 import { eltonTraits, parseElton } from './elton.ts';
 import { bandLabels, resolveAll } from './resolveAll.ts';
@@ -53,15 +54,19 @@ const curatedTraits = (curated: Curated): Map<string, AnimalTraits> =>
     ),
   );
 
-/** GBIF continents for every species with a GBIF key (gbif.ts; cached after the first run). */
-async function gbifContinents(species: readonly string[]) {
-  const keys = await fetchGbifKeys(client, species);
+/** GBIF continents for the most popular species with a GBIF key (gbif.ts; cached after the first run). */
+async function gbifContinents(species: readonly DbRecord[]) {
+  const keys = await fetchGbifKeys(
+    client,
+    species.map((r) => r.qid),
+  );
   const fetcher = createFetcher({
     cacheDir: DB_PATHS.cache,
     intervalMs: DB_TRAITS.gbif.intervalMs,
+    retries: DB_TRAITS.gbif.retries,
+    retryMs: DB_TRAITS.gbif.retryMs,
   });
-  const ordered = species.flatMap((q) => (keys.has(q) ? [[q, keys.get(q)!] as const] : []));
-  return fetchGbifContinents(fetcher, ordered, console.log);
+  return fetchGbifContinents(fetcher, gbifTargets(species, keys), console.log);
 }
 
 const client = createSparqlClient({ cacheDir: DB_PATHS.cache });
@@ -71,7 +76,7 @@ const species = records.filter((r) => r.kind === 'species').map((r) => r.qid);
 const sources: SourceData = {
   elton: readElton(),
   ranges: await fetchContinents(client, species, console.log),
-  gbif: await gbifContinents(species),
+  gbif: await gbifContinents(records.filter((r) => r.kind === 'species')),
   colours: readColours(),
 };
 const { lines, rows, unusedRules } = resolveAll({

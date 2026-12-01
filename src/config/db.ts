@@ -212,8 +212,22 @@ export const DB_TRAITS = {
     minAbsolute: 1000,
     /** GBIF's standard quality filters: coordinates, and no geospatial issue. */
     quality: { has_coordinate: 'true', has_geospatial_issue: 'false' },
-    /** One request at a time, this far apart. */
+    /**
+     * Requests in flight at once, and the least gap between starting two. GBIF
+     * takes 1.5 to 2 s an answer, so one at a time runs at 2,000 species an hour;
+     * 4 and even 2 at a time got HTTP 429 (too many requests) within minutes.
+     */
+    parallel: 1,
     intervalMs: 200,
+    /** After a 429, try again this many times, waiting retryMs, doubling each time. */
+    retries: 6,
+    retryMs: 30_000,
+    /**
+     * Only the most popular species are asked about (comparePopularity); the
+     * rest keep Wikidata's ranges. 30,000 covers every animal a prompt is likely
+     * to need, in hours instead of a day and a half.
+     */
+    topSpecies: 30_000,
     /** Species per Wikidata query for their GBIF taxon keys (P846). */
     keyBatch: 250,
     continents: {

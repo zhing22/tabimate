@@ -17,6 +17,9 @@ export interface FetcherOptions {
   readonly cacheDir: string;
   /** Minimum gap between network requests. Cache hits don't wait. */
   readonly intervalMs?: number;
+  /** Tries after a busy answer (429, 502, 503, 504), and the first wait, doubling each time. */
+  readonly retries?: number;
+  readonly retryMs?: number;
   /** Injected for tests. */
   readonly fetch?: typeof fetch;
   readonly now?: () => number;
@@ -31,7 +34,7 @@ export interface Fetcher {
 }
 
 export function createFetcher(options: FetcherOptions): Fetcher {
-  const { cacheDir, intervalMs = 1000 } = options;
+  const { cacheDir, intervalMs = 1000, retries = MAX_RETRIES, retryMs = BACKOFF_MS } = options;
   const doFetch = options.fetch ?? fetch;
   const now = options.now ?? Date.now;
   const sleep = options.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
@@ -50,10 +53,13 @@ export function createFetcher(options: FetcherOptions): Fetcher {
       const file = join(cacheDir, `${key}.json`);
       if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8')) as unknown;
 
-      const wait = last + intervalMs - now();
-      if (wait > 0) await sleep(wait);
+      // Book this request's start before waiting, so callers running in parallel
+      // still start at least intervalMs apart instead of all at once.
+      const start = Math.max(now(), last + intervalMs);
+      last = start;
+      if (start > now()) await sleep(start - now());
       const request = () => {
-        last = now();
+        last = Math.max(last, now());
         count++;
         return doFetch(url, {
           method: body ? 'POST' : 'GET',
@@ -67,9 +73,9 @@ export function createFetcher(options: FetcherOptions): Fetcher {
       };
       let response = await request();
       // Rate limited or busy: wait as told (Retry-After, in seconds), else back off.
-      for (let attempt = 0; RETRY_STATUS.has(response.status) && attempt < MAX_RETRIES; attempt++) {
+      for (let attempt = 0; RETRY_STATUS.has(response.status) && attempt < retries; attempt++) {
         const told = Number(response.headers.get('Retry-After'));
-        await sleep(told > 0 ? told * 1000 : BACKOFF_MS * 2 ** attempt);
+        await sleep(told > 0 ? told * 1000 : retryMs * 2 ** attempt);
         response = await request();
       }
       if (response.status === 404) {

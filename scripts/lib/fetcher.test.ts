@@ -48,6 +48,22 @@ describe('createFetcher', () => {
     expect(fetcher.requests()).toBe(2);
   });
 
+  it('spaces out requests made in parallel', async () => {
+    const waits: number[] = [];
+    const fetcher = createFetcher({
+      cacheDir: tempDir(),
+      intervalMs: 200,
+      fetch: () => Promise.resolve(ok({})),
+      now: () => 0,
+      sleep: (ms) => {
+        waits.push(ms);
+        return Promise.resolve();
+      },
+    });
+    await Promise.all(['a', 'b', 'c'].map((p) => fetcher.json(`https://x/${p}`)));
+    expect(waits).toEqual([200, 400]);
+  });
+
   it('sends a descriptive User-Agent, a form body as POST, and maps 404 to null', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(() =>
       Promise.resolve(new Response('', { status: 404 })),

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Fetcher } from '../../lib/fetcher';
-import { continentsFromCounts, facetCounts, facetUrl, speciesCounts } from './gbif';
+import {
+  continentsFromCounts,
+  facetCounts,
+  facetUrl,
+  fetchGbifContinents,
+  gbifTargets,
+  speciesCounts,
+} from './gbif';
 
 const counts = (entries: [string, number][]) => new Map(entries);
 
@@ -51,5 +58,44 @@ describe('GBIF continents', () => {
     expect(asked).toHaveLength(1);
     expect(await speciesCounts(fetcher(5), '2')).toEqual(new Map([['AFRICA', 45]]));
     expect(asked).toHaveLength(3);
+  });
+
+  it('asks about the most popular species with a key, up to the cap', () => {
+    const species = [
+      { qid: 'Q1', sitelinks: 5 },
+      { qid: 'Q2', sitelinks: 90 },
+      { qid: 'Q3', sitelinks: 50 },
+      { qid: 'Q4', sitelinks: 70 },
+    ];
+    const keys = new Map([
+      ['Q1', 'k1'],
+      ['Q2', 'k2'],
+      ['Q3', 'k3'],
+    ]);
+    expect(gbifTargets(species, keys, 2)).toEqual([
+      ['Q2', 'k2'],
+      ['Q3', 'k3'],
+    ]);
+  });
+
+  it('keeps the order given however the parallel answers arrive', async () => {
+    const fetcher: Fetcher = {
+      requests: () => 0,
+      async json(url) {
+        // The first species answers last.
+        if (url.includes('taxon_key=a')) await new Promise((r) => setTimeout(r, 5));
+        return { facets: [{ field: 'CONTINENT', counts: [{ name: 'ASIA', count: 100 }] }] };
+      },
+    };
+    const got = await fetchGbifContinents(
+      fetcher,
+      [
+        ['Q1', 'a'],
+        ['Q2', 'b'],
+        ['Q3', 'c'],
+      ],
+      () => {},
+    );
+    expect([...got.keys()]).toEqual(['Q1', 'Q2', 'Q3']);
   });
 });

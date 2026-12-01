@@ -5,6 +5,7 @@
 import { DB_TRAITS } from '../../../src/config/db.ts';
 import type { Continent } from '../../../src/config/traits.ts';
 import type { Fetcher } from '../../lib/fetcher.ts';
+import { comparePopularity, type Popularity } from '../popularity.ts';
 import { chunk, type Log } from '../walk.ts';
 import { qidOf, text, valuesOf, type SparqlClient } from '../wikidata.ts';
 
@@ -82,19 +83,41 @@ export async function speciesCounts(fetcher: Fetcher, key: string): Promise<Map<
   return facetCounts(await fetcher.json(facetUrl(key, [...GBIF.observations, ...GBIF.specimens])));
 }
 
-/** Continents for each species with a GBIF key, asked one at a time, in the order given. */
+/** The species to ask GBIF about: the topSpecies most popular with a key, most popular first. */
+export function gbifTargets(
+  species: readonly Popularity[],
+  keys: ReadonlyMap<string, string>,
+  top: number = GBIF.topSpecies,
+): [qid: string, key: string][] {
+  return [...species]
+    .sort(comparePopularity)
+    .flatMap((r) => {
+      const key = keys.get(r.qid);
+      return key ? [[r.qid, key] as [string, string]] : [];
+    })
+    .slice(0, top);
+}
+
+/** Continents for each species given, GBIF.parallel requests at a time. */
 export async function fetchGbifContinents(
   fetcher: Fetcher,
-  keys: readonly (readonly [qid: string, key: string])[],
+  targets: readonly (readonly [qid: string, key: string])[],
   log: Log,
 ): Promise<Map<string, Continent[]>> {
-  const out = new Map<string, Continent[]>();
-  for (const [i, [qid, key]] of keys.entries()) {
-    const continents = continentsFromCounts(await speciesCounts(fetcher, key));
-    if (continents.length > 0) out.set(qid, continents);
-    if ((i + 1) % 2000 === 0 || i === keys.length - 1) {
-      log(`  GBIF: ${i + 1}/${keys.length} species, ${out.size} with a continent`);
+  const found = new Map<string, Continent[]>();
+  let next = 0;
+  let done = 0;
+  const worker = async () => {
+    while (next < targets.length) {
+      const [qid, key] = targets[next++]!;
+      const continents = continentsFromCounts(await speciesCounts(fetcher, key));
+      if (continents.length > 0) found.set(qid, continents);
+      if (++done % 2000 === 0 || done === targets.length) {
+        log(`  GBIF: ${done}/${targets.length} species, ${found.size} with a continent`);
+      }
     }
-  }
-  return out;
+  };
+  await Promise.all(Array.from({ length: GBIF.parallel }, worker));
+  // In the order given, whichever answer came back first.
+  return new Map(targets.flatMap(([qid]) => (found.has(qid) ? [[qid, found.get(qid)!]] : [])));
 }
