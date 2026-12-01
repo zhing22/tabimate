@@ -12,9 +12,29 @@ export type MergedAnimal = Readonly<Record<string, unknown>> & { readonly id: st
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
+const strings = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : [];
+
+/**
+ * Aliases add up: the curated ones first, then the database's (so a game
+ * animal keeps its scientific name, which players may type), each name once
+ * whatever its case. A curated "removeAliases" list takes database names out.
+ */
+export function mergeAliases(source: unknown, curated: unknown, remove: unknown): string[] {
+  const gone = new Set(strings(remove).map((n) => n.trim().toLowerCase()));
+  const seen = new Set<string>();
+  return [...strings(curated), ...strings(source)].filter((name) => {
+    const key = name.trim().toLowerCase();
+    if (gone.has(key) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /**
  * One animal: every curated field replaces the source's, except traits, which
- * merge key by key (a hand-set diet doesn't wipe the class Wikidata gave).
+ * merge key by key (a hand-set diet doesn't wipe the class Wikidata gave), and
+ * aliases, which add up (mergeAliases).
  */
 export function mergeAnimal(
   source: DbRecord | undefined,
@@ -22,11 +42,15 @@ export function mergeAnimal(
   id: string,
 ): MergedAnimal {
   const base: Record<string, unknown> = { ...(source ?? {}) };
-  for (const [key, value] of Object.entries(curated ?? {})) {
+  const { removeAliases, ...fields } = curated ?? {};
+  for (const [key, value] of Object.entries(fields)) {
     base[key] =
       key === 'traits' && isObject(value) && isObject(base.traits)
         ? { ...base.traits, ...value }
         : value;
+  }
+  if (curated?.aliases !== undefined || removeAliases !== undefined) {
+    base.aliases = mergeAliases(source?.aliases, curated?.aliases, removeAliases);
   }
   return { ...base, id };
 }

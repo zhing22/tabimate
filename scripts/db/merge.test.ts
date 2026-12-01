@@ -25,9 +25,26 @@ describe('merge order: curated over source', () => {
       { display: 'Lion!', aliases: [], parent: 'big-cat', emoji: '🦁' },
       'lion',
     );
-    expect(merged).toMatchObject({ display: 'Lion!', aliases: [], parent: 'big-cat', emoji: '🦁' });
+    expect(merged).toMatchObject({ display: 'Lion!', parent: 'big-cat', emoji: '🦁' });
     expect(merged.qid).toBe('Q140');
     expect(merged.scientific).toBe('Panthera leo');
+  });
+
+  it("adds up aliases: the curated ones first, then the database's, each once", () => {
+    const merged = mergeAnimal(
+      source('lion'),
+      { aliases: ['king of beasts', 'PANTHERA LEO'] },
+      'lion',
+    );
+    expect(merged.aliases).toEqual(['king of beasts', 'PANTHERA LEO']);
+    const kept = mergeAnimal(source('lion'), { aliases: ['king of beasts'] }, 'lion');
+    expect(kept.aliases).toEqual(['king of beasts', 'Panthera leo']);
+  });
+
+  it('takes out database aliases a curated removeAliases lists, and keeps that list out', () => {
+    const merged = mergeAnimal(source('lion'), { removeAliases: ['panthera leo'] }, 'lion');
+    expect(merged.aliases).toEqual([]);
+    expect(merged).not.toHaveProperty('removeAliases');
   });
 
   it('merges traits key by key, the curated value winning', () => {
