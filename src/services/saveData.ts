@@ -22,7 +22,7 @@ export const BACKUP_KEY = 'tabimate.save.bak';
  * them; without one, old finds drop out of every set. (validate-data already
  * fails if an id used by any puzzle file, released ones included, disappears.)
  */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export interface SaveData {
   readonly version: number;
@@ -33,6 +33,8 @@ export interface SaveData {
   readonly journal: Journal;
   /** Achievements unlocked, each with the puzzle that unlocked it (v3). */
   readonly achievements: readonly UnlockedAchievement[];
+  /** One-time tips already shown (config/tips.ts ids, v3 Step 7). */
+  readonly seenTips: readonly string[];
 }
 
 type Json = Record<string, unknown>;
@@ -43,6 +45,7 @@ export const emptySaveData = (): SaveData => ({
   stats: emptyStats(),
   journal: {},
   achievements: [],
+  seenTips: [],
 });
 
 /** True for data written by a newer build than this one (e.g. after a rollback). */
@@ -69,6 +72,13 @@ export function migrate(
     version++;
   }
   return data;
+}
+
+/** The tips already shown: strings only; anything else is dropped (lossy). */
+function readSeenTips(value: unknown): { seenTips: string[]; lossy: boolean } {
+  if (!Array.isArray(value)) return { seenTips: [], lossy: value !== undefined };
+  const seenTips = value.filter((id): id is string => typeof id === 'string');
+  return { seenTips, lossy: seenTips.length !== value.length };
 }
 
 /** Valid runs, keyed by their own date; anything else is dropped (lossy). */
@@ -99,9 +109,16 @@ export function readSaveData(
   const runs = readRuns(data.runs);
   const stats = readStats(data.stats);
   const collection = readCollection(data.journal, data.achievements);
+  const tips = readSeenTips(data.seenTips);
   return {
-    data: { version: target, runs: runs.runs, stats: stats.stats, ...collection.collection },
-    lossy: runs.lossy || stats.lossy || collection.lossy,
+    data: {
+      version: target,
+      runs: runs.runs,
+      stats: stats.stats,
+      ...collection.collection,
+      seenTips: tips.seenTips,
+    },
+    lossy: runs.lossy || stats.lossy || collection.lossy || tips.lossy,
   };
 }
 

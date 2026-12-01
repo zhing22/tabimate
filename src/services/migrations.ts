@@ -104,9 +104,13 @@ function addBonus(data: Json): Json {
   return { ...data, runs, stats };
 }
 
+/** v5 to v6 (v3 Step 7): one-time tips, none seen yet. */
+const addSeenTips = (data: Json): Json => ({ ...data, seenTips: [] });
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: tiersToLevels,
   2: addCollection,
   3: addHistoryAnimals,
   4: addBonus,
+  5: addSeenTips,
 };

@@ -1,6 +1,7 @@
 import { ROUND_TIME_MS } from '@/config/game';
 import { themeFor } from '@/config/themes';
-import type { RoundResult } from '@/core/types';
+import { TIPS } from '@/config/tips';
+import type { Prompt, RoundResult } from '@/core/types';
 import type { App, AppDeps } from './appTypes';
 import { createCollectionUi } from './collectionUi';
 import type { AnimalOf } from './resultsProps';
@@ -112,6 +113,14 @@ export function createApp(deps: AppDeps): App {
   }
 
   const stopBonus = startBonusFlow({ host, bus, controller, now, frames: deps.frames, openScreen });
+  // A one-time tip (config/tips.ts) on the first prompt it fits; seen once shown.
+  const tipFor = (prompt: Prompt): string | undefined => {
+    const tips = deps.tips;
+    const tip = tips && TIPS.find((t) => t.fits(prompt) && !tips.seen(t.id));
+    if (!tip) return undefined;
+    tips.markSeen(tip.id);
+    return tip.text;
+  };
   const stops = [
     bus.on('roundStarted', ({ index, prompt, endsAt }) =>
       round.show({
@@ -120,6 +129,7 @@ export function createApp(deps: AppDeps): App {
         prompt,
         endsAt,
         levels: levelsUpTo(index),
+        tip: tipFor(prompt),
       }),
     ),
     bus.on('roundTimerStarted', ({ endsAt }) => round.timerStarted(endsAt)),

@@ -240,8 +240,20 @@ describe('the real migrations', () => {
         },
         journal: { platypus: PLATYPUS_FOUND },
         achievements: [],
+        seenTips: [],
       },
       lossy: false,
+    });
+  });
+
+  it('upgrades a v5 save: no tip seen yet; a bad tip list is dropped, and says so', () => {
+    const v5 = { ...emptySaveData(), version: 5 } as Record<string, unknown>;
+    delete v5['seenTips'];
+    expect(readSaveData(v5)).toEqual({ data: emptySaveData(), lossy: false });
+    const seen = { ...emptySaveData(), seenTips: ['conservation-badges', 7] };
+    expect(readSaveData(seen)).toEqual({
+      data: { ...emptySaveData(), seenTips: ['conservation-badges'] },
+      lossy: true,
     });
   });
 

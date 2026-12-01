@@ -94,6 +94,9 @@ function readPrompt(r: JsonReader, value: unknown, path: string, rules: PromptLe
   return {
     id: slug(r, o.id, field(path, 'id')),
     text: r.string(o.text, field(path, 'text')),
+    ...(o.category === undefined
+      ? {}
+      : { category: r.string(o.category, field(path, 'category')) }),
     answers,
   };
 }

@@ -33,6 +33,8 @@ export interface RoundView {
   readonly input: HTMLInputElement;
   readonly go: HTMLButtonElement;
   readonly note: HTMLElement;
+  /** A one-time tip under the question (config/tips.ts), hidden when there is none. */
+  readonly tip: HTMLElement;
   readonly ring: TimerRing;
   readonly bar: TopBar;
 }
@@ -42,6 +44,7 @@ export function buildRound(firstEndsAt: number, setup: RoundSetup): RoundView {
   // Read out, not shown: the footprints in the top bar show it.
   const step = h('p', { class: 'round__step sr-only' });
   const question = h('h2', { id: 'round-prompt', class: 'round__prompt' });
+  const tip = h('p', { class: 'round__tip', hidden: true });
   const input = h('input', {
     id: 'answer',
     class: 'answer__input',
@@ -80,8 +83,8 @@ export function buildRound(firstEndsAt: number, setup: RoundSetup): RoundView {
     title: bar.el,
     labelledBy: 'round-prompt',
     tools: [ring.el],
-    body: [step, question],
+    body: [step, question, tip],
     footer: [form],
   });
-  return { card: shown.el, step, question, form, input, go, note, ring, bar };
+  return { card: shown.el, step, question, form, input, go, note, tip, ring, bar };
 }

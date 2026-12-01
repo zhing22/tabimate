@@ -27,6 +27,8 @@ export interface AppDeps {
   readonly directory?: AnimalDirectory;
   /** Whether a guess names a real animal (for a rejected one); absent: no such note. */
   readonly knownName?: NameFinder;
+  /** One-time tips already shown (the save); absent: no tips. */
+  readonly tips?: { seen(id: string): boolean; markSeen(id: string): void };
   readonly clock: Clock;
   readonly getStats: () => Stats;
   /** Today's streak, and whether a freeze is holding it (the start screen says so). */

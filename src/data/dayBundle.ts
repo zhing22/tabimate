@@ -80,6 +80,7 @@ const puzzleJson = (r: JsonReader, o: JsonObject) => ({
     return {
       id: p.id,
       text: p.text,
+      category: p.category,
       answers: answers.map((a) => ({ animalId: a.id, level: a.level })),
     };
   }),

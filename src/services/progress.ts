@@ -40,6 +40,10 @@ export interface ProgressService {
   getStats(): Stats;
   /** Today's streak, and whether a freeze is holding it after a missed day. */
   streakStatus(): StreakStatus;
+  /** Whether a one-time tip (config/tips.ts) has been shown before. */
+  tipSeen(id: string): boolean;
+  /** Records a one-time tip as shown, so it never shows again. */
+  markTipSeen(id: string): void;
   /** Debug: puts every animal in the journal (see fillJournal). Returns how many were added. */
   fillJournal(animals: AnimalLookup): number;
 }
@@ -110,6 +114,13 @@ export function createProgressService(storage: StorageAdapter, clock: Clock): Pr
     },
 
     streakStatus: () => streakStatus(read().stats, dailyKey(clock.now())),
+
+    tipSeen: (id) => read().seenTips.includes(id),
+
+    markTipSeen(id) {
+      const data = read();
+      if (!data.seenTips.includes(id)) write({ ...data, seenTips: [...data.seenTips, id] });
+    },
 
     fillJournal(animals) {
       const data = read();

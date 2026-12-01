@@ -125,6 +125,8 @@ export interface PuzzleAnswer {
 export interface Prompt {
   readonly id: PromptId;
   readonly text: string;
+  /** What kind of prompt it is (db/prompts/ category, v3 Step 7): one-time tips read it. */
+  readonly category?: string;
   readonly answers: readonly PuzzleAnswer[];
 }
 

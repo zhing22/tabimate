@@ -178,6 +178,7 @@ function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
     animals,
     directory,
     knownName: createNameFinder(loader),
+    tips: { seen: (id) => progress.tipSeen(id), markSeen: (id) => progress.markTipSeen(id) },
     clock,
     getStats: () => progress.getStats(),
     getCollection: () => progress.getCollection(),

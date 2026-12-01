@@ -87,3 +87,10 @@
 .answer__input[data-note='hint'] {
   border-color: var(--hint);
 }
+
+/* A one-time tip under the question (config/tips.ts, v3 Step 7). */
+.round__tip {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}

@@ -44,7 +44,12 @@ function compilePrompts(
     }
     if (ids.size === 0) problems.push(`prompt ${source.id}: no animal matches its rule`);
     return [
-      { id: source.id, text: source.text, answers: levelAnswers(ids, source, dayPrompt, input.db) },
+      {
+        id: source.id,
+        text: source.text,
+        category: source.category,
+        answers: levelAnswers(ids, source, dayPrompt, input.db),
+      },
     ];
   });
 }

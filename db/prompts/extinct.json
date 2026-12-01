@@ -1,7 +1,7 @@
 {
   "id": "extinct",
   "text": "Name an animal that is extinct",
-  "category": "status",
+  "category": "conservation",
   "difficulty": "hard",
   "rule": {
     "op": "equals",

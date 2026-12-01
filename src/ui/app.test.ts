@@ -14,6 +14,8 @@ import { emptyStats } from '@/core/streak';
 import type { NameFinder } from '@/core/nameFinder';
 import { createFakeTime } from '@/core/testFakes';
 import type { Puzzle, RunState } from '@/core/types';
+import { CONSERVATION_CATEGORY } from '@/config/tips';
+import type { AppDeps } from './appTypes';
 import { createApp, type FinishedRun } from './app';
 import type { ShareOutcome } from '@/core/share';
 import { PAGE_CLASS } from './layout/shell';
@@ -24,13 +26,20 @@ import { manualTime, pressEnter, pressKey, type } from './testUi';
 const puzzle: Puzzle = {
   date: '2026-11-07',
   number: 2,
-  prompts: ['r1', 'r2', 'r3'].map((id, i) => ({ ...PROMPT, id, text: `Prompt ${i + 1}` })),
+  // The second asks about conservation status: the one-time tip's prompt.
+  prompts: ['r1', 'r2', 'r3'].map((id, i) => ({
+    ...PROMPT,
+    id,
+    text: `Prompt ${i + 1}`,
+    ...(id === 'r2' ? { category: CONSERVATION_CATEGORY } : {}),
+  })),
 };
 
 function setup(
   revealTiming: RevealTiming = INSTANT_REVEAL,
   layout: 'landscape' | 'portrait' = 'landscape',
   knownName?: NameFinder,
+  tips?: AppDeps['tips'],
 ) {
   document.body.innerHTML = '<main id="ui"></main>';
   // Most tests play with a keyboard beside the scene (landscape: the box keeps focus).
@@ -68,6 +77,7 @@ function setup(
     frames: ui.frames,
     delay: ui.delay,
     ...(knownName ? { knownName } : {}),
+    ...(tips ? { tips } : {}),
   });
   // As main.ts does: record the run, then show results.
   bus.on('runFinished', (totals) => {
@@ -661,5 +671,32 @@ describe('app: a real animal that fits another prompt (v3 Step 7)', () => {
     finder.answer(null);
     await t.flush();
     expect(t.$('.answer__note')!.textContent).toBe("Not on today's list. Try again.");
+  });
+});
+
+describe('app: one-time tips (v3 Step 7)', () => {
+  it('shows the conservation tip on the first such prompt, once ever', () => {
+    const seen = new Set<string>();
+    const tips = {
+      seen: (id: string) => seen.has(id),
+      markSeen: (id: string) => void seen.add(id),
+    };
+    const t = setup(INSTANT_REVEAL, 'landscape', undefined, tips);
+    t.controller.start();
+    const tip = () => t.$('.round__tip')!;
+    expect(tip().hidden).toBe(true); // Prompt 1 is not about conservation
+    answer(t, 'Platypus');
+    expect(t.$('#round-prompt')?.textContent).toBe('Prompt 2');
+    expect(tip().hidden).toBe(false);
+    expect(tip().textContent).toBe(
+      "Badges show how rare your answer is, not the animal's real status.",
+    );
+    expect([...seen]).toEqual(['conservation-badges']);
+
+    // Another day, the same kind of prompt: no tip.
+    const again = setup(INSTANT_REVEAL, 'landscape', undefined, tips);
+    again.controller.start();
+    answer(again, 'Platypus');
+    expect(again.$('.round__tip')!.hidden).toBe(true);
   });
 });

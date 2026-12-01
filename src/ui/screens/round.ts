@@ -21,6 +21,8 @@ export interface RoundProps {
   readonly endsAt: number;
   /** The levels of the prompts answered so far, in order (the top bar's footprints). */
   readonly levels: readonly LevelId[];
+  /** A one-time tip to show under the question (config/tips.ts), shown once ever. */
+  readonly tip?: string | undefined;
 }
 
 export interface RoundActions {
@@ -72,7 +74,7 @@ export function mountRound(
   setup: RoundSetup,
   actions: RoundActions,
 ): RoundScreen {
-  const { card, step, question, form, input, go, note, ring, bar } = buildRound(
+  const { card, step, question, form, input, go, note, tip, ring, bar } = buildRound(
     first.endsAt,
     setup,
   );
@@ -122,6 +124,8 @@ export function mountRound(
     step.textContent = `Prompt ${props.index + 1} of ${props.total}`;
     bar.set(props.levels, props.index);
     question.textContent = props.prompt.text;
+    tip.textContent = props.tip ?? '';
+    tip.hidden = !props.tip;
     ring.setEndsAt(props.endsAt);
     locked = false;
     input.readOnly = false;

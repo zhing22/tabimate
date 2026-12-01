@@ -1,7 +1,7 @@
 {
   "id": "endangered",
   "text": "Name an endangered animal",
-  "category": "status",
+  "category": "conservation",
   "difficulty": "medium",
   "rule": {
     "op": "or",

@@ -11,6 +11,8 @@ import { ancestorIds, type Db, type LevelledAnswer } from './answers.ts';
 export interface CompiledPrompt {
   readonly id: string;
   readonly text: string;
+  /** The prompt source's category: the game's one-time tips read it. */
+  readonly category: string;
   readonly answers: readonly LevelledAnswer[];
 }
 
@@ -130,6 +132,7 @@ export function bundleJson(input: BundleInput, warn: (m: string) => void) {
     prompts: prompts.map((p) => ({
       id: p.id,
       text: p.text,
+      category: p.category,
       answers: p.answers.map((a) => ({
         id: a.id,
         ...naming(a.id, ids, db),
