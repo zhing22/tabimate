@@ -17,6 +17,7 @@ import type { AnimalLookup, Puzzle, RunState } from '@/core/types';
 import { readDebugParams } from '@/debug/debugParams';
 import { createAnimalDirectory, type Directory } from '@/data/animalDirectory';
 import { createPuzzleSourceByDate, playsFromBundle } from '@/data/puzzleSourceByDate';
+import { createNameFinder } from '@/data/nameFinder';
 import { createJsonLoader } from '@/data/jsonLoader';
 import { browserScheduler } from '@/services/browserScheduler';
 import { createInstallOffer } from '@/services/install';
@@ -176,6 +177,7 @@ function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
     puzzle,
     animals,
     directory,
+    knownName: createNameFinder(loader),
     clock,
     getStats: () => progress.getStats(),
     getCollection: () => progress.getCollection(),

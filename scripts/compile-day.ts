@@ -16,6 +16,7 @@ import { compileDay } from './days/compile.ts';
 import { loadDbAnimals } from './days/dbAnimals.ts';
 import * as files from './days/files.ts';
 import { frozenReason } from './days/frozen.ts';
+import { buildNameShards } from './days/nameShards.ts';
 import { buildShards } from './days/shards.ts';
 import type { ReleasedRecord } from './lib/released.ts';
 
@@ -93,4 +94,7 @@ const shards = buildShards(bundles, db, catalogue, ANIMAL_SHARD_COUNT);
 files.writeShards(shards);
 const sharded = [...shards.values()].reduce((n, s) => n + Object.keys(s).length, 0);
 console.log(`Shards: ${sharded} animals from ${bundles.length} day(s) in ${shards.size} files.`);
+// Every database name, for "is an animal, but not one that fits this prompt".
+const names = files.writeNameShards(buildNameShards(db));
+console.log(`Names: ${names.files} prefix files, ${kb(names.bytes)}.`);
 if (failed) process.exit(1);

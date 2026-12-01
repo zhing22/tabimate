@@ -8,7 +8,7 @@ import { createResultsFlow } from './resultsFlow';
 import { createScreenLoader } from './screenLoader';
 import { showRevealCard } from './revealFlow';
 import { roundSlot } from './roundSlot';
-import { DID_YOU_MEAN, NOT_FOUND } from './screens/roundView';
+import { DID_YOU_MEAN, NOT_FOUND, notThisPrompt } from './screens/roundView';
 import { startScreen } from './screens/start';
 import { startBonusFlow } from './bonusFlow';
 
@@ -124,9 +124,14 @@ export function createApp(deps: AppDeps): App {
     ),
     bus.on('roundTimerStarted', ({ endsAt }) => round.timerStarted(endsAt)),
     // Spoken through the host's live region, which re-reads a repeated message.
-    bus.on('answerRejected', () => {
+    bus.on('answerRejected', ({ input }) => {
       round.reject();
       host.announce(NOT_FOUND);
+      // Looked up after the fact, never holding the box up: shown only if that
+      // guess is still the one rejected on screen.
+      void deps.knownName?.(input).then((name) => {
+        if (name && round.explain(input, notThisPrompt(name))) host.announce(notThisPrompt(name));
+      });
     }),
     bus.on('answerSuggested', ({ suggestion }) => {
       round.suggest(suggestion);

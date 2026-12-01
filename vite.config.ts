@@ -33,6 +33,9 @@ export const DAY_FILES = /\/data\/(puzzles|bonus|days)\/\d{4}-\d{2}-\d{2}\.json$
 /** Name shards (v3 Step 6): rewritten only when a new day is compiled. */
 export const SHARD_FILES = /\/data\/animals\/\d+\.json$/;
 
+/** Name-prefix files (v3 Step 7), asked for after a wrong guess; they change only with the database. */
+export const NAME_FILES = /\/data\/names\/[a-z0-9_]+\.json$/;
+
 /**
  * Installable and offline (v3 Step 3). The service worker precaches only the
  * app shell: html, js, css, icons and the font. The rest is cached as used:
@@ -89,6 +92,11 @@ const pwa = VitePWA({
         urlPattern: SHARD_FILES,
         handler: 'StaleWhileRevalidate',
         options: { cacheName: 'shards', expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.shards } },
+      },
+      {
+        urlPattern: NAME_FILES,
+        handler: 'StaleWhileRevalidate',
+        options: { cacheName: 'names', expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.names } },
       },
       {
         urlPattern: VERSIONED_DATA,

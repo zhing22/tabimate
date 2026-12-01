@@ -55,3 +55,19 @@ export function writeShards(shards: ReadonlyMap<number, unknown>, dir = DB_PATHS
   for (const [n, animals] of shards)
     writeFileSync(`${dir}/${n}.json`, `${JSON.stringify(animals)}\n`);
 }
+
+/** Replaces every name-prefix shard with these (public/data/names/{prefix}.json). */
+export function writeNameShards(
+  shards: ReadonlyMap<string, unknown>,
+  dir = DB_PATHS.names,
+): { files: number; bytes: number } {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  let bytes = 0;
+  for (const [prefix, names] of shards) {
+    const text = `${JSON.stringify(names)}\n`;
+    writeFileSync(`${dir}/${prefix}.json`, text);
+    bytes += Buffer.byteLength(text);
+  }
+  return { files: shards.size, bytes };
+}

@@ -17,6 +17,9 @@ export interface RoundSetup {
 /** The one line under the answer box. Short enough to fit a 320 px phone. */
 export const NOT_FOUND = "Not on today's list. Try again.";
 export const DID_YOU_MEAN = 'Did you mean this? Press Go to answer.';
+/** A rejected guess that is a real animal, just not one for this prompt (v3 Step 7). */
+export const notThisPrompt = (name: string): string =>
+  `${name} is an animal, but not one that fits this prompt.`;
 
 /** The empty box's hint: in portrait the keyboard waits for a tap; elsewhere the box has focus. */
 export const TAP_TO_ANSWER = 'Tap to answer';

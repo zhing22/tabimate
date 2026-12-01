@@ -56,6 +56,11 @@ export interface RoundScreen {
   reject(): void;
   /** The guess was close: put the right name in the box, ready to send or retype. */
   suggest(name: string): void;
+  /**
+   * A rejected guess turned out to name an animal (found after the fact): say
+   * so instead, if the rejection for that very guess still shows. True if it did.
+   */
+  explain(guess: string, text: string): boolean;
   unmount: Unmount;
 }
 
@@ -145,6 +150,11 @@ export function mountRound(
       // The text stays, so it can be fixed rather than retyped.
       showNote('error', NOT_FOUND);
       focus(input);
+    },
+    explain(guess, text) {
+      if (note.dataset['kind'] !== 'error' || input.value !== guess) return false;
+      showNote('error', text);
+      return true;
     },
     suggest(name) {
       input.value = name;

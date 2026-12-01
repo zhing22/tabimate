@@ -34,6 +34,7 @@ export function roundSlot(host: ScreenHost, setup: RoundSetup, actions: RoundAct
     lock: () => screen?.lock(),
     reject: () => screen?.reject(),
     suggest: (name: string) => screen?.suggest(name),
+    explain: (guess: string, text: string) => screen?.explain(guess, text) ?? false,
     get mounted() {
       return screen !== null;
     },

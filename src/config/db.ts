@@ -21,6 +21,8 @@ export const DB_PATHS = {
   daySources: 'puzzles-src',
   days: 'public/data/days',
   shards: 'public/data/animals',
+  // v3 Step 7: every database name, by its first letters ("is an animal, but not one that fits").
+  names: 'public/data/names',
   palettes: 'public/data/palettes.json',
   released: 'scripts/released-puzzles.json',
   elton: {

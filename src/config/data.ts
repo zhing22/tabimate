@@ -62,4 +62,6 @@ export const RUNTIME_CACHE_ENTRIES = {
   days: 30,
   /** Name shards (data/animals/{n}.json, v3 Step 6): every one, with room to spare. */
   shards: 200,
+  /** Name-prefix files (data/names/, v3 Step 7), fetched only after a wrong guess: the recent ones. */
+  names: 60,
 } as const;

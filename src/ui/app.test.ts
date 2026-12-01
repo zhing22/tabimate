@@ -11,6 +11,7 @@ import { createGameController } from '@/core/gameController';
 import { ANIMALS, PROMPT } from '@/core/matcher/testFixtures';
 import { emptyCollection } from '@/core/collection';
 import { emptyStats } from '@/core/streak';
+import type { NameFinder } from '@/core/nameFinder';
 import { createFakeTime } from '@/core/testFakes';
 import type { Puzzle, RunState } from '@/core/types';
 import { createApp, type FinishedRun } from './app';
@@ -29,6 +30,7 @@ const puzzle: Puzzle = {
 function setup(
   revealTiming: RevealTiming = INSTANT_REVEAL,
   layout: 'landscape' | 'portrait' = 'landscape',
+  knownName?: NameFinder,
 ) {
   document.body.innerHTML = '<main id="ui"></main>';
   // Most tests play with a keyboard beside the scene (landscape: the box keeps focus).
@@ -65,6 +67,7 @@ function setup(
     revealTiming,
     frames: ui.frames,
     delay: ui.delay,
+    ...(knownName ? { knownName } : {}),
   });
   // As main.ts does: record the run, then show results.
   bus.on('runFinished', (totals) => {
@@ -609,5 +612,54 @@ describe('app: closing the results pop-up', () => {
       .click();
     await loaded();
     expect(t.$('.results')).not.toBeNull();
+  });
+});
+
+describe('app: a real animal that fits another prompt (v3 Step 7)', () => {
+  /** A name finder whose answer the test gives when it likes. */
+  function slowFinder() {
+    let answer: (name: string | null) => void = () => {};
+    const find: NameFinder = vi.fn(
+      () =>
+        new Promise<string | null>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    return { find, answer: (name: string | null) => answer(name) };
+  }
+
+  it('says it is an animal once the lookup finds it, never holding up the box', async () => {
+    const finder = slowFinder();
+    const t = setup(INSTANT_REVEAL, 'landscape', finder.find);
+    t.controller.start();
+    type(t.input(), 'okapi');
+    pressEnter(t.input());
+    const note = t.$('.answer__note')!;
+    expect(note.textContent).toBe("Not on today's list. Try again.");
+    expect(t.input().readOnly).toBe(false);
+    finder.answer('Okapi');
+    await t.flush();
+    await t.flush();
+    expect(note.textContent).toBe('Okapi is an animal, but not one that fits this prompt.');
+    expect(t.live()).toBe('Okapi is an animal, but not one that fits this prompt.');
+  });
+
+  it('leaves the box alone if the player has moved on, or the name is unknown', async () => {
+    const finder = slowFinder();
+    const t = setup(INSTANT_REVEAL, 'landscape', finder.find);
+    t.controller.start();
+    type(t.input(), 'okapi');
+    pressEnter(t.input());
+    type(t.input(), 'tig'); // typing again hides the note
+    finder.answer('Okapi');
+    await t.flush();
+    await t.flush();
+    expect(t.$('.answer__note')!.hidden).toBe(true);
+
+    type(t.input(), 'zzzz');
+    pressEnter(t.input());
+    finder.answer(null);
+    await t.flush();
+    expect(t.$('.answer__note')!.textContent).toBe("Not on today's list. Try again.");
   });
 });
