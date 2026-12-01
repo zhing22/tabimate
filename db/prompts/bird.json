@@ -1,0 +1,15 @@
+{
+  "id": "bird",
+  "text": "Name a bird",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "bird"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

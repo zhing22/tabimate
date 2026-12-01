@@ -1,0 +1,15 @@
+{
+  "id": "shell",
+  "text": "Name an animal with a shell",
+  "category": "body",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "shell",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

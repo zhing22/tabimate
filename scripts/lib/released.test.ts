@@ -90,4 +90,15 @@ describe('checkReleased: removed and late files', () => {
     expect(result.unrecorded).toEqual([]);
     expect(result.updated).toEqual({ '2026-11-22': fingerprint(day(5)) });
   });
+
+  it('treats a compiled day like a puzzle file: frozen by its fingerprint, its quiz late after it', () => {
+    const files = new Map<string, unknown>([
+      ['2026-12-06/day', day(7)],
+      ['2026-12-06/bonus', { items: [1] }],
+    ]);
+    const record = { '2026-12-06/day': fingerprint(day(6)) };
+    const result = checkReleased(files, '2026-12-06', record);
+    expect(result.changed).toEqual(['2026-12-06/day']);
+    expect(result.late).toEqual(['2026-12-06/bonus']);
+  });
 });

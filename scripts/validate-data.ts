@@ -9,7 +9,9 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { dailyKey, shiftKey } from '../src/core/date.ts';
+import { V3_FROM } from '../src/config/days.ts';
 import { nameCollisions } from '../src/data/checkNames.ts';
+import { dayBundleFile, readDayBundle } from '../src/data/dayBundle.ts';
 import { validateAnimals, validatePuzzle } from '../src/data/validate.ts';
 import {
   validateAnimalArt,
@@ -86,6 +88,27 @@ if (animals) {
   }
 }
 
+// Compiled days (v3 Step 6, from V3_FROM): read with the game's own bundle
+// reader. Their names were checked when they were compiled (npm run
+// puzzles:compile); here the shape, and the release record below, guard them.
+const dayFiles = existsSync(`${DATA}/days`)
+  ? readdirSync(`${DATA}/days`).filter((name) => name.endsWith('.json'))
+  : [];
+for (const name of dayFiles) {
+  const key = name.replace(/\.json$/, '');
+  check(`days/${name}`, () => {
+    if (key < V3_FROM)
+      throw new Error(`is before V3_FROM (${V3_FROM}); the game plays puzzles/ then`);
+    readDayBundle(readJson(`${DATA}/days/${name}`), { file: dayBundleFile(key), key });
+  });
+  keys.add(key);
+}
+for (const key of [...keys].filter((k) => k >= V3_FROM && !dayFiles.includes(`${k}.json`))) {
+  problems.push(
+    `puzzles/${key}.json is on or after V3_FROM (${V3_FROM}): the game plays days/${key}.json, so compile it (npm run puzzles:compile)`,
+  );
+}
+
 // A puzzle for today (in SGT, after the noon reset) and each of the next days.
 const today = dailyKey(new Date());
 const needed = Array.from({ length: DAYS_AHEAD }, (_, i) => shiftKey(today, i));
@@ -111,6 +134,11 @@ const live = new Map(
     )
     .filter(([, json]) => json !== undefined),
 );
+// A live compiled day is frozen too, by its bundle's fingerprint ("date/day").
+for (const name of dayFiles) {
+  const json = check(name, () => readJson(`${DATA}/days/${name}`));
+  if (json !== undefined) live.set(`${name.replace(/\.json$/, '')}/day`, json);
+}
 // A live day's quiz is frozen with it (players' saved runs count its questions).
 for (const [date, json] of bonus.files) live.set(`${date}/bonus`, json);
 const release = releaseReport(live, today, record, values.record, RELEASED);
@@ -136,7 +164,7 @@ if (values.record) {
   // The record job's own result: today's live puzzle must now be in the file on
   // disk. A crash before this point (bad JSON, a script error) also fails.
   const saved = readJson(RELEASED) as ReleasedRecord;
-  if (saved[today] === undefined) {
+  if (saved[today] === undefined && saved[`${today}/day`] === undefined) {
     console.error(`Record failed: today's puzzle ${today} is not in ${RELEASED}.`);
     process.exit(2);
   }

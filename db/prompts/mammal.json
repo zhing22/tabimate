@@ -1,0 +1,15 @@
+{
+  "id": "mammal",
+  "text": "Name a mammal",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "mammal"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "reptile-amphibian",
+  "text": "Name a reptile or an amphibian",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "or",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "amphibian"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

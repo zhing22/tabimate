@@ -1,0 +1,25 @@
+{
+  "id": "black-and-white",
+  "text": "Name an animal that is black and white",
+  "category": "looks",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "black"
+      },
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "white"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

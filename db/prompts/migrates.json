@@ -1,0 +1,15 @@
+{
+  "id": "migrates",
+  "text": "Name an animal that migrates",
+  "category": "behaviour",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "migrates",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

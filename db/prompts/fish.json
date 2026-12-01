@@ -1,0 +1,15 @@
+{
+  "id": "fish",
+  "text": "Name a fish",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "fish"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

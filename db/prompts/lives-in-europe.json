@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-europe",
+  "text": "Name an animal that lives in Europe",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "europe"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

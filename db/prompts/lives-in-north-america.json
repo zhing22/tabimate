@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-north-america",
+  "text": "Name an animal that lives in North America",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "north-america"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

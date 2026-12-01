@@ -23,6 +23,7 @@
     "db:build": "tsx scripts/db/index.ts",
     "db:colour-batches": "tsx scripts/db/traits/writeColourBatches.ts",
     "db:traits": "tsx scripts/db/traits/index.ts",
+    "puzzles:compile": "tsx scripts/compile-day.ts",
     "seed-traits": "tsx scripts/seed-traits.ts",
     "draft-descriptions": "tsx scripts/draft-descriptions.ts",
     "content-report": "tsx scripts/content-report.ts",

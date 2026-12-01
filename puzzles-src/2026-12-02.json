@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "prompts": [
+    { "promptId": "can-fly", "cr": ["philippine-eagle"] },
+    { "promptId": "lives-in-africa", "cr": ["aye-aye"] },
+    { "promptId": "eats-fruit", "cr": ["kinkajou"] },
+    { "promptId": "venomous", "cr": ["gila-monster"] },
+    { "promptId": "eight-legs", "cr": ["deathstalker"] },
+    { "promptId": "lives-in-europe", "cr": ["olm"] },
+    { "promptId": "extinct", "cr": ["elephant-bird-6nmey"] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-south-america",
+  "text": "Name an animal that lives in South America",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "south-america"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

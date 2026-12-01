@@ -51,6 +51,16 @@ export interface ReleaseCheck {
 /** The day a record key belongs to: "2026-11-22/bonus" -> "2026-11-22". */
 const dayOf = (key: string): string => key.slice(0, 10);
 
+/**
+ * Whether a day's puzzle has been recorded: its puzzles/ file ("2026-11-22"), or
+ * from V3_FROM its compiled bundle ("2026-12-02/day", v3 Step 6).
+ */
+const dayRecorded = (record: ReleasedRecord, day: string): boolean =>
+  record[day] !== undefined || record[`${day}/day`] !== undefined;
+
+/** A file that belongs with a day's puzzle and must exist before it goes live. */
+const isExtra = (key: string): boolean => key.endsWith('/bonus');
+
 /** Compares puzzles that have gone live (date <= today) with the record. */
 export function checkReleased(
   puzzles: ReadonlyMap<string, unknown>,
@@ -65,7 +75,7 @@ export function checkReleased(
     if (dayOf(key) > today) continue;
     const print = fingerprint(json);
     const known = record[key];
-    if (known === undefined && key !== dayOf(key) && record[dayOf(key)] !== undefined) {
+    if (known === undefined && isExtra(key) && dayRecorded(record, dayOf(key))) {
       late.push(key);
     } else if (known === undefined) {
       unrecorded.push(key);

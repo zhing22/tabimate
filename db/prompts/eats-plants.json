@@ -1,0 +1,15 @@
+{
+  "id": "eats-plants",
+  "text": "Name an animal that eats plants",
+  "category": "diet",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "herbivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

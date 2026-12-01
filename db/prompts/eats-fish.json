@@ -1,0 +1,15 @@
+{
+  "id": "eats-fish",
+  "text": "Name an animal that eats fish",
+  "category": "diet",
+  "difficulty": "medium",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "piscivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

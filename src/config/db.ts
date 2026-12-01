@@ -16,6 +16,13 @@ export const DB_PATHS = {
   traits: 'db/traits.jsonl.gz',
   traitReport: 'db/trait-report.md',
   colourBatches: 'db/colour-batches',
+  // v3 Step 6: prompt rules, day sources and what they compile to (npm run puzzles:compile).
+  prompts: 'db/prompts',
+  daySources: 'puzzles-src',
+  days: 'public/data/days',
+  shards: 'public/data/animals',
+  palettes: 'public/data/palettes.json',
+  released: 'scripts/released-puzzles.json',
   elton: {
     mammals: 'db/sources/EltonTraits/MamFuncDat.txt',
     birds: 'db/sources/EltonTraits/BirdFuncDat.txt',

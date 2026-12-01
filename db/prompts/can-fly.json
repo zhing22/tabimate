@@ -1,0 +1,15 @@
+{
+  "id": "can-fly",
+  "text": "Name an animal that can fly",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "flies",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

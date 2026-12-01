@@ -1,0 +1,15 @@
+{
+  "id": "extinct",
+  "text": "Name an animal that is extinct",
+  "category": "status",
+  "difficulty": "hard",
+  "rule": {
+    "op": "equals",
+    "trait": "extinct",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

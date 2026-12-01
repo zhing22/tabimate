@@ -1,0 +1,25 @@
+{
+  "id": "egg-laying-mammal",
+  "text": "Name a mammal that lays eggs",
+  "category": "body",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "equals",
+        "trait": "eggs",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

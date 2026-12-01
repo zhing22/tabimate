@@ -1,0 +1,15 @@
+{
+  "id": "venomous",
+  "text": "Name a venomous animal",
+  "category": "body",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "venomous",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

@@ -1,0 +1,15 @@
+{
+  "id": "eats-fruit",
+  "text": "Name an animal that eats fruit",
+  "category": "diet",
+  "difficulty": "medium",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "frugivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lays-eggs",
+  "text": "Name an animal that lays eggs",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "eggs",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

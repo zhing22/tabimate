@@ -122,11 +122,11 @@ function description(r: JsonReader, value: unknown, path: string): string {
 }
 
 /** Descriptions are drafted from English Wikipedia, so the link shown beside them goes there. */
-const WIKI = /^https:\/\/en\.wikipedia\.org\/wiki\/[^\s/?#]+$/;
+export const WIKI_LINK = /^https:\/\/en\.wikipedia\.org\/wiki\/[^\s/?#]+$/;
 
 function wiki(r: JsonReader, value: unknown, path: string): string {
   const url = r.string(value, path);
-  return WIKI.test(url)
+  return WIKI_LINK.test(url)
     ? url
     : r.fail(path, `must be an https://en.wikipedia.org/wiki/ article link (got "${url}")`);
 }

@@ -10,9 +10,15 @@ export interface ReleaseReport {
   readonly recorded: number;
 }
 
-/** "2026-11-22" -> puzzles/2026-11-22.json; "2026-11-22/bonus" -> bonus/2026-11-22.json. */
-export const fileOf = (key: string): string =>
-  key.endsWith('/bonus') ? `bonus/${key.slice(0, 10)}.json` : `puzzles/${key}.json`;
+/**
+ * "2026-11-22" -> puzzles/2026-11-22.json; "2026-11-22/bonus" ->
+ * bonus/2026-11-22.json; "2026-12-02/day" -> days/2026-12-02.json (a compiled day).
+ */
+export function fileOf(key: string): string {
+  const day = key.slice(0, 10);
+  if (key.endsWith('/bonus')) return `bonus/${day}.json`;
+  return key.endsWith('/day') ? `days/${day}.json` : `puzzles/${key}.json`;
+}
 
 /** Files that went live and then changed, vanished, or appeared too late: all break saved runs. */
 function brokenFiles(released: ReturnType<typeof checkReleased>): string[] {

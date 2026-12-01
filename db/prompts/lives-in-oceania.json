@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-oceania",
+  "text": "Name an animal that lives in Australia or Oceania",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "oceania"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

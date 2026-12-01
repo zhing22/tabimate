@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { readDayBundle } from '../../src/data/dayBundle';
+import { compileDay } from './compile';
+import { FIXTURE_PALETTES, fixtureDb, prompt } from './fixtureDb';
+import type { PromptSource } from './sources';
+
+const { animals: db, notes } = fixtureDb();
+const africa = prompt('africa', { op: 'includes', trait: 'continent', value: 'africa' });
+const asia = prompt('asia', { op: 'includes', trait: 'continent', value: 'asia' });
+// A full day has 7 prompts; the rest are filler with their own CRs.
+const fillers = ['f1', 'f2', 'f3', 'f4', 'f5'].map((id) =>
+  prompt(id, { op: 'equals', trait: 'class', value: 'mammal' }, { specific: true }),
+);
+const prompts = new Map<string, PromptSource>([africa, asia, ...fillers].map((p) => [p.id, p]));
+const day = (cr: Record<string, string>) => ({
+  date: '2026-12-02',
+  prompts: [...prompts.keys()].map((promptId) => ({
+    promptId,
+    cr: [cr[promptId] ?? 'saiga'],
+    levels: {},
+  })),
+});
+const compile = (cr: Record<string, string> = { africa: 'springbok', asia: 'saiga' }) =>
+  compileDay({
+    day: day(cr),
+    prompts,
+    db,
+    catalogue: new Set(['big-cat', 'lion', 'tiger', 'antelope']),
+    palettes: FIXTURE_PALETTES,
+  });
+
+describe('the day compiler (a fixture database)', () => {
+  it("compiles a rule into answers the game's reader accepts", () => {
+    const { bundle, problems } = compile();
+    expect(problems).toEqual([]);
+    const ids = bundle.prompts[0]!.answers.map((a) => a.id);
+    // Antelope: 3 of its 4 species with a continent are African (a group by its species).
+    expect(new Set(ids)).toEqual(new Set(['lion', 'impala', 'gemsbok', 'springbok', 'antelope']));
+    expect(ids).not.toContain('big-cat'); // only 1 of 3 big cats is African
+    const day = readDayBundle(bundle, { file: 'test', key: '2026-12-02' });
+    expect(day.puzzle.prompts).toHaveLength(7);
+    expect(day.art.get('lion')?.palette).toBe('lion');
+    expect(Object.keys(bundle.palettes).sort()).toEqual(['lion', 'lion-plain', 'tiger']);
+  });
+
+  it('levels by popularity: groups LC, a species above its group, the CR at the top', () => {
+    const levels = new Map(compile().bundle.prompts[0]!.answers.map((a) => [a.id, a.level]));
+    expect(levels.get('antelope')).toBe(1);
+    expect(levels.get('lion')).toBe(1);
+    expect(levels.get('impala')).toBeGreaterThan(1); // under antelope, which is on the prompt
+    expect(levels.get('springbok')).toBe(5);
+  });
+
+  it('carries the groups and catalogue animals the answers need, each under its nearest one', () => {
+    const { bundle } = compile();
+    // Big cat: an answer for Asia (2 of 3), and the parent of the cats elsewhere.
+    expect(bundle.prompts[1]!.answers.map((a) => a.id)).toContain('big-cat');
+    const lion = bundle.prompts[0]!.answers.find((a) => a.id === 'lion');
+    expect(lion?.parent).toBe('big-cat');
+    expect(bundle.animals['big-cat']?.representative).toBe('lion');
+    // Every parent named is in the bundle.
+    const parents = bundle.prompts.flatMap((p) => p.answers.map((a) => a.parent));
+    for (const parent of parents) if (parent) expect(bundle.animals).toHaveProperty(parent);
+  });
+
+  it('keeps names unique: a database group clashing with a curated name takes its scientific name', () => {
+    expect(db.get('lion-genus')?.animal.display).toBe('Leo');
+    expect(notes.some((n) => n.includes('lion-genus'))).toBe(true);
+  });
+
+  it('reports a CR that is not an answer, and writes nothing usable', () => {
+    const { problems } = compile({ africa: 'tiger', asia: 'saiga' });
+    expect(problems).toContain('prompt africa: the CR "tiger" is not one of its answers');
+  });
+});

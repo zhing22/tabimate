@@ -16,6 +16,7 @@ describe('fileOf', () => {
   it('names the file a record key stands for', () => {
     expect(fileOf('2026-11-22')).toBe('puzzles/2026-11-22.json');
     expect(fileOf('2026-11-22/bonus')).toBe('bonus/2026-11-22.json');
+    expect(fileOf('2026-12-02/day')).toBe('days/2026-12-02.json');
   });
 });
 

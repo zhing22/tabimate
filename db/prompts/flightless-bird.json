@@ -1,0 +1,25 @@
+{
+  "id": "flightless-bird",
+  "text": "Name a bird that cannot fly",
+  "category": "body",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "equals",
+        "trait": "flies",
+        "value": false
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

@@ -1,0 +1,15 @@
+{
+  "id": "eight-legs",
+  "text": "Name an animal with eight legs",
+  "category": "body",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "legs",
+    "value": 8
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

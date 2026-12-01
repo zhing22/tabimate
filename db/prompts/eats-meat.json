@@ -1,0 +1,15 @@
+{
+  "id": "eats-meat",
+  "text": "Name an animal that eats meat",
+  "category": "diet",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "carnivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "endangered",
+  "text": "Name an endangered animal",
+  "category": "status",
+  "difficulty": "medium",
+  "rule": {
+    "op": "or",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "EN"
+      },
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "CR"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

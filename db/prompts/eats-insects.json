@@ -1,0 +1,15 @@
+{
+  "id": "eats-insects",
+  "text": "Name an animal that eats insects",
+  "category": "diet",
+  "difficulty": "medium",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "insectivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

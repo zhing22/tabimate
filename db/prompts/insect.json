@@ -1,0 +1,15 @@
+{
+  "id": "insect",
+  "text": "Name an insect",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "insect"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

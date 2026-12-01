@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-africa",
+  "text": "Name an animal that lives in Africa",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "africa"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}

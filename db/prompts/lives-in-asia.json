@@ -1,0 +1,15 @@
+{
+  "id": "lives-in-asia",
+  "text": "Name an animal that lives in Asia",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "asia"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false
+}
