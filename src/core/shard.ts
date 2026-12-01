@@ -21,4 +21,7 @@ export const NAME_PREFIX_LENGTH = 2;
  * a-z and 0-9 as "_" ("x ray" -> "x_"), padded with "_" when shorter.
  */
 export const namePrefix = (name: string): string =>
-  name.slice(0, NAME_PREFIX_LENGTH).padEnd(NAME_PREFIX_LENGTH, '_').replace(/[^a-z0-9]/g, '_');
+  name
+    .slice(0, NAME_PREFIX_LENGTH)
+    .padEnd(NAME_PREFIX_LENGTH, '_')
+    .replace(/[^a-z0-9]/g, '_');
