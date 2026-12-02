@@ -24,6 +24,9 @@
 @import './toast.css';
 @import './history.css';
 @import './about.css';
+@import './battle.css';
+@import './battleChoices.css';
+@import './battleMotion.css';
 @import './encounter.css';
 @import './installHint.css';
 @import './debug.css';

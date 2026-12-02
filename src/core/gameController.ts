@@ -54,7 +54,7 @@ export function createGameController(deps: GameControllerDeps): GameController {
     ...shared,
     nextRoundEndsAt: nextDeadline,
     left: () => (state.status === 'finished' ? emitFinished() : rounds.run()),
-    ...(deps.timing?.encounterQuestionMs ? { questionMs: deps.timing.encounterQuestionMs } : {}),
+    questionMs: deps.timing?.encounterQuestionMs,
   });
 
   function finishReveal() {

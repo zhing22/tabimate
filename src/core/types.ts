@@ -137,7 +137,7 @@ export interface Puzzle {
   readonly prompts: readonly Prompt[];
   /**
    * The day's wild encounters (v3 Step 9), in order: after the prompts in
-   * ENCOUNTER_AFTER, or an older day's bonus quiz after its last prompt.
+   * ENCOUNTERS.after, or an older day's bonus quiz after its last prompt.
    * Absent on a day without any.
    */
   readonly encounters?: readonly EncounterItem[];

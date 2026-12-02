@@ -6,7 +6,7 @@
 
 export const ENCOUNTERS = {
   /** The prompts (1-based) an encounter follows. */
-  after: [3, 5, 7],
+  after: [3, 5, 7] as readonly number[],
   choices: 4,
   /** The wild animal's level on its prompt: EN (never the CR, which stays a surprise). */
   animalLevel: 4,
@@ -22,6 +22,3 @@ export const ENCOUNTERS = {
   /** A wrong answer or a timeout shows the answer and explanation at least this long. */
   fleeMs: 2_000,
 } as const;
-
-/** The prompts an encounter follows: ENCOUNTERS.after, by its own name for imports. */
-export const ENCOUNTER_AFTER: readonly number[] = ENCOUNTERS.after;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENCOUNTER_AFTER, ENCOUNTERS } from '../../src/config/encounters';
+import { ENCOUNTERS } from '../../src/config/encounters';
 import { readDayBundle } from '../../src/data/dayBundle';
 import { compileDay } from './compile';
 import { FIXTURE_PALETTES, fixtureDb, prompt } from './fixtureDb';
@@ -132,7 +132,7 @@ describe('encounters in the compiler (v3 Step 9)', () => {
     });
 
   it("copies the day source's encounters into the bundle, checked by the game's reader", () => {
-    const encounters = ENCOUNTER_AFTER.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
+    const encounters = ENCOUNTERS.after.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
     const { bundle, problems } = withEncounters(encounters);
     expect(problems).toEqual([]);
     const read = readDayBundle(bundle, { file: 'test', key: '2026-12-02' });
@@ -142,9 +142,9 @@ describe('encounters in the compiler (v3 Step 9)', () => {
   });
 
   it('refuses a wild animal that is the CR, and encounters still in draft', () => {
-    const cr = ENCOUNTER_AFTER.map((n, i) => (i === 0 ? encounterAt(n, 5) : encounterAt(n, 4)));
+    const cr = ENCOUNTERS.after.map((n, i) => (i === 0 ? encounterAt(n, 5) : encounterAt(n, 4)));
     expect(withEncounters(cr).problems.join()).toMatch(/EN answer/);
-    const ok = ENCOUNTER_AFTER.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
+    const ok = ENCOUNTERS.after.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
     expect(withEncounters(ok, true).problems.join()).toMatch(/draft/);
   });
 });

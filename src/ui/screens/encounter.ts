@@ -12,6 +12,9 @@ import { focus, h } from '../dom';
 import type { Delay, FrameLoop } from '../frames';
 import type { Screen } from '../host';
 import { choiceGrid, listenForChoiceKeys } from './encounterChoices';
+import { encounterTitle, verdict } from './encounterText';
+
+export { encounterTitle, verdict } from './encounterText';
 
 interface Step {
   readonly index: number;
@@ -35,20 +38,6 @@ export interface EncounterProps extends BattleFieldProps {
 export interface EncounterActions {
   answer(choice: number): void;
   next(): void;
-}
-
-/** The heading: who appeared (or, on an older day, the quiz question's number). */
-export const encounterTitle = (props: Pick<EncounterProps, 'wild' | 'view'>): string =>
-  props.wild
-    ? `A wild ${props.wild.display} appeared!`
-    : `Bonus question ${props.view.index + 1} of ${props.view.total}`;
-
-/** What the player hears and sees after answering. */
-export function verdict(result: EncounterResult, item: EncounterItem, wild: string | null) {
-  const answer = item.choices[item.answerIndex] ?? '';
-  if (result.correct) return wild ? 'Befriended!' : 'Right!';
-  const fled = wild ? `The ${wild} fled. ` : '';
-  return result.choice === null ? `${fled}Time's up: ${answer}.` : `${fled}It was ${answer}.`;
 }
 
 function question(
@@ -77,41 +66,47 @@ function question(
   };
 }
 
+/** Continue: at once after a win; after a loss once the answer has been up ENCOUNTERS.fleeMs. */
+function continueButton(won: boolean, props: EncounterProps, actions: EncounterActions) {
+  const el = h('button', { class: 'button button--primary', type: 'button' }, props.nextLabel);
+  el.addEventListener('click', () => actions.next());
+  el.disabled = !won;
+  const cancel = won
+    ? () => {}
+    : props.delay(() => {
+        el.disabled = false;
+        focus(el);
+      }, ENCOUNTERS.fleeMs);
+  return { el, cancel };
+}
+
+/** Befriended or fled, and why: the verdict and the explanation. */
+function outcome(view: Extract<EncounterView, { kind: 'answered' }>, wild: string | null) {
+  const { item, result } = view;
+  const verdictClass = result.correct ? 'battle__verdict battle__verdict--won' : 'battle__verdict';
+  return [
+    h('p', { class: verdictClass, role: 'status' }, verdict(result, item, wild)),
+    h('p', { class: 'battle__explanation' }, item.explanation),
+  ];
+}
+
 function answered(
   view: Extract<EncounterView, { kind: 'answered' }>,
   props: EncounterProps,
   actions: EncounterActions,
 ) {
-  const { item, result } = view;
-  const next = h('button', { class: 'button button--primary', type: 'button' }, props.nextLabel);
-  next.addEventListener('click', () => actions.next());
-  // A loss keeps the answer up a moment before the player can move on.
-  next.disabled = !result.correct;
-  const cancel = result.correct
-    ? () => {}
-    : props.delay(() => {
-        next.disabled = false;
-        focus(next);
-      }, ENCOUNTERS.fleeMs);
-  const grid = choiceGrid(item, 'encounter-question', () => {}, result);
+  const next = continueButton(view.result.correct, props, actions);
+  const grid = choiceGrid(view.item, 'encounter-question', () => {}, view.result);
   return {
     tools: null,
     body: [
-      h('p', { class: 'battle__question', id: 'encounter-question' }, item.question),
+      h('p', { class: 'battle__question', id: 'encounter-question' }, view.item.question),
       grid.el,
-      h(
-        'p',
-        {
-          class: result.correct ? 'battle__verdict battle__verdict--won' : 'battle__verdict',
-          role: 'status',
-        },
-        verdict(result, item, props.wild?.display ?? null),
-      ),
-      h('p', { class: 'battle__explanation' }, item.explanation),
+      ...outcome(view, props.wild?.display ?? null),
     ],
-    footer: [next],
-    first: next,
-    destroy: cancel,
+    footer: [next.el],
+    first: next.el,
+    destroy: next.cancel,
   };
 }
 

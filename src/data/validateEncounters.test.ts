@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENCOUNTER_AFTER, ENCOUNTERS } from '@/config/encounters';
+import { ENCOUNTERS } from '@/config/encounters';
 import { DataError } from './dataError';
 import { readDayBundle } from './dayBundle';
 import { BUNDLE_KEY, dayBundleJson } from './dayBundleFixture';
@@ -24,14 +24,14 @@ const encounter = (afterPrompt: number, over: Record<string, unknown> = {}) => (
   explanation: 'Giraffes live on African savannas.',
   ...over,
 });
-const encounters = () => ENCOUNTER_AFTER.map((n) => encounter(n));
+const encounters = () => ENCOUNTERS.after.map((n) => encounter(n));
 const read = (list: unknown) => () =>
   readDayBundle({ ...withGiraffeEn(), encounters: list }, { file: 'x.json', key: BUNDLE_KEY });
 
 describe('a day bundle with encounters', () => {
-  it('reads one encounter per ENCOUNTER_AFTER entry onto the puzzle', () => {
+  it('reads one encounter per ENCOUNTERS.after entry onto the puzzle', () => {
     const { puzzle } = read(encounters())();
-    expect(puzzle.encounters?.map((e) => e.afterPrompt)).toEqual(ENCOUNTER_AFTER);
+    expect(puzzle.encounters?.map((e) => e.afterPrompt)).toEqual(ENCOUNTERS.after);
     expect(puzzle.encounters?.[0]).toMatchObject({ animalId: 'giraffe', answerIndex: 0 });
   });
 
@@ -41,7 +41,7 @@ describe('a day bundle with encounters', () => {
   });
 
   const replace = (over: Record<string, unknown>) => [
-    encounter(ENCOUNTER_AFTER[0]!, over),
+    encounter(ENCOUNTERS.after[0]!, over),
     ...encounters().slice(1),
   ];
   it.each<[string, unknown]>([

@@ -1,0 +1,50 @@
+/* The battle view's motion (v3 Step 9). */
+/* Befriended: the wild animal hops and the party cheers. Fled: it runs off. */
+.battle--won .battle__foe {
+  animation: battle-hop 0.4s steps(4) 3;
+}
+
+.battle--won .battle__party .battle__slot {
+  animation: battle-cheer 0.4s steps(2) 2;
+}
+
+.battle--fled .battle__foe {
+  animation: battle-flee 0.8s ease-in forwards;
+}
+
+@keyframes battle-hop {
+  50% {
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes battle-cheer {
+  50% {
+    translate: 0 -0.35rem;
+  }
+}
+
+@keyframes battle-flee {
+  to {
+    translate: 6rem 0;
+    opacity: 0;
+  }
+}
+
+@keyframes battle-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .battle--won .battle__foe,
+  .battle--won .battle__party .battle__slot {
+    animation: none;
+  }
+
+  .battle--fled .battle__foe {
+    animation: battle-fade-out 0.6s ease-in forwards;
+  }
+}

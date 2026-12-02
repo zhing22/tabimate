@@ -1,10 +1,10 @@
-// Drafting a day's encounters (v3 Step 9): for each prompt in ENCOUNTER_AFTER,
+// Drafting a day's encounters (v3 Step 9): for each prompt in ENCOUNTERS.after,
 // a wild animal from its compiled EN answers (best known first, never the CR,
 // never one already used that day) and a question from the registry
 // (questionTypes.ts), varying the kind through the day. Seeded by the date, so
 // a draft is repeatable; a person reviews it in the day editor. Pure.
 import { ENCOUNTER_DRAFT } from '../../src/config/encounterDraft.ts';
-import { ENCOUNTER_AFTER, ENCOUNTERS } from '../../src/config/encounters.ts';
+import { ENCOUNTERS } from '../../src/config/encounters.ts';
 import type { AnimalClass } from '../../src/config/traits.ts';
 import { byPopularity } from '../../src/core/autoLevels.ts';
 import type { Animal, EncounterItem } from '../../src/core/types.ts';
@@ -105,7 +105,7 @@ export function draftEncounters(input: DraftInput) {
   const kinds: string[] = [];
   const items: EncounterItem[] = [];
   const problems: string[] = [];
-  for (const after of ENCOUNTER_AFTER) {
+  for (const after of ENCOUNTERS.after) {
     const slot = draftSlot({ ...input, pools }, after, used, kinds, random);
     if (slot.item) items.push(slot.item);
     else problems.push(slot.problem);
@@ -115,7 +115,7 @@ export function draftEncounters(input: DraftInput) {
 
 /** One slot drafted again, avoiding the day's other wild animals. */
 export function redraftSlot(input: DraftInput, index: number, current: readonly EncounterItem[]) {
-  const after = ENCOUNTER_AFTER[index];
+  const after = ENCOUNTERS.after[index];
   if (after === undefined) return { problem: `there is no encounter ${index + 1}` };
   const random = seeded(`${input.date}/encounters/${index}/${input.attempt ?? 1}`);
   const avoid = new Set([

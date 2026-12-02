@@ -66,9 +66,10 @@ export const befriendedCount = (journal: Journal): number =>
   Object.values(journal).filter((e) => e.befriended === true).length;
 
 /**
- * Adds a run's finds and the animals it befriended to the journal. Returns the new journal and the animals
- * it had never had before, in the order the run found them. The caller adds a
- * run once (services/progress.ts does it as the day is first recorded).
+ * Adds a run's finds, then the animals it befriended, to the journal. Returns
+ * the new journal and the animals it had never had before, in that order. The
+ * caller adds a run once (services/progress.ts does it as the day is first
+ * recorded).
  */
 export function addRun(
   journal: Journal,

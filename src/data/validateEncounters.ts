@@ -1,8 +1,8 @@
 // A compiled day's encounters (v3 Step 9; the bundle's "encounters"): one per
-// ENCOUNTER_AFTER entry, in order, each a wild animal that is an EN answer of
+// ENCOUNTERS.after entry, in order, each a wild animal that is an EN answer of
 // the prompt it follows (never its CR) with ENCOUNTERS.choices distinct
 // choices and a short explanation. Shared by readDayBundle and the compiler.
-import { ENCOUNTER_AFTER, ENCOUNTERS } from '@/config/encounters';
+import { ENCOUNTERS } from '@/config/encounters';
 import type { EncounterItem, Puzzle } from '@/core/types';
 import { field, item, type JsonReader } from './jsonReader';
 
@@ -54,8 +54,8 @@ export function readEncounters(
 ): readonly EncounterItem[] {
   const items = r.array(value, 'encounters');
   const after = items.map((v, i) => r.object(v, item('encounters', i)).afterPrompt);
-  if (after.length !== ENCOUNTER_AFTER.length || after.some((a, i) => a !== ENCOUNTER_AFTER[i])) {
-    r.fail('encounters', `must follow prompts ${ENCOUNTER_AFTER.join(', ')}, one each, in order`);
+  if (after.length !== ENCOUNTERS.after.length || after.some((a, i) => a !== ENCOUNTERS.after[i])) {
+    r.fail('encounters', `must follow prompts ${ENCOUNTERS.after.join(', ')}, one each, in order`);
   }
   return items.map((v, i) => readItem(r, v, item('encounters', i), puzzle));
 }

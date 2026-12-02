@@ -5,7 +5,7 @@ import type { Clock } from './clock';
 import { currentEncounterIndex } from './encounter';
 import type { GameBus } from './events';
 import type { GameAction } from './game';
-import { createRoundTimer } from './roundTimer';
+import { createRoundTimer, type RoundTimer } from './roundTimer';
 import type { Scheduler } from './scheduler';
 import type { Puzzle, RunState } from './types';
 
@@ -13,7 +13,7 @@ export interface EncounterRunnerDeps {
   readonly puzzle: Puzzle;
   readonly clock: Clock;
   readonly scheduler: Scheduler;
-  readonly questionMs?: number;
+  readonly questionMs?: number | undefined;
   readonly getState: () => RunState;
   /** Applies an action; true if the state changed. */
   readonly dispatch: (action: GameAction) => boolean;
@@ -36,76 +36,88 @@ export interface EncounterRunner {
   dispose(): void;
 }
 
+/** What the steps share: the deps, the question's length and its timer. */
+interface Run extends EncounterRunnerDeps {
+  readonly questionMs: number;
+  readonly timer: RoundTimer;
+}
+
+const now = (run: Run) => run.clock.now().getTime();
+
+/** The open (or just answered) encounter: its index and item, or null. */
+function current(run: Run) {
+  const index = currentEncounterIndex(run.getState());
+  const item = index === null ? undefined : run.puzzle.encounters?.[index];
+  return index === null || !item
+    ? null
+    : { index, item, total: run.getState().encounterAfter.length };
+}
+
+/** Judges the open question; a timeout (null) is always wrong. */
+function settle(run: Run, given: number | null) {
+  const endsAt = run.getState().encounterEndsAt;
+  const open = current(run);
+  if (!open || endsAt === null) return;
+  // Background tabs delay timers, so an answer can arrive after the deadline
+  // before the timeout has fired (time to look it up elsewhere): it is a timeout.
+  const choice = now(run) >= endsAt ? null : given;
+  const timeMs = Math.min(run.questionMs, Math.max(0, run.questionMs - (endsAt - now(run))));
+  const correct = choice !== null && choice === open.item.answerIndex;
+  const { animalId } = open.item;
+  if (!run.dispatch({ type: 'encounterAnswer', choice, correct, timeMs, animalId })) return;
+  run.timer.cancel();
+  const result = run.getState().encounterResults[open.index]!;
+  run.emit('encounterAnswered', { ...open, result });
+}
+
+/** Arms the open question's timer from the deadline in state. */
+function ask(run: Run) {
+  const endsAt = run.getState().encounterEndsAt;
+  const open = current(run);
+  if (!open || endsAt === null) return;
+  const left = endsAt - now(run);
+  if (left <= 0) return settle(run, null);
+  run.timer.start(left, () => settle(run, null));
+  run.emit('encounterStarted', { ...open, endsAt });
+}
+
+/** The next encounter after this prompt, else on to the next prompt or the end. */
+function next(run: Run) {
+  const moved = run.dispatch({
+    type: 'encounterNext',
+    endsAt: now(run) + run.questionMs,
+    nextRoundEndsAt: run.nextRoundEndsAt(),
+  });
+  if (!moved) return;
+  if (run.getState().status === 'encounter') ask(run);
+  else run.left();
+}
+
+/** A restored run inside an encounter: its question again, its answer, or the question still to open. */
+function resume(run: Run) {
+  const state = run.getState();
+  if (state.encounterEndsAt !== null) {
+    // A reload gives the open question its full time again, but only once.
+    run.dispatch({ type: 'encounterResume', endsAt: now(run) + run.questionMs });
+    return ask(run);
+  }
+  const open = current(run);
+  const result = open ? state.encounterResults[open.index] : undefined;
+  if (open && result) run.emit('encounterAnswered', { ...open, result });
+  else next(run); // saved between the reveal and the question
+}
+
 export function createEncounterRunner(deps: EncounterRunnerDeps): EncounterRunner {
-  const { puzzle, getState, dispatch, emit } = deps;
-  const questionMs = deps.questionMs ?? ENCOUNTERS.questionMs;
-  const timer = createRoundTimer(deps.scheduler);
-  const now = () => deps.clock.now().getTime();
-  const itemAt = (index: number | null) =>
-    index === null ? undefined : puzzle.encounters?.[index];
-  const total = () => getState().encounterAfter.length;
-
-  /** Judges the open question; a timeout (null) is always wrong. */
-  function settle(given: number | null) {
-    const state = getState();
-    const endsAt = state.encounterEndsAt;
-    const index = currentEncounterIndex(state);
-    const item = itemAt(index);
-    if (index === null || endsAt === null || !item) return;
-    // Background tabs delay timers, so an answer can arrive after the deadline
-    // before the timeout has fired (time to look it up elsewhere): it is a timeout.
-    const choice = now() >= endsAt ? null : given;
-    const timeMs = Math.min(questionMs, Math.max(0, questionMs - (endsAt - now())));
-    const correct = choice !== null && choice === item.answerIndex;
-    if (!dispatch({ type: 'encounterAnswer', choice, correct, timeMs, animalId: item.animalId }))
-      return;
-    timer.cancel();
-    const result = getState().encounterResults[index]!;
-    emit('encounterAnswered', { index, total: total(), item, result });
-  }
-
-  /** Arms the open question's timer from the deadline in state. */
-  function ask() {
-    const state = getState();
-    const index = currentEncounterIndex(state);
-    const item = itemAt(index);
-    const endsAt = state.encounterEndsAt;
-    if (index === null || !item || endsAt === null) return;
-    const left = endsAt - now();
-    if (left <= 0) return settle(null);
-    timer.start(left, () => settle(null));
-    emit('encounterStarted', { index, total: total(), item, endsAt });
-  }
-
-  function next() {
-    const moved = dispatch({
-      type: 'encounterNext',
-      endsAt: now() + questionMs,
-      nextRoundEndsAt: deps.nextRoundEndsAt(),
-    });
-    if (!moved) return;
-    if (getState().status === 'encounter') ask();
-    else deps.left();
-  }
-
+  const run: Run = {
+    ...deps,
+    questionMs: deps.questionMs ?? ENCOUNTERS.questionMs,
+    timer: createRoundTimer(deps.scheduler),
+  };
   return {
-    enter: next,
-    answer: (choice) => settle(choice),
-    next,
-    resume() {
-      const state = getState();
-      if (state.encounterEndsAt !== null) {
-        // A reload gives the open question its full time again, but only once.
-        dispatch({ type: 'encounterResume', endsAt: now() + questionMs });
-        return ask();
-      }
-      const index = currentEncounterIndex(state);
-      const item = itemAt(index);
-      const result = index === null ? undefined : state.encounterResults[index];
-      if (index !== null && item && result) {
-        emit('encounterAnswered', { index, total: total(), item, result });
-      } else next(); // saved between the reveal and the question
-    },
-    dispose: () => timer.cancel(),
+    enter: () => next(run),
+    answer: (choice) => settle(run, choice),
+    next: () => next(run),
+    resume: () => resume(run),
+    dispose: () => run.timer.cancel(),
   };
 }

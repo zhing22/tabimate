@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { currentEncounterIndex, encounterDue, encounterFits, encounterProgress } from './encounter';
+import {
+  currentEncounterIndex,
+  encounterDue,
+  encounterFits,
+  encounterProgress,
+  sameEncounterResults,
+} from './encounter';
 import {
   atFirstEncounter,
   encounterDay,
@@ -9,7 +15,7 @@ import {
 } from './encounterFixtures';
 import { canOverwrite, canRestore, createRunState, gameReducer } from './game';
 import { runProgress } from './runChecks';
-import type { Puzzle, RunState } from './types';
+import type { EncounterResult, Puzzle, RunState } from './types';
 
 const plainDay: Puzzle = { ...encounterDay, encounters: undefined } as unknown as Puzzle;
 const open = (state: RunState, endsAt = 500) =>
@@ -94,5 +100,23 @@ describe('saved runs with encounters', () => {
     expect(canOverwrite(answered, asked)).toBe(false);
     const retried = { ...answered, encounterResults: [encounterResult(true)] };
     expect(canOverwrite(answered, retried)).toBe(false);
+  });
+});
+
+describe('sameEncounterResults (may a saved run be replaced?)', () => {
+  const saved = [encounterResult(true), encounterResult(false)];
+  it('holds for the same answers, or the same ones carried further', () => {
+    expect(sameEncounterResults(saved, [...saved])).toBe(true);
+    expect(sameEncounterResults(saved, [...saved, encounterResult(true)])).toBe(true);
+    expect(sameEncounterResults([], saved)).toBe(true);
+  });
+
+  it('fails when an answer is gone or any of its fields changed', () => {
+    expect(sameEncounterResults(saved, saved.slice(0, 1))).toBe(false);
+    const changed = (over: Partial<EncounterResult>) => [{ ...saved[0]!, ...over }, saved[1]!];
+    expect(sameEncounterResults(saved, changed({ choice: 3 }))).toBe(false);
+    expect(sameEncounterResults(saved, changed({ correct: false }))).toBe(false);
+    expect(sameEncounterResults(saved, changed({ timeMs: 9 }))).toBe(false);
+    expect(sameEncounterResults(saved, changed({ animalId: 'lion' }))).toBe(false);
   });
 });

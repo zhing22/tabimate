@@ -43,7 +43,7 @@ export interface GameController {
   beginRound(): void;
   /**
    * Moves on from the reveal: to the next prompt, or to the results after the
-   * last one; an encounter after the prompt comes first (ENCOUNTER_AFTER). In
+   * last one; an encounter after the prompt comes first (ENCOUNTERS.after). In
    * an encounter it moves on from the answer. The game waits until this is called.
    */
   next(): void;

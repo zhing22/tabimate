@@ -75,50 +75,59 @@ function itemView(item: EncounterItem, slot: number, deps: EncounterPanelDeps, r
   );
 }
 
+interface PanelState {
+  readonly deps: EncounterPanelDeps;
+  readonly list: HTMLElement;
+  readonly out: HTMLElement;
+  readonly reviewed: HTMLInputElement;
+  /** Each draft asks for a new one, so Regenerate never gives the same again. */
+  attempt: number;
+}
+
+/** Drafts the day's encounters (or one slot again) on the dev server; saves nothing. */
+async function askDraft(s: PanelState, slot?: number) {
+  const date = s.deps.date();
+  if (!date) return;
+  s.out.textContent = 'Drafting…';
+  s.attempt += 1;
+  const { attempt } = s;
+  const body = slot === undefined ? { attempt } : { slot, current: s.deps.items(), attempt };
+  const reply = await api.draftEncounters(date, body);
+  s.out.textContent =
+    reply.body.problems?.join('\n') || reply.body.message || 'Drafted: review, then Save day.';
+  if (reply.ok && reply.body.items) {
+    s.deps.set(reply.body.items, true);
+    draw(s);
+  }
+}
+
+/** Typing edits the day without drawing again, so the box keeps its focus. */
+function draw(s: PanelState) {
+  s.reviewed.checked = s.deps.items().length > 0 && !s.deps.draft();
+  const redo = (i: number) => run(() => askDraft(s, i));
+  s.list.replaceChildren(...s.deps.items().map((item, i) => itemView(item, i, s.deps, redo(i))));
+}
+
 export function encounterPanel(root: HTMLElement, deps: EncounterPanelDeps) {
-  const list = el('div');
-  const out = el('pre', { class: 'output' });
-  const reviewed = el('input', { type: 'checkbox' });
-  let attempt = 0;
-  const ask = async (slot?: number) => {
-    const date = deps.date();
-    if (!date) return;
-    out.textContent = 'Drafting…';
-    attempt += 1;
-    const body = slot === undefined ? { attempt } : { slot, current: deps.items(), attempt };
-    const reply = await api.draftEncounters(date, body);
-    out.textContent =
-      reply.body.problems?.join('\n') || reply.body.message || 'Drafted: review, then Save day.';
-    if (reply.ok && reply.body.items) {
-      deps.set(reply.body.items, true);
-      draw();
-    }
+  const s: PanelState = {
+    deps,
+    list: el('div'),
+    out: el('pre', { class: 'output' }),
+    reviewed: el('input', { type: 'checkbox' }),
+    attempt: 0,
   };
-  // Typing edits the day without drawing again, so the box keeps its focus.
-  const draw = () => {
-    reviewed.checked = deps.items().length > 0 && !deps.draft();
-    list.replaceChildren(
-      ...deps.items().map((item, i) =>
-        itemView(
-          item,
-          i,
-          deps,
-          run(() => ask(i)),
-        ),
-      ),
-    );
-  };
-  reviewed.addEventListener('change', () => deps.set(deps.items(), !reviewed.checked));
+  s.reviewed.addEventListener('change', () => deps.set(deps.items(), !s.reviewed.checked));
   const all = el('button', { type: 'button' }, 'Draft all');
   all.addEventListener(
     'click',
-    run(() => ask()),
+    run(() => askDraft(s)),
   );
+  const reviewedField = field('Reviewed (ticks off "encountersDraft")', s.reviewed);
   root.replaceChildren(
     el('h2', {}, 'Encounters'),
-    el('div', { class: 'row' }, all, field('Reviewed (ticks off "encountersDraft")', reviewed)),
-    list,
-    out,
+    el('div', { class: 'row' }, all, reviewedField),
+    s.list,
+    s.out,
   );
-  return { draw };
+  return { draw: () => draw(s) };
 }

@@ -4,8 +4,7 @@ import { TIPS } from '@/config/tips';
 import type { Prompt, RoundResult } from '@/core/types';
 import type { App, AppDeps } from './appTypes';
 import { createCollectionUi } from './collectionUi';
-import { startEncounterFlow } from './encounterFlow';
-import { browserDelay } from './frames';
+import { startAppEncounters } from './encounterFlow';
 import type { AnimalOf } from './resultsProps';
 import { createResultsFlow } from './resultsFlow';
 import { createScreenLoader } from './screenLoader';
@@ -114,18 +113,7 @@ export function createApp(deps: AppDeps): App {
     );
   }
 
-  const stopEncounters = startEncounterFlow({
-    host,
-    bus,
-    puzzle,
-    controller,
-    animalOf: (id) => animals.get(id),
-    now,
-    delay: deps.delay ?? browserDelay,
-    portraits: deps.portraits ?? deps.journalPortraits,
-    frames: deps.frames,
-    openScreen,
-  });
+  const stopEncounters = startAppEncounters(deps, openScreen);
   // A one-time tip (config/tips.ts) on the first prompt it fits; seen once shown.
   const tipFor = (prompt: Prompt): string | undefined => {
     const tips = deps.tips;

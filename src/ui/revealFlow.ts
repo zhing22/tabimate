@@ -50,7 +50,7 @@ export function showRevealCard(
       points: pointsFor(result.match.level),
       timing: deps.timing ?? REVEAL_TIMING,
       isLast: index === deps.puzzle.prompts.length - 1,
-      // An encounter follows this prompt (ENCOUNTER_AFTER): the wild animal comes first.
+      // An encounter follows this prompt (ENCOUNTERS.after): the wild animal comes first.
       ...(deps.puzzle.encounters?.some((e) => e.afterPrompt === index + 1)
         ? { nextLabel: ENCOUNTER_NEXT_LABEL }
         : {}),

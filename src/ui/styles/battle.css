@@ -1,0 +1,60 @@
+/* The wild encounter (v3 Step 9): the battle view over the scene. The party
+   stands on the left facing right, the wild animal on the right facing them,
+   at ENCOUNTERS.wildScale times their size; a 2x2 grid of big choices. */
+.battle__field {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-2);
+  background: color-mix(in srgb, var(--stage-ground, var(--paper-deep)) 60%, transparent);
+  /* No min-height and clip, not hidden: either would let the body's grid row
+     squeeze the field when the body overflows. */
+  overflow: clip;
+}
+
+.battle__party {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.battle__slot {
+  display: block;
+}
+
+.battle__wild {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  flex: none;
+}
+
+/* The wild animal faces the party. */
+.battle__foe {
+  transform: scaleX(-1);
+}
+
+.battle__foe--quiz {
+  font-size: var(--text-3xl);
+  transform: none;
+}
+
+.battle__plate {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-2);
+  background: var(--plate, var(--level-1));
+  color: var(--plate-ink, var(--level-1-ink));
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
+.battle__question {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+}

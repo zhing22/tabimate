@@ -9,6 +9,7 @@ import { TOP_LEVEL } from '@/config/levels';
 import type { Clock } from '@/core/clock';
 import type { GameBus } from '@/core/events';
 import type { StorageAdapter } from '@/core/storage';
+import { encounterSounds } from './encounterSounds';
 import { SOUNDS, levelSound, type SoundName } from './sounds';
 
 export const MUTED_KEY = 'tabimate.muted';
@@ -133,8 +134,7 @@ export function createAudio(deps: AudioDeps): GameAudio {
     }),
     deps.bus.on('answerRejected', () => play('miss')),
     deps.bus.on('answerSuggested', () => play('hint')),
-    deps.bus.on('encounterStarted', () => play('wildAppears')),
-    deps.bus.on('encounterAnswered', ({ result }) => play(result.correct ? 'befriend' : 'flee')),
+    ...encounterSounds(deps.bus, play),
     deps.bus.on('runFinished', () => cancel(ticks)),
   ];
 

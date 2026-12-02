@@ -1,0 +1,80 @@
+/* The battle view's choices (v3 Step 9): a 2x2 grid of big buttons with key
+   hints, marked once answered, then the verdict and the explanation. */
+/* Big enough to hit without looking: two thumbs' width on a phone. */
+.battle__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.battle__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  text-align: left;
+  font-size: var(--text-lg);
+}
+
+.battle__key {
+  flex: none;
+  min-width: 1.5em;
+  border-radius: var(--radius-1);
+  background: var(--ink-soft);
+  color: var(--paper);
+  font-size: var(--text-caption);
+  text-align: center;
+}
+
+/* No keyboard keys to press on a touch screen. */
+@media (hover: none) and (pointer: coarse) {
+  .battle__key {
+    display: none;
+  }
+}
+
+/* Answered: the grid steps down so the verdict and explanation stay in view. */
+.battle--won .battle__choice,
+.battle--fled .battle__choice {
+  min-height: var(--tap);
+  font-size: var(--text-md);
+}
+
+.battle--won .battle__verdict,
+.battle--fled .battle__verdict {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.battle__choice:disabled {
+  opacity: 0.6;
+}
+
+.battle__choice--right:disabled {
+  opacity: 1;
+  background: var(--band-3);
+  color: var(--band-3-ink);
+}
+
+.battle__choice--wrong:disabled {
+  opacity: 1;
+  background: var(--error);
+  color: var(--accent-ink);
+}
+
+.battle__verdict {
+  font-family: var(--font-pixel);
+  font-size: var(--text-xl);
+  text-align: center;
+  color: var(--error);
+}
+
+.battle__verdict--won {
+  color: var(--ink);
+}
+
+.battle__explanation {
+  color: var(--ink-soft);
+  text-align: center;
+}

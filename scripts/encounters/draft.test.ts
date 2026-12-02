@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENCOUNTER_AFTER, ENCOUNTERS } from '../../src/config/encounters.ts';
+import { ENCOUNTERS } from '../../src/config/encounters.ts';
 import type { AnimalClass, Continent, Diet } from '../../src/config/traits.ts';
 import type { Animal } from '../../src/core/types.ts';
 import { wordCount } from '../../src/data/validateEncounters.ts';
@@ -54,9 +54,9 @@ const prompts = Array.from({ length: 7 }, () => ({
 describe('draftEncounters', () => {
   const { items, problems } = draftEncounters({ date: '2026-12-09', prompts, db });
 
-  it('drafts one encounter per ENCOUNTER_AFTER entry, each a different EN animal', () => {
+  it('drafts one encounter per ENCOUNTERS.after entry, each a different EN animal', () => {
     expect(problems).toEqual([]);
-    expect(items.map((e) => e.afterPrompt)).toEqual(ENCOUNTER_AFTER);
+    expect(items.map((e) => e.afterPrompt)).toEqual(ENCOUNTERS.after);
     const wild = items.map((e) => e.animalId);
     expect(new Set(wild).size).toBe(wild.length);
     expect(wild).not.toContain('tiger'); // the CR never
@@ -80,13 +80,13 @@ describe('draftEncounters', () => {
   it('names a slot it cannot fill', () => {
     const noEn = prompts.map((p) => ({ answers: p.answers.map((a) => ({ ...a, level: 1 })) }));
     expect(draftEncounters({ date: '2026-12-09', prompts: noEn, db }).problems).toHaveLength(
-      ENCOUNTER_AFTER.length,
+      ENCOUNTERS.after.length,
     );
   });
 
   it('redrafts one slot with an animal the day does not use yet', () => {
     const slot = redraftSlot({ date: '2026-12-09', prompts, db }, 1, items);
-    expect(slot.item?.afterPrompt).toBe(ENCOUNTER_AFTER[1]);
+    expect(slot.item?.afterPrompt).toBe(ENCOUNTERS.after[1]);
     expect(items.map((e) => e.animalId)).not.toContain(slot.item?.animalId);
   });
 });
