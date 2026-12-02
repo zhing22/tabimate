@@ -29,7 +29,9 @@ export interface SaveRequest {
  * a CORS preflight, so another site's plain form or text/plain POST can't get
  * here unchecked; requiring our own Origin turns away anything that does.
  */
-function refuseForeign(req: SaveRequest): SaveDecision | null {
+export function refuseForeign(
+  req: Pick<SaveRequest, 'contentType' | 'origin' | 'host'>,
+): SaveDecision | null {
   if (!(req.contentType ?? '').toLowerCase().startsWith('application/json')) {
     return { status: 415, message: 'Content-Type must be application/json' };
   }

@@ -137,6 +137,28 @@ export const TEMPLATES: readonly PromptTemplate[] = [
     toFilter: (x) => CONTRADICTIONS[v(x, 'surprise')]?.filter ?? null,
   },
   {
+    id: 'under',
+    label: 'In a group (order, family…)',
+    // A database group and everything below it (v3 Step 8); reword the text after.
+    text: 'Name an animal in the group {group}',
+    blanks: [{ name: 'group', label: 'Group id ("rodent")' }],
+    toFilter: (x) => ({ op: 'under', group: v(x, 'group') }),
+  },
+  {
+    id: 'ids',
+    label: 'Hand-picked animals (culture)',
+    // Reword the text after; the ids are the answers.
+    text: 'Name one of these animals: {ids}',
+    blanks: [{ name: 'ids', label: 'Animal ids, comma separated' }],
+    toFilter: (x) => ({
+      op: 'ids',
+      ids: v(x, 'ids')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    }),
+  },
+  {
     id: 'free',
     label: 'Free text (answers by hand)',
     text: '{text}',

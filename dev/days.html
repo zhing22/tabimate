@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    Dev only (not in the production build), v3 Step 8: plan days from the
+    prompt bank. Open /dev/days.html on the dev server (npm run dev). Edits
+    prompts (db/prompts/) and day sources (puzzles-src/) through the dev API
+    (scripts/vite/devDaysApi.ts), which runs the real compiler: live answer
+    counts, level splits, and "Compile this day". Released days are refused.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day editor</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+        color: #1d2b3a;
+        background: #f3efe6;
+      }
+      h2 {
+        margin: 8px 0;
+        font-size: 16px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      section {
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #d8cfbd;
+        border-radius: 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: end;
+      }
+      .field {
+        display: grid;
+        gap: 2px;
+        margin: 4px 0;
+      }
+      .field > span {
+        font-size: 12px;
+        color: #5c6b7a;
+      }
+      .wide,
+      .rule-json {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .rule-json {
+        font:
+          12px/1.4 ui-monospace,
+          monospace;
+      }
+      .bank {
+        max-height: 60vh;
+        overflow: auto;
+        padding-left: 18px;
+      }
+      .bank button {
+        text-align: left;
+        background: none;
+        border: 0;
+        color: #1d4e89;
+        cursor: pointer;
+      }
+      .answers table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .answers td,
+      .answers th {
+        padding: 2px 6px;
+        text-align: left;
+        border-bottom: 1px solid #eee5d4;
+      }
+      .level-5 {
+        background: #fff4c2;
+      }
+      .note {
+        color: #8a5a00;
+        margin: 4px 0;
+      }
+      .output {
+        white-space: pre-wrap;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div>
+        <section id="day"></section>
+        <section id="bank"></section>
+      </div>
+      <section id="prompt"><p>Choose a prompt from the bank, or open a day.</p></section>
+    </div>
+    <script type="module" src="/src/dev/days/main.ts"></script>
+  </body>
+</html>

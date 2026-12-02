@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { buildAssets } from './scripts/vite/buildAssets.ts';
+import { devDaysApi } from './scripts/vite/devDaysApi.ts';
 import { devPuzzleApi } from './scripts/vite/devPuzzleApi.ts';
 import { earlyFetch } from './scripts/vite/earlyFetch.ts';
 import { loadingKit } from './scripts/vite/loadingKit.ts';
@@ -114,5 +115,5 @@ export default defineConfig({
   build: { assetsDir: 'assets/build', manifest: true },
   // devPuzzleApi is dev server only (apply: 'serve'): the puzzle editor saves through it.
   // buildAssets (build only) runs before the service worker is generated.
-  plugins: [devPuzzleApi(), earlyFetch(), loadingKit(), buildAssets(), pwa],
+  plugins: [devPuzzleApi(), devDaysApi(), earlyFetch(), loadingKit(), buildAssets(), pwa],
 });
