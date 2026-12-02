@@ -1,0 +1,18 @@
+{
+  "id": "three-word-name",
+  "text": "Name an animal with a three-word name",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "wordCount",
+      "count": 3
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

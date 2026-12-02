@@ -1,0 +1,26 @@
+{
+  "id": "extinct-mammal",
+  "text": "Name an extinct mammal",
+  "category": "conservation",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "equals",
+        "trait": "extinct",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

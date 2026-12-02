@@ -1,0 +1,15 @@
+{
+  "id": "a-starfish",
+  "text": "Name a starfish",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "starfish"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

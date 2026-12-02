@@ -1,0 +1,15 @@
+{
+  "id": "a-swallowtail-butterfly",
+  "text": "Name a swallowtail butterfly",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "swallowtail-butterfly"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

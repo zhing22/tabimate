@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-l",
+  "text": "Name an animal whose name starts with L",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "l"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

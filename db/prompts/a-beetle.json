@@ -1,0 +1,15 @@
+{
+  "id": "a-beetle",
+  "text": "Name a beetle",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "beetle"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

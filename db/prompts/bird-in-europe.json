@@ -1,0 +1,26 @@
+{
+  "id": "bird-in-europe",
+  "text": "Name a bird that lives in Europe",
+  "category": "place",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "europe"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

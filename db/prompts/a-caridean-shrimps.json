@@ -1,0 +1,15 @@
+{
+  "id": "a-caridean-shrimps",
+  "text": "Name a shrimp",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "caridean-shrimps"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

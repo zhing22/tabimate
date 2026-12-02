@@ -62,6 +62,16 @@ for (const date of dates) {
     continue;
   }
   const day = files.readDaySourceFile(date);
+  if (day.draft) {
+    // Planned drafts wait for a person; asked for by date, a draft is an error.
+    const why = `${date}: not compiled, a draft: check its prompts and CRs, then remove "draft".`;
+    if (values['all-unreleased']) console.log(why);
+    else {
+      console.error(why);
+      failed = true;
+    }
+    continue;
+  }
   const { bundle, problems, warnings } = compileDay({
     day,
     prompts,

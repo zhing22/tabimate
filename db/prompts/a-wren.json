@@ -1,0 +1,15 @@
+{
+  "id": "a-wren",
+  "text": "Name a wren",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "wren"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

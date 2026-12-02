@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-great",
+  "text": "Name an animal whose name begins with \"Great\"",
+  "category": "name",
+  "difficulty": "hard",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "great "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

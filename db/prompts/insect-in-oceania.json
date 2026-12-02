@@ -1,0 +1,26 @@
+{
+  "id": "insect-in-oceania",
+  "text": "Name an insect that lives in Australia or Oceania",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "oceania"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

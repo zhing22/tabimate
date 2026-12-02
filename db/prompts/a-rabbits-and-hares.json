@@ -1,0 +1,15 @@
+{
+  "id": "a-rabbits-and-hares",
+  "text": "Name a rabbit or a hare",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "rabbits-and-hares"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

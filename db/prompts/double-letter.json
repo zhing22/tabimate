@@ -1,0 +1,17 @@
+{
+  "id": "double-letter",
+  "text": "Name an animal with a double letter in its name",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "doubleLetter"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sea-mammal",
+  "text": "Name a mammal that lives in the sea",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "or",
+    "filters": [
+      {
+        "op": "under",
+        "group": "cetacean"
+      },
+      {
+        "op": "under",
+        "group": "pinniped"
+      },
+      {
+        "op": "under",
+        "group": "sea-cow"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

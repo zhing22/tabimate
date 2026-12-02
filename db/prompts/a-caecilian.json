@@ -1,0 +1,15 @@
+{
+  "id": "a-caecilian",
+  "text": "Name a caecilian",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "caecilian"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-sponge",
+  "text": "Name a sponge",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sponge"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

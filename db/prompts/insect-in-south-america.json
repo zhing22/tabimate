@@ -1,0 +1,26 @@
+{
+  "id": "insect-in-south-america",
+  "text": "Name an insect that lives in South America",
+  "category": "place",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "south-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

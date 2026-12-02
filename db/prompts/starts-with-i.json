@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-i",
+  "text": "Name an animal whose name starts with I",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "i"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

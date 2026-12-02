@@ -1,7 +1,7 @@
 {
   "id": "can-fly",
   "text": "Name an animal that can fly",
-  "category": "body",
+  "category": "behaviour",
   "difficulty": "easy",
   "rule": {
     "op": "equals",

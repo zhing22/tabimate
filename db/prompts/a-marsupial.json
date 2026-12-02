@@ -1,0 +1,15 @@
+{
+  "id": "a-marsupial",
+  "text": "Name a marsupial",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "marsupial"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-bat",
+  "text": "Name a bat",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "bat"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

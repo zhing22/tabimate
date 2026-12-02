@@ -1,0 +1,15 @@
+{
+  "id": "a-scorpion",
+  "text": "Name a scorpion",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "scorpion"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

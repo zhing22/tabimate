@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-white",
+  "text": "Name an animal whose name begins with \"White\"",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "white "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-sea-turtle",
+  "text": "Name a sea turtle",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sea-turtle"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

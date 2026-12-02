@@ -1,0 +1,16 @@
+{
+  "id": "lives-in-antarctica",
+  "text": "Name an animal that lives in Antarctica",
+  "category": "place",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "continent",
+    "value": "antarctica"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-aphid",
+  "text": "Name an aphid",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "aphid"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

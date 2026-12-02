@@ -1,0 +1,16 @@
+{
+  "id": "mostly-black",
+  "text": "Name an animal that is mostly black",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "black"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

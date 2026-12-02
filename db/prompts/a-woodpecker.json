@@ -1,0 +1,15 @@
+{
+  "id": "a-woodpecker",
+  "text": "Name a woodpecker",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "woodpecker"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

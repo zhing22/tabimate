@@ -1,0 +1,15 @@
+{
+  "id": "a-rodent",
+  "text": "Name a rodent",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "rodent"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

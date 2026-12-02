@@ -5,7 +5,7 @@
 import { ANIMAL_KINDS } from '@/config/traits';
 import type { AnimalFilter, NameRule } from '@/core/traits';
 import { field, item, type JsonObject, type JsonReader } from './jsonReader';
-import { readTraits } from './readAnimal';
+import { readTraits, slug } from './readAnimal';
 
 type Reader = (r: JsonReader, o: JsonObject, path: string) => AnimalFilter;
 
@@ -65,6 +65,14 @@ const READERS: Readonly<Record<AnimalFilter['op'], Reader>> = {
     };
   },
   kind: (r, o, path) => ({ op: 'kind', kind: r.oneOf(o.kind, ANIMAL_KINDS, field(path, 'kind')) }),
+  under: (r, o, path) => ({ op: 'under', group: slug(r, o.group, field(path, 'group')) }),
+  ids: (r, o, path) => {
+    const ids = r
+      .array(o.ids, field(path, 'ids'))
+      .map((id, i) => slug(r, id, item(field(path, 'ids'), i)));
+    if (ids.length === 0) r.fail(field(path, 'ids'), 'must list at least one animal');
+    return { op: 'ids', ids };
+  },
   name: (r, o, path) => ({ op: 'name', name: nameRule(r, o.name, field(path, 'name')) }),
   and: (r, o, path) => ({ op: 'and', filters: list(r, o, path) }),
   or: (r, o, path) => ({ op: 'or', filters: list(r, o, path) }),

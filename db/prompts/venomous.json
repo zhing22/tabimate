@@ -1,7 +1,7 @@
 {
   "id": "venomous",
   "text": "Name a venomous animal",
-  "category": "body",
+  "category": "behaviour",
   "difficulty": "medium",
   "rule": {
     "op": "equals",

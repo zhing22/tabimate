@@ -1,0 +1,26 @@
+{
+  "id": "mammal-no-tail",
+  "text": "Name a mammal with no tail",
+  "category": "body",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "equals",
+        "trait": "tail",
+        "value": false
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

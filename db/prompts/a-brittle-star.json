@@ -1,0 +1,15 @@
+{
+  "id": "a-brittle-star",
+  "text": "Name a brittle star",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "brittle-star"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

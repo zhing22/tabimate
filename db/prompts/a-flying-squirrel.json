@@ -1,0 +1,15 @@
+{
+  "id": "a-flying-squirrel",
+  "text": "Name a flying squirrel",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "flying-squirrel"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

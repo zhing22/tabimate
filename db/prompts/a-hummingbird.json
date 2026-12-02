@@ -1,0 +1,15 @@
+{
+  "id": "a-hummingbird",
+  "text": "Name a hummingbird",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "hummingbird"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

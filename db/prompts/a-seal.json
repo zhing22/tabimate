@@ -1,0 +1,15 @@
+{
+  "id": "a-seal",
+  "text": "Name a seal",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "seal"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

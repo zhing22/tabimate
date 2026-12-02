@@ -1,0 +1,25 @@
+{
+  "id": "venomous-spider",
+  "text": "Name a venomous spider",
+  "category": "behaviour",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "under",
+        "group": "spider"
+      },
+      {
+        "op": "equals",
+        "trait": "venomous",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

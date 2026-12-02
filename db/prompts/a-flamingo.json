@@ -1,0 +1,15 @@
+{
+  "id": "a-flamingo",
+  "text": "Name a flamingo",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "flamingo"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

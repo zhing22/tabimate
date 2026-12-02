@@ -1,0 +1,18 @@
+{
+  "id": "short-name",
+  "text": "Name an animal whose name has fewer than 5 letters",
+  "category": "name",
+  "difficulty": "hard",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "lengthLessThan",
+      "length": 5
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

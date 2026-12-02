@@ -1,0 +1,15 @@
+{
+  "id": "a-oceanic-dolphin",
+  "text": "Name a dolphin",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "oceanic-dolphin"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hornless-cow-relative",
+  "text": "Name a hoofed mammal with no horns",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "under",
+        "group": "ungulate"
+      },
+      {
+        "op": "equals",
+        "trait": "horns",
+        "value": false
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

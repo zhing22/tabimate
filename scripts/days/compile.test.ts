@@ -14,6 +14,7 @@ const fillers = ['f1', 'f2', 'f3', 'f4', 'f5'].map((id) =>
 const prompts = new Map<string, PromptSource>([africa, asia, ...fillers].map((p) => [p.id, p]));
 const day = (cr: Record<string, string>) => ({
   date: '2026-12-02',
+  draft: false,
   prompts: [...prompts.keys()].map((promptId) => ({
     promptId,
     cr: [cr[promptId] ?? 'saiga'],
@@ -71,5 +72,35 @@ describe('the day compiler (a fixture database)', () => {
   it('reports a CR that is not an answer, and writes nothing usable', () => {
     const { problems } = compile({ africa: 'tiger', asia: 'saiga' });
     expect(problems).toContain('prompt africa: the CR "tiger" is not one of its answers');
+  });
+});
+
+describe('membership rules in the compiler (v3 Step 8)', () => {
+  it("'under' takes a group and everything below it in the database's tree", () => {
+    const cats = prompt('cats', { op: 'under', group: 'big-cat' });
+    const both = new Map<string, PromptSource>(
+      [...prompts].map(([id, p]) => [id, id === 'africa' ? cats : p]),
+    );
+    const day = {
+      date: '2026-12-02',
+      draft: false,
+      prompts: [...both.keys()].map((promptId) => ({
+        promptId: promptId === 'africa' ? 'cats' : promptId,
+        cr: [promptId === 'africa' ? 'cave-lion' : promptId === 'asia' ? 'saiga' : 'saiga'],
+        levels: {},
+      })),
+    };
+    const withCats = new Map([...both].map(([id, p]) => [id === 'africa' ? 'cats' : id, p]));
+    const { bundle, problems } = compileDay({
+      day,
+      prompts: withCats,
+      db,
+      catalogue: new Set(['big-cat', 'lion', 'tiger', 'antelope']),
+      palettes: FIXTURE_PALETTES,
+    });
+    expect(problems).toEqual([]);
+    expect(new Set(bundle.prompts[0]!.answers.map((a) => a.id))).toEqual(
+      new Set(['big-cat', 'lion', 'tiger', 'cave-lion']), // not lion-genus: its representative isn't below it
+    );
   });
 });

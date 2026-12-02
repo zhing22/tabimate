@@ -116,3 +116,35 @@ describe('name rules', () => {
     expect(ids(filter)).toEqual(expected);
   });
 });
+
+describe('membership rules (v3 Step 8)', () => {
+  const tree: Record<string, string[]> = {
+    'emperor-penguin': ['penguin', 'bird'],
+    kakapo: ['parrot', 'bird'],
+  };
+  const ancestry = (a: Animal) => tree[a.id] ?? [];
+
+  it("'under' matches a group itself and every animal below it, given the ancestry", () => {
+    const under = (group: string): AnimalFilter => ({ op: 'under', group });
+    expect(queryAnimals(all, under('bird'), ancestry).map((a) => a.id)).toEqual([
+      'emperor-penguin',
+      'kakapo',
+    ]);
+    expect(queryAnimals(all, under('puffin'), ancestry).map((a) => a.id)).toEqual(['puffin']);
+    // Without an ancestry only the group itself: nothing is assumed about what sits below.
+    expect(ids(under('bird'))).toEqual([]);
+    const combined: AnimalFilter = {
+      op: 'and',
+      filters: [under('bird'), { op: 'equals', trait: 'flies', value: false }],
+    };
+    expect(queryAnimals(all, combined, ancestry).map((a) => a.id)).toEqual([
+      'emperor-penguin',
+      'kakapo',
+    ]);
+  });
+
+  it("'ids' matches exactly the animals listed", () => {
+    expect(ids({ op: 'ids', ids: ['lion', 'puffin', 'not-there'] })).toEqual(['lion', 'puffin']);
+    expect(matchesFilter(lion, { op: 'not', filter: { op: 'ids', ids: ['lion'] } })).toBe(false);
+  });
+});

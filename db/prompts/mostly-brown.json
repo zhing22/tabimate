@@ -1,0 +1,16 @@
+{
+  "id": "mostly-brown",
+  "text": "Name an animal that is mostly brown",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "brown"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

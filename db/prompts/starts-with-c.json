@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-c",
+  "text": "Name an animal whose name starts with C",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "c"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

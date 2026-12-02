@@ -1,0 +1,16 @@
+{
+  "id": "mostly-blue",
+  "text": "Name an animal that is mostly blue",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "blue"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

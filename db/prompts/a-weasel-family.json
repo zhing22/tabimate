@@ -1,0 +1,15 @@
+{
+  "id": "a-weasel-family",
+  "text": "Name a member of the weasel family",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "weasel-family"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-pigeons-and-doves",
+  "text": "Name a pigeon or a dove",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "pigeons-and-doves"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-bird-of-paradise",
+  "text": "Name a bird-of-paradise",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "bird-of-paradise"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

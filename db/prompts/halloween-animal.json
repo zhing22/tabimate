@@ -1,0 +1,15 @@
+{
+  "id": "halloween-animal",
+  "text": "Name an animal people link with Halloween",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": ["bat", "owl", "cat", "spider", "common-raven", "wolf"]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

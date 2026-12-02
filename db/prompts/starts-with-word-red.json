@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-red",
+  "text": "Name an animal whose name begins with \"Red\"",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "red "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

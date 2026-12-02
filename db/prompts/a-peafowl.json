@@ -1,0 +1,15 @@
+{
+  "id": "a-peafowl",
+  "text": "Name a peafowl",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "peafowl"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-k",
+  "text": "Name an animal whose name starts with K",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "k"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

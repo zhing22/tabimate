@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-j",
+  "text": "Name an animal whose name starts with J",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "j"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

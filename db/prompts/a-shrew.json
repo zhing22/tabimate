@@ -1,0 +1,15 @@
+{
+  "id": "a-shrew",
+  "text": "Name a shrew",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "shrew"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-butterflies-and-moths",
+  "text": "Name a butterfly or a moth",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "butterflies-and-moths"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-anchovy",
+  "text": "Name an anchovy",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "anchovy"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "mammal-eats-carnivore",
+  "text": "Name a mammal that eats meat",
+  "category": "diet",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "includes",
+        "trait": "diet",
+        "value": "carnivore"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "venomous-snake",
+  "text": "Name a venomous snake",
+  "category": "behaviour",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "under",
+        "group": "snake"
+      },
+      {
+        "op": "equals",
+        "trait": "venomous",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

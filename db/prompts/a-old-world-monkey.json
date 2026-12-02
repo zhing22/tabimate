@@ -1,0 +1,15 @@
+{
+  "id": "a-old-world-monkey",
+  "text": "Name an Old World monkey",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "old-world-monkey"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

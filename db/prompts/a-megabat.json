@@ -1,0 +1,15 @@
+{
+  "id": "a-megabat",
+  "text": "Name a fruit bat",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "megabat"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

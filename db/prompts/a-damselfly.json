@@ -1,0 +1,15 @@
+{
+  "id": "a-damselfly",
+  "text": "Name a damselfly",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "damselfly"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

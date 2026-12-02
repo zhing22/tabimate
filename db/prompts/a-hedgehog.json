@@ -1,0 +1,15 @@
+{
+  "id": "a-hedgehog",
+  "text": "Name a hedgehog",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "hedgehog"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

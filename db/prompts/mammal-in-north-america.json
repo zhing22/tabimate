@@ -1,0 +1,26 @@
+{
+  "id": "mammal-in-north-america",
+  "text": "Name a mammal that lives in North America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "north-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

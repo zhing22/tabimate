@@ -21,6 +21,9 @@ const TRAITS_OF: TraitsOf = {
   not: (f) => ruleTraits(f.filter),
   kind: () => [],
   name: () => [],
+  // Membership, not data: a group is under a group (or not) by the tree itself.
+  under: () => [],
+  ids: () => [],
 };
 
 /** The traits a rule reads; a species "has the data" when it has all of them. */

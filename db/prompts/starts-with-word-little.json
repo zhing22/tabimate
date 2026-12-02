@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-little",
+  "text": "Name an animal whose name begins with \"Little\"",
+  "category": "name",
+  "difficulty": "hard",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "little "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

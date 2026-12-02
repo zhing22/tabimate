@@ -1,0 +1,15 @@
+{
+  "id": "a-crocodylia",
+  "text": "Name a crocodile or an alligator",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "crocodylia"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

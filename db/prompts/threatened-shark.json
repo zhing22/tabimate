@@ -1,0 +1,40 @@
+{
+  "id": "threatened-shark",
+  "text": "Name a threatened shark",
+  "category": "conservation",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "under",
+        "group": "shark"
+      },
+      {
+        "op": "or",
+        "filters": [
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "VU"
+          },
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "EN"
+          },
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "CR"
+          }
+        ]
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-grasshopper",
+  "text": "Name a grasshopper",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "grasshopper"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

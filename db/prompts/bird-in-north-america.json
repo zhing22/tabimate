@@ -1,0 +1,26 @@
+{
+  "id": "bird-in-north-america",
+  "text": "Name a bird that lives in North America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "north-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

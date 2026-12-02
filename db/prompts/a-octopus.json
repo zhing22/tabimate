@@ -1,0 +1,15 @@
+{
+  "id": "a-octopus",
+  "text": "Name an octopus",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "octopus"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

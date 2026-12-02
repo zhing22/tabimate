@@ -1,0 +1,15 @@
+{
+  "id": "a-ant",
+  "text": "Name an ant",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "ant"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

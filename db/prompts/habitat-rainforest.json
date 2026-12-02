@@ -1,0 +1,16 @@
+{
+  "id": "habitat-rainforest",
+  "text": "Name an animal that lives in a rainforest",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "rainforest"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

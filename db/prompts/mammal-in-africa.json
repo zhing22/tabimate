@@ -1,0 +1,26 @@
+{
+  "id": "mammal-in-africa",
+  "text": "Name a mammal that lives in Africa",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "africa"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

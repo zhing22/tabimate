@@ -1,0 +1,15 @@
+{
+  "id": "a-tortoise",
+  "text": "Name a tortoise",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "tortoise"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

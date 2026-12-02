@@ -1,0 +1,16 @@
+{
+  "id": "habitat-reef",
+  "text": "Name an animal that lives in a coral reef",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "reef"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

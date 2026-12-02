@@ -1,0 +1,15 @@
+{
+  "id": "a-simian",
+  "text": "Name a monkey or an ape",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "simian"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

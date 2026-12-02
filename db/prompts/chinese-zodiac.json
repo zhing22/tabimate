@@ -1,0 +1,27 @@
+{
+  "id": "chinese-zodiac",
+  "text": "Name an animal of the Chinese zodiac",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "rat",
+      "domestic-cattle",
+      "tiger",
+      "rabbit",
+      "snake",
+      "domestic-horse",
+      "domestic-sheep",
+      "monkey",
+      "red-junglefowl",
+      "domestic-dog",
+      "pig"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

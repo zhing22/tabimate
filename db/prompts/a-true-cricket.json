@@ -1,0 +1,15 @@
+{
+  "id": "a-true-cricket",
+  "text": "Name a cricket",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "true-cricket"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

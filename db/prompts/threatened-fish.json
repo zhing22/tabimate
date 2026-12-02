@@ -1,0 +1,41 @@
+{
+  "id": "threatened-fish",
+  "text": "Name a threatened fish",
+  "category": "conservation",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "fish"
+      },
+      {
+        "op": "or",
+        "filters": [
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "VU"
+          },
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "EN"
+          },
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "CR"
+          }
+        ]
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-black",
+  "text": "Name an animal whose name begins with \"Black\"",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "black "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

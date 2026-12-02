@@ -1,0 +1,16 @@
+{
+  "id": "habitat-ocean",
+  "text": "Name an animal that lives in the ocean",
+  "category": "habitat",
+  "difficulty": "medium",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "ocean"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

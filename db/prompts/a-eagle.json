@@ -1,0 +1,15 @@
+{
+  "id": "a-eagle",
+  "text": "Name an eagle",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "eagle"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

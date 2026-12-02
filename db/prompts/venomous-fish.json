@@ -1,0 +1,26 @@
+{
+  "id": "venomous-fish",
+  "text": "Name a venomous fish",
+  "category": "behaviour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "fish"
+      },
+      {
+        "op": "equals",
+        "trait": "venomous",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

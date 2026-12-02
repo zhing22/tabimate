@@ -1,0 +1,15 @@
+{
+  "id": "a-sea-anemone",
+  "text": "Name a sea anemone",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sea-anemone"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

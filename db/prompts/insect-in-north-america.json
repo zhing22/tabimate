@@ -1,0 +1,26 @@
+{
+  "id": "insect-in-north-america",
+  "text": "Name an insect that lives in North America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "north-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "nocturnal-mammal",
+  "text": "Name a mammal that is active at night",
+  "category": "behaviour",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "equals",
+        "trait": "nocturnal",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-dinosaur",
+  "text": "Name a dinosaur",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "dinosaur"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

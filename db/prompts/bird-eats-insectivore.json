@@ -1,0 +1,26 @@
+{
+  "id": "bird-eats-insectivore",
+  "text": "Name a bird that eats insects",
+  "category": "diet",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "diet",
+        "value": "insectivore"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

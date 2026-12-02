@@ -1,0 +1,26 @@
+{
+  "id": "fish-in-asia",
+  "text": "Name a fish that lives in Asia",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "fish"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "asia"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-songbird",
+  "text": "Name a songbird",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "songbird"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

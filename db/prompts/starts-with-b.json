@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-b",
+  "text": "Name an animal whose name starts with B",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "b"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

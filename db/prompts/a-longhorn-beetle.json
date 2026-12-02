@@ -1,0 +1,15 @@
+{
+  "id": "a-longhorn-beetle",
+  "text": "Name a longhorn beetle",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "longhorn-beetle"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

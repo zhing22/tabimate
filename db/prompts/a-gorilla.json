@@ -1,0 +1,15 @@
+{
+  "id": "a-gorilla",
+  "text": "Name a gorilla",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "gorilla"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "two-legs",
+  "text": "Name an animal that walks on two legs",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "legs",
+    "value": 2
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

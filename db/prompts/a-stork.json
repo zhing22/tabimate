@@ -1,0 +1,15 @@
+{
+  "id": "a-stork",
+  "text": "Name a stork",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "stork"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

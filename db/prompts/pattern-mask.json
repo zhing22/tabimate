@@ -1,0 +1,16 @@
+{
+  "id": "pattern-mask",
+  "text": "Name an animal with a face mask",
+  "category": "pattern",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "pattern",
+    "value": "mask"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

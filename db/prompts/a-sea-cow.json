@@ -1,0 +1,15 @@
+{
+  "id": "a-sea-cow",
+  "text": "Name a manatee or dugong",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sea-cow"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

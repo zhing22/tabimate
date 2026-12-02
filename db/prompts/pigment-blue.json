@@ -1,0 +1,16 @@
+{
+  "id": "pigment-blue",
+  "text": "Name an animal with a true blue pigment",
+  "category": "blue",
+  "difficulty": "hard",
+  "rule": {
+    "op": "equals",
+    "trait": "blueSource",
+    "value": "pigment"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pet",
+  "text": "Name an animal people keep as a pet",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "domestic-dog",
+      "cat",
+      "guinea-pig",
+      "hamster",
+      "rabbit",
+      "goldfish",
+      "budgerigar",
+      "ferret",
+      "mouse",
+      "rat"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

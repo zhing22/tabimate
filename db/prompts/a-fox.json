@@ -1,0 +1,15 @@
+{
+  "id": "a-fox",
+  "text": "Name a fox",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "fox"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

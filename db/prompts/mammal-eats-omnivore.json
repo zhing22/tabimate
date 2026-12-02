@@ -1,0 +1,26 @@
+{
+  "id": "mammal-eats-omnivore",
+  "text": "Name a mammal that eats both plants and meat",
+  "category": "diet",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "includes",
+        "trait": "diet",
+        "value": "omnivore"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

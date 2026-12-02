@@ -1,0 +1,26 @@
+{
+  "id": "critically-endangered-bird",
+  "text": "Name a critically endangered bird",
+  "category": "conservation",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "CR"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

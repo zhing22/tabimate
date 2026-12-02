@@ -1,0 +1,25 @@
+{
+  "id": "ancient-egypt",
+  "text": "Name an animal the ancient Egyptians revered",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "cat",
+      "sacred-scarab",
+      "falcon",
+      "jackal",
+      "hippo",
+      "crocodile",
+      "baboon",
+      "king-cobra",
+      "lion"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

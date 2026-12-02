@@ -1,0 +1,30 @@
+{
+  "id": "one-long-word",
+  "text": "Name an animal with a one-word name over 6 letters",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "name",
+        "name": {
+          "rule": "wordCount",
+          "count": 1
+        }
+      },
+      {
+        "op": "name",
+        "name": {
+          "rule": "lengthMoreThan",
+          "length": 6
+        }
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

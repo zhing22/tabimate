@@ -1,0 +1,15 @@
+{
+  "id": "a-ray",
+  "text": "Name a ray",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "ray"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

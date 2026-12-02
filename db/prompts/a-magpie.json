@@ -1,0 +1,15 @@
+{
+  "id": "a-magpie",
+  "text": "Name a magpie",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "magpie"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

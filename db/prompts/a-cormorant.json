@@ -1,0 +1,15 @@
+{
+  "id": "a-cormorant",
+  "text": "Name a cormorant",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "cormorant"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

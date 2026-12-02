@@ -1,0 +1,16 @@
+{
+  "id": "mostly-green",
+  "text": "Name an animal that is mostly green",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "green"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

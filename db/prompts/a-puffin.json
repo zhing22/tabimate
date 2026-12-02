@@ -1,0 +1,15 @@
+{
+  "id": "a-puffin",
+  "text": "Name a puffin",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "puffin"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-tapir",
+  "text": "Name a tapir",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "tapir"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

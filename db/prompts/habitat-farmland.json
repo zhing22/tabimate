@@ -1,0 +1,16 @@
+{
+  "id": "habitat-farmland",
+  "text": "Name an animal that lives in farmland",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "farmland"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

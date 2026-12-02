@@ -1,0 +1,26 @@
+{
+  "id": "insect-in-europe",
+  "text": "Name an insect that lives in Europe",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "europe"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

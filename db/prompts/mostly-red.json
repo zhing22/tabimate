@@ -1,0 +1,16 @@
+{
+  "id": "mostly-red",
+  "text": "Name an animal that is mostly red",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "red"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

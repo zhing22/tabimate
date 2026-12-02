@@ -73,3 +73,45 @@ export const CATALOGUE_FILE = 'data/animals.json';
  * with what it has: a slow network must not hold back the results.
  */
 export const DIRECTORY_WAIT_MS = 3000;
+
+/**
+ * A prompt that can't reach this many answers is specific (narrow by design);
+ * the content report flags any other prompt under it (v3 Step 8).
+ */
+export const SPECIFIC_BELOW = 2000;
+
+/** A new bank prompt's difficulty from its answer count, unless the bank sets one. */
+export const BANK_DIFFICULTY = { easyFrom: 2000, mediumFrom: 300 } as const;
+
+/**
+ * The day scheduler (scripts/schedule-days.ts, v3 Step 8). A prompt is not
+ * planned again within reuseDays, nor at all with fewer than minAnswers. Each
+ * day takes its difficulty mix in order (easy first), one prompt per category
+ * where the bank allows. The suggested CR is a species ranked within crBand of
+ * the prompt's species by popularity (a less-known one from the top 20%).
+ */
+export const SCHEDULE = {
+  reuseDays: 60,
+  minAnswers: 10,
+  crBand: [0.1, 0.2],
+  mix: { easy: 3, medium: 2, hard: 2 },
+} as const;
+
+/** What a themed weekday wants of its prompts (by theme id, config/themes.ts). */
+export const SCHEDULE_THEMES: Readonly<
+  Record<
+    string,
+    {
+      /** Every prompt carries this tag. */
+      readonly tag?: string;
+      /** Its difficulty mix instead of SCHEDULE.mix. */
+      readonly mix?: Readonly<Record<PromptDifficulty, number>>;
+      /** At least `count` prompts from these categories. */
+      readonly categories?: { readonly from: readonly string[]; readonly count: number };
+    }
+  >
+> = {
+  'fishy-friday': { tag: 'water' },
+  'deep-dive': { mix: { easy: 0, medium: 3, hard: 4 } },
+  'myth-busting': { categories: { from: ['contradiction'], count: 2 } },
+};

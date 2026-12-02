@@ -1,0 +1,16 @@
+{
+  "id": "habitat-grassland",
+  "text": "Name an animal that lives in grassland",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "grassland"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

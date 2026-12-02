@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-w",
+  "text": "Name an animal whose name starts with W",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "w"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-elephant",
+  "text": "Name an elephant",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "elephant"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

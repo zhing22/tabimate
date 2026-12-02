@@ -1,0 +1,26 @@
+{
+  "id": "venomous-sea-animal",
+  "text": "Name a venomous animal of the sea",
+  "category": "behaviour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "venomous",
+        "value": true
+      },
+      {
+        "op": "equals",
+        "trait": "gills",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "black-and-yellow",
+  "text": "Name an animal that is black and yellow",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "black"
+      },
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "yellow"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-old-world-sparrow",
+  "text": "Name a sparrow",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "old-world-sparrow"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

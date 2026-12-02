@@ -1,0 +1,15 @@
+{
+  "id": "a-lark",
+  "text": "Name a lark",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "lark"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

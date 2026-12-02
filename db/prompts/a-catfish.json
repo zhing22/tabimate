@@ -1,0 +1,15 @@
+{
+  "id": "a-catfish",
+  "text": "Name a catfish",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "catfish"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

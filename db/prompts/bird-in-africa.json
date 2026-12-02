@@ -1,0 +1,26 @@
+{
+  "id": "bird-in-africa",
+  "text": "Name a bird that lives in Africa",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "africa"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

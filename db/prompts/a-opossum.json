@@ -1,0 +1,15 @@
+{
+  "id": "a-opossum",
+  "text": "Name an opossum",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "opossum"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

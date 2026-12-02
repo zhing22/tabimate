@@ -1,0 +1,26 @@
+{
+  "id": "venomous-mammal",
+  "text": "Name a venomous mammal",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "equals",
+        "trait": "venomous",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-lizard",
+  "text": "Name a lizard",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "lizard"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-antelope",
+  "text": "Name an antelope",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "antelope"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

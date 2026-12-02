@@ -1,0 +1,15 @@
+{
+  "id": "a-kiwi",
+  "text": "Name a kiwi",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "kiwi"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

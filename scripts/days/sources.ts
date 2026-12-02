@@ -26,8 +26,13 @@ export interface PromptSource {
   readonly exclude: readonly string[];
   /** Hand-set levels, 1 to MAX_OVERRIDE_LEVEL. */
   readonly levels: Readonly<Record<string, AnswerLevel>>;
-  /** The prompt asks for particular species ("a mammal that lays eggs"): no group answers. */
+  /**
+   * Narrow by design (v3 Step 8): the data can't reach 2,000 answers, and that is
+   * expected. The content report flags any prompt that isn't, under 2,000.
+   */
   readonly specific: boolean;
+  /** Free labels for planning: "water" prompts suit Fishy Friday (scripts/schedule-days.ts). */
+  readonly tags: readonly string[];
 }
 
 export interface DayPrompt {
@@ -41,6 +46,11 @@ export interface DayPrompt {
 export interface DaySource {
   readonly date: string;
   readonly prompts: readonly DayPrompt[];
+  /**
+   * Planned by scripts/schedule-days.ts with suggested CRs, not yet confirmed by
+   * a person: the compiler refuses it until the flag is gone (v3 Step 8).
+   */
+  readonly draft: boolean;
 }
 
 const OVERRIDE_LEVELS = Array.from(
@@ -75,6 +85,7 @@ export function readPromptSource(json: unknown, file: string, expectedId?: strin
     exclude: ids(r, o.exclude, 'exclude'),
     levels: levelMap(r, o.levels, 'levels'),
     specific: o.specific === undefined ? false : r.boolean(o.specific, 'specific'),
+    tags: ids(r, o.tags, 'tags'),
   };
 }
 
@@ -92,5 +103,6 @@ export function readDaySource(json: unknown, file: string, expectedDate: string)
       levels: levelMap(r, p.levels, field(path, 'levels')),
     };
   });
-  return { date, prompts };
+  const draft = o.draft === undefined ? false : r.boolean(o.draft, 'draft');
+  return { date, prompts, draft };
 }

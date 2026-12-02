@@ -1,0 +1,16 @@
+{
+  "id": "more-than-eight-legs",
+  "text": "Name an animal with more than eight legs",
+  "category": "body",
+  "difficulty": "medium",
+  "rule": {
+    "op": "range",
+    "trait": "legs",
+    "min": 9
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

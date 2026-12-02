@@ -1,0 +1,16 @@
+{
+  "id": "has-gills",
+  "text": "Name an animal with gills",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "gills",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": ["water"]
+}

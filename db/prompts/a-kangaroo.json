@@ -1,0 +1,15 @@
+{
+  "id": "a-kangaroo",
+  "text": "Name a kangaroo or wallaby",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "kangaroo"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

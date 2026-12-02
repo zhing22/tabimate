@@ -1,0 +1,15 @@
+{
+  "id": "a-pangolin",
+  "text": "Name a pangolin",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "pangolin"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "flying-reptile",
+  "text": "Name a reptile that could fly",
+  "category": "behaviour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "equals",
+        "trait": "flies",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

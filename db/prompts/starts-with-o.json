@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-o",
+  "text": "Name an animal whose name starts with O",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "o"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

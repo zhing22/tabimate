@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-common",
+  "text": "Name an animal whose name begins with \"Common\"",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "common "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

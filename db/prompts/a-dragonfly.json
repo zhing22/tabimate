@@ -1,0 +1,15 @@
+{
+  "id": "a-dragonfly",
+  "text": "Name a dragonfly",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "dragonfly"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

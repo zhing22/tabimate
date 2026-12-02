@@ -1,0 +1,15 @@
+{
+  "id": "a-rail",
+  "text": "Name a rail or a crake",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "rail"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-mongoose",
+  "text": "Name a mongoose",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "mongoose"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

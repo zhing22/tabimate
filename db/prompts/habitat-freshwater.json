@@ -1,0 +1,16 @@
+{
+  "id": "habitat-freshwater",
+  "text": "Name an animal that lives in rivers and lakes",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "freshwater"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

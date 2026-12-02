@@ -1,0 +1,15 @@
+{
+  "id": "a-shark",
+  "text": "Name a shark",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "shark"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

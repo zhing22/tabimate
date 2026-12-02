@@ -1,0 +1,26 @@
+{
+  "id": "flying-insect",
+  "text": "Name an insect that can fly",
+  "category": "behaviour",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "equals",
+        "trait": "flies",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

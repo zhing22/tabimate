@@ -1,0 +1,15 @@
+{
+  "id": "a-flying-fish",
+  "text": "Name a flying fish",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "flying-fish"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-camel",
+  "text": "Name a camel",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "camel"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

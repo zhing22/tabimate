@@ -1,0 +1,26 @@
+{
+  "id": "red-and-black",
+  "text": "Name an animal that is red and black",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "red"
+      },
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "black"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

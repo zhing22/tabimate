@@ -1,0 +1,26 @@
+{
+  "id": "fish-in-oceania",
+  "text": "Name a fish that lives in Australia or Oceania",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "fish"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "oceania"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

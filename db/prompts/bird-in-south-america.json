@@ -1,0 +1,26 @@
+{
+  "id": "bird-in-south-america",
+  "text": "Name a bird that lives in South America",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "south-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

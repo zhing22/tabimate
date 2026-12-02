@@ -1,0 +1,15 @@
+{
+  "id": "a-monitor-lizard",
+  "text": "Name a monitor lizard",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "monitor-lizard"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

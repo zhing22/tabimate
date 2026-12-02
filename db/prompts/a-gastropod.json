@@ -1,0 +1,15 @@
+{
+  "id": "a-gastropod",
+  "text": "Name a snail or a slug",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "gastropod"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

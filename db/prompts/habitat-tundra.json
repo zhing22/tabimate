@@ -1,0 +1,16 @@
+{
+  "id": "habitat-tundra",
+  "text": "Name an animal that lives in the tundra",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "tundra"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

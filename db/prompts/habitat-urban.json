@@ -1,0 +1,16 @@
+{
+  "id": "habitat-urban",
+  "text": "Name an animal that lives in towns and cities",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "urban"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

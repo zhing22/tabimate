@@ -1,0 +1,15 @@
+{
+  "id": "a-chameleon",
+  "text": "Name a chameleon",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "chameleon"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

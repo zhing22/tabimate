@@ -1,0 +1,15 @@
+{
+  "id": "a-phasmatodea",
+  "text": "Name a stick insect",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "phasmatodea"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

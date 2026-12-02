@@ -1,0 +1,16 @@
+{
+  "id": "mostly-white",
+  "text": "Name an animal that is mostly white",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "white"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

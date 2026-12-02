@@ -1,0 +1,16 @@
+{
+  "id": "pattern-mottled",
+  "text": "Name an animal with mottled markings",
+  "category": "pattern",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "pattern",
+    "value": "mottled"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

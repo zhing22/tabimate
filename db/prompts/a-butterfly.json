@@ -1,0 +1,15 @@
+{
+  "id": "a-butterfly",
+  "text": "Name a butterfly",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "butterfly"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

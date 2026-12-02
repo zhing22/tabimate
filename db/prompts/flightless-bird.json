@@ -1,7 +1,7 @@
 {
   "id": "flightless-bird",
   "text": "Name a bird that cannot fly",
-  "category": "body",
+  "category": "contradiction",
   "difficulty": "hard",
   "rule": {
     "op": "and",
@@ -21,5 +21,5 @@
   "include": [],
   "exclude": [],
   "levels": {},
-  "specific": false
+  "specific": true
 }

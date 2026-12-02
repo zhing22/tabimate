@@ -1,0 +1,31 @@
+{
+  "id": "threatened",
+  "text": "Name a threatened animal (Vulnerable, Endangered or Critically Endangered)",
+  "category": "conservation",
+  "difficulty": "easy",
+  "rule": {
+    "op": "or",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "VU"
+      },
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "EN"
+      },
+      {
+        "op": "equals",
+        "trait": "iucn",
+        "value": "CR"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

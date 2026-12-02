@@ -1,7 +1,7 @@
 {
   "id": "stripes",
   "text": "Name an animal with stripes",
-  "category": "looks",
+  "category": "pattern",
   "difficulty": "medium",
   "rule": {
     "op": "includes",
@@ -11,5 +11,5 @@
   "include": [],
   "exclude": [],
   "levels": {},
-  "specific": false
+  "specific": true
 }

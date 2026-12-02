@@ -1,0 +1,15 @@
+{
+  "id": "a-sunbird",
+  "text": "Name a sunbird",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sunbird"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

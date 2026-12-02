@@ -1,0 +1,15 @@
+{
+  "id": "a-corvid",
+  "text": "Name a crow, raven or jay",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "corvid"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

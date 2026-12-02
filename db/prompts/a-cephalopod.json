@@ -1,0 +1,15 @@
+{
+  "id": "a-cephalopod",
+  "text": "Name an octopus, squid or cuttlefish",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "cephalopod"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

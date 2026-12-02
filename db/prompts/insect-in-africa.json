@@ -1,0 +1,26 @@
+{
+  "id": "insect-in-africa",
+  "text": "Name an insect that lives in Africa",
+  "category": "place",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "africa"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

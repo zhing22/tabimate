@@ -1,0 +1,15 @@
+{
+  "id": "a-spider",
+  "text": "Name a spider",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "spider"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

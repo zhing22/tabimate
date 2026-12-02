@@ -1,0 +1,15 @@
+{
+  "id": "a-sandpiper",
+  "text": "Name a sandpiper",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sandpiper"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

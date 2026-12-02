@@ -1,0 +1,26 @@
+{
+  "id": "bird-in-asia",
+  "text": "Name a bird that lives in Asia",
+  "category": "place",
+  "difficulty": "easy",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "asia"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-ape",
+  "text": "Name an ape",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "ape"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "vulnerable",
+  "text": "Name an animal listed as Vulnerable",
+  "category": "conservation",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "iucn",
+    "value": "VU"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

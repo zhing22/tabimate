@@ -1,0 +1,26 @@
+{
+  "id": "orange-and-black",
+  "text": "Name an animal that is orange and black",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "orange"
+      },
+      {
+        "op": "includes",
+        "trait": "colours",
+        "value": "black"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

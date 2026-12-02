@@ -1,0 +1,16 @@
+{
+  "id": "habitat-wetland",
+  "text": "Name an animal that lives in wetlands",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "wetland"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

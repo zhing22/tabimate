@@ -1,0 +1,15 @@
+{
+  "id": "a-passerine",
+  "text": "Name a perching bird",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "passerine"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

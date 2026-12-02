@@ -1,0 +1,15 @@
+{
+  "id": "a-tarantula",
+  "text": "Name a tarantula",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "tarantula"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

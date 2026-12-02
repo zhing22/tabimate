@@ -1,0 +1,16 @@
+{
+  "id": "habitat-coast",
+  "text": "Name an animal that lives in coastal waters",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "coast"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

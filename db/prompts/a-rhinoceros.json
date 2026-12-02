@@ -1,0 +1,15 @@
+{
+  "id": "a-rhinoceros",
+  "text": "Name a rhinoceros",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "rhinoceros"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

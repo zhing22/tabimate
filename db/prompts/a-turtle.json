@@ -1,0 +1,15 @@
+{
+  "id": "a-turtle",
+  "text": "Name a turtle",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "turtle"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

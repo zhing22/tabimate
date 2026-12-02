@@ -1,0 +1,16 @@
+{
+  "id": "habitat-cave",
+  "text": "Name an animal that lives in caves",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "cave"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

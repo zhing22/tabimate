@@ -1,0 +1,15 @@
+{
+  "id": "a-zebra",
+  "text": "Name a zebra",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "zebra"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

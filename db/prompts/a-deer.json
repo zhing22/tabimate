@@ -1,0 +1,15 @@
+{
+  "id": "a-deer",
+  "text": "Name a deer",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "deer"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

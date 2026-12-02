@@ -1,0 +1,15 @@
+{
+  "id": "a-wolf",
+  "text": "Name a wolf",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "wolf"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

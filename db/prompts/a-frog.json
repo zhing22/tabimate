@@ -1,0 +1,15 @@
+{
+  "id": "a-frog",
+  "text": "Name a frog",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "frog"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

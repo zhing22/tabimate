@@ -1,0 +1,16 @@
+{
+  "id": "arachnid",
+  "text": "Name an arachnid",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "arachnid"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

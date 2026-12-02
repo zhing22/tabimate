@@ -1,0 +1,16 @@
+{
+  "id": "mostly-purple",
+  "text": "Name an animal that is mostly purple",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "purple"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

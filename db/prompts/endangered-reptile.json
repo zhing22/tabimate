@@ -1,0 +1,36 @@
+{
+  "id": "endangered-reptile",
+  "text": "Name an endangered reptile",
+  "category": "conservation",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "or",
+        "filters": [
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "EN"
+          },
+          {
+            "op": "equals",
+            "trait": "iucn",
+            "value": "CR"
+          }
+        ]
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

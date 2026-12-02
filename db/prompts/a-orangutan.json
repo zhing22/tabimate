@@ -1,0 +1,15 @@
+{
+  "id": "a-orangutan",
+  "text": "Name an orangutan",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "orangutan"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

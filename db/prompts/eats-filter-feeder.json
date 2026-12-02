@@ -1,0 +1,16 @@
+{
+  "id": "eats-filter-feeder",
+  "text": "Name an animal that eats plankton",
+  "category": "diet",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "filter-feeder"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

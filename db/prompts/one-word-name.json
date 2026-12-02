@@ -1,0 +1,18 @@
+{
+  "id": "one-word-name",
+  "text": "Name an animal with a one-word name",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "wordCount",
+      "count": 1
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

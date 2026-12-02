@@ -1,0 +1,16 @@
+{
+  "id": "no-tail",
+  "text": "Name an animal with no tail",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "tail",
+    "value": false
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

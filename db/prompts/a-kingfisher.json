@@ -1,0 +1,15 @@
+{
+  "id": "a-kingfisher",
+  "text": "Name a kingfisher",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "kingfisher"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

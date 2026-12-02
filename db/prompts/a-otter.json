@@ -1,0 +1,15 @@
+{
+  "id": "a-otter",
+  "text": "Name an otter",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "otter"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

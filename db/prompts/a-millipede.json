@@ -1,0 +1,15 @@
+{
+  "id": "a-millipede",
+  "text": "Name a millipede",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "millipede"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

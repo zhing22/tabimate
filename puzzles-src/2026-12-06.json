@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-06",
+  "draft": true,
+  "prompts": [
+    {
+      "promptId": "a-dragonfly",
+      "cr": ["black-saddlebags"]
+    },
+    {
+      "promptId": "amphibian-in-north-america",
+      "cr": ["crawfish-frog"]
+    },
+    {
+      "promptId": "nocturnal-bird",
+      "cr": ["jungle-nightjar"]
+    },
+    {
+      "promptId": "national-animal",
+      "cr": ["tiger"]
+    },
+    {
+      "promptId": "short-name",
+      "cr": ["olm"]
+    },
+    {
+      "promptId": "structural-blue",
+      "cr": ["barn-swallow"]
+    },
+    {
+      "promptId": "critically-endangered-bird",
+      "cr": ["brazilian-merganser"]
+    }
+  ]
+}

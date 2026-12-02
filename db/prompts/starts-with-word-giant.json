@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-giant",
+  "text": "Name an animal whose name begins with \"Giant\"",
+  "category": "name",
+  "difficulty": "hard",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "giant "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

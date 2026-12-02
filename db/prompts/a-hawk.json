@@ -1,0 +1,15 @@
+{
+  "id": "a-hawk",
+  "text": "Name a hawk",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "hawk"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-bee",
+  "text": "Name a bee",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "bee"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "mammal-in-south-america",
+  "text": "Name a mammal that lives in South America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "mammal"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "south-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

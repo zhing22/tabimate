@@ -1,0 +1,18 @@
+{
+  "id": "contains-q",
+  "text": "Name an animal with a Q in its name",
+  "category": "name",
+  "difficulty": "medium",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "contains",
+      "letter": "q"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

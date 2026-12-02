@@ -1,0 +1,16 @@
+{
+  "id": "mostly-grey",
+  "text": "Name an animal that is mostly grey",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "grey"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

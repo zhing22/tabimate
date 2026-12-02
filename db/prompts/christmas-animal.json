@@ -1,0 +1,24 @@
+{
+  "id": "christmas-animal",
+  "text": "Name an animal you might see on a Christmas card",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "reindeer",
+      "european-robin",
+      "wild-turkey",
+      "grey-partridge",
+      "domestic-cattle",
+      "burro",
+      "goose",
+      "swan"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

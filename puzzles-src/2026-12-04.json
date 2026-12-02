@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04",
+  "draft": true,
+  "prompts": [
+    {
+      "promptId": "has-gills",
+      "cr": ["long-snouted-seahorse"]
+    },
+    {
+      "promptId": "mollusc",
+      "cr": ["acanthosepion-lycidas"]
+    },
+    {
+      "promptId": "threatened-fish",
+      "cr": ["gulper-shark"]
+    },
+    {
+      "promptId": "fish-in-africa",
+      "cr": ["japanese-anchovy"]
+    },
+    {
+      "promptId": "habitat-ocean",
+      "cr": ["common-bobtail"]
+    },
+    {
+      "promptId": "bird-eats-piscivore",
+      "cr": ["gentoo-penguin"]
+    },
+    {
+      "promptId": "swimming-bird",
+      "cr": ["galapagos-penguin"]
+    }
+  ]
+}

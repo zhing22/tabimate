@@ -1,0 +1,15 @@
+{
+  "id": "a-falcon",
+  "text": "Name a falcon",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "falcon"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

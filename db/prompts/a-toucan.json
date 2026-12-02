@@ -1,0 +1,15 @@
+{
+  "id": "a-toucan",
+  "text": "Name a toucan",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "toucan"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

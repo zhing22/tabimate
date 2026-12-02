@@ -1,0 +1,15 @@
+{
+  "id": "a-squirrel",
+  "text": "Name a squirrel",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "squirrel"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

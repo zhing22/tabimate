@@ -1,0 +1,16 @@
+{
+  "id": "mostly-orange",
+  "text": "Name an animal that is mostly orange",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "orange"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

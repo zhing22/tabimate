@@ -1,0 +1,16 @@
+{
+  "id": "habitat-deep-sea",
+  "text": "Name an animal that lives in the deep sea",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "deep-sea"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

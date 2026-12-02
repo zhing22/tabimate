@@ -1,0 +1,18 @@
+{
+  "id": "long-name",
+  "text": "Name an animal whose name has more than 15 letters",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "lengthMoreThan",
+      "length": 15
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

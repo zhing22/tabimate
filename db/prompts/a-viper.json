@@ -1,0 +1,15 @@
+{
+  "id": "a-viper",
+  "text": "Name a viper",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "viper"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "eats-nectarivore",
+  "text": "Name an animal that eats nectar",
+  "category": "diet",
+  "difficulty": "medium",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "nectarivore"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

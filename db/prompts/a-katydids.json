@@ -1,0 +1,15 @@
+{
+  "id": "a-katydids",
+  "text": "Name a katydid or bush cricket",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "katydids"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

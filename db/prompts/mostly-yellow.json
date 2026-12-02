@@ -1,0 +1,16 @@
+{
+  "id": "mostly-yellow",
+  "text": "Name an animal that is mostly yellow",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "yellow"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

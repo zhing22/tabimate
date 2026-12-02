@@ -1,0 +1,15 @@
+{
+  "id": "a-swallow",
+  "text": "Name a swallow",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "swallow"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

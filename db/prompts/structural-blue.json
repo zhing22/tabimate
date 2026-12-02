@@ -1,0 +1,16 @@
+{
+  "id": "structural-blue",
+  "text": "Name an animal whose blue comes from the structure of its feathers or scales, not a pigment",
+  "category": "blue",
+  "difficulty": "hard",
+  "rule": {
+    "op": "equals",
+    "trait": "blueSource",
+    "value": "structural"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

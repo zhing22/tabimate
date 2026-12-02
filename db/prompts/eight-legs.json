@@ -11,5 +11,5 @@
   "include": [],
   "exclude": [],
   "levels": {},
-  "specific": false
+  "specific": true
 }

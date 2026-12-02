@@ -1,0 +1,15 @@
+{
+  "id": "a-snake",
+  "text": "Name a snake",
+  "category": "class",
+  "difficulty": "easy",
+  "rule": {
+    "op": "under",
+    "group": "snake"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

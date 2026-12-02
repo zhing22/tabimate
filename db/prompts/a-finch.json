@@ -1,0 +1,15 @@
+{
+  "id": "a-finch",
+  "text": "Name a finch",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "finch"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-hemipteran",
+  "text": "Name a true bug",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "hemipteran"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

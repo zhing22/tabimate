@@ -1,0 +1,15 @@
+{
+  "id": "a-hornbill",
+  "text": "Name a hornbill",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "hornbill"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

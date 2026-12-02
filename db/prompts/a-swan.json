@@ -1,0 +1,15 @@
+{
+  "id": "a-swan",
+  "text": "Name a swan",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "swan"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

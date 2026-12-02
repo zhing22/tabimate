@@ -1,0 +1,15 @@
+{
+  "id": "a-echidna",
+  "text": "Name an echidna",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "echidna"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

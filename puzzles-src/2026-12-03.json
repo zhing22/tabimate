@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-03",
+  "draft": true,
+  "prompts": [
+    {
+      "promptId": "a-rodent",
+      "cr": ["giant-blind-mole-rat"]
+    },
+    {
+      "promptId": "starts-with-h",
+      "cr": ["hoogstraals-gerbil"]
+    },
+    {
+      "promptId": "two-legs",
+      "cr": ["marbled-duck"]
+    },
+    {
+      "promptId": "mammal-eats-frugivore",
+      "cr": ["hairy-eared-dwarf-lemur"]
+    },
+    {
+      "promptId": "insect-in-oceania",
+      "cr": ["orchard-swallowtail-butterfly"]
+    },
+    {
+      "promptId": "chinese-zodiac",
+      "cr": ["red-junglefowl"]
+    },
+    {
+      "promptId": "extinct-in-the-wild",
+      "cr": ["alagoas-curassow"]
+    }
+  ]
+}

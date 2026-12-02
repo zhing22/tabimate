@@ -1,0 +1,15 @@
+{
+  "id": "a-sea-cucumber",
+  "text": "Name a sea cucumber",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "sea-cucumber"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

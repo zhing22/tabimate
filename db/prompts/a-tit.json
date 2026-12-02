@@ -1,0 +1,15 @@
+{
+  "id": "a-tit",
+  "text": "Name a tit or a chickadee",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "tit"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-lemur",
+  "text": "Name a lemur",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "lemur"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

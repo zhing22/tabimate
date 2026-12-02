@@ -1,0 +1,15 @@
+{
+  "id": "a-true-toad",
+  "text": "Name a toad",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "true-toad"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

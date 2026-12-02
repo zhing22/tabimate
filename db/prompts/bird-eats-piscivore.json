@@ -1,0 +1,26 @@
+{
+  "id": "bird-eats-piscivore",
+  "text": "Name a bird that eats fish",
+  "category": "diet",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "bird"
+      },
+      {
+        "op": "includes",
+        "trait": "diet",
+        "value": "piscivore"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

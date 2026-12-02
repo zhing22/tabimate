@@ -1,0 +1,16 @@
+{
+  "id": "mostly-pink",
+  "text": "Name an animal that is mostly pink",
+  "category": "colour",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "colours",
+    "value": "pink"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

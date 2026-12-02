@@ -1,0 +1,16 @@
+{
+  "id": "extinct-in-the-wild",
+  "text": "Name an animal that is extinct in the wild",
+  "category": "conservation",
+  "difficulty": "hard",
+  "rule": {
+    "op": "equals",
+    "trait": "iucn",
+    "value": "EW"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

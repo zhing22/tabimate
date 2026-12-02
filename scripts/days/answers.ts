@@ -1,12 +1,12 @@
 // One prompt's answers (v3 Step 6): its rule run over the database (and groups
 // most of whose species match it, groupAnswers.ts), plus include, minus
-// exclude (no groups for a "specific" prompt), the best known kept up to
+// exclude, the best known kept up to
 // PROMPT_MAX_ANSWERS, each with its automatic level (core/autoLevels.ts). Pure.
 import { PROMPT_MAX_ANSWERS } from '../../src/config/days.ts';
 import { MAX_INPUT_LENGTH } from '../../src/config/game.ts';
 import type { AnswerLevel } from '../../src/config/levels.ts';
 import { autoLevels, byPopularity, type LevelCandidate } from '../../src/core/autoLevels.ts';
-import { queryAnimals } from '../../src/core/traits.ts';
+import { queryAnimals, type Ancestry } from '../../src/core/traits.ts';
 import type { Animal } from '../../src/core/types.ts';
 import type { DbAnimal } from './dbAnimals.ts';
 import { inferredGroups, speciesBelow } from './groupAnswers.ts';
@@ -20,11 +20,20 @@ export interface DbIndex {
   readonly all: readonly Animal[];
   readonly groups: readonly Animal[];
   readonly below: ReadonlyMap<string, readonly Animal[]>;
+  /** Every group above an animal in the database ('under' rules), worked out once each. */
+  readonly ancestry: Ancestry;
 }
 
 export function indexDb(db: Db): DbIndex {
   const all = [...db.values()].map((d) => d.animal);
-  return { db, all, groups: all.filter((a) => a.kind === 'group'), below: speciesBelow(all) };
+  const known = new Map<string, readonly string[]>();
+  const ancestry: Ancestry = (a) => {
+    let ids = known.get(a.id);
+    if (!ids) known.set(a.id, (ids = ancestorIds(a.id, db)));
+    return ids;
+  };
+  const groups = all.filter((a) => a.kind === 'group');
+  return { db, all, groups, below: speciesBelow(all), ancestry };
 }
 
 export interface LevelledAnswer {
@@ -63,13 +72,9 @@ function unusable(id: string, db: Db): string | null {
 
 /** What the rule (and its groups) match, plus include, minus exclude. */
 function matchedIds(prompt: PromptSource, index: DbIndex): Set<string> {
-  const matched = queryAnimals(index.all, prompt.rule);
-  const groups = prompt.specific ? [] : inferredGroups(prompt.rule, index.groups, index.below);
-  const ids = new Set(
-    [...matched, ...groups]
-      .filter((a) => !prompt.specific || a.kind === 'species')
-      .map((a) => a.id),
-  );
+  const matched = queryAnimals(index.all, prompt.rule, index.ancestry);
+  const groups = inferredGroups(prompt.rule, index.groups, index.below);
+  const ids = new Set([...matched, ...groups].map((a) => a.id));
   for (const id of prompt.include) if (index.db.has(id)) ids.add(id);
   for (const id of prompt.exclude) ids.delete(id);
   return ids;

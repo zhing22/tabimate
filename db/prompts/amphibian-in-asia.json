@@ -1,0 +1,26 @@
+{
+  "id": "amphibian-in-asia",
+  "text": "Name an amphibian that lives in Asia",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "amphibian"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "asia"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-mantis",
+  "text": "Name a mantis",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "mantis"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

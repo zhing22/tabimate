@@ -1,0 +1,16 @@
+{
+  "id": "eats-scavenger",
+  "text": "Name an animal that eats dead animals",
+  "category": "diet",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "diet",
+    "value": "scavenger"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

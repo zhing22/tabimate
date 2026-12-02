@@ -1,0 +1,33 @@
+{
+  "id": "legless-lizard",
+  "text": "Name a reptile with no legs that is not a snake",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "equals",
+        "trait": "legs",
+        "value": 0
+      },
+      {
+        "op": "not",
+        "filter": {
+          "op": "under",
+          "group": "snake"
+        }
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

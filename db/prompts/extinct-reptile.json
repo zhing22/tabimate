@@ -1,0 +1,26 @@
+{
+  "id": "extinct-reptile",
+  "text": "Name an extinct reptile",
+  "category": "conservation",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "equals",
+        "trait": "extinct",
+        "value": true
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

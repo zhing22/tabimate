@@ -1,0 +1,26 @@
+{
+  "id": "legless-amphibian",
+  "text": "Name an amphibian with no legs",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "amphibian"
+      },
+      {
+        "op": "equals",
+        "trait": "legs",
+        "value": 0
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

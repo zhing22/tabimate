@@ -1,0 +1,15 @@
+{
+  "id": "a-jellyfish",
+  "text": "Name a jellyfish",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "jellyfish"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

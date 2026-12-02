@@ -1,0 +1,18 @@
+{
+  "id": "contains-v",
+  "text": "Name an animal with a V in its name",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "contains",
+      "letter": "v"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-mouse",
+  "text": "Name a mouse",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "mouse"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

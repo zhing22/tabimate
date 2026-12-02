@@ -1,0 +1,16 @@
+{
+  "id": "has-pouch",
+  "text": "Name an animal with a pouch",
+  "category": "body",
+  "difficulty": "hard",
+  "rule": {
+    "op": "equals",
+    "trait": "pouch",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

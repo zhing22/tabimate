@@ -1,0 +1,15 @@
+{
+  "id": "a-true-crabs",
+  "text": "Name a crab",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "true-crabs"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

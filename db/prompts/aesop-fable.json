@@ -1,0 +1,29 @@
+{
+  "id": "aesop-fable",
+  "text": "Name an animal from one of Aesop's fables",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "fox",
+      "red-fox",
+      "common-raven",
+      "tortoise",
+      "hare",
+      "lion",
+      "mouse",
+      "grasshopper",
+      "ant",
+      "wolf",
+      "domestic-dog",
+      "cat",
+      "eagle"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

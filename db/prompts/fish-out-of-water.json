@@ -1,0 +1,26 @@
+{
+  "id": "fish-out-of-water",
+  "text": "Name a fish that breathes air",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "fish"
+      },
+      {
+        "op": "equals",
+        "trait": "gills",
+        "value": false
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

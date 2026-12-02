@@ -1,0 +1,15 @@
+{
+  "id": "a-heron",
+  "text": "Name a heron",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "heron"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

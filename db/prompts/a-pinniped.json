@@ -1,0 +1,15 @@
+{
+  "id": "a-pinniped",
+  "text": "Name a seal, sea lion or walrus",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "pinniped"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

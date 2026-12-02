@@ -1,0 +1,15 @@
+{
+  "id": "a-dormouse",
+  "text": "Name a dormouse",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "dormouse"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

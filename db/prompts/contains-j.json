@@ -1,0 +1,18 @@
+{
+  "id": "contains-j",
+  "text": "Name an animal with a J in its name",
+  "category": "name",
+  "difficulty": "easy",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "contains",
+      "letter": "j"
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

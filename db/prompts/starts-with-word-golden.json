@@ -1,0 +1,18 @@
+{
+  "id": "starts-with-word-golden",
+  "text": "Name an animal whose name begins with \"Golden\"",
+  "category": "name",
+  "difficulty": "hard",
+  "rule": {
+    "op": "name",
+    "name": {
+      "rule": "startsWith",
+      "text": "golden "
+    }
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

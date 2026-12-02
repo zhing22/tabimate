@@ -1,0 +1,16 @@
+{
+  "id": "critically-endangered",
+  "text": "Name a critically endangered animal",
+  "category": "conservation",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "iucn",
+    "value": "CR"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

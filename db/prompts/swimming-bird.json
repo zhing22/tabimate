@@ -1,0 +1,15 @@
+{
+  "id": "swimming-bird",
+  "text": "Name a bird that swims better than it flies",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "penguin"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

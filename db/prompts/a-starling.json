@@ -1,0 +1,15 @@
+{
+  "id": "a-starling",
+  "text": "Name a starling",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "starling"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

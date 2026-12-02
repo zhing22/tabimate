@@ -1,0 +1,16 @@
+{
+  "id": "near-threatened",
+  "text": "Name a Near Threatened animal",
+  "category": "conservation",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "iucn",
+    "value": "NT"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "habitat-forest",
+  "text": "Name an animal that lives in a forest",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "forest"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

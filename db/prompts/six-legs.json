@@ -1,0 +1,16 @@
+{
+  "id": "six-legs",
+  "text": "Name an animal with six legs",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "legs",
+    "value": 6
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-lapwing",
+  "text": "Name a lapwing",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "lapwing"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

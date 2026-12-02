@@ -1,0 +1,26 @@
+{
+  "id": "flightless-insect",
+  "text": "Name an insect that cannot fly",
+  "category": "contradiction",
+  "difficulty": "hard",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "insect"
+      },
+      {
+        "op": "equals",
+        "trait": "flies",
+        "value": false
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

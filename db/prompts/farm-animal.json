@@ -1,0 +1,30 @@
+{
+  "id": "farm-animal",
+  "text": "Name an animal you would find on a farm",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "domestic-cattle",
+      "pig",
+      "domestic-sheep",
+      "domestic-horse",
+      "burro",
+      "domestic-duck",
+      "goose",
+      "turkey",
+      "red-junglefowl",
+      "llama",
+      "alpaca",
+      "western-honey-bee",
+      "domestic-dog",
+      "cat"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

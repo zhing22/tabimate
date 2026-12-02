@@ -1,0 +1,26 @@
+{
+  "id": "reptile-in-south-america",
+  "text": "Name a reptile that lives in South America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "reptile"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "south-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

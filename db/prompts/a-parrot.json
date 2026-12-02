@@ -1,0 +1,15 @@
+{
+  "id": "a-parrot",
+  "text": "Name a parrot",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "parrot"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

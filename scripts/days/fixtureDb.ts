@@ -101,5 +101,6 @@ export const prompt = (
   exclude: [],
   levels: {},
   specific: false,
+  tags: [],
   ...over,
 });

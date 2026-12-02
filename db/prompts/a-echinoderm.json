@@ -1,0 +1,15 @@
+{
+  "id": "a-echinoderm",
+  "text": "Name an echinoderm",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "echinoderm"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

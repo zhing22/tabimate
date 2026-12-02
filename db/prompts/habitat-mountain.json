@@ -1,0 +1,16 @@
+{
+  "id": "habitat-mountain",
+  "text": "Name an animal that lives in the mountains",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "mountain"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

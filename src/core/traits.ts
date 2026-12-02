@@ -5,7 +5,7 @@
 // Unknown is not false: a trait an animal has no value for never matches
 // equals, includes or range. `not` inverts a match, so not(equals tail true)
 // includes animals whose tail is unknown; prefer equals tail false for "no tail".
-import type { Animal, AnimalTraits, MetreRange } from './types';
+import type { Animal, AnimalId, AnimalTraits, MetreRange } from './types';
 
 type Traits = Required<AnimalTraits>;
 type KeysOf<T> = { [K in keyof Traits]-?: Traits[K] extends T ? K : never }[keyof Traits];
@@ -40,6 +40,10 @@ export type AnimalFilter =
       readonly max?: number;
     }
   | { readonly op: 'kind'; readonly kind: Animal['kind'] }
+  /** The animal is this group or sits below it ("a rodent"): needs the ancestry (v3 Step 8). */
+  | { readonly op: 'under'; readonly group: AnimalId }
+  /** One of these animals, by id: prompts about culture, not traits (v3 Step 8). */
+  | { readonly op: 'ids'; readonly ids: readonly AnimalId[] }
   | { readonly op: 'name'; readonly name: NameRule }
   | { readonly op: 'and'; readonly filters: readonly AnimalFilter[] }
   | { readonly op: 'or'; readonly filters: readonly AnimalFilter[] }
@@ -80,8 +84,14 @@ function inRange(value: number | MetreRange, min = -Infinity, max = Infinity): b
   return high >= min && low <= max;
 }
 
+/**
+ * The groups above an animal, by id (any order). Only 'under' needs it; without
+ * one, 'under' matches the group itself and nothing below it.
+ */
+export type Ancestry = (animal: Animal) => readonly AnimalId[];
+
 /** Whether one animal passes the filter. */
-export function matchesFilter(animal: Animal, filter: AnimalFilter): boolean {
+export function matchesFilter(animal: Animal, filter: AnimalFilter, ancestry?: Ancestry): boolean {
   const traits = animal.traits ?? {};
   switch (filter.op) {
     case 'equals':
@@ -96,17 +106,24 @@ export function matchesFilter(animal: Animal, filter: AnimalFilter): boolean {
     }
     case 'kind':
       return animal.kind === filter.kind;
+    case 'under':
+      return animal.id === filter.group || (ancestry?.(animal).includes(filter.group) ?? false);
+    case 'ids':
+      return filter.ids.includes(animal.id);
     case 'name':
       return nameMatches(animal.display, filter.name);
     case 'and':
-      return filter.filters.every((f) => matchesFilter(animal, f));
+      return filter.filters.every((f) => matchesFilter(animal, f, ancestry));
     case 'or':
-      return filter.filters.some((f) => matchesFilter(animal, f));
+      return filter.filters.some((f) => matchesFilter(animal, f, ancestry));
     case 'not':
-      return !matchesFilter(animal, filter.filter);
+      return !matchesFilter(animal, filter.filter, ancestry);
   }
 }
 
 /** Every animal that passes the filter, in the order given. */
-export const queryAnimals = (animals: Iterable<Animal>, filter: AnimalFilter): Animal[] =>
-  [...animals].filter((animal) => matchesFilter(animal, filter));
+export const queryAnimals = (
+  animals: Iterable<Animal>,
+  filter: AnimalFilter,
+  ancestry?: Ancestry,
+): Animal[] => [...animals].filter((animal) => matchesFilter(animal, filter, ancestry));

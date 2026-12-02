@@ -1,0 +1,15 @@
+{
+  "id": "a-crane",
+  "text": "Name a crane",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "crane"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

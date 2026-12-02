@@ -1,0 +1,15 @@
+{
+  "id": "a-annelid",
+  "text": "Name a segmented worm",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "annelid"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

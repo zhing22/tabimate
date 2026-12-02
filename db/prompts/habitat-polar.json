@@ -1,0 +1,16 @@
+{
+  "id": "habitat-polar",
+  "text": "Name an animal that lives in the polar regions",
+  "category": "habitat",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "habitat",
+    "value": "polar"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

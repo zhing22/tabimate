@@ -1,0 +1,15 @@
+{
+  "id": "a-goose",
+  "text": "Name a goose",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "goose"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

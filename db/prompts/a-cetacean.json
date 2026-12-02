@@ -1,0 +1,15 @@
+{
+  "id": "a-cetacean",
+  "text": "Name a whale or a dolphin",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "cetacean"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

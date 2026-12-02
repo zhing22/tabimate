@@ -1,0 +1,15 @@
+{
+  "id": "a-penguin",
+  "text": "Name a penguin",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "penguin"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "amphibian-in-south-america",
+  "text": "Name an amphibian that lives in South America",
+  "category": "place",
+  "difficulty": "medium",
+  "rule": {
+    "op": "and",
+    "filters": [
+      {
+        "op": "equals",
+        "trait": "class",
+        "value": "amphibian"
+      },
+      {
+        "op": "includes",
+        "trait": "continent",
+        "value": "south-america"
+      }
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

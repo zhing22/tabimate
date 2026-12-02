@@ -1,0 +1,16 @@
+{
+  "id": "pattern-spots",
+  "text": "Name an animal with spots",
+  "category": "pattern",
+  "difficulty": "hard",
+  "rule": {
+    "op": "includes",
+    "trait": "pattern",
+    "value": "spots"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

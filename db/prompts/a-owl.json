@@ -1,0 +1,15 @@
+{
+  "id": "a-owl",
+  "text": "Name an owl",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "owl"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

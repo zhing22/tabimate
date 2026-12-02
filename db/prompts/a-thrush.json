@@ -1,0 +1,15 @@
+{
+  "id": "a-thrush",
+  "text": "Name a thrush",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "thrush"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

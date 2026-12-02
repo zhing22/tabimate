@@ -1,0 +1,26 @@
+{
+  "id": "national-animal",
+  "text": "Name a country's national animal",
+  "category": "culture",
+  "difficulty": "hard",
+  "rule": {
+    "op": "ids",
+    "ids": [
+      "bald-eagle",
+      "kangaroo",
+      "giant-panda",
+      "kiwi",
+      "brown-bear",
+      "golden-eagle",
+      "tiger",
+      "lion",
+      "indian-peafowl",
+      "north-american-beaver"
+    ]
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": []
+}

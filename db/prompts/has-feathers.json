@@ -1,0 +1,16 @@
+{
+  "id": "has-feathers",
+  "text": "Name an animal with feathers",
+  "category": "body",
+  "difficulty": "easy",
+  "rule": {
+    "op": "equals",
+    "trait": "feathers",
+    "value": true
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": false,
+  "tags": []
+}

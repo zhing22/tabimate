@@ -1,0 +1,15 @@
+{
+  "id": "a-eels-and-morays",
+  "text": "Name an eel",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "under",
+    "group": "eels-and-morays"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a-lobster",
+  "text": "Name a lobster",
+  "category": "class",
+  "difficulty": "hard",
+  "rule": {
+    "op": "under",
+    "group": "lobster"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "crustacean",
+  "text": "Name a crustacean",
+  "category": "class",
+  "difficulty": "medium",
+  "rule": {
+    "op": "equals",
+    "trait": "class",
+    "value": "crustacean"
+  },
+  "include": [],
+  "exclude": [],
+  "levels": {},
+  "specific": true,
+  "tags": ["water"]
+}
