@@ -9,5 +9,37 @@
     { "promptId": "mostly-green", "cr": ["northern-pike"], "levels": {} },
     { "promptId": "pattern-spots", "cr": ["common-kestrel"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "spotted-cucumber-beetle",
+      "question": "Which of these is not an insect?",
+      "choices": [
+        "Hummingbird hawk-moth",
+        "Eurasian golden oriole",
+        "Domestic silk moth",
+        "Monarch butterfly"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Eurasian golden oriole is a bird; the others are insects."
+    },
+    {
+      "afterPrompt": 5,
+      "animalId": "elegant-gecko",
+      "question": "Which of these also lives in Asia?",
+      "choices": ["Eastern green mamba", "Spectacled caiman", "Mugger crocodile", "Nile crocodile"],
+      "answerIndex": 2,
+      "explanation": "The Mugger crocodile lives in Asia, like the Elegant gecko."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "iberian-lynx",
+      "question": "What does the Iberian lynx mainly eat?",
+      "choices": ["Fruit", "Plankton", "Meat", "Plants"],
+      "answerIndex": 2,
+      "explanation": "The Iberian lynx is a carnivore: it eats meat."
+    }
+  ],
+  "encountersDraft": false
 }

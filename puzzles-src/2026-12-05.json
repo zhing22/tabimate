@@ -9,5 +9,32 @@
     { "promptId": "mostly-grey", "cr": ["greylag-goose"], "levels": {} },
     { "promptId": "extinct-reptile", "cr": ["zby"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "proischnura-polychromatica",
+      "question": "How many legs does the Proischnura polychromatica have?",
+      "choices": ["0", "2", "4", "6"],
+      "answerIndex": 3,
+      "explanation": "The Proischnura polychromatica has 6 legs."
+    },
+    {
+      "afterPrompt": 5,
+      "animalId": "hairyfoot-crayfish",
+      "question": "Which of these is not a crustacean?",
+      "choices": ["Hippopotamus", "Broad-clawed Crayfish", "Water hoglouse", "Signal crayfish"],
+      "answerIndex": 0,
+      "explanation": "The Hippopotamus is a mammal; the others are crustaceans."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "kayentavenator",
+      "question": "Which of these is not a reptile?",
+      "choices": ["Apollo", "Reticulated python", "American crocodile", "Philippine crocodile"],
+      "answerIndex": 0,
+      "explanation": "The Apollo is an insect; the others are reptiles."
+    }
+  ],
+  "encountersDraft": false
 }

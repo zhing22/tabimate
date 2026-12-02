@@ -9,5 +9,32 @@
     { "promptId": "structural-blue", "cr": ["barn-swallow"], "levels": {} },
     { "promptId": "critically-endangered-bird", "cr": ["brazilian-merganser"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "sunda-frogmouth",
+      "question": "What does the Sunda frogmouth mainly eat?",
+      "choices": ["Plants", "Nectar", "Insects", "Fruit"],
+      "answerIndex": 2,
+      "explanation": "The Sunda frogmouth is an insectivore: it eats insects."
+    },
+    {
+      "afterPrompt": 5,
+      "animalId": "erut",
+      "question": "Which of these is not a fish?",
+      "choices": ["Electric eel", "Common roach", "Cane toad", "European eel"],
+      "answerIndex": 2,
+      "explanation": "The Cane toad is an amphibian; the others are fish."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "kinglet-calyptura",
+      "question": "How many legs does the Kinglet calyptura have?",
+      "choices": ["2", "6", "8", "10"],
+      "answerIndex": 0,
+      "explanation": "The Kinglet calyptura has 2 legs."
+    }
+  ],
+  "encountersDraft": false
 }

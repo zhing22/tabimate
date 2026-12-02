@@ -9,5 +9,32 @@
     { "promptId": "legless-amphibian", "cr": ["long-headed-caecilian"], "levels": {} },
     { "promptId": "aesop-fable", "cr": ["lion"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "griseldas-striped-grass-mouse",
+      "question": "Which of these also lives in Africa?",
+      "choices": ["Red deer", "Cougar", "Impala", "Stoat"],
+      "answerIndex": 2,
+      "explanation": "The Impala lives in Africa, like the Griselda's striped grass mouse."
+    },
+    {
+      "afterPrompt": 5,
+      "animalId": "sulawesi-cardinal-shrimp",
+      "question": "Which of these is not a crustacean?",
+      "choices": ["Colorado potato beetle", "Common lobster", "Blue crab", "Common prawn"],
+      "answerIndex": 0,
+      "explanation": "The Colorado potato beetle is an insect; the others are crustaceans."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "cat",
+      "question": "How many legs does the Cat have?",
+      "choices": ["0", "2", "4", "6"],
+      "answerIndex": 2,
+      "explanation": "The Cat has 4 legs."
+    }
+  ],
+  "encountersDraft": false
 }

@@ -9,5 +9,24 @@
     { "promptId": "bird-eats-piscivore", "cr": ["gentoo-penguin"], "levels": {} },
     { "promptId": "swimming-bird", "cr": ["galapagos-penguin"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "shortnose-sucker",
+      "question": "Which of these is not a fish?",
+      "choices": ["Burbot", "Common periwinkle", "Siamese fighting fish", "European pilchard"],
+      "answerIndex": 1,
+      "explanation": "The Common periwinkle is a mollusc; the others are fish."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "erect-crested-penguin",
+      "question": "How many legs does the Erect-crested penguin have?",
+      "choices": ["2", "4", "8", "10"],
+      "answerIndex": 0,
+      "explanation": "The Erect-crested penguin has 2 legs."
+    }
+  ],
+  "encountersDraft": false
 }

@@ -9,5 +9,32 @@
     { "promptId": "chinese-zodiac", "cr": ["red-junglefowl"], "levels": {} },
     { "promptId": "extinct-in-the-wild", "cr": ["alagoas-curassow"], "levels": {} }
   ],
-  "draft": false
+  "draft": false,
+  "encounters": [
+    {
+      "afterPrompt": 3,
+      "animalId": "lesser-fish-eagle",
+      "question": "How many legs does the Lesser fish eagle have?",
+      "choices": ["0", "2", "4", "10"],
+      "answerIndex": 1,
+      "explanation": "The Lesser fish eagle has 2 legs."
+    },
+    {
+      "afterPrompt": 5,
+      "animalId": "green-broom-pug",
+      "question": "Which of these also lives in Oceania?",
+      "choices": ["African death head's hawkmoth", "Gypsy Moth", "Cockchafer", "Diamondback moth"],
+      "answerIndex": 3,
+      "explanation": "The Diamondback moth lives in Oceania, like the Green Broom Pug."
+    },
+    {
+      "afterPrompt": 7,
+      "animalId": "charco-palma-pupfish",
+      "question": "Which of these is not a fish?",
+      "choices": ["Blue dragon", "Three-spined stickleback", "Tench", "Common roach"],
+      "answerIndex": 0,
+      "explanation": "The Blue dragon is a mollusc; the others are fish."
+    }
+  ],
+  "encountersDraft": false
 }
