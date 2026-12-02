@@ -37,8 +37,9 @@ export interface Found {
   /** Set when other candidates scored the same: why this one won. */
   readonly tie: TieBreak | null;
   /**
-   * On a big list only: the best confidence of any other candidate, so the
-   * pipeline can drop a suggestion that is a coin flip (MatcherConfig.ambiguityMargin).
+   * On a big list only: the best confidence of any other candidate with the
+   * same score, so the pipeline can drop a suggestion that is a coin flip
+   * (MatcherConfig.ambiguityMargin).
    */
   readonly runnerUp?: number;
 }

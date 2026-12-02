@@ -91,6 +91,24 @@ describe('matching at scale', () => {
     expect(matchAnswer('bravax', big.prompt, big.animals).animalId).toBe('brava');
   });
 
+  it('keeps a clear winner by score on a big list, however close a longer name comes', () => {
+    const seal = (id: string, display: string) => ({
+      ...ANIMALS.get('tiger')!,
+      id,
+      display,
+      aliases: [],
+    });
+    const seals = [
+      seal('southern', 'Southern elephant seal'),
+      seal('northern', 'Northern elephant seal'),
+    ];
+    const guess = 'sothern elephant seal'; // 1 edit from Southern, 2 from Northern
+    const small = bigPrompt(10, seals);
+    const big = bigPrompt(MATCHER_CONFIG.bigListFrom + 100, seals);
+    expect(matchAnswer(guess, small.prompt, small.animals).animalId).toBe('southern');
+    expect(matchAnswer(guess, big.prompt, big.animals).animalId).toBe('southern');
+  });
+
   it('keeps a winner a deliberate tie rule chose, even when the runner-up is as likely', () => {
     const found = (reason: 'whole-word' | 'hash') => ({
       candidate: { animalId: 'a', level: 1 as const, group: false, names: [], grams: [] },

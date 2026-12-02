@@ -691,6 +691,8 @@ describe('app: one-time tips (v3 Step 7)', () => {
     expect(tip().textContent).toBe(
       "Badges show how rare your answer is, not the animal's real status.",
     );
+    // Read out with the box, which has focus: the tip describes it while it shows.
+    expect(t.input().getAttribute('aria-describedby')).toBe('round-prompt round-tip answer-note');
     expect([...seen]).toEqual(['conservation-badges']);
 
     // Another day, the same kind of prompt: no tip.
@@ -698,5 +700,6 @@ describe('app: one-time tips (v3 Step 7)', () => {
     again.controller.start();
     answer(again, 'Platypus');
     expect(again.$('.round__tip')!.hidden).toBe(true);
+    expect(again.input().getAttribute('aria-describedby')).toBe('round-prompt answer-note');
   });
 });

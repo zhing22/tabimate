@@ -22,6 +22,10 @@ export const notThisPrompt = (name: string): string =>
   `${name} is an animal, but not one that fits this prompt.`;
 
 /** The empty box's hint: in portrait the keyboard waits for a tap; elsewhere the box has focus. */
+/** What the answer box is described by; with a one-time tip showing, the tip too. */
+export const DESCRIBED_BY = 'round-prompt answer-note';
+export const DESCRIBED_BY_WITH_TIP = 'round-prompt round-tip answer-note';
+
 export const TAP_TO_ANSWER = 'Tap to answer';
 export const TYPE_AN_ANIMAL = 'Type an animal';
 
@@ -44,7 +48,7 @@ export function buildRound(firstEndsAt: number, setup: RoundSetup): RoundView {
   // Read out, not shown: the footprints in the top bar show it.
   const step = h('p', { class: 'round__step sr-only' });
   const question = h('h2', { id: 'round-prompt', class: 'round__prompt' });
-  const tip = h('p', { class: 'round__tip', hidden: true });
+  const tip = h('p', { id: 'round-tip', class: 'round__tip', hidden: true });
   const input = h('input', {
     id: 'answer',
     class: 'answer__input',
@@ -55,7 +59,7 @@ export function buildRound(firstEndsAt: number, setup: RoundSetup): RoundView {
     autocorrect: 'off',
     spellcheck: 'false',
     enterkeyhint: 'go',
-    'aria-describedby': 'round-prompt answer-note',
+    'aria-describedby': DESCRIBED_BY,
   });
   // Not a live region: the app announces these through the host's live region,
   // which also re-reads a message that repeats (two misses in a row).

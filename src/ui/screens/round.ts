@@ -4,14 +4,24 @@ import { focus } from '../dom';
 import type { Unmount } from '../host';
 import { currentLayout } from '../layout/shell';
 import {
+  feedback,
+  refresh,
+  showNote,
+  wireInput,
+  type Round,
+  type RoundActions,
+  type RoundFeedback,
+} from './roundInput';
+import {
   buildRound,
-  DID_YOU_MEAN,
-  NOT_FOUND,
+  DESCRIBED_BY,
+  DESCRIBED_BY_WITH_TIP,
   TAP_TO_ANSWER,
   TYPE_AN_ANIMAL,
   type RoundSetup,
 } from './roundView';
 
+export type { RoundActions } from './roundInput';
 export type { RoundSetup } from './roundView';
 
 export interface RoundProps {
@@ -23,16 +33,6 @@ export interface RoundProps {
   readonly levels: readonly LevelId[];
   /** A one-time tip to show under the question (config/tips.ts), shown once ever. */
   readonly tip?: string | undefined;
-}
-
-export interface RoundActions {
-  submit(text: string): void;
-  /** Enter pressed while locked (the reveal is up): move on. */
-  next(): void;
-  /** The text in the box changed (it is submitted as it stands if time runs out). */
-  draft(text: string): void;
-  /** The player is ready (the box has focus): the round's countdown starts. */
-  begin(): void;
 }
 
 /**
@@ -48,7 +48,7 @@ export interface RoundActions {
  * stage shows the reveal. Either way the
  * countdown starts when the box first takes focus (or after the start grace).
  */
-export interface RoundScreen {
+export interface RoundScreen extends RoundFeedback {
   setRound(props: RoundProps): void;
   /** The countdown started (the box took focus): its new deadline. */
   timerStarted(endsAt: number): void;
@@ -66,7 +66,31 @@ export interface RoundScreen {
   unmount: Unmount;
 }
 
-type Note = 'error' | 'hint';
+/** A one-time tip under the question, read out with the box while it shows. */
+function showTip({ view }: Round, text: string | undefined) {
+  view.tip.textContent = text ?? '';
+  view.tip.hidden = !text;
+  view.input.setAttribute('aria-describedby', text ? DESCRIBED_BY_WITH_TIP : DESCRIBED_BY);
+}
+
+function setRound(round: Round, props: RoundProps) {
+  const { view } = round;
+  view.step.textContent = `Prompt ${props.index + 1} of ${props.total}`;
+  view.bar.set(props.levels, props.index);
+  view.question.textContent = props.prompt.text;
+  showTip(round, props.tip);
+  view.ring.setEndsAt(props.endsAt);
+  round.locked = false;
+  view.input.readOnly = false;
+  view.input.value = '';
+  showNote(round, null);
+  refresh(round);
+  view.input.placeholder = round.portrait() ? TAP_TO_ANSWER : TYPE_AN_ANIMAL;
+  if (round.portrait()) return;
+  focus(view.input);
+  // Still focused from the last round (no focus event): ready all the same.
+  if (view.input.ownerDocument.activeElement === view.input) round.actions.begin();
+}
 
 export function mountRound(
   root: HTMLElement,
@@ -74,103 +98,25 @@ export function mountRound(
   setup: RoundSetup,
   actions: RoundActions,
 ): RoundScreen {
-  const { card, step, question, form, input, go, note, tip, ring, bar } = buildRound(
-    first.endsAt,
-    setup,
-  );
-  const showNote = (kind: Note | null, text = '') => {
-    note.hidden = kind === null;
-    note.dataset['kind'] = kind ?? '';
-    input.dataset['note'] = kind ?? '';
-    input.setAttribute('aria-invalid', String(kind === 'error'));
-    note.textContent = text;
-  };
-
-  const doc = root.ownerDocument;
-  const portrait = () => currentLayout(doc) === 'portrait';
-  let locked = false;
-  const empty = () => input.value.trim() === '';
-  input.addEventListener('focus', () => {
-    if (!locked) actions.begin();
-  });
-  // Tapping Go must not take focus from the box: the keyboard would close and
-  // open again on a wrong guess. The form still submits on click.
-  const keepFocus = (event: Event) => event.preventDefault();
-  go.addEventListener('pointerdown', keepFocus);
-  go.addEventListener('mousedown', keepFocus);
-  const refresh = () => {
-    go.disabled = locked || empty();
-  };
-  input.addEventListener('input', () => {
-    showNote(null);
-    refresh();
-    actions.draft(input.value);
-  });
-  // While locked the Go button is disabled, so Enter would not submit the form.
-  // The box keeps focus during the reveal, so Enter (or "go" on a phone) moves on.
-  input.addEventListener('keydown', (event) => {
-    if (!locked || event.key !== 'Enter') return;
-    event.preventDefault();
-    actions.next();
-  });
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    // An accidental Enter on an empty box must not throw the round away.
-    if (!locked && !empty()) actions.submit(input.value);
-  });
-  root.append(card);
-
-  const setRound = (props: RoundProps) => {
-    step.textContent = `Prompt ${props.index + 1} of ${props.total}`;
-    bar.set(props.levels, props.index);
-    question.textContent = props.prompt.text;
-    tip.textContent = props.tip ?? '';
-    tip.hidden = !props.tip;
-    ring.setEndsAt(props.endsAt);
-    locked = false;
-    input.readOnly = false;
-    input.value = '';
-    showNote(null);
-    refresh();
-    input.placeholder = portrait() ? TAP_TO_ANSWER : TYPE_AN_ANIMAL;
-    if (portrait()) return;
-    focus(input);
-    // Still focused from the last round (no focus event): ready all the same.
-    if (doc.activeElement === input) actions.begin();
-  };
-  setRound(first);
-
+  const view = buildRound(first.endsAt, setup);
+  const portrait = () => currentLayout(root.ownerDocument) === 'portrait';
+  const round: Round = { view, actions, portrait, locked: false };
+  wireInput(round);
+  root.append(view.card);
+  setRound(round, first);
   return {
-    setRound,
-    timerStarted: (endsAt) => ring.setEndsAt(endsAt),
+    setRound: (props) => setRound(round, props),
+    timerStarted: (endsAt) => view.ring.setEndsAt(endsAt),
     lock() {
-      locked = true;
-      input.readOnly = true; // readOnly, not disabled: disabling would drop focus (landscape keeps it)
-      ring.freeze();
-      refresh();
-      if (portrait()) input.blur(); // the keyboard closes; the stage comes back for the reveal
+      round.locked = true;
+      view.input.readOnly = true; // readOnly, not disabled: disabling would drop focus (landscape keeps it)
+      view.ring.freeze();
+      refresh(round);
+      if (portrait()) view.input.blur(); // the keyboard closes; the stage comes back for the reveal
     },
-    reject() {
-      // The text stays, so it can be fixed rather than retyped.
-      showNote('error', NOT_FOUND);
-      focus(input);
-    },
-    explain(guess, text) {
-      if (note.dataset['kind'] !== 'error' || input.value !== guess) return false;
-      showNote('error', text);
-      return true;
-    },
-    suggest(name) {
-      input.value = name;
-      actions.draft(name); // no input event for a value set in code
-      refresh();
-      showNote('hint', DID_YOU_MEAN);
-      focus(input);
-      // Selected, so typing replaces it at once; Go or Enter sends it as is.
-      input.select();
-    },
+    ...feedback(round),
     unmount() {
-      ring.destroy();
+      view.ring.destroy();
     },
   };
 }

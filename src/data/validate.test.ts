@@ -79,6 +79,19 @@ describe('validatePuzzle', () => {
     ]);
   });
 
+  it("keeps a prompt's category (v3 Step 7), and refuses one that is not a string", () => {
+    const json = fixturePuzzle();
+    const prompts = json.prompts as Json[];
+    prompts[0] = { ...prompts[0], category: 'conservation' };
+    expect(checkPuzzle(json).prompts.map((p) => p.category)).toEqual([
+      'conservation',
+      undefined,
+      undefined,
+    ]);
+    prompts[1] = { ...prompts[1], category: 7 };
+    expectDataError(() => checkPuzzle(json), PUZZLE, 'prompts[1].category', /non-empty string/);
+  });
+
   it('accepts fewer prompts than PROMPTS_PER_DAY, so older files stay valid', () => {
     const json = fixturePuzzle();
     json.prompts.splice(1);

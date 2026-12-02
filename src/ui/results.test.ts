@@ -195,6 +195,24 @@ describe('answerList', () => {
       expect(names).not.toContain('Animal 0');
     });
 
+    it('says where each row sits in the whole list, and keeps the focused row through a scroll', () => {
+      const { el } = answerList(answers(n), { question: 'Q1' });
+      document.body.append(el);
+      const first = listRows(el)[0]!;
+      expect([first.getAttribute('aria-posinset'), first.getAttribute('aria-setsize')]).toEqual([
+        '1',
+        String(n),
+      ]);
+      const button = first.querySelector('button')!;
+      button.focus();
+      const box = el.querySelector<HTMLElement>('.answer-list__box')!;
+      box.scrollTop = n * RESULTS_LIST.rowEstimatePx - 300; // a wheel or a swipe away
+      box.dispatchEvent(new Event('scroll'));
+      expect(button.isConnected).toBe(true);
+      expect(document.activeElement).toBe(button);
+      el.remove();
+    });
+
     it('moves the keyboard past the rendered rows, scrolling as it goes', () => {
       const { el } = answerList(answers(n), { question: 'Q1' });
       document.body.append(el);

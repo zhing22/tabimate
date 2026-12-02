@@ -3,7 +3,7 @@ import { h } from '../dom';
 import { answerRow, type AnswerLine } from './answerRow';
 import type { Component } from './component';
 import { levelChips } from './levelChips';
-import { virtualRows, type VirtualRows } from './virtualRows';
+import { virtualRows } from './virtualRows';
 
 export interface AnswerListOptions {
   /** The question it answers, e.g. "Q3": names the region and search box, and prefixes ids. */
@@ -38,49 +38,39 @@ const KEY_MOVES: Readonly<Record<string, (at: number, last: number) => number>> 
   End: (_, last) => last,
 };
 
+/** Builds one answer's row: its id (for aria-controls) and players' share. */
+type RowOf = (answer: AnswerLine, suffix?: string) => HTMLLIElement;
+
 /**
- * Every answer a prompt accepted, rarest first, in a small scroll box: how
- * many there are, a search box and level chips for long lists, and rows that
- * open to a description. Past RESULTS_LIST.virtualFrom answers only the rows in
- * view are rendered (virtualRows.ts) and the player's own is pinned above.
- * Arrow keys, Home and End move between rows, scrolling a virtual list as needed.
+ * The scroll box of rows: all of them, or past RESULTS_LIST.virtualFrom only
+ * those in view (virtualRows.ts). Arrow keys, Home and End move between rows,
+ * scrolling a virtual list as needed.
  */
-export function answerList(answers: readonly AnswerLine[], options: AnswerListOptions): AnswerList {
-  const big = answers.length > RESULTS_LIST.virtualFrom;
+function rowsBox(rowOf: RowOf, virtual: boolean) {
   const list = h('ul', {
-    class: big ? 'answer-list__rows answer-list__rows--virtual' : 'answer-list__rows',
+    class: virtual ? 'answer-list__rows answer-list__rows--virtual' : 'answer-list__rows',
   });
   const box = h('div', { class: 'answer-list__box' }, list);
-  const ids = new Map(answers.map((a, i) => [a, `${options.question.toLowerCase()}-answer-${i}`]));
-  const rowOf = (answer: AnswerLine) =>
-    answerRow(answer, ids.get(answer)!, options.share?.(answer.animalId) ?? null);
-  const virtual: VirtualRows | null = big
+  const rows = virtual
     ? virtualRows(box, list, {
         estimatePx: RESULTS_LIST.rowEstimatePx,
         overscan: RESULTS_LIST.overscan,
       })
     : null;
-  let shown: readonly AnswerLine[] = answers;
-
+  let shown: readonly AnswerLine[] = [];
   const show = (items: readonly AnswerLine[]) => {
     shown = items;
-    if (virtual) virtual.show(items.length, (i) => rowOf(items[i]!));
+    if (rows) rows.show(items.length, (i) => rowOf(items[i]!));
     else {
-      list.replaceChildren(
-        ...items.map((answer, i) => {
-          const row = rowOf(answer);
-          row.dataset['index'] = String(i); // what the arrow keys move by
-          return row;
-        }),
-      );
+      list.replaceChildren(...items.map((answer) => rowOf(answer)));
+      // What the arrow keys move by, as a virtual list's rows carry it.
+      [...list.children].forEach((row, i) => ((row as HTMLElement).dataset['index'] = String(i)));
     }
-    if (items.length === 0) {
+    if (items.length === 0)
       list.append(h('li', { class: 'answer-list__empty' }, 'No answers match.'));
-    }
   };
   const rowAt = (i: number) =>
-    virtual ? virtual.reveal(i) : (list.children[i] as HTMLElement | undefined);
-
+    rows ? rows.reveal(i) : (list.children[i] as HTMLElement | undefined);
   list.addEventListener('keydown', (event) => {
     const move = KEY_MOVES[event.key];
     const from = (event.target as HTMLElement).closest<HTMLElement>('[data-index]');
@@ -91,50 +81,68 @@ export function answerList(answers: readonly AnswerLine[], options: AnswerListOp
       ?.focus();
   });
   // An opened row is taller: a virtual list places the rows below it again.
-  list.addEventListener('click', () => virtual?.remeasure());
+  list.addEventListener('click', () => rows?.remeasure());
+  return { box, show, refresh: () => (rows ? rows.redraw() : show(shown)) };
+}
 
-  const long = answers.length > RESULTS_LIST.searchFrom;
-  const search = long
-    ? h('input', {
-        type: 'search',
-        class: 'answer-list__search',
-        placeholder: `Search ${count(answers.length)} answers`,
-        'aria-label': `Search the answers to ${options.question}`,
-      })
-    : null;
-  const apply = () => {
-    const query = fold(search?.value.trim() ?? '');
-    show(answers.filter((a) => chips.passes(a.level) && (!query || fold(a.name).includes(query))));
-  };
+/**
+ * Past RESULTS_LIST.searchFrom answers: a search box and level chips, which
+ * filter together. Null for a short list.
+ */
+function answerFilters(answers: readonly AnswerLine[], question: string, onChange: () => void) {
+  if (answers.length <= RESULTS_LIST.searchFrom) return null;
+  const search = h('input', {
+    type: 'search',
+    class: 'answer-list__search',
+    placeholder: `Search ${count(answers.length)} answers`,
+    'aria-label': `Search the answers to ${question}`,
+  });
   const chips = levelChips(
     answers.map((a) => a.level),
-    `Show answers by level, ${options.question}`,
-    apply,
+    `Show answers by level, ${question}`,
+    onChange,
   );
-  search?.addEventListener('input', apply);
+  search.addEventListener('input', onChange);
+  return {
+    els: [search, chips.el],
+    passes: (a: AnswerLine) => {
+      const query = fold(search.value.trim());
+      return chips.passes(a.level) && (!query || fold(a.name).includes(query));
+    },
+  };
+}
 
-  const mine = virtual ? answers.find((a) => a.picked) : undefined;
-  const pinned = mine
-    ? h(
-        'ul',
-        { class: 'answer-list__pinned', 'aria-label': 'Your answer' },
-        answerRow(mine, `${ids.get(mine)!}-pinned`, options.share?.(mine.animalId) ?? null),
-      )
+/** The player's own answer above a long (virtual) list, so it is always in view. */
+function pinnedRow(answers: readonly AnswerLine[], rowOf: RowOf) {
+  const mine = answers.find((a) => a.picked);
+  return mine
+    ? h('ul', { class: 'answer-list__pinned', 'aria-label': 'Your answer' }, rowOf(mine, '-pinned'))
     : null;
+}
 
-  show(answers);
+/**
+ * Every answer a prompt accepted, rarest first, in a small scroll box: how
+ * many there are, a search box and level chips for long lists, and rows that
+ * open to a description. Past RESULTS_LIST.virtualFrom answers only the rows in
+ * view are rendered and the player's own is pinned above.
+ */
+export function answerList(answers: readonly AnswerLine[], options: AnswerListOptions): AnswerList {
+  const ids = new Map(answers.map((a, i) => [a, `${options.question.toLowerCase()}-answer-${i}`]));
+  const rowOf: RowOf = (answer, suffix = '') =>
+    answerRow(answer, `${ids.get(answer)!}${suffix}`, options.share?.(answer.animalId) ?? null);
+  const virtual = answers.length > RESULTS_LIST.virtualFrom;
+  const rows = rowsBox(rowOf, virtual);
+  const filters = answerFilters(answers, options.question, () =>
+    rows.show(filters ? answers.filter(filters.passes) : answers),
+  );
+  rows.show(answers);
   const el = h(
     'section',
     { class: 'answer-list', role: 'region', 'aria-label': `All answers to ${options.question}` },
     h('p', { class: 'answer-list__summary' }, summaryText(answers)),
-    pinned,
-    search,
-    long ? chips.el : null,
-    box,
+    virtual ? pinnedRow(answers, rowOf) : null,
+    ...(filters?.els ?? []),
+    rows.box,
   );
-  return {
-    el,
-    refresh: () => (virtual ? virtual.redraw() : show(shown)),
-    destroy: () => {},
-  };
+  return { el, refresh: rows.refresh, destroy: () => {} };
 }

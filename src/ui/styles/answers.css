@@ -177,7 +177,7 @@
 
 .level-chip {
   min-width: 44px;
-  min-height: 28px;
+  min-height: var(--tap);
   padding: 0 var(--space-2);
   font: inherit;
   font-size: var(--text-caption);
