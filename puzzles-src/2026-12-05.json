@@ -1,34 +1,13 @@
 {
   "date": "2026-12-05",
-  "draft": true,
   "prompts": [
-    {
-      "promptId": "eats-omnivore",
-      "cr": ["diana-monkey"]
-    },
-    {
-      "promptId": "long-name",
-      "cr": ["western-barbastelle"]
-    },
-    {
-      "promptId": "flying-insect",
-      "cr": ["scarce-heath"]
-    },
-    {
-      "promptId": "a-turtle",
-      "cr": ["blandings-turtle"]
-    },
-    {
-      "promptId": "more-than-eight-legs",
-      "cr": ["st-paul-rock-lobster"]
-    },
-    {
-      "promptId": "mostly-grey",
-      "cr": ["greylag-goose"]
-    },
-    {
-      "promptId": "extinct-reptile",
-      "cr": ["zby"]
-    }
-  ]
+    { "promptId": "eats-omnivore", "cr": ["diana-monkey"], "levels": {} },
+    { "promptId": "long-name", "cr": ["western-barbastelle"], "levels": {} },
+    { "promptId": "flying-insect", "cr": ["scarce-heath"], "levels": {} },
+    { "promptId": "a-turtle", "cr": ["blandings-turtle"], "levels": {} },
+    { "promptId": "more-than-eight-legs", "cr": ["st-paul-rock-lobster"], "levels": {} },
+    { "promptId": "mostly-grey", "cr": ["greylag-goose"], "levels": {} },
+    { "promptId": "extinct-reptile", "cr": ["zby"], "levels": {} }
+  ],
+  "draft": false
 }

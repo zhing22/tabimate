@@ -1,34 +1,13 @@
 {
   "date": "2026-12-04",
-  "draft": true,
   "prompts": [
-    {
-      "promptId": "has-gills",
-      "cr": ["long-snouted-seahorse"]
-    },
-    {
-      "promptId": "mollusc",
-      "cr": ["acanthosepion-lycidas"]
-    },
-    {
-      "promptId": "threatened-fish",
-      "cr": ["gulper-shark"]
-    },
-    {
-      "promptId": "fish-in-africa",
-      "cr": ["japanese-anchovy"]
-    },
-    {
-      "promptId": "habitat-ocean",
-      "cr": ["common-bobtail"]
-    },
-    {
-      "promptId": "bird-eats-piscivore",
-      "cr": ["gentoo-penguin"]
-    },
-    {
-      "promptId": "swimming-bird",
-      "cr": ["galapagos-penguin"]
-    }
-  ]
+    { "promptId": "has-gills", "cr": ["long-snouted-seahorse"], "levels": {} },
+    { "promptId": "mollusc", "cr": ["acanthosepion-lycidas"], "levels": {} },
+    { "promptId": "threatened-fish", "cr": ["gulper-shark"], "levels": {} },
+    { "promptId": "fish-in-africa", "cr": ["japanese-anchovy"], "levels": {} },
+    { "promptId": "habitat-ocean", "cr": ["common-bobtail"], "levels": {} },
+    { "promptId": "bird-eats-piscivore", "cr": ["gentoo-penguin"], "levels": {} },
+    { "promptId": "swimming-bird", "cr": ["galapagos-penguin"], "levels": {} }
+  ],
+  "draft": false
 }

@@ -1,34 +1,13 @@
 {
   "date": "2026-12-06",
-  "draft": true,
   "prompts": [
-    {
-      "promptId": "a-dragonfly",
-      "cr": ["black-saddlebags"]
-    },
-    {
-      "promptId": "amphibian-in-north-america",
-      "cr": ["crawfish-frog"]
-    },
-    {
-      "promptId": "nocturnal-bird",
-      "cr": ["jungle-nightjar"]
-    },
-    {
-      "promptId": "national-animal",
-      "cr": ["tiger"]
-    },
-    {
-      "promptId": "short-name",
-      "cr": ["olm"]
-    },
-    {
-      "promptId": "structural-blue",
-      "cr": ["barn-swallow"]
-    },
-    {
-      "promptId": "critically-endangered-bird",
-      "cr": ["brazilian-merganser"]
-    }
-  ]
+    { "promptId": "a-dragonfly", "cr": ["black-saddlebags"], "levels": {} },
+    { "promptId": "amphibian-in-north-america", "cr": ["crawfish-frog"], "levels": {} },
+    { "promptId": "nocturnal-bird", "cr": ["jungle-nightjar"], "levels": {} },
+    { "promptId": "national-animal", "cr": ["tiger"], "levels": {} },
+    { "promptId": "short-name", "cr": ["olm"], "levels": {} },
+    { "promptId": "structural-blue", "cr": ["barn-swallow"], "levels": {} },
+    { "promptId": "critically-endangered-bird", "cr": ["brazilian-merganser"], "levels": {} }
+  ],
+  "draft": false
 }

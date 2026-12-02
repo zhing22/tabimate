@@ -1,34 +1,13 @@
 {
   "date": "2026-12-08",
-  "draft": true,
   "prompts": [
-    {
-      "promptId": "a-butterflies-and-moths",
-      "cr": ["great-oak-beauty"]
-    },
-    {
-      "promptId": "contains-j",
-      "cr": ["jonquil-parrot"]
-    },
-    {
-      "promptId": "six-legs",
-      "cr": ["narrow-bordered-bee-hawk-moth"]
-    },
-    {
-      "promptId": "mammal-eats-omnivore",
-      "cr": ["bushy-tailed-opossum"]
-    },
-    {
-      "promptId": "reptile-in-asia",
-      "cr": ["balkan-terrapin"]
-    },
-    {
-      "promptId": "mostly-green",
-      "cr": ["northern-pike"]
-    },
-    {
-      "promptId": "pattern-spots",
-      "cr": ["common-kestrel"]
-    }
-  ]
+    { "promptId": "a-butterflies-and-moths", "cr": ["great-oak-beauty"], "levels": {} },
+    { "promptId": "contains-j", "cr": ["jonquil-parrot"], "levels": {} },
+    { "promptId": "six-legs", "cr": ["narrow-bordered-bee-hawk-moth"], "levels": {} },
+    { "promptId": "mammal-eats-omnivore", "cr": ["bushy-tailed-opossum"], "levels": {} },
+    { "promptId": "reptile-in-asia", "cr": ["balkan-terrapin"], "levels": {} },
+    { "promptId": "mostly-green", "cr": ["northern-pike"], "levels": {} },
+    { "promptId": "pattern-spots", "cr": ["common-kestrel"], "levels": {} }
+  ],
+  "draft": false
 }

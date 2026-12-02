@@ -1,34 +1,13 @@
 {
   "date": "2026-12-07",
-  "draft": true,
   "prompts": [
-    {
-      "promptId": "bird-in-south-america",
-      "cr": ["great-grebe"]
-    },
-    {
-      "promptId": "amphibian",
-      "cr": ["olive-spiny-chest-frog"]
-    },
-    {
-      "promptId": "starts-with-g",
-      "cr": ["green-backed-kingfisher"]
-    },
-    {
-      "promptId": "bird-eats-carnivore",
-      "cr": ["long-crested-eagle"]
-    },
-    {
-      "promptId": "critically-endangered",
-      "cr": ["cherry-throated-tanager"]
-    },
-    {
-      "promptId": "legless-amphibian",
-      "cr": ["long-headed-caecilian"]
-    },
-    {
-      "promptId": "aesop-fable",
-      "cr": ["lion"]
-    }
-  ]
+    { "promptId": "bird-in-south-america", "cr": ["great-grebe"], "levels": {} },
+    { "promptId": "amphibian", "cr": ["olive-spiny-chest-frog"], "levels": {} },
+    { "promptId": "starts-with-g", "cr": ["green-backed-kingfisher"], "levels": {} },
+    { "promptId": "bird-eats-carnivore", "cr": ["long-crested-eagle"], "levels": {} },
+    { "promptId": "critically-endangered", "cr": ["cherry-throated-tanager"], "levels": {} },
+    { "promptId": "legless-amphibian", "cr": ["long-headed-caecilian"], "levels": {} },
+    { "promptId": "aesop-fable", "cr": ["lion"], "levels": {} }
+  ],
+  "draft": false
 }
