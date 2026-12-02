@@ -16,6 +16,12 @@ export const BUNDLE_BUDGET = {
   eagerChunks: ['src/wiring/sceneParts.ts', 'src/wiring/stillParts.ts'],
   /** The loading kit's PNG (config/loadingKit.ts), inlined into index.html: not gzipped, KB. */
   loadingKitKb: 4,
+  /**
+   * The largest name-prefix file (public/data/names/, v3 Step 7), gzipped KB:
+   * one is fetched after a wrong guess. The compiler splits a bigger one by one
+   * more letter; npm run build checks what it wrote.
+   */
+  namesShardKb: 30,
 } as const;
 
 /**

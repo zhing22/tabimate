@@ -77,3 +77,17 @@ export function compileDay(input: CompileInput): Compiled {
   }
   return { bundle, problems, warnings };
 }
+
+/** The animals a day's prompts matched but PROMPT_MAX_ANSWERS cut: they fit, but aren't answers. */
+export function cutIds(
+  day: DaySource,
+  prompts: ReadonlyMap<string, PromptSource>,
+  index: DbIndex,
+): Set<string> {
+  const out = new Set<string>();
+  for (const dayPrompt of day.prompts) {
+    const source = prompts.get(dayPrompt.promptId);
+    if (source) for (const id of promptIds(source, dayPrompt, index).cut) out.add(id);
+  }
+  return out;
+}

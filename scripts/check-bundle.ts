@@ -2,7 +2,7 @@
 // prints every chunk, gzipped: the entry chunk, the initial JS (what a first
 // visit runs before the start screen) and what loads later. Fails the run
 // (npm run build, npm run check) when the entry or the initial JS is over.
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { BUNDLE_BUDGET } from '../src/config/performance.ts';
@@ -10,6 +10,7 @@ import {
   budgetProblems,
   classifyChunks,
   kitProblem,
+  namesProblem,
   type ViteManifest,
 } from './lib/bundleBudget.ts';
 
@@ -39,8 +40,29 @@ console.log(
   `  ${kb(kitBytes / 1024)}  loading kit PNG, raw (budget ${BUNDLE_BUDGET.loadingKitKb})`,
 );
 
+// One name-prefix file is fetched after a wrong guess (v3 Step 7): the largest counts.
+const namesDir = join(DIST, 'data', 'names');
+const largestName = existsSync(namesDir)
+  ? readdirSync(namesDir)
+      .map((file) => ({ file, gzipBytes: gzipSync(readFileSync(join(namesDir, file))).length }))
+      .reduce<{ file: string; gzipBytes: number } | null>(
+        (big, f) => (big && big.gzipBytes >= f.gzipBytes ? big : f),
+        null,
+      )
+  : null;
+if (largestName) {
+  console.log(
+    `  ${kb(largestName.gzipBytes / 1024)}  largest name file, ${largestName.file} (budget ${BUNDLE_BUDGET.namesShardKb})`,
+  );
+}
+
 const kit = kitProblem(kitBytes, BUNDLE_BUDGET.loadingKitKb);
-const problems = [...budgetProblems(entryKb, initialKb, BUNDLE_BUDGET), ...(kit ? [kit] : [])];
+const names = namesProblem(largestName, BUNDLE_BUDGET.namesShardKb);
+const problems = [
+  ...budgetProblems(entryKb, initialKb, BUNDLE_BUDGET),
+  ...(kit ? [kit] : []),
+  ...(names ? [names] : []),
+];
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   console.error('Load more lazily rather than raising the budget.');

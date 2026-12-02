@@ -3,7 +3,7 @@
 // the taxon's listed English common names (P1843) nor close to its English
 // Wikipedia title, or that looks like a person's name or a nickname. Listed in
 // db/report.md for a person (curated.json fixes them). Pure.
-import { NICKNAME_WORDS, PERSON_NAMES, TITLE_SIMILARITY } from '../../src/config/db.ts';
+import { NICKNAME_WORDS, PERSON_NAMES, TITLE_SIMILARITY } from '../../src/config/dbNames.ts';
 import { nameKey } from './names.ts';
 import type { TaxonRow } from './queries.ts';
 

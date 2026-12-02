@@ -119,7 +119,7 @@ describe('resolveAll and the coverage report', () => {
       generated: '2026-11-27',
       unusedRules: out.unusedRules,
     });
-    // Both are in the top band (config/db.ts DB_TRAITS.bands); the other bands are empty.
+    // Both are in the top band (config/dbTraits.ts DB_TRAITS.bands); the other bands are empty.
     expect(md).toContain('| legs | 2 (100%) | 100% | – | – | – |');
     expect(md).toContain('| colours | 1 (50%) | 50% | – | – | – |');
     expect(md).toContain('Aves (2)');

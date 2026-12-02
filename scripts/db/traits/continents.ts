@@ -2,7 +2,7 @@
 // (P183) and 'taxon range' (P9714), each place mapped to its continent (P30),
 // or a continent itself. Cached like every SPARQL answer (db/cache), so only
 // the first run asks the network.
-import { DB_TRAITS } from '../../../src/config/db.ts';
+import { DB_TRAITS } from '../../../src/config/dbTraits.ts';
 import type { Continent } from '../../../src/config/traits.ts';
 import { chunk, type Log } from '../walk.ts';
 import { qidOf, text, valuesOf, type SparqlClient } from '../wikidata.ts';

@@ -1,6 +1,6 @@
 // Every database record's traits (core/traitResolve.ts), with its origin per
 // trait and its popularity band for the coverage report. Pure.
-import { DB_TRAITS } from '../../../src/config/db.ts';
+import { DB_TRAITS } from '../../../src/config/dbTraits.ts';
 import { dropInapplicable, originLabel, resolveTraits } from '../../../src/core/traitResolve.ts';
 import type { AnimalTraits } from '../../../src/core/types.ts';
 import { ancestorsNearestFirst, type Parents } from '../ancestry.ts';

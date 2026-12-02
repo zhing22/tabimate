@@ -37,3 +37,19 @@ describe('the name finder', () => {
     expect(await find('okapi')).toBe('Okapi');
   });
 });
+
+describe('the name finder on a split prefix', () => {
+  it('follows a split file to the three-letter one', async () => {
+    const files: Record<string, unknown> = {
+      [`/${nameShardFile('ca')}`]: { $split: true },
+      [`/${nameShardFile('cas')}`]: { cassowary: 'Southern cassowary' },
+    };
+    const fetch = vi.fn((input: RequestInfo | URL) => {
+      const body = files[urlOf(input)];
+      return Promise.resolve(body ? json(body) : new Response('', { status: 404 }));
+    });
+    const find = createNameFinder(createJsonLoader({ baseUrl: '/', fetch }));
+    expect(await find('Cassowary')).toBe('Southern cassowary');
+    expect(await find('cat')).toBeNull(); // its three-letter file doesn't exist
+  });
+});

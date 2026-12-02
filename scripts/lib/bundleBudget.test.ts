@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { budgetProblems, classifyChunks, type ViteManifest } from './bundleBudget';
+import { budgetProblems, classifyChunks, namesProblem, type ViteManifest } from './bundleBudget';
 
 describe('classifyChunks', () => {
   const manifest: ViteManifest = {
@@ -38,5 +38,15 @@ describe('budgetProblems', () => {
     ]);
     expect(budgetProblems(59, 141, budget)).toHaveLength(1);
     expect(budgetProblems(61, 141, budget)).toHaveLength(2);
+  });
+});
+
+describe('namesProblem', () => {
+  it('flags the largest name file only when it is over budget', () => {
+    expect(namesProblem(null, 30)).toBeNull();
+    expect(namesProblem({ file: 'ca.json', gzipBytes: 30 * 1024 }, 30)).toBeNull();
+    expect(namesProblem({ file: 'ca.json', gzipBytes: 54 * 1024 }, 30)).toMatch(
+      /ca\.json is 54\.0 KB gzipped, over its 30 KB budget/,
+    );
   });
 });

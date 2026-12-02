@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { DB_PATHS } from '../../src/config/db.ts';
+import { nameFileKey } from '../../src/core/shard.ts';
 import { readDaySource, readPromptSource, type DaySource, type PromptSource } from './sources.ts';
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
@@ -66,7 +67,8 @@ export function writeNameShards(
   let bytes = 0;
   for (const [prefix, names] of shards) {
     const text = `${JSON.stringify(names)}\n`;
-    writeFileSync(`${dir}/${prefix}.json`, text);
+    // A prefix Windows reserves ("con") gets a safe file name, as the game asks for it.
+    writeFileSync(`${dir}/${nameFileKey(prefix)}.json`, text);
     bytes += Buffer.byteLength(text);
   }
   return { files: shards.size, bytes };

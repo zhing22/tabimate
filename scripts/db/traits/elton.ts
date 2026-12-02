@@ -3,7 +3,7 @@
 // and mammals, read from its tab-separated files in db/sources/EltonTraits/.
 // Each diet column is the estimated share of that food (0 to 100). Matched to
 // our species by scientific name. Pure: text in, traits by name out.
-import { DB_TRAITS } from '../../../src/config/db.ts';
+import { DB_TRAITS } from '../../../src/config/dbTraits.ts';
 import type { Diet } from '../../../src/config/traits.ts';
 import type { AnimalTraits } from '../../../src/core/types.ts';
 import { nameKey } from '../names.ts';

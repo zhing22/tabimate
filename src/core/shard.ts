@@ -17,11 +17,27 @@ export const shardOf = (id: string, count: number): number => hashId(id) % count
 export const NAME_PREFIX_LENGTH = 2;
 
 /**
+ * A name-prefix shard too big for its budget is split by one more letter: its
+ * file then holds only this key (true), and the names sit in the longer files.
+ */
+export const NAME_SPLIT_KEY = '$split';
+
+/**
  * The name-prefix shard of a normalized name: its first letters, anything but
  * a-z and 0-9 as "_" ("x ray" -> "x_"), padded with "_" when shorter.
  */
-export const namePrefix = (name: string): string =>
+export const namePrefix = (name: string, length = NAME_PREFIX_LENGTH): string =>
   name
-    .slice(0, NAME_PREFIX_LENGTH)
-    .padEnd(NAME_PREFIX_LENGTH, '_')
+    .slice(0, length)
+    .padEnd(length, '_')
     .replace(/[^a-z0-9]/g, '_');
+
+/** File names Windows reserves for devices: a prefix like "con" can't be a file. */
+const RESERVED_FILE = /^(con|prn|aux|nul|com\d|lpt\d)$/;
+
+/**
+ * The file a name-prefix shard is in: the prefix itself, or with "_" after it
+ * where Windows reserves the name ("con" -> "con_"; no prefix is 4 long).
+ */
+export const nameFileKey = (prefix: string): string =>
+  RESERVED_FILE.test(prefix) ? `${prefix}_` : prefix;

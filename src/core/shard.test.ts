@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hashId, namePrefix, shardOf } from './shard';
+import { hashId, nameFileKey, namePrefix, shardOf } from './shard';
 
 describe('shardOf', () => {
   it('is stable and spreads ids over every shard', () => {
@@ -16,5 +16,20 @@ describe('namePrefix', () => {
     expect(namePrefix('red panda')).toBe('re');
     expect(namePrefix('x ray tetra')).toBe('x_');
     expect(namePrefix('a')).toBe('a_');
+  });
+});
+
+describe('nameFileKey', () => {
+  it('keeps a prefix, but not one Windows reserves as a device', () => {
+    expect(nameFileKey('ca')).toBe('ca');
+    expect(nameFileKey('cat')).toBe('cat');
+    expect(['con', 'prn', 'aux', 'nul', 'com1', 'lpt9'].map(nameFileKey)).toEqual([
+      'con_',
+      'prn_',
+      'aux_',
+      'nul_',
+      'com1_',
+      'lpt9_',
+    ]);
   });
 });

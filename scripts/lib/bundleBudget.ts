@@ -69,3 +69,17 @@ export function kitProblem(bytes: number, budgetKb: number): string | null {
     ? `Loading kit is ${(bytes / 1024).toFixed(1)} KB, over its ${budgetKb} KB budget.`
     : null;
 }
+
+/**
+ * The largest name-prefix file (public/data/names/) against its budget
+ * (BUNDLE_BUDGET.namesShardKb, gzipped), or null when within it.
+ */
+export function namesProblem(
+  largest: { readonly file: string; readonly gzipBytes: number } | null,
+  budgetKb: number,
+): string | null {
+  return largest && largest.gzipBytes > budgetKb * 1024
+    ? `Name file ${largest.file} is ${(largest.gzipBytes / 1024).toFixed(1)} KB gzipped, over its ` +
+        `${budgetKb} KB budget (npm run puzzles:compile splits big ones: run it again).`
+    : null;
+}

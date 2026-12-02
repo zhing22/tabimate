@@ -2,7 +2,7 @@
 // continent for each species, wild records only (DB_TRAITS.gbif). A species'
 // GBIF taxon key comes from Wikidata (P846). Every answer is cached in
 // db/cache, so only the first run asks GBIF (about 5 requests a second).
-import { DB_TRAITS } from '../../../src/config/db.ts';
+import { DB_TRAITS } from '../../../src/config/dbTraits.ts';
 import type { Continent } from '../../../src/config/traits.ts';
 import type { Fetcher } from '../../lib/fetcher.ts';
 import { comparePopularity, type Popularity } from '../popularity.ts';

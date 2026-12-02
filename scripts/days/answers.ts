@@ -80,13 +80,13 @@ function matchedIds(prompt: PromptSource, index: DbIndex): Set<string> {
  * easy answers; a hand-made group like "antelope" has no popularity figures),
  * and so do includes and the CR.
  */
-function capped(ids: Set<string>, keep: ReadonlySet<string>, db: Db, max: number): number {
+function capped(ids: Set<string>, keep: ReadonlySet<string>, db: Db, max: number): string[] {
   const species = [...ids].filter((id) => db.get(id)!.animal.kind === 'species');
-  if (species.length <= max) return 0;
+  if (species.length <= max) return [];
   const ranked = species.map((id) => candidate(id, db, ids)).sort(byPopularity);
   const out = ranked.slice(max).filter((c) => !keep.has(c.id));
   for (const c of out) ids.delete(c.id);
-  return out.length;
+  return out.map((c) => c.id);
 }
 
 /**
@@ -111,12 +111,14 @@ export function promptIds(
     ids.delete(id);
     warnings.push(`prompt ${prompt.id}: "${id}" left out, ${why}`);
   }
-  const over = capped(ids, new Set([...prompt.include, ...day.cr]), db, max);
-  if (over > 0)
+  // What the cap cut still fits the rule: name-prefix shards leave these out, so
+  // nobody is told such an animal "is not one that fits this prompt".
+  const cut = capped(ids, new Set([...prompt.include, ...day.cr]), db, max);
+  if (cut.length > 0)
     warnings.push(
-      `prompt ${prompt.id}: ${over} less known answers past the cap of ${max} left out`,
+      `prompt ${prompt.id}: ${cut.length} less known answers past the cap of ${max} left out`,
     );
-  return { ids, problems, warnings };
+  return { ids, problems, warnings, cut };
 }
 
 function candidate(id: string, db: Db, ids: ReadonlySet<string>): LevelCandidate {

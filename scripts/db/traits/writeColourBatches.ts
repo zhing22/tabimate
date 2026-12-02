@@ -3,7 +3,8 @@
 // is never touched, so drafted colours are never lost; delete one to remake it.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DB_PATHS, DB_TRAITS } from '../../../src/config/db.ts';
+import { DB_PATHS } from '../../../src/config/db.ts';
+import { DB_TRAITS } from '../../../src/config/dbTraits.ts';
 import { createFetcher, type Fetcher } from '../../lib/fetcher.ts';
 import { readTaxa } from '../files.ts';
 import { wikiTitle } from '../oldAnimals.ts';

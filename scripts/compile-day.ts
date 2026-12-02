@@ -8,11 +8,13 @@
 // problems; the exit code is 1 if any day had one.
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { gzipSync } from 'node:zlib';
 import { DB_PATHS } from '../src/config/db.ts';
 import { ANIMAL_SHARD_COUNT, DAY_BUNDLE_WARN_GZIP_KB, V3_FROM } from '../src/config/days.ts';
+import { BUNDLE_BUDGET } from '../src/config/performance.ts';
 import { dailyKey } from '../src/core/date.ts';
 import { indexDb } from './days/answers.ts';
-import { compileDay } from './days/compile.ts';
+import { compileDay, cutIds } from './days/compile.ts';
 import { loadDbAnimals } from './days/dbAnimals.ts';
 import * as files from './days/files.ts';
 import { frozenReason } from './days/frozen.ts';
@@ -34,10 +36,9 @@ const record = (
 const dates = values['all-unreleased']
   ? files.daySourceDates().filter((d) => d >= V3_FROM && frozenReason(d, today, record) === null)
   : positionals;
-if (dates.length === 0) {
-  console.error(
-    'Nothing to compile: give a date, or --all-unreleased with day sources in puzzles-src/.',
-  );
+// --all-unreleased with nothing new still rebuilds the shards and names below.
+if (dates.length === 0 && !values['all-unreleased']) {
+  console.error('Nothing to compile: give a date, or --all-unreleased.');
   process.exit(1);
 }
 
@@ -94,7 +95,19 @@ const shards = buildShards(bundles, db, catalogue, ANIMAL_SHARD_COUNT);
 files.writeShards(shards);
 const sharded = [...shards.values()].reduce((n, s) => n + Object.keys(s).length, 0);
 console.log(`Shards: ${sharded} animals from ${bundles.length} day(s) in ${shards.size} files.`);
-// Every database name, for "is an animal, but not one that fits this prompt".
-const names = files.writeNameShards(buildNameShards(db));
-console.log(`Names: ${names.files} prefix files, ${kb(names.bytes)}.`);
+// Every database name, for "is an animal, but not one that fits this prompt",
+// except those a compiled day's prompt fits but its cap cut; a file over
+// BUNDLE_BUDGET.namesShardKb gzipped is split by one more letter.
+const compiled = files.readBundles();
+const cut = new Set(
+  files
+    .daySourceDates()
+    .filter((d) => compiled.has(d))
+    .flatMap((d) => [...cutIds(files.readDaySourceFile(d), prompts, index)]),
+);
+const tooBig = (json: string) => gzipSync(json).length > BUNDLE_BUDGET.namesShardKb * 1024;
+const names = files.writeNameShards(buildNameShards(db, cut, tooBig));
+console.log(
+  `Names: ${names.files} prefix files, ${kb(names.bytes)}; ${cut.size} capped animals left out.`,
+);
 if (failed) process.exit(1);
