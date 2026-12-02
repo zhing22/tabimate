@@ -189,7 +189,11 @@
   cursor: pointer;
 }
 
-.level-chip[aria-pressed='true'] {
+.level-chip--all {
+  --answer-tint: var(--paper-deep);
+}
+
+.level-chip[aria-checked='true'] {
   background: color-mix(in srgb, var(--answer-tint) 55%, #fff);
   border-color: var(--ink);
 }

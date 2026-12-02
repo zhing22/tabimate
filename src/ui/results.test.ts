@@ -224,29 +224,41 @@ describe('answerList', () => {
       el.remove();
     });
 
-    it('filters by level with the chips, together with the search', () => {
+    it('shows one level at a time with the chips, or All, together with the search', () => {
       const list = answers(n).map((a, i) => (i % 2 ? { ...a, level: 4 as const } : a));
       const { el } = answerList(list, { question: 'Q1' });
+      document.body.append(el); // so focus can move
       const chip = (code: string) =>
         [...el.querySelectorAll<HTMLButtonElement>('.level-chip')].find(
           (c) => c.textContent === code,
         )!;
       expect([...el.querySelectorAll('.level-chip')].map((c) => c.textContent)).toEqual([
+        'All',
         'CR',
         'EN',
         'NT',
       ]);
+      expect(chip('All').getAttribute('aria-checked')).toBe('true');
       chip('CR').click();
-      expect(chip('CR').getAttribute('aria-pressed')).toBe('true');
+      expect(chip('CR').getAttribute('aria-checked')).toBe('true');
       expect(listRows(el).map((r) => r.querySelector('button')!.textContent)).toEqual([
         'Animal 0CR · 100',
       ]);
-      chip('CR').click(); // none pressed: every level again
+      chip('EN').click(); // one at a time: EN replaces CR
+      expect(chip('CR').getAttribute('aria-checked')).toBe('false');
+      expect(listRows(el).every((r) => r.querySelector('button')!.textContent.includes('EN'))).toBe(
+        true,
+      );
+      // Arrow keys move the choice: Home is All again.
+      chip('EN').dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+      expect(chip('All').getAttribute('aria-checked')).toBe('true');
+      expect(document.activeElement).toBe(chip('All'));
       const search = el.querySelector<HTMLInputElement>('input[type=search]')!;
       search.value = 'animal 1999';
       search.dispatchEvent(new Event('input'));
       chip('NT').click();
       expect(el.querySelector('.answer-list__empty')?.textContent).toBe('No answers match.');
+      el.remove();
     });
   });
 });

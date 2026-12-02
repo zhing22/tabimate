@@ -216,6 +216,17 @@ describe('app: playing with the keyboard', () => {
     }
   });
 
+  it('moves on with Enter on the reveal wherever focus is (a phone with a keyboard)', () => {
+    const t = setup();
+    t.controller.start();
+    type(t.input(), 'tiger');
+    pressEnter(t.input());
+    t.input().blur(); // a phone: the box gave focus up for the reveal
+    pressKey(document.body, 'Enter');
+    expect(t.$('#round-prompt')?.textContent).toBe('Prompt 2');
+    expect(t.controller.getState().results).toHaveLength(1); // moved on once, nothing skipped
+  });
+
   it('offers "See results" after the last prompt', async () => {
     const t = setup();
     t.controller.start();

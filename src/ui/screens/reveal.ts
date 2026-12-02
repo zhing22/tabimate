@@ -83,6 +83,25 @@ function timeline() {
   };
 }
 
+/** Controls that act on Enter themselves (the answer box moves on from the round, roundInput.ts). */
+const HANDLES_ENTER = 'input, textarea, select, button, a[href], [contenteditable="true"]';
+
+/**
+ * Enter anywhere else moves on, wherever focus is (a phone's hardware
+ * keyboard leaves it on the page). The app ignores it until the result shows.
+ */
+function moveOnWithEnter(next: () => void): () => void {
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== 'Enter' || event.repeat || event.isComposing) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if ((event.target as Element | null)?.closest?.(HANDLES_ENTER)) return;
+    event.preventDefault();
+    next();
+  };
+  document.addEventListener('keydown', onKey);
+  return () => document.removeEventListener('keydown', onKey);
+}
+
 /**
  * Shown as an overlay above the round, so the answer box keeps focus (and the
  * phone keeps its keyboard). Focus is not moved; the live region speaks instead.
@@ -116,8 +135,10 @@ export const revealScreen: Screen<RevealProps, RevealActions> = (root, props, ac
     after(revealNameMs(level, props.timing) - revealBuildUpMs(level, props.timing), showName);
   };
   after(revealBuildUpMs(level, props.timing), showBadge);
+  const stopEnter = moveOnWithEnter(() => actions.next());
   return () => {
     clear();
     stopCount();
+    stopEnter();
   };
 };
