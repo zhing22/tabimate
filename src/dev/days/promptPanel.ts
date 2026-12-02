@@ -1,9 +1,10 @@
 // The prompt panel (v3 Step 8): a prompt's fields (promptFields.ts), its rule
 // (ruleBuilder.ts), a live answer count and level split from the real
 // compiler, and the answer table with level overrides and, with a day open,
-// the CR pick.
+// the CR pick. One state; the preview, the table's handlers and Save are
+// functions over it.
 import { api } from './api';
-import { answerTable } from './answerTable';
+import { answerTable, type AnswerTableOptions } from './answerTable';
 import { el, run } from './el';
 import {
   splitText,
@@ -13,7 +14,13 @@ import {
   type PreviewJson,
   type PromptJson,
 } from './model';
-import { fieldsLayout, fillFields, promptFields, wireFields } from './promptFields';
+import {
+  fieldsLayout,
+  fillFields,
+  promptFields,
+  wireFields,
+  type PromptFields,
+} from './promptFields';
 import { ruleBuilder } from './ruleBuilder';
 
 const PREVIEW_DELAY_MS = 400;
@@ -27,6 +34,17 @@ export interface PromptPanelDeps {
   saved(prompt: PromptJson): void;
 }
 
+interface PanelState {
+  prompt: PromptJson | null;
+  readonly f: PromptFields;
+  readonly summary: HTMLElement;
+  readonly table: HTMLElement;
+  readonly status: HTMLElement;
+  readonly deps: PromptPanelDeps;
+  /** Runs a preview after the last change settles. */
+  readonly schedule: () => void;
+}
+
 /** The count, the level split, the first problems and notes. */
 function summaryOf(body: PreviewJson): { text: string; notes: string[] } {
   return {
@@ -35,87 +53,96 @@ function summaryOf(body: PreviewJson): { text: string; notes: string[] } {
   };
 }
 
+/** Level overrides (the prompt's, or the day's) and CR picks, from the table. */
+function tableHandlers(s: PanelState): Pick<AnswerTableOptions, 'onLevel' | 'onCr'> {
+  return {
+    onLevel(id, level) {
+      const slot = s.deps.daySlot();
+      if (slot && s.f.dayOnly.checked) {
+        s.deps.setDaySlot({ ...slot, levels: withLevel(slot.levels, id, level) });
+      } else if (s.prompt)
+        s.prompt = { ...s.prompt, levels: withLevel(s.prompt.levels, id, level) };
+      s.schedule();
+    },
+    onCr(id) {
+      const slot = s.deps.daySlot();
+      if (slot) s.deps.setDaySlot(toggleCr(slot, id, s.deps.maxCr()));
+      s.schedule();
+    },
+  };
+}
+
+async function preview(s: PanelState) {
+  if (!s.prompt) return;
+  const slot = s.deps.daySlot() ?? { promptId: s.prompt.id, cr: [] };
+  s.summary.textContent = 'Counting…';
+  const { ok, body } = await api.preview(s.prompt, slot);
+  if (!ok) {
+    s.summary.textContent = body.message ?? 'Preview failed';
+    return s.table.replaceChildren();
+  }
+  const { text, notes } = summaryOf(body);
+  s.summary.textContent = text;
+  const levels = { ...(s.prompt.levels ?? {}), ...(slot.levels ?? {}) };
+  const cr = s.deps.daySlot()?.cr ?? null;
+  s.table.replaceChildren(
+    ...notes.map((n) => el('p', { class: 'note' }, n)),
+    answerTable(body.rows, { levels, cr, ...tableHandlers(s) }),
+  );
+}
+
+async function save(s: PanelState) {
+  if (!s.prompt) return;
+  const next = { ...s.prompt, id: s.f.id.value };
+  const { ok, body } = await api.savePrompt(next);
+  s.status.textContent = body.message ?? (ok ? 'Saved' : 'Not saved');
+  if (ok) s.deps.saved((s.prompt = next));
+}
+
 export function promptPanel(root: HTMLElement, deps: PromptPanelDeps) {
-  const f = promptFields();
-  let prompt: PromptJson | null = null;
-  const summary = el('p', { class: 'summary' });
-  const table = el('div');
-  const status = el('p', { class: 'note' });
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const schedule = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => void preview(), PREVIEW_DELAY_MS);
+  const s: PanelState = {
+    prompt: null,
+    f: promptFields(),
+    summary: el('p', { class: 'summary' }),
+    table: el('div'),
+    status: el('p', { class: 'note' }),
+    deps,
+    schedule: () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => void preview(s), PREVIEW_DELAY_MS);
+    },
   };
   const edit = (change: Partial<PromptJson>) => {
-    if (prompt) prompt = { ...prompt, ...change };
-    schedule();
+    if (s.prompt) s.prompt = { ...s.prompt, ...change };
+    s.schedule();
   };
-  wireFields(f, edit);
+  wireFields(s.f, edit);
   const rules = ruleBuilder(
     (rule) => edit({ rule }),
-    (text) => ((f.text.value = text), edit({ text })),
+    (text) => ((s.f.text.value = text), edit({ text })),
   );
-  const handlers = {
-    onLevel(id: string, level: number | null) {
-      const slot = deps.daySlot();
-      if (slot && f.dayOnly.checked) {
-        deps.setDaySlot({ ...slot, levels: withLevel(slot.levels, id, level) });
-      } else edit({ levels: withLevel(prompt?.levels, id, level) });
-      schedule();
-    },
-    onCr(id: string) {
-      const slot = deps.daySlot();
-      if (slot) deps.setDaySlot(toggleCr(slot, id, deps.maxCr()));
-      schedule();
-    },
-  };
-
-  async function preview() {
-    if (!prompt) return;
-    const slot = deps.daySlot() ?? { promptId: prompt.id, cr: [] };
-    summary.textContent = 'Counting…';
-    const { ok, body } = await api.preview(prompt, slot);
-    if (!ok) {
-      summary.textContent = body.message ?? 'Preview failed';
-      return table.replaceChildren();
-    }
-    const { text, notes } = summaryOf(body);
-    summary.textContent = text;
-    const levels = { ...(prompt.levels ?? {}), ...(slot.levels ?? {}) };
-    const cr = deps.daySlot()?.cr ?? null;
-    table.replaceChildren(
-      ...notes.map((n) => el('p', { class: 'note' }, n)),
-      answerTable(body.rows, { levels, cr, ...handlers }),
-    );
-  }
-
-  const save = el('button', { type: 'button' }, 'Save prompt');
-  save.addEventListener(
+  const saveButton = el('button', { type: 'button' }, 'Save prompt');
+  saveButton.addEventListener(
     'click',
-    run(async () => {
-      if (!prompt) return;
-      const next = { ...prompt, id: f.id.value };
-      const { ok, body } = await api.savePrompt(next);
-      status.textContent = body.message ?? (ok ? 'Saved' : 'Not saved');
-      if (ok) deps.saved((prompt = next));
-    }),
+    run(() => save(s)),
   );
+  const saveRow = el('div', { class: 'row' }, saveButton, s.status);
   root.replaceChildren(
     el('h2', {}, 'Prompt'),
-    ...fieldsLayout(f),
+    ...fieldsLayout(s.f),
     rules.el,
-    el('div', { class: 'row' }, save, status),
-    summary,
-    table,
+    saveRow,
+    s.summary,
+    s.table,
   );
-
   return {
     open(next: PromptJson) {
-      prompt = next;
-      fillFields(f, next);
-      status.textContent = '';
+      s.prompt = next;
+      fillFields(s.f, next);
+      s.status.textContent = '';
       rules.set(next.rule);
-      void preview();
+      void preview(s);
     },
   };
 }

@@ -1,6 +1,7 @@
 // The day panel (v3 Step 8): a date's day source, a planned draft or a new
 // one; its 7 prompts, each opening in the prompt panel to pick its CR; the
 // draft flag ("untick to confirm"); Save, and Compile through the real compiler.
+// Built (dayView), then wired (wireDay) over one state.
 import { PROMPTS_PER_DAY } from '@/config/game';
 import { maxCRFor } from '@/config/themes';
 import { api } from './api';
@@ -14,104 +15,117 @@ export interface DayPanelDeps {
 }
 
 type DayPrompt = DayJson['prompts'][number];
-
-function promptPicker(prompts: ReadonlyMap<string, PromptJson>, value: string) {
-  const pick = el(
-    'select',
-    {},
-    el('option', { value: '' }, '(choose)'),
-    ...[...prompts.values()].map((p) =>
-      el('option', { value: p.id }, `${p.id} (${p.category}, ${p.difficulty})`),
-    ),
-  );
-  pick.value = value;
-  return pick;
+interface DayState {
+  day: DayJson | null;
 }
+type DayView = ReturnType<typeof dayView>;
 
-export function dayPanel(root: HTMLElement, deps: DayPanelDeps) {
-  let day: DayJson | null = null;
-  const date = el('input', { type: 'date' });
-  const draft = el('input', { type: 'checkbox' });
-  const slots = el('ol', { class: 'slots' });
-  const out = el('pre', { class: 'output' });
-
-  const slotRow = (i: number) => {
-    const entry = day?.prompts[i];
-    const pick = promptPicker(deps.prompts(), entry?.promptId ?? '');
-    pick.addEventListener('change', () => {
-      if (!day) return;
-      day = setSlot(day, i, pick.value);
-      draw();
-      deps.openSlot(i);
-    });
-    const open = el('button', { type: 'button', disabled: !entry?.promptId }, 'Edit / pick CR');
-    open.addEventListener('click', () => deps.openSlot(i));
-    const cr = el('span', { class: 'cr' }, ` CR: ${entry?.cr.join(', ') || '—'}`);
-    return el('li', {}, pick, ' ', open, cr);
+function dayView() {
+  const v = {
+    date: el('input', { type: 'date' }),
+    draft: el('input', { type: 'checkbox' }),
+    slots: el('ol', { class: 'slots' }),
+    out: el('pre', { class: 'output' }),
+    load: el('button', { type: 'button' }, 'Load'),
+    save: el('button', { type: 'button' }, 'Save day'),
+    compile: el('button', { type: 'button' }, 'Compile this day'),
   };
-  const draw = () => {
-    draft.checked = day?.draft ?? false;
-    slots.replaceChildren(...Array.from({ length: PROMPTS_PER_DAY }, (_, i) => slotRow(i)));
-  };
-
-  const load = el('button', { type: 'button' }, 'Load');
-  load.addEventListener(
-    'click',
-    run(async () => {
-      const { ok, body } = await api.day(date.value);
-      day = ok ? body : { date: date.value, draft: true, prompts: [] };
-      out.textContent = ok
-        ? `Loaded ${date.value}${body.draft ? ' (a draft)' : ''}.`
-        : 'No day source yet: a new one.';
-      draw();
-    }),
-  );
-  draft.addEventListener('change', () => {
-    if (day) day = { ...day, draft: draft.checked };
-  });
-  const save = el('button', { type: 'button' }, 'Save day');
-  save.addEventListener(
-    'click',
-    run(async () => {
-      if (!day) return;
-      const prompts = day.prompts.filter((p): p is DayPrompt => Boolean(p?.promptId));
-      const { body } = await api.saveDay({ ...day, prompts });
-      out.textContent = body.message ?? '';
-    }),
-  );
-  const compile = el('button', { type: 'button' }, 'Compile this day');
-  compile.addEventListener(
-    'click',
-    run(async () => {
-      if (!day) return;
-      out.textContent = 'Compiling…';
-      const { body } = await api.compile(day.date);
-      out.textContent = body.lines?.join('\n') ?? body.message ?? '';
-    }),
-  );
-  root.replaceChildren(
+  const nodes = [
     el('h2', {}, 'Day'),
     el(
       'div',
       { class: 'row' },
-      field('Date', date),
-      load,
-      field('Draft (untick to confirm)', draft),
+      field('Date', v.date),
+      v.load,
+      field('Draft (untick to confirm)', v.draft),
     ),
-    slots,
-    el('div', { class: 'row' }, save, compile),
-    out,
+    v.slots,
+    el('div', { class: 'row' }, v.save, v.compile),
+    v.out,
+  ];
+  return { ...v, nodes };
+}
+
+function promptPicker(prompts: ReadonlyMap<string, PromptJson>, value: string) {
+  const options = [...prompts.values()].map((p) =>
+    el('option', { value: p.id }, `${p.id} (${p.category}, ${p.difficulty})`),
   );
+  const pick = el('select', {}, el('option', { value: '' }, '(choose)'), ...options);
+  pick.value = value;
+  return pick;
+}
+
+/** The 7 slots: a prompt picker, "Edit / pick CR" and the CRs chosen. */
+function drawSlots(v: DayView, s: DayState, deps: DayPanelDeps) {
+  v.draft.checked = s.day?.draft ?? false;
+  const row = (i: number) => {
+    const entry = s.day?.prompts[i];
+    const pick = promptPicker(deps.prompts(), entry?.promptId ?? '');
+    pick.addEventListener('change', () => {
+      if (!s.day) return;
+      s.day = setSlot(s.day, i, pick.value);
+      drawSlots(v, s, deps);
+      deps.openSlot(i);
+    });
+    const open = el('button', { type: 'button', disabled: !entry?.promptId }, 'Edit / pick CR');
+    open.addEventListener('click', () => deps.openSlot(i));
+    return el(
+      'li',
+      {},
+      pick,
+      ' ',
+      open,
+      el('span', { class: 'cr' }, ` CR: ${entry?.cr.join(', ') || '—'}`),
+    );
+  };
+  v.slots.replaceChildren(...Array.from({ length: PROMPTS_PER_DAY }, (_, i) => row(i)));
+}
+
+/** Load, the draft flag, Save and Compile. */
+function wireDay(v: DayView, s: DayState, redraw: () => void) {
+  const load = async () => {
+    const { ok, body } = await api.day(v.date.value);
+    s.day = ok ? body : { date: v.date.value, draft: true, prompts: [] };
+    v.out.textContent = ok
+      ? `Loaded ${v.date.value}${body.draft ? ' (a draft)' : ''}.`
+      : 'No day source yet: a new one.';
+    redraw();
+  };
+  const save = async () => {
+    if (!s.day) return;
+    const prompts = s.day.prompts.filter((p): p is DayPrompt => Boolean(p?.promptId));
+    v.out.textContent = (await api.saveDay({ ...s.day, prompts })).body.message ?? '';
+  };
+  const compile = async () => {
+    if (!s.day) return;
+    v.out.textContent = 'Compiling…';
+    const { body } = await api.compile(s.day.date);
+    v.out.textContent = body.lines?.join('\n') ?? body.message ?? '';
+  };
+  v.load.addEventListener('click', run(load));
+  v.save.addEventListener('click', run(save));
+  v.compile.addEventListener('click', run(compile));
+  v.draft.addEventListener('change', () => {
+    if (s.day) s.day = { ...s.day, draft: v.draft.checked };
+  });
+}
+
+export function dayPanel(root: HTMLElement, deps: DayPanelDeps) {
+  const s: DayState = { day: null };
+  const v = dayView();
+  const redraw = () => drawSlots(v, s, deps);
+  wireDay(v, s, redraw);
+  root.replaceChildren(...v.nodes);
   return {
     /** The open day's entry at a slot, or null. */
-    slot: (i: number): DayPrompt | null => day?.prompts[i] ?? null,
+    slot: (i: number): DayPrompt | null => s.day?.prompts[i] ?? null,
     setSlot(i: number, next: DayPrompt) {
-      if (!day) return;
-      const prompts = [...day.prompts];
+      if (!s.day) return;
+      const prompts = [...s.day.prompts];
       prompts[i] = next;
-      day = { ...day, prompts };
-      draw();
+      s.day = { ...s.day, prompts };
+      redraw();
     },
-    maxCr: () => (day ? maxCRFor(day.date) : 1),
+    maxCr: () => (s.day ? maxCRFor(s.day.date) : 1),
   };
 }

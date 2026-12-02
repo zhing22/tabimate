@@ -19,6 +19,8 @@ export const DB_PATHS = {
   // v3 Step 6: prompt rules, day sources and what they compile to (npm run puzzles:compile).
   prompts: 'db/prompts',
   daySources: 'puzzles-src',
+  /** The puzzle files of days before V3_FROM (the scheduler counts what they used). */
+  legacyPuzzles: 'public/data/puzzles',
   days: 'public/data/days',
   shards: 'public/data/animals',
   // v3 Step 7: every database name, by its first letters ("is an animal, but not one that fits").

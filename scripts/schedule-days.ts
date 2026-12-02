@@ -11,6 +11,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { DB_PATHS } from '../src/config/db.ts';
 import { V3_FROM } from '../src/config/days.ts';
+import { PROMPTS_PER_DAY } from '../src/config/game.ts';
 import { dailyKey, shiftKey } from '../src/core/date.ts';
 import { indexDb, levelAnswers, promptIds, type DbIndex } from './days/answers.ts';
 import { loadDbAnimals } from './days/dbAnimals.ts';
@@ -27,7 +28,7 @@ const { values } = parseArgs({
 });
 const today = dailyKey(new Date());
 const from = values.from ?? [shiftKey(today, 1), V3_FROM].sort().at(-1)!;
-const LEGACY = 'public/data/puzzles';
+const LEGACY = DB_PATHS.legacyPuzzles;
 
 /** Every date each prompt was or will be played: day sources, and older puzzle files. */
 function usedDates(): Map<string, string[]> {
@@ -86,7 +87,7 @@ for (const plan of planDays(from, Number(values.days), bank, usedDates(), taken)
     return `  ${p.difficulty.padEnd(6)} ${p.category.padEnd(13)} ${p.id}  CR: ${cr}`;
   });
   console.log(
-    `${plan.date}${plan.prompts.length < 7 ? ` (only ${plan.prompts.length} prompts!)` : ''}\n${lines.join('\n')}`,
+    `${plan.date}${plan.prompts.length < PROMPTS_PER_DAY ? ` (only ${plan.prompts.length} prompts!)` : ''}\n${lines.join('\n')}`,
   );
   if (!values['dry-run']) {
     writeFileSync(`${DB_PATHS.daySources}/${plan.date}.json`, `${JSON.stringify(day, null, 2)}\n`);
