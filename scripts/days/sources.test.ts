@@ -49,6 +49,35 @@ describe('prompt and day sources', () => {
       readDaySource({ date: '2026-12-03', prompts: [] }, 'd.json', '2026-12-02'),
     ).toThrow(/file name/);
   });
+
+  it("reads a day's encounters and their draft flag; none at first", () => {
+    const base = { date: '2026-12-02', prompts: [] };
+    expect(readDaySource(base, 'd.json', '2026-12-02')).toMatchObject({
+      encounters: [],
+      encountersDraft: false,
+    });
+    const item = {
+      afterPrompt: 3,
+      animalId: 'okapi',
+      question: 'Q?',
+      choices: ['a', 'b', 'c', 'd'],
+      answerIndex: 1,
+      explanation: 'E.',
+    };
+    const day = readDaySource(
+      { ...base, encounters: [item], encountersDraft: true },
+      'd.json',
+      '2026-12-02',
+    );
+    expect(day).toMatchObject({ encounters: [item], encountersDraft: true });
+    expect(() =>
+      readDaySource(
+        { ...base, encounters: [{ ...item, answerIndex: 'b' }] },
+        'd.json',
+        '2026-12-02',
+      ),
+    ).toThrow(/answerIndex/);
+  });
 });
 
 describe('frozen days', () => {

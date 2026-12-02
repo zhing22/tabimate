@@ -94,12 +94,16 @@ if (animals) {
 const dayFiles = existsSync(`${DATA}/days`)
   ? readdirSync(`${DATA}/days`).filter((name) => name.endsWith('.json'))
   : [];
+/** Compiled days with their wild encounters (v3 Step 9). */
+const withEncounters = new Set<string>();
 for (const name of dayFiles) {
   const key = name.replace(/\.json$/, '');
   check(`days/${name}`, () => {
     if (key < V3_FROM)
       throw new Error(`is before V3_FROM (${V3_FROM}); the game plays puzzles/ then`);
-    readDayBundle(readJson(`${DATA}/days/${name}`), { file: dayBundleFile(key), key });
+    const file = dayBundleFile(key);
+    const day = readDayBundle(readJson(`${DATA}/days/${name}`), { file, key });
+    if (day.puzzle.encounters) withEncounters.add(key);
   });
   keys.add(key);
 }
@@ -116,8 +120,15 @@ const missing = needed.filter((key) => !keys.has(key));
 if (missing.length > 0) {
   problems.push(`missing puzzles for the next ${DAYS_AHEAD} SGT days: ${missing.join(', ')}`);
 }
-// Bonus quizzes: valid, and present for every upcoming quiz day (Sunday Deep Dive).
-const bonus = checkBonusFiles(`${DATA}/bonus`, needed);
+// Encounters for every upcoming compiled day (not today's: once live, a day is frozen as it is).
+const noEncounters = needed.filter((k) => k > today && k >= V3_FROM && !withEncounters.has(k));
+if (noEncounters.length > 0) {
+  problems.push(
+    `missing encounters for upcoming days: ${noEncounters.join(', ')} (npm run encounters:draft, review them in /dev/days.html, then compile)`,
+  );
+}
+// Older days' bonus quiz files: still valid, so past days keep reading them.
+const bonus = checkBonusFiles(`${DATA}/bonus`);
 problems.push(...bonus.problems);
 warnings.push(...bonus.warnings);
 

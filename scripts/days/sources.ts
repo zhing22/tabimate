@@ -9,9 +9,11 @@ import {
 } from '../../src/config/days.ts';
 import type { AnswerLevel } from '../../src/config/levels.ts';
 import type { AnimalFilter } from '../../src/core/traits.ts';
+import type { EncounterItem } from '../../src/core/types.ts';
 import { createJsonReader, field, item, type JsonReader } from '../../src/data/jsonReader.ts';
 import { slug } from '../../src/data/readAnimal.ts';
 import { readFilter } from '../../src/data/readFilter.ts';
+import { readEncounterSources } from './encounterSources.ts';
 
 export interface PromptSource {
   readonly id: string;
@@ -51,6 +53,10 @@ export interface DaySource {
    * a person: the compiler refuses it until the flag is gone (v3 Step 8).
    */
   readonly draft: boolean;
+  /** The wild encounters (v3 Step 9; none until drafted by npm run encounters:draft). */
+  readonly encounters: readonly EncounterItem[];
+  /** Drafted, not yet reviewed in the day editor: the compiler refuses the day until then. */
+  readonly encountersDraft: boolean;
 }
 
 const OVERRIDE_LEVELS = Array.from(
@@ -104,5 +110,13 @@ export function readDaySource(json: unknown, file: string, expectedDate: string)
     };
   });
   const draft = o.draft === undefined ? false : r.boolean(o.draft, 'draft');
-  return { date, prompts, draft };
+  const encountersDraft =
+    o.encountersDraft === undefined ? false : r.boolean(o.encountersDraft, 'encountersDraft');
+  return {
+    date,
+    prompts,
+    draft,
+    encounters: readEncounterSources(r, o.encounters),
+    encountersDraft,
+  };
 }

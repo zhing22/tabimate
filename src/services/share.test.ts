@@ -83,7 +83,7 @@ describe('shareCard', () => {
       levels: [5, 0],
       animalEmoji: ['🐅', MISS_EMOJI],
       score: 100,
-      bonus: null,
+      encounters: null,
     });
   });
 });
@@ -189,15 +189,16 @@ describe('share with the team image', () => {
   });
 });
 
-describe('share text on a bonus quiz day', () => {
-  it('adds a bonus line: each answer right or wrong, and how the total was reached', () => {
-    const bonusResults = [true, false, true].map((correct) => ({
-      answer: true,
+describe('share text on a day with encounters', () => {
+  it('adds an encounter line: each one won or not, and how the total was reached', () => {
+    const encounterResults = [true, false, true].map((correct) => ({
+      choice: 0,
       correct,
       timeMs: 1,
+      animalId: null,
     }));
     const text = buildShareText(
-      { results: [hit('tiger', 4)], animals, bonusResults },
+      { results: [hit('tiger', 4)], animals, encounterResults },
       17,
       forest,
       'https://example.test/',
@@ -205,7 +206,7 @@ describe('share text on a bonus quiz day', () => {
     );
     const lines = text.split('\n');
     expect(lines[1]).toContain('102 pts');
-    expect(lines[3]).toBe('Bonus ✅❌✅ · Base 85 ×1.2 = 102');
+    expect(lines[3]).toBe('⚔️ ✅❌✅ · Base 85 ×1.2 = 102');
     expect(lines.at(-1)).toBe('https://example.test/');
   });
 });

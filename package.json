@@ -26,6 +26,7 @@
     "prompts:bank": "tsx scripts/prompt-bank.ts",
     "puzzles:compile": "tsx scripts/compile-day.ts",
     "puzzles:schedule": "tsx scripts/schedule-days.ts",
+    "encounters:draft": "tsx scripts/draft-encounters.ts",
     "seed-traits": "tsx scripts/seed-traits.ts",
     "draft-descriptions": "tsx scripts/draft-descriptions.ts",
     "content-report": "tsx scripts/content-report.ts",

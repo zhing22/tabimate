@@ -3,7 +3,7 @@
 // achievement is built at its target and one short of it.
 import { describe, expect, it } from 'vitest';
 import { BIOMES } from '@/config/biomes';
-import { PERFECT_DAY_LEVEL } from '@/config/collection';
+import { BEFRIEND_GOAL, PERFECT_DAY_LEVEL } from '@/config/collection';
 import type { LevelId } from '@/config/levels';
 import type { Journal } from '../journal/journal';
 import { JOURNAL_SETS, setMembers } from '../journal/sets';
@@ -12,7 +12,7 @@ import { emptyStats, type HistoryEntry } from '../streak';
 import { ACHIEVEMENTS, type AchievementContext } from './registry';
 
 /** Achievements with no progress bar: they happen once, or not at all. */
-const ONE_OFF = ['first-jackpot', 'first-group'];
+const ONE_OFF = ['first-jackpot', 'first-group', 'first-befriend', 'perfect-encounters'];
 
 const ctx = (over: Partial<AchievementContext> = {}): AchievementContext => ({
   run: { puzzleDate: '2026-11-19', results: [], base: 0, score: 0 },
@@ -31,6 +31,13 @@ const day = (levels: LevelId[], base = 0): HistoryEntry => ({
 const journalOf = (ids: readonly string[]): Journal =>
   Object.fromEntries(
     ids.map((id) => [id, { animalId: id, firstFoundKey: 'k', timesFound: 1, bestLevel: 1 }]),
+  );
+const befriendedOf = (n: number): Journal =>
+  Object.fromEntries(
+    Array.from({ length: n }, (_, i) => [
+      `b${i}`,
+      { animalId: `b${i}`, firstFoundKey: 'k', timesFound: 0, bestLevel: 4, befriended: true },
+    ]),
   );
 /** A 3-prompt day where `n` prompts meet the goal and the rest don't. */
 const dayOf3 = (n: number, met: LevelId, other: LevelId) =>
@@ -66,6 +73,10 @@ const AT: Record<string, { build: (n: number) => AchievementContext; target: num
     target: penguins.length,
   },
   'last-biome': { build: (n) => ctx({ history: [day([1], n)] }), target: LAST.minScore },
+  [`befriend-${BEFRIEND_GOAL}`]: {
+    build: (n) => ctx({ journal: { ...journalOf(['x']), ...befriendedOf(n) } }),
+    target: BEFRIEND_GOAL,
+  },
 };
 
 describe('progress agrees with the check', () => {

@@ -15,8 +15,8 @@ export interface RevealProps {
   readonly timing: RevealTiming;
   /** The last prompt: the button leads to the results instead. */
   readonly isLast: boolean;
-  /** The last prompt's button text: "See results", or "Bonus quiz" on a quiz day. */
-  readonly lastLabel?: string;
+  /** The button's text when a wild encounter comes next, instead of the usual one. */
+  readonly nextLabel?: string;
   /**
    * Move focus to the button once shown. Only when no answer box is on screen
    * (a reload mid-reveal); otherwise the box keeps focus and Enter moves on.
@@ -93,7 +93,7 @@ function timeline() {
 export const revealScreen: Screen<RevealProps, RevealActions> = (root, props, actions) => {
   const { result, animal, points } = props;
   const level = result.match.level;
-  const next = nextButton(props.isLast ? (props.lastLabel ?? 'See results') : 'Next prompt', () =>
+  const next = nextButton(props.nextLabel ?? (props.isLast ? 'See results' : 'Next prompt'), () =>
     actions.next(),
   );
   const pointsEl = h('p', { class: 'reveal__points' }, `+${level ? points : 0}`);

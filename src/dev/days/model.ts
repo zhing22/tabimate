@@ -1,6 +1,7 @@
 // The day editor's data (dev/days.html, v3 Step 8): prompt sources and day
 // sources as their JSON files hold them, and the edits the page makes to them.
 // Pure: the page renders these and sends them to the dev API.
+import type { EncounterItem } from '@/core/types';
 import type { AnimalFilter } from '@/core/traits';
 
 export interface PromptJson {
@@ -26,6 +27,9 @@ export interface DayJson {
   readonly date: string;
   readonly draft?: boolean;
   readonly prompts: readonly DayPromptJson[];
+  /** The wild encounters (v3 Step 9), and whether they still wait for review. */
+  readonly encounters?: readonly EncounterItem[];
+  readonly encountersDraft?: boolean;
 }
 
 export interface PreviewRow {

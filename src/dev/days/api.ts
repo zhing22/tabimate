@@ -1,5 +1,12 @@
 // The day editor's calls to the dev server (scripts/vite/devDaysApi.ts).
+import type { EncounterItem } from '@/core/types';
 import type { DayJson, DayPromptJson, PreviewJson, PromptJson } from './model';
+
+/** A draft of the day's encounters (scripts/encounters/dayDraft.ts). */
+export interface EncounterDraftJson {
+  readonly items?: readonly EncounterItem[];
+  readonly problems?: readonly string[];
+}
 
 const BASE = '/__dev/v3/';
 
@@ -25,4 +32,6 @@ export const api = {
   savePrompt: (prompt: PromptJson) => call<object>(`prompt/${prompt.id}`, prompt),
   saveDay: (day: DayJson) => call<object>(`day/${day.date}`, day),
   compile: (date: string) => call<{ ok: boolean; lines: string[] }>(`compile/${date}`, {}),
+  draftEncounters: (date: string, body: object) =>
+    call<EncounterDraftJson>(`encounters/${date}`, body),
 };

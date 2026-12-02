@@ -75,15 +75,24 @@ describe('the puzzle source on a quiz day', () => {
     return { source: createLocalPuzzleSource({ baseUrl: '/', fetch }), fetch };
   };
 
-  it("attaches Sunday's quiz to the puzzle", async () => {
+  it("plays Sunday's quiz as encounters after the last prompt, with no animal", async () => {
     const { source } = sourceFor(SUNDAY, true);
-    expect((await source.getPuzzle(SUNDAY))?.bonus).toHaveLength(BONUS.questions);
+    const puzzle = await source.getPuzzle(SUNDAY);
+    expect(puzzle?.encounters).toHaveLength(BONUS.questions);
+    expect(puzzle?.encounters?.[0]).toEqual({
+      afterPrompt: puzzle?.prompts.length,
+      animalId: null,
+      question: 'Bats are blind.',
+      choices: ['True', 'False'],
+      answerIndex: 1,
+      explanation: 'Most bats see well.',
+    });
   });
 
   it('plays without a quiz when its file is missing, and never asks for one on other days', async () => {
-    expect((await sourceFor(SUNDAY, false).source.getPuzzle(SUNDAY))?.bonus).toBeUndefined();
+    expect((await sourceFor(SUNDAY, false).source.getPuzzle(SUNDAY))?.encounters).toBeUndefined();
     const saturday = sourceFor('2026-11-21', true);
-    expect((await saturday.source.getPuzzle('2026-11-21'))?.bonus).toBeUndefined();
+    expect((await saturday.source.getPuzzle('2026-11-21'))?.encounters).toBeUndefined();
     expect(saturday.fetch).not.toHaveBeenCalledWith(
       '/data/bonus/2026-11-21.json',
       expect.anything(),

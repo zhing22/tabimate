@@ -1,0 +1,227 @@
+/* The wild encounter (v3 Step 9): the battle view over the scene. The party
+   stands on the left facing right, the wild animal on the right facing them,
+   at ENCOUNTERS.wildScale times their size; a 2x2 grid of big choices. */
+.battle__field {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-2);
+  background: color-mix(in srgb, var(--stage-ground, var(--paper-deep)) 60%, transparent);
+  /* No min-height and clip, not hidden: either would let the body's grid row
+     squeeze the field when the body overflows. */
+  overflow: clip;
+}
+
+.battle__party {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.battle__slot {
+  display: block;
+}
+
+.battle__wild {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  flex: none;
+}
+
+/* The wild animal faces the party. */
+.battle__foe {
+  transform: scaleX(-1);
+}
+
+.battle__foe--quiz {
+  font-size: var(--text-3xl);
+  transform: none;
+}
+
+.battle__plate {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-2);
+  background: var(--plate, var(--level-1));
+  color: var(--plate-ink, var(--level-1-ink));
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
+.battle__question {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Big enough to hit without looking: two thumbs' width on a phone. */
+.battle__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.battle__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  text-align: left;
+  font-size: var(--text-lg);
+}
+
+.battle__key {
+  flex: none;
+  min-width: 1.5em;
+  border-radius: var(--radius-1);
+  background: var(--ink-soft);
+  color: var(--paper);
+  font-size: var(--text-caption);
+  text-align: center;
+}
+
+/* No keyboard keys to press on a touch screen. */
+@media (hover: none) and (pointer: coarse) {
+  .battle__key {
+    display: none;
+  }
+}
+
+/* Answered: the grid steps down so the verdict and explanation stay in view. */
+.battle--won .battle__choice,
+.battle--fled .battle__choice {
+  min-height: var(--tap);
+  font-size: var(--text-md);
+}
+
+.battle--won .battle__verdict,
+.battle--fled .battle__verdict {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.battle__choice:disabled {
+  opacity: 0.6;
+}
+
+.battle__choice--right:disabled {
+  opacity: 1;
+  background: var(--band-3);
+  color: var(--band-3-ink);
+}
+
+.battle__choice--wrong:disabled {
+  opacity: 1;
+  background: var(--error);
+  color: var(--accent-ink);
+}
+
+.battle__verdict {
+  font-family: var(--font-pixel);
+  font-size: var(--text-xl);
+  text-align: center;
+  color: var(--error);
+}
+
+.battle__verdict--won {
+  color: var(--ink);
+}
+
+.battle__explanation {
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.results__multiplier {
+  font-weight: 700;
+}
+
+/* Befriended: the wild animal hops and the party cheers. Fled: it runs off. */
+.battle--won .battle__foe {
+  animation: battle-hop 0.4s steps(4) 3;
+}
+
+.battle--won .battle__party .battle__slot {
+  animation: battle-cheer 0.4s steps(2) 2;
+}
+
+.battle--fled .battle__foe {
+  animation: battle-flee 0.8s ease-in forwards;
+}
+
+@keyframes battle-hop {
+  50% {
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes battle-cheer {
+  50% {
+    translate: 0 -0.35rem;
+  }
+}
+
+@keyframes battle-flee {
+  to {
+    translate: 6rem 0;
+    opacity: 0;
+  }
+}
+
+@keyframes battle-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .battle--won .battle__foe,
+  .battle--won .battle__party .battle__slot {
+    animation: none;
+  }
+
+  .battle--fled .battle__foe {
+    animation: battle-fade-out 0.6s ease-in forwards;
+  }
+}
+
+/* The Review's encounters, under the prompts. */
+.review__encounter-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review__encounter {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--error);
+  background: var(--paper-deep);
+}
+
+.review__encounter--won {
+  border-left-color: var(--band-3);
+}
+
+.review__encounter p {
+  margin: 0 0 var(--space-1);
+}
+
+.review__who,
+.review__question {
+  font-weight: 700;
+}
+
+.review__explanation,
+.review__about {
+  color: var(--ink-soft);
+}

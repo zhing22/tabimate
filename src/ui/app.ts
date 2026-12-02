@@ -4,6 +4,8 @@ import { TIPS } from '@/config/tips';
 import type { Prompt, RoundResult } from '@/core/types';
 import type { App, AppDeps } from './appTypes';
 import { createCollectionUi } from './collectionUi';
+import { startEncounterFlow } from './encounterFlow';
+import { browserDelay } from './frames';
 import type { AnimalOf } from './resultsProps';
 import { createResultsFlow } from './resultsFlow';
 import { createScreenLoader } from './screenLoader';
@@ -11,7 +13,6 @@ import { showRevealCard } from './revealFlow';
 import { roundSlot } from './roundSlot';
 import { DID_YOU_MEAN, NOT_FOUND, notThisPrompt } from './screens/roundView';
 import { startScreen } from './screens/start';
-import { startBonusFlow } from './bonusFlow';
 
 export type { FinishedRun } from './resultsProps';
 export type { App, AppDeps } from './appTypes';
@@ -32,6 +33,7 @@ export function createApp(deps: AppDeps): App {
     openScreen,
     portraits: deps.journalPortraits ?? deps.portraits,
     delay: deps.delay,
+    inEncounter: () => controller.getState().status === 'encounter',
   });
   const results = createResultsFlow({ app: deps, collection, animalOf, openScreen });
   // Moving on only counts once the result is visible, so an Enter pressed twice
@@ -112,7 +114,18 @@ export function createApp(deps: AppDeps): App {
     );
   }
 
-  const stopBonus = startBonusFlow({ host, bus, controller, now, frames: deps.frames, openScreen });
+  const stopEncounters = startEncounterFlow({
+    host,
+    bus,
+    puzzle,
+    controller,
+    animalOf: (id) => animals.get(id),
+    now,
+    delay: deps.delay ?? browserDelay,
+    portraits: deps.portraits ?? deps.journalPortraits,
+    frames: deps.frames,
+    openScreen,
+  });
   // A one-time tip (config/tips.ts) on the first prompt it fits; seen once shown.
   const tipFor = (prompt: Prompt): string | undefined => {
     const tips = deps.tips;
@@ -168,7 +181,7 @@ export function createApp(deps: AppDeps): App {
     },
     destroy() {
       for (const stop of stops) stop();
-      stopBonus();
+      stopEncounters();
       collection.destroy();
       host.destroy();
     },

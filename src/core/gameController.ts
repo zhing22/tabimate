@@ -1,6 +1,6 @@
 import { MATCHER_CONFIG, ROUND_START_GRACE_MS, ROUND_TIME_MS } from '@/config/game';
-import { createBonusRunner } from './bonusRunner';
 import type { GameController, GameControllerDeps } from './controllerTypes';
+import { createEncounterRunner } from './encounterRunner';
 import type { GameBus } from './events';
 import { canRestore, createRunState, gameReducer, type GameAction } from './game';
 import { biomesEntered } from './journey';
@@ -12,7 +12,7 @@ export type { GameController, GameControllerDeps } from './controllerTypes';
 /**
  * The game for one puzzle: the state machine (game.ts) driven by the player
  * and the clock, telling the UI and scene what happens on the bus. Rounds and
- * the bonus quiz each have a runner; this wires them and moves between them.
+ * the encounters each have a runner; this wires them and moves between them.
  */
 export function createGameController(deps: GameControllerDeps): GameController {
   const { puzzle, clock, scheduler } = deps;
@@ -50,10 +50,11 @@ export function createGameController(deps: GameControllerDeps): GameController {
     cfg: deps.matcherConfig ?? MATCHER_CONFIG,
     roundTimeMs,
   });
-  const bonus = createBonusRunner({
+  const encounters = createEncounterRunner({
     ...shared,
-    finished: emitFinished,
-    ...(deps.timing?.bonusQuestionMs ? { questionMs: deps.timing.bonusQuestionMs } : {}),
+    nextRoundEndsAt: nextDeadline,
+    left: () => (state.status === 'finished' ? emitFinished() : rounds.run()),
+    ...(deps.timing?.encounterQuestionMs ? { questionMs: deps.timing.encounterQuestionMs } : {}),
   });
 
   function finishReveal() {
@@ -67,7 +68,7 @@ export function createGameController(deps: GameControllerDeps): GameController {
       emit('biomeEntered', { biome });
     }
     if (state.status === 'finished') emitFinished();
-    else if (state.status === 'bonus') bonus.enter();
+    else if (state.status === 'encounter') encounters.enter();
     else rounds.run();
   }
 
@@ -77,7 +78,7 @@ export function createGameController(deps: GameControllerDeps): GameController {
    */
   function resume() {
     if (state.status === 'playing') rounds.run();
-    else if (state.status === 'bonus') bonus.resume();
+    else if (state.status === 'encounter') encounters.resume();
     else if (state.status === 'finished') emitFinished();
   }
 
@@ -100,11 +101,11 @@ export function createGameController(deps: GameControllerDeps): GameController {
 
     next() {
       // dispatch ignores an action that doesn't fit the status, and after dispose.
-      if (state.status === 'bonus') bonus.next();
+      if (state.status === 'encounter') encounters.next();
       else finishReveal();
     },
 
-    answerBonus: (value) => bonus.answer(value),
+    answerEncounter: (choice) => encounters.answer(choice),
 
     restore(saved) {
       if (disposed || state.status !== 'idle' || !canRestore(saved, puzzle, mode)) return false;
@@ -118,7 +119,7 @@ export function createGameController(deps: GameControllerDeps): GameController {
 
     dispose() {
       rounds.cancel();
-      bonus.dispose();
+      encounters.dispose();
       disposed = true;
     },
   };

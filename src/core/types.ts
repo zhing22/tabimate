@@ -17,9 +17,9 @@ import type {
   Social,
 } from '@/config/traits';
 import type { AnswerLevel } from '@/config/levels';
-import type { BonusItem, BonusResult } from './bonusTypes';
+import type { EncounterItem, EncounterResult } from './encounterTypes';
 
-export type { BonusItem, BonusResult } from './bonusTypes';
+export type { EncounterItem, EncounterResult } from './encounterTypes';
 
 // Trait value types, re-exported for consumers of core. The allowed values themselves
 // (ANIMAL_CLASSES, DIETS, ...) live in config/traits.ts; these types are derived from them.
@@ -136,10 +136,11 @@ export interface Puzzle {
   readonly number: number;
   readonly prompts: readonly Prompt[];
   /**
-   * The bonus quiz after the last prompt, on a day whose theme has one
-   * (Sunday Deep Dive) and a quiz file. Absent on other days.
+   * The day's wild encounters (v3 Step 9), in order: after the prompts in
+   * ENCOUNTER_AFTER, or an older day's bonus quiz after its last prompt.
+   * Absent on a day without any.
    */
-  readonly bonus?: readonly BonusItem[];
+  readonly encounters?: readonly EncounterItem[];
 }
 
 /** Names of the matcher strategies; the matcher's registry is keyed by these. */
@@ -171,8 +172,8 @@ export interface RoundResult {
 // A union so 'unlimited' | 'archive' can be added without touching callers.
 export type GameMode = 'daily';
 
-/** 'bonus' only on a bonus quiz day, between the last reveal and 'finished'. */
-export type RunStatus = 'idle' | 'playing' | 'revealing' | 'bonus' | 'finished';
+/** 'encounter' between a prompt's reveal and the next prompt (or the end), on a day with encounters. */
+export type RunStatus = 'idle' | 'playing' | 'revealing' | 'encounter' | 'finished';
 
 /**
  * There is no stored round index: it is derived from results, so the two can
@@ -192,12 +193,17 @@ export interface RunState {
    * restart the timer.
    */
   readonly roundEndsAt: number | null;
-  /** Bonus questions this run has (0 on a day without a quiz). */
-  readonly bonusCount: number;
-  readonly bonusResults: readonly BonusResult[];
+  /** The prompt (1-based) each of the day's encounters follows, in order; empty without any. */
+  readonly encounterAfter: readonly number[];
+  readonly encounterResults: readonly EncounterResult[];
   /**
-   * While 'bonus': when the current question's time runs out, or null between
-   * questions (before the first, and while an explanation shows).
+   * While 'encounter': when the open question's time runs out, or null when
+   * none is open (before it appears, and while its outcome shows).
    */
-  readonly bonusEndsAt: number | null;
+  readonly encounterEndsAt: number | null;
+  /**
+   * The open question's timer was given a fresh start after a reload, as it is
+   * once per encounter: a second reload keeps what was left.
+   */
+  readonly encounterRestarted: boolean;
 }

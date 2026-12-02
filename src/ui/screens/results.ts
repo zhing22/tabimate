@@ -5,6 +5,7 @@ import type { DayStats } from '@/core/stats';
 import { card } from '../components/card';
 import { collectionLinks, type CollectionLinks } from '../components/collectionLinks';
 import { countdown } from '../components/countdown';
+import { encounterReview, type EncounterReviewLine } from '../components/encounterReview';
 import { lazyInstallHint } from '../components/lazyInstallHint';
 import { partyLineup } from '../components/partyLineup';
 import { shareButton } from '../components/shareButton';
@@ -18,12 +19,14 @@ export interface ResultsProps {
   readonly rounds: readonly TeamRound[];
   /** Players' picks for the day, when the server has them (the shares show once it settles). */
   readonly dayStats?: Promise<DayStats | null> | undefined;
-  /** The day total, after any bonus. */
+  /** The day total, after the encounter multiplier. */
   readonly score: number;
   /** The answers' points alone: where the walk ended (the line-up's scenery). */
   readonly base: number;
-  /** "Base 540 ×1.2 = 648" on a bonus quiz day, else null. */
-  readonly bonusLine: string | null;
+  /** "Base 540 ×1.2 = 648" on a day with encounters, else null. */
+  readonly multiplierLine: string | null;
+  /** The encounters for the Review; empty on a day without any. */
+  readonly encounters: readonly EncounterReviewLine[];
   readonly biomeName: string;
   readonly streak: number;
   readonly bestStreak: number;
@@ -103,7 +106,9 @@ export const resultsScreen: Screen<ResultsProps, ResultsActions> = (root, props,
         h('span', { class: 'results__number' }, props.score),
         ' points',
       ),
-      props.bonusLine ? h('p', { class: 'meta results__bonus' }, props.bonusLine) : null,
+      props.multiplierLine
+        ? h('p', { class: 'meta results__multiplier' }, props.multiplierLine)
+        : null,
       h(
         'div',
         { class: 'results__stats' },
@@ -115,10 +120,10 @@ export const resultsScreen: Screen<ResultsProps, ResultsActions> = (root, props,
       collectionLinks(actions),
       lazyInstallHint(props.install),
       // The Review (v3 Step 7): every prompt with your answer and its rarest, each
-      // opening to all its answers; encounters (Step 9) will join it below.
+      // opening to all its answers, then the encounters (Step 9).
       h('h2', { class: 'section-title' }, 'Review'),
       team.el,
-      h('div', { class: 'review__encounters', hidden: true, 'data-slot': 'encounters' }),
+      encounterReview(props.encounters),
       h('p', { class: 'meta next-puzzle' }, 'Next puzzle in ', timer.el),
       props.tomorrowTheme
         ? h('p', { class: 'meta tomorrow' }, 'Tomorrow: ', h('strong', {}, props.tomorrowTheme))

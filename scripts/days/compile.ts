@@ -19,7 +19,7 @@ export interface CompileInput {
 }
 
 export interface Compiled {
-  readonly bundle: ReturnType<typeof bundleJson>;
+  readonly bundle: ReturnType<typeof bundleJson> & { readonly encounters?: unknown };
   readonly problems: string[];
   readonly warnings: string[];
 }
@@ -60,10 +60,19 @@ export function compileDay(input: CompileInput): Compiled {
   const index = input.index ?? indexDb(input.db);
   const prompts = compilePrompts(input, index, problems, warnings);
   const { date } = input.day;
-  const bundle = bundleJson(
-    { date, prompts, db: input.db, catalogue: input.catalogue, palettes: input.palettes },
-    (m) => warnings.push(m),
-  );
+  const { encounters } = input.day;
+  const bundle = {
+    ...bundleJson(
+      { date, prompts, db: input.db, catalogue: input.catalogue, palettes: input.palettes },
+      (m) => warnings.push(m),
+    ),
+    ...(encounters.length > 0 ? { encounters } : {}),
+  };
+  if (input.day.encountersDraft) {
+    problems.push(
+      'its encounters are a draft: review them in the day editor, then remove "encountersDraft"',
+    );
+  }
   if (problems.length > 0) return { bundle, problems, warnings };
   try {
     const day = readDayBundle(bundle, {

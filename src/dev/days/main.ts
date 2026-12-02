@@ -3,6 +3,7 @@
 import { api } from './api';
 import { dayPanel } from './dayPanel';
 import { el } from './el';
+import { encounterPanel } from './encounterPanel';
 import type { PromptJson } from './model';
 import { promptPanel } from './promptPanel';
 
@@ -12,12 +13,22 @@ let openSlot: number | null = null;
 
 const day = dayPanel($('#day'), {
   prompts: () => prompts,
+  loaded: () => encounters.draw(),
   openSlot(slot) {
     const id = day.slot(slot)?.promptId;
     const prompt = id ? prompts.get(id) : undefined;
     if (!prompt) return;
     openSlot = slot;
     panel.open(prompt);
+  },
+});
+
+const encounters = encounterPanel($('#encounters'), {
+  date: () => day.date(),
+  items: () => day.encounters(),
+  draft: () => day.encountersDraft(),
+  set(items, draft) {
+    day.setEncounters(items, draft);
   },
 });
 

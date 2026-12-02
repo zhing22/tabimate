@@ -12,6 +12,7 @@ import { emptyStats } from '@/core/streak';
 import { createFakeTime } from '@/core/testFakes';
 import type { Puzzle } from '@/core/types';
 import { createApp } from './app';
+import { journalLine } from './components/journalDetail';
 import { UNKNOWN_NAME } from './components/journalGrid';
 import { nextTabIndex } from './components/tabKeys';
 import { formatDateKey } from './format';
@@ -232,5 +233,23 @@ describe('nextTabIndex', () => {
     expect(nextTabIndex('Home', 2, 4)).toBe(0);
     expect(nextTabIndex('End', 0, 4)).toBe(3);
     expect(nextTabIndex('a', 1, 4)).toBeNull();
+  });
+});
+
+describe('journalLine', () => {
+  const entry = {
+    animalId: 'tiger',
+    firstFoundKey: '2026-12-09',
+    timesFound: 2,
+    bestLevel: 4,
+  } as const;
+  it('says how an animal joined the journal: found, befriended, or both', () => {
+    expect(journalLine(entry)).toBe(`First found ${formatDateKey('2026-12-09')} · Found 2 times`);
+    expect(journalLine({ ...entry, befriended: true })).toBe(
+      `First found ${formatDateKey('2026-12-09')} · Found 2 times · Befriended`,
+    );
+    expect(journalLine({ ...entry, timesFound: 0, befriended: true })).toBe(
+      `Befriended ${formatDateKey('2026-12-09')}`,
+    );
   });
 });

@@ -4,7 +4,6 @@
 import { isDateKey } from '@/core/date';
 import type { PuzzleSource } from '@/core/puzzleSource';
 import type { DateKey } from '@/core/types';
-import { loadBonus } from './bonusFile';
 import { dayBundleFile, readDayBundle, type DayBundle } from './dayBundle';
 import { MISSING, type JsonLoader } from './jsonLoader';
 
@@ -34,9 +33,7 @@ export function createDayBundleSource(loader: JsonLoader): PuzzleSource {
 
   return {
     async getPuzzle(key) {
-      const [day, bonus] = await Promise.all([bundle(key), loadBonus(loader, key)]);
-      if (!day) return null;
-      return bonus ? { ...day.puzzle, bonus } : day.puzzle;
+      return (await bundle(key))?.puzzle ?? null;
     },
     getAnimals: async (key) => (await required(key)).animals,
     getDayArt: async (key) => {

@@ -1,4 +1,4 @@
-import { bonusReducer, type BonusAction } from './bonus';
+import { encounterDue, encounterReducer, type EncounterAction } from './encounter';
 import type { GameMode, MatchResult, PromptId, Puzzle, RoundResult, RunState } from './types';
 
 // start and revealDone carry the next round's deadline, so a playing state is
@@ -16,7 +16,7 @@ export type GameAction =
   /** The player focused the answer box: the countdown starts now, if that is sooner. */
   | { readonly type: 'beginTimer'; readonly roundEndsAt: number }
   | { readonly type: 'restore'; readonly state: RunState }
-  | BonusAction;
+  | EncounterAction;
 
 /** A fresh, not yet started run of `puzzle`. */
 export function createRunState(puzzle: Puzzle, mode: GameMode = 'daily'): RunState {
@@ -27,9 +27,10 @@ export function createRunState(puzzle: Puzzle, mode: GameMode = 'daily'): RunSta
     results: [],
     status: 'idle',
     roundEndsAt: null,
-    bonusCount: puzzle.bonus?.length ?? 0,
-    bonusResults: [],
-    bonusEndsAt: null,
+    encounterAfter: (puzzle.encounters ?? []).map((e) => e.afterPrompt),
+    encounterResults: [],
+    encounterEndsAt: null,
+    encounterRestarted: false,
   };
 }
 
@@ -71,20 +72,22 @@ export function gameReducer(state: RunState, action: GameAction): RunState {
       return answer(state, { promptId: action.promptId, match: timedOut(), timeMs: action.timeMs });
     case 'revealDone':
       if (state.status !== 'revealing') return state;
+      // An encounter after this prompt comes first (encounter.ts moves on after it).
+      if (encounterDue(state)) return { ...state, status: 'encounter', roundEndsAt: null };
       if (state.results.length < state.promptCount) {
         return { ...state, status: 'playing', roundEndsAt: action.nextRoundEndsAt };
       }
-      // After the last prompt: the bonus quiz if the day has one, else the end.
-      return { ...state, status: state.bonusCount > 0 ? 'bonus' : 'finished', roundEndsAt: null };
+      return { ...state, status: 'finished', roundEndsAt: null };
     case 'beginTimer':
       if (state.status !== 'playing' || state.roundEndsAt === null) return state;
       if (action.roundEndsAt >= state.roundEndsAt) return state;
       return { ...state, roundEndsAt: action.roundEndsAt };
     case 'restore':
       return state.status === 'idle' ? action.state : state;
-    case 'bonusNext':
-    case 'bonusAnswer':
-      return bonusReducer(state, action);
+    case 'encounterNext':
+    case 'encounterAnswer':
+    case 'encounterResume':
+      return encounterReducer(state, action);
   }
 }
 

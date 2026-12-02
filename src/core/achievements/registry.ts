@@ -11,6 +11,7 @@ import {
 import { TOP_LEVEL } from '@/config/levels';
 import type { JournalRun } from '../journal/journal';
 import { JOURNAL_SETS, setProgress } from '../journal/sets';
+import { ENCOUNTER_ACHIEVEMENTS } from './encounterGoals';
 import { journalGoal, streakGoal } from './goals';
 import {
   bestDayProgress,
@@ -30,7 +31,7 @@ export type AchievementId = string;
  * plus the run just finished.
  */
 export type AchievementContext = ProgressContext & {
-  /** base is the answers' points, score the day total after the bonus. */
+  /** base is the answers' points, score the day total after the encounter multiplier. */
   readonly run: JournalRun & { readonly base: number; readonly score: number };
 };
 
@@ -119,6 +120,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     // The walk goes by the answers' points, so the base decides how far it went.
     check: ({ history }) => history.some((day) => day.base >= LAST_BIOME.minScore),
   },
+  ...ENCOUNTER_ACHIEVEMENTS,
 ];
 
 /** The achievements newly earned: checks pass and they were not unlocked before. */

@@ -93,6 +93,43 @@ describe('historyEntry', () => {
       animalIds: ['x', null],
     });
   });
+
+  it('adds the encounters won, on a day that had any', () => {
+    const puzzle: Puzzle = {
+      date: '2026-12-09',
+      number: 2,
+      prompts: [{ id: 'a', text: 'a', answers: [] }],
+      encounters: [1, 1].map((afterPrompt) => ({
+        afterPrompt,
+        animalId: 'x',
+        question: 'q',
+        choices: ['a', 'b', 'c', 'd'],
+        answerIndex: 0,
+        explanation: 'e',
+      })),
+    };
+    const answer = (correct: boolean): GameAction => ({
+      type: 'encounterAnswer',
+      choice: 0,
+      correct,
+      timeMs: 1,
+      animalId: 'x',
+    });
+    const next: GameAction = { type: 'encounterNext', endsAt: 9, nextRoundEndsAt: 9 };
+    const actions: GameAction[] = [
+      { type: 'start', roundEndsAt: 1 },
+      { type: 'timeout', promptId: 'a', timeMs: 1 },
+      { type: 'revealDone', nextRoundEndsAt: 2 },
+      next,
+      answer(true),
+      next,
+      answer(false),
+      next,
+    ];
+    const finished = actions.reduce(gameReducer, createRunState(puzzle));
+    expect(finished.status).toBe('finished');
+    expect(historyEntry(finished).encounters).toEqual({ correct: 1, total: 2 });
+  });
 });
 
 describe('streak freezes', () => {

@@ -73,7 +73,7 @@ describe('Achievements page', () => {
     expect(t.$('.collection-links')).not.toBeNull();
   });
 
-  it('groups badges by section, empty sections left out', async () => {
+  it('groups badges by section, encounters included', async () => {
     const t = setup(unlockedStreak);
     t.app.showStart();
     t.button('Achievements').click();
@@ -81,7 +81,7 @@ describe('Achievements page', () => {
     const headings = t.$$('.achievements__heading').map((h) => h.textContent);
     expect(headings[0]).toContain('Streaks');
     expect(headings[0]).toContain('1 of 3');
-    expect(headings.some((h) => h?.includes('Encounters'))).toBe(false);
+    expect(headings.some((h) => h?.includes('Encounters'))).toBe(true);
     expect(t.$$('.achievements__section')).toHaveLength(headings.length);
   });
 

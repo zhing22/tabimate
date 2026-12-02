@@ -15,8 +15,11 @@ export interface ThemeDef {
   readonly weekday: Weekday;
   /** How many CR answers a prompt may have (at least one is always needed). */
   readonly maxCR: number;
-  /** The day ends with a bonus quiz whose multiplier applies to the day total (planned). */
-  readonly bonusQuiz: boolean;
+  /**
+   * Encounters (by position, 0 = the first of the day) whose wild animal is drawn
+   * shiny (v3 Step 9): the Deep Dive's last. Absent: none.
+   */
+  readonly shinyEncounters?: readonly number[];
 }
 
 export const THEMES: readonly ThemeDef[] = [
@@ -26,7 +29,6 @@ export const THEMES: readonly ThemeDef[] = [
     tagline: 'Not what you think: prompts that turn animal myths around.',
     weekday: 1,
     maxCR: 1,
-    bonusQuiz: false,
   },
   {
     id: 'fishy-friday',
@@ -34,7 +36,6 @@ export const THEMES: readonly ThemeDef[] = [
     tagline: 'Something smells fishy: a day for water animals.',
     weekday: 5,
     maxCR: 1,
-    bonusQuiz: false,
   },
   {
     id: 'deep-dive',
@@ -42,7 +43,7 @@ export const THEMES: readonly ThemeDef[] = [
     tagline: 'Harder prompts, and up to three rarest answers on each.',
     weekday: 0,
     maxCR: 3,
-    bonusQuiz: true,
+    shinyEncounters: [2],
   },
 ];
 

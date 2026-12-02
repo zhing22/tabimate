@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { AnswerLevel } from '@/config/levels';
 import { ANIMALS } from '../matcher/testFixtures';
 import type { Animal, RoundResult } from '../types';
-import { addRun, emptyJournal, fillJournal, isInJournal, journalSize } from './journal';
+import {
+  addRun,
+  befriendedCount,
+  emptyJournal,
+  fillJournal,
+  isInJournal,
+  journalSize,
+} from './journal';
 import { JOURNAL_SETS, setMembers, setProgress } from './sets';
 
 const hit = (animalId: string, level: AnswerLevel): RoundResult => ({
@@ -45,6 +52,32 @@ describe('addRun', () => {
     // An older run added later (an archive day) moves the first date back.
     const older = addRun(journal, run('2026-11-01', hit('tiger', 1))).journal;
     expect(older.tiger).toMatchObject({ firstFoundKey: '2026-11-01', bestLevel: 4 });
+  });
+
+  it('adds animals befriended in encounters, flagged, and never for a loss or a quiz question', () => {
+    const won = (animalId: string | null, correct = true) => ({
+      choice: 0,
+      correct,
+      timeMs: 1,
+      animalId,
+    });
+    const { journal, newlyFound } = addRun(emptyJournal(), {
+      ...run('2026-12-09', hit('tiger', 3)),
+      encounterResults: [won('tiger'), won('platypus'), won('red-fox', false), won(null)],
+    });
+    expect(newlyFound).toEqual(['tiger', 'platypus']);
+    expect(journal.tiger).toMatchObject({ timesFound: 1, bestLevel: 3, befriended: true });
+    expect(journal.platypus).toEqual({
+      animalId: 'platypus',
+      firstFoundKey: '2026-12-09',
+      timesFound: 0,
+      bestLevel: 4,
+      befriended: true,
+    });
+    expect(befriendedCount(journal)).toBe(2);
+    // A later find keeps the flag.
+    const later = addRun(journal, run('2026-12-10', hit('platypus', 2))).journal;
+    expect(later.platypus).toMatchObject({ timesFound: 1, befriended: true });
   });
 
   it('never changes the journal it was given', () => {

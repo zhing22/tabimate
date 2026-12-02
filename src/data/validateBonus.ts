@@ -1,16 +1,21 @@
 import { BONUS } from '@/config/bonus';
-import type { BonusItem, DateKey } from '@/core/types';
+import type { DateKey } from '@/core/types';
 import { createJsonReader, field, item } from './jsonReader';
+import { wordCount } from './validateEncounters';
 
-/** Words in a line of text, for the explanation limit. */
-const wordCount = (text: string): number => text.trim().split(/\s+/).length;
+/** One true-or-false question of an older day's quiz file. */
+export interface QuizItem {
+  readonly statement: string;
+  readonly answer: boolean;
+  readonly explanation: string;
+}
 
 /**
  * Reads a bonus quiz file (public/data/bonus/{date}.json): { date, items }
  * with exactly BONUS.questions items of { statement, answer, explanation },
  * each explanation BONUS.explanationWords words or fewer.
  */
-export function validateBonus(json: unknown, file: string, key: DateKey): readonly BonusItem[] {
+export function validateBonus(json: unknown, file: string, key: DateKey): readonly QuizItem[] {
   const r = createJsonReader(file);
   const root = r.object(json, '');
   if (r.string(root.date, 'date') !== key) r.fail('date', `must be "${key}", the file's date`);

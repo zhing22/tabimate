@@ -18,7 +18,16 @@ export interface Note {
 }
 
 /** Each level's reveal sound (config LEVELS[].soundId), plus the game's other sounds. */
-export type SoundName = LevelSoundId | 'join' | 'jackpot' | 'miss' | 'hint' | 'tick';
+export type SoundName =
+  | LevelSoundId
+  | 'join'
+  | 'jackpot'
+  | 'miss'
+  | 'hint'
+  | 'tick'
+  | 'wildAppears'
+  | 'befriend'
+  | 'flee';
 
 // Notes of a major scale around C5, for arpeggios that rise with the level.
 const C5 = 523.25;
@@ -96,6 +105,17 @@ export const SOUNDS: Readonly<Record<SoundName, readonly Note[]>> = {
   hint: [note(E5, 0, 0.07, 0.15, 'triangle'), note(G5, 0.07, 0.1, 0.15, 'triangle')],
   // The last seconds of a round.
   tick: [note(1200, 0, 0.03, 0.1, 'square')],
+  // A wild animal appears (v3 Step 9): a quick rumble, then a call.
+  wildAppears: [
+    note(98, 0, 0.12, 0.2, 'sawtooth'),
+    note(131, 0.1, 0.12, 0.2, 'sawtooth'),
+    note(E5, 0.24, 0.08, 0.16),
+    note(G5, 0.31, 0.16, 0.16),
+  ],
+  // Befriended: a happy hop up.
+  befriend: [note(G5, 0, 0.07), note(C6, 0.07, 0.07), note(E6, 0.14, 0.22, 0.18, 'triangle')],
+  // It flees: a falling slide.
+  flee: [{ freq: 600, to: 180, at: 0, dur: 0.25, wave: 'triangle', gain: 0.18 }],
 };
 
 /** The sound a level's reveal plays: its soundId in config/levels.ts. */

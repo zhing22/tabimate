@@ -8,6 +8,7 @@ import type { AnimalLookup, DateKey, Puzzle } from '@/core/types';
 import { createJsonReader, field, item, type JsonObject, type JsonReader } from './jsonReader';
 import { validateAnimals, validatePuzzle } from './validate';
 import { validateAnimalArt, validatePalettes, type PaletteRegistry } from './validateArt';
+import { readEncounters } from './validateEncounters';
 
 export const dayBundleFile = (key: DateKey): string => `data/days/${key}.json`;
 
@@ -94,6 +95,11 @@ export function readDayBundle(json: unknown, context: DayBundleContext): DayBund
   const animals = validateAnimals(entries, file);
   const palettes = validatePalettes(o.palettes ?? {}, `${file} (palettes)`);
   const art = validateAnimalArt(entries, file, palettes);
-  const puzzle = validatePuzzle(puzzleJson(r, o), { ...context, animals });
+  const prompts = validatePuzzle(puzzleJson(r, o), { ...context, animals });
+  // Days compiled before encounters existed have none.
+  const puzzle =
+    o.encounters === undefined
+      ? prompts
+      : { ...prompts, encounters: readEncounters(r, o.encounters, prompts) };
   return { puzzle, animals, art, palettes };
 }

@@ -40,7 +40,7 @@ export function startShare(deps: ShareDeps) {
       void teamImage(run); // in case it was never started
       return share(
         buildShareText(
-          { results: run.results, animals: deps.animals, bonusResults: run.bonusResults },
+          { results: run.results, animals: deps.animals, encounterResults: run.encounterResults },
           deps.puzzle.number,
           biomeFor(run.base),
           deps.url(),

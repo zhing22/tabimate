@@ -133,6 +133,8 @@ export function createAudio(deps: AudioDeps): GameAudio {
     }),
     deps.bus.on('answerRejected', () => play('miss')),
     deps.bus.on('answerSuggested', () => play('hint')),
+    deps.bus.on('encounterStarted', () => play('wildAppears')),
+    deps.bus.on('encounterAnswered', ({ result }) => play(result.correct ? 'befriend' : 'flee')),
     deps.bus.on('runFinished', () => cancel(ticks)),
   ];
 

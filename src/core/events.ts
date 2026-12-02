@@ -3,9 +3,9 @@ import type { Achievement } from './achievements/registry';
 import type { Journal } from './journal/journal';
 import type {
   AnimalId,
-  BonusItem,
-  BonusResult,
   DateKey,
+  EncounterItem,
+  EncounterResult,
   GameMode,
   Prompt,
   RoundResult,
@@ -85,18 +85,22 @@ export interface GameEvents {
   answerSuggested: { round: number; input: string; suggestion: string };
   revealFinished: { index: number };
   biomeEntered: { biome: BiomeDef };
-  /** A quiz day reached its bonus quiz, after the last prompt (or a reload before question 1). */
-  bonusIntro: { total: number };
-  /** endsAt is epoch ms from the injected clock. */
-  bonusQuestionStarted: { index: number; total: number; item: BonusItem; endsAt: number };
-  bonusAnswered: { index: number; total: number; item: BonusItem; result: BonusResult };
+  /** A wild animal appeared and asks its question; endsAt is epoch ms from the injected clock. */
+  encounterStarted: { index: number; total: number; item: EncounterItem; endsAt: number };
+  /** Befriended (right) or fled (wrong, or time ran out). */
+  encounterAnswered: {
+    index: number;
+    total: number;
+    item: EncounterItem;
+    result: EncounterResult;
+  };
   /**
-   * score is the day total, base times multiplier (the bonus quiz; 1 without
-   * one). base is the answers' points alone: how far the walk went.
+   * score is the day total, base times multiplier (the encounters; 1 without
+   * any). base is the answers' points alone: how far the walk went.
    */
   runFinished: {
     results: readonly RoundResult[];
-    bonusResults: readonly BonusResult[];
+    encounterResults: readonly EncounterResult[];
     base: number;
     multiplier: number;
     score: number;

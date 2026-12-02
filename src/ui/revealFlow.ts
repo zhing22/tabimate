@@ -7,6 +7,9 @@ import type { ScreenHost } from './host';
 import { revealExtras } from './reveal/extras';
 import { revealScreen } from './screens/reveal';
 
+/** The reveal's button when a wild animal waits next: no hint of what it is. */
+const ENCOUNTER_NEXT_LABEL = 'Continue';
+
 export interface RevealDeps {
   readonly host: ScreenHost;
   readonly puzzle: Puzzle;
@@ -47,7 +50,10 @@ export function showRevealCard(
       points: pointsFor(result.match.level),
       timing: deps.timing ?? REVEAL_TIMING,
       isLast: index === deps.puzzle.prompts.length - 1,
-      ...(deps.puzzle.bonus?.length ? { lastLabel: 'Bonus quiz' } : {}),
+      // An encounter follows this prompt (ENCOUNTER_AFTER): the wild animal comes first.
+      ...(deps.puzzle.encounters?.some((e) => e.afterPrompt === index + 1)
+        ? { nextLabel: ENCOUNTER_NEXT_LABEL }
+        : {}),
       isNew: animal !== null && deps.isNew(result, index),
       bar: {
         puzzleNumber: deps.puzzle.number,

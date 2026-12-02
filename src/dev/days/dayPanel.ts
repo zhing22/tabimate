@@ -7,9 +7,12 @@ import { maxCRFor } from '@/config/themes';
 import { api } from './api';
 import { el, field, run } from './el';
 import { setSlot, type DayJson, type PromptJson } from './model';
+import type { EncounterItem } from '@/core/types';
 
 export interface DayPanelDeps {
   prompts(): ReadonlyMap<string, PromptJson>;
+  /** A day was loaded (the Encounters panel redraws). */
+  loaded(): void;
   /** Opens a slot's prompt in the prompt panel, with that slot as its day context. */
   openSlot(slot: number): void;
 }
@@ -82,7 +85,7 @@ function drawSlots(v: DayView, s: DayState, deps: DayPanelDeps) {
 }
 
 /** Load, the draft flag, Save and Compile. */
-function wireDay(v: DayView, s: DayState, redraw: () => void) {
+function wireDay(v: DayView, s: DayState, redraw: () => void, loaded: () => void) {
   const load = async () => {
     const { ok, body } = await api.day(v.date.value);
     s.day = ok ? body : { date: v.date.value, draft: true, prompts: [] };
@@ -90,6 +93,7 @@ function wireDay(v: DayView, s: DayState, redraw: () => void) {
       ? `Loaded ${v.date.value}${body.draft ? ' (a draft)' : ''}.`
       : 'No day source yet: a new one.';
     redraw();
+    loaded();
   };
   const save = async () => {
     if (!s.day) return;
@@ -114,7 +118,7 @@ export function dayPanel(root: HTMLElement, deps: DayPanelDeps) {
   const s: DayState = { day: null };
   const v = dayView();
   const redraw = () => drawSlots(v, s, deps);
-  wireDay(v, s, redraw);
+  wireDay(v, s, redraw, () => deps.loaded());
   root.replaceChildren(...v.nodes);
   return {
     /** The open day's entry at a slot, or null. */
@@ -127,5 +131,11 @@ export function dayPanel(root: HTMLElement, deps: DayPanelDeps) {
       redraw();
     },
     maxCr: () => (s.day ? maxCRFor(s.day.date) : 1),
+    date: () => s.day?.date ?? null,
+    encounters: () => s.day?.encounters ?? [],
+    encountersDraft: () => s.day?.encountersDraft ?? false,
+    setEncounters(items: readonly EncounterItem[], draft: boolean) {
+      if (s.day) s.day = { ...s.day, encounters: items, encountersDraft: draft };
+    },
   };
 }

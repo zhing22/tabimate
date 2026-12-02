@@ -2,16 +2,17 @@ import { themeFor } from '@/config/themes';
 import { shiftKey } from '@/core/date';
 import { biomeFor } from '@/core/journey';
 import type { Stats } from '@/core/streak';
-import { bonusLine, pointsFor } from '@/core/scoring';
-import type { Animal, AnimalId, BonusResult, Prompt, Puzzle, RoundResult } from '@/core/types';
+import { multiplierLine, pointsFor } from '@/core/scoring';
+import type { Animal, AnimalId, EncounterResult, Prompt, Puzzle, RoundResult } from '@/core/types';
 import type { AnswerLine } from './components/answerRow';
+import { encounterLines } from './components/encounterReview';
 import type { ResultsProps } from './screens/results';
 
 /** A finished run as runFinished reports it, with the stats after recording it. */
 export interface FinishedRun {
   readonly results: readonly RoundResult[];
-  /** The bonus quiz's answers; empty on a day without one. */
-  readonly bonusResults: readonly BonusResult[];
+  /** The encounters' answers; empty on a day without any. */
+  readonly encounterResults: readonly EncounterResult[];
   /** The answers' points alone: how far the walk went (biome, scenery). */
   readonly base: number;
   readonly multiplier: number;
@@ -54,7 +55,7 @@ export function resultsProps(
   puzzle: Puzzle,
   animalOf: AnimalOf,
   animals: ReadonlyMap<AnimalId, Animal>,
-  { results, bonusResults, base, multiplier, score, stats }: FinishedRun,
+  { results, encounterResults, base, multiplier, score, stats }: FinishedRun,
   msUntilNext: () => number,
 ): ResultsProps {
   return {
@@ -66,7 +67,8 @@ export function resultsProps(
     }),
     score,
     base,
-    bonusLine: bonusResults.length > 0 ? bonusLine(base, multiplier, score) : null,
+    multiplierLine: encounterResults.length > 0 ? multiplierLine(base, multiplier, score) : null,
+    encounters: encounterLines(puzzle.encounters ?? [], encounterResults, (id) => animals.get(id)),
     biomeName: biomeFor(base).name,
     streak: stats.streak,
     bestStreak: stats.bestStreak,

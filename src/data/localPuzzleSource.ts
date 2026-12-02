@@ -51,10 +51,11 @@ export function createLocalPuzzleSource(options: LocalPuzzleSourceOptions): Puzz
   async function getPuzzle(key: DateKey) {
     if (!isDateKey(key)) throw new RangeError(`Invalid puzzle key "${key}"`);
     const file = puzzleFile(key);
-    const [json, , bonus] = await Promise.all([load(file), getAnimals(), loadBonus(loader, key)]);
+    const [json] = await Promise.all([load(file), getAnimals()]);
     if (json === MISSING) return null;
     const puzzle = await checked(json, file, key);
-    return bonus ? { ...puzzle, bonus } : puzzle;
+    const encounters = await loadBonus(loader, key, puzzle.prompts.length);
+    return encounters ? { ...puzzle, encounters } : puzzle;
   }
 
   return { getPuzzle, getAnimals: () => getAnimals(), getDayArt: () => Promise.resolve(null) };

@@ -3,7 +3,7 @@
 import { evaluate, type AchievementId, type UnlockedAchievement } from './achievements/registry';
 import { addRun, type Journal } from './journal/journal';
 import type { Stats } from './streak';
-import type { AnimalId, AnimalLookup, BonusResult, RoundResult } from './types';
+import type { AnimalId, AnimalLookup, EncounterResult, RoundResult } from './types';
 import { baseTotal, dayTotal } from './scoring';
 
 export interface Collection {
@@ -28,14 +28,18 @@ export function collectRun(
   run: {
     readonly puzzleDate: string;
     readonly results: readonly RoundResult[];
-    readonly bonusResults?: readonly BonusResult[];
+    readonly encounterResults?: readonly EncounterResult[];
   },
   stats: Stats,
   animals: AnimalLookup,
 ): CollectedRun {
   const { journal, newlyFound } = addRun(collection.journal, run);
   const ctx = {
-    run: { ...run, base: baseTotal(run.results), score: dayTotal(run.results, run.bonusResults) },
+    run: {
+      ...run,
+      base: baseTotal(run.results),
+      score: dayTotal(run.results, run.encounterResults),
+    },
     history: stats.history,
     journal,
     stats,

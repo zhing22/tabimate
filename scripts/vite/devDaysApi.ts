@@ -24,6 +24,7 @@ export type DaysRoute =
   | { readonly action: 'day'; readonly date: string }
   | { readonly action: 'saveDay'; readonly date: string }
   | { readonly action: 'compile'; readonly date: string }
+  | { readonly action: 'encounters'; readonly date: string }
   | { readonly action: 'prompt'; readonly id: string };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -40,6 +41,7 @@ export function routeDays(method: string, path: string): DaysRoute | null {
   if (what === 'preview' && !arg) return { action: 'preview' };
   if (what === 'prompt' && ID.test(arg)) return { action: 'prompt', id: arg };
   if (what === 'compile' && DATE.test(arg)) return { action: 'compile', date: arg };
+  if (what === 'encounters' && DATE.test(arg)) return { action: 'encounters', date: arg };
   return null;
 }
 

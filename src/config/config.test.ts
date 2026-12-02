@@ -126,7 +126,7 @@ describe('themes', () => {
     tagline: 'x',
     weekday: 0 as const,
     maxCR: 3,
-    bonusQuiz: true,
+    shinyEncounters: [2],
   };
   it('reads the weekday from the key, not the clock', () => {
     expect(weekdayOf('2026-11-22')).toBe(0); // a Sunday
@@ -141,10 +141,12 @@ describe('themes', () => {
   });
 
   it('has the shipped themes: Myth-busting Monday, Fishy Friday, Sunday Deep Dive', () => {
-    expect(THEMES.map((t) => [WEEKDAY_NAMES[t.weekday], t.name, t.maxCR, t.bonusQuiz])).toEqual([
-      ['Monday', 'Myth-busting Monday', 1, false],
-      ['Friday', 'Fishy Friday', 1, false],
-      ['Sunday', 'Sunday Deep Dive', 3, true],
+    expect(
+      THEMES.map((t) => [WEEKDAY_NAMES[t.weekday], t.name, t.maxCR, t.shinyEncounters]),
+    ).toEqual([
+      ['Monday', 'Myth-busting Monday', 1, undefined],
+      ['Friday', 'Fishy Friday', 1, undefined],
+      ['Sunday', 'Sunday Deep Dive', 3, [2]],
     ]);
     expect(new Set(THEMES.map((t) => t.weekday)).size).toBe(THEMES.length); // one per weekday
     expect(themeFor('2026-11-27')?.id).toBe('fishy-friday');

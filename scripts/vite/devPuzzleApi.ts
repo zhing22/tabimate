@@ -1,6 +1,6 @@
 // Dev server only: lets the puzzle editor (dev/puzzles.html) save a day's files:
 // POST /__dev/puzzles/YYYY-MM-DD with the puzzle JSON (public/data/puzzles/),
-// POST /__dev/bonus/YYYY-MM-DD with a Sunday's bonus quiz (public/data/bonus/).
+// POST /__dev/bonus/YYYY-MM-DD with an older Sunday's bonus quiz (public/data/bonus/).
 // It runs the same checks as validate-data (validator and name check), refuses
 // days that have gone live (released puzzles are frozen), and only accepts
 // requests from the dev server's own pages. `vite build` never includes it.
@@ -8,7 +8,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import type * as DateModule from '../../src/core/date.ts';
 import type * as ValidateModule from '../../src/data/validate.ts';
-import type * as ThemesModule from '../../src/config/themes.ts';
+import type * as QuizModule from '../../src/config/bonus.ts';
 import type * as BonusModule from '../../src/data/validateBonus.ts';
 import type * as CheckModule from '../../src/dev/editor/check.ts';
 import { readJson, writeJson } from '../lib/jsonFile.ts';
@@ -45,7 +45,7 @@ async function loadGame(server: ViteDevServer): Promise<GameModules> {
   const date = (await server.ssrLoadModule('/src/core/date.ts')) as typeof DateModule;
   const check = (await server.ssrLoadModule('/src/dev/editor/check.ts')) as typeof CheckModule;
   const bonus = (await server.ssrLoadModule('/src/data/validateBonus.ts')) as typeof BonusModule;
-  const themes = (await server.ssrLoadModule('/src/config/themes.ts')) as typeof ThemesModule;
+  const quiz = (await server.ssrLoadModule('/src/config/bonus.ts')) as typeof QuizModule;
   // Read fresh each save, so edits to animals.json count without a restart.
   const animals = validate.validateAnimals(
     readJson<unknown>('public/data/animals.json'),
@@ -61,7 +61,7 @@ async function loadGame(server: ViteDevServer): Promise<GameModules> {
         return result.error ? [result.error] : result.collisions;
       },
       bonus: (json, date) => {
-        if (!themes.themeFor(date)?.bonusQuiz) return [`${date} has no bonus quiz`];
+        if (!quiz.isQuizDay(date)) return [`${date} has no bonus quiz`];
         try {
           bonus.validateBonus(json, `data/bonus/${date}.json`, date);
           return [];

@@ -6,6 +6,7 @@ import { statSync } from 'node:fs';
 import type { ViteDevServer } from 'vite';
 import { DB_PATHS } from '../../src/config/db.ts';
 import type * as CompileModule from '../days/compileDates.ts';
+import type * as EncountersModule from '../encounters/dayDraft.ts';
 import type * as FilesModule from '../days/files.ts';
 import type * as PreviewModule from '../days/preview.ts';
 import type * as SourcesModule from '../days/sources.ts';
@@ -15,6 +16,7 @@ export interface DaysContext {
   readonly files: typeof FilesModule;
   readonly preview: typeof PreviewModule;
   readonly sources: typeof SourcesModule;
+  readonly encounters: typeof EncountersModule;
   readonly db: CompileModule.CompileContext;
 }
 
@@ -40,6 +42,7 @@ export async function compileContext(server: ViteDevServer): Promise<DaysContext
     files: await load<typeof FilesModule>('/scripts/days/files.ts'),
     preview: await load<typeof PreviewModule>('/scripts/days/preview.ts'),
     sources: await load<typeof SourcesModule>('/scripts/days/sources.ts'),
+    encounters: await load<typeof EncountersModule>('/scripts/encounters/dayDraft.ts'),
     db: await loaded.db,
   };
 }

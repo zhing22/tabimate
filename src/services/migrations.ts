@@ -3,6 +3,7 @@
 // old saves are upgraded on load. Each step works on raw JSON, defensively.
 import { journalFromRuns } from './collectionGuards';
 import type { RunState } from '@/core/types';
+import { addEncounters, bonusToEncounters } from './migrateEncounters';
 import { isObject, isRunState } from './saveGuards';
 
 type Json = Record<string, unknown>;
@@ -11,12 +12,14 @@ export type Migration = (data: Json) => Json;
 /**
  * A run as the current guard expects it, for migrations that check runs:
  * saves from before v5 have no bonus fields, and would otherwise all fail
- * isRunState and be lost. Migration 4 writes these defaults for good.
+ * isRunState and be lost. Migration 4 writes these defaults for good, and
+ * migration 6 turns them into encounter fields (isOldRun does both).
  */
 const withBonusDefaults = (run: unknown): unknown =>
   isObject(run) ? { bonusCount: 0, bonusResults: [], bonusEndsAt: null, ...run } : run;
 
-const isOldRun = (run: unknown): run is RunState => isRunState(withBonusDefaults(run));
+const isOldRun = (run: unknown): run is RunState =>
+  isRunState(bonusToEncounters(withBonusDefaults(run)));
 
 /** Renames a key on a plain object, leaving anything else untouched. */
 function renameKey(value: unknown, from: string, to: string): unknown {
@@ -113,4 +116,5 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   3: addHistoryAnimals,
   4: addBonus,
   5: addSeenTips,
+  6: addEncounters,
 };

@@ -64,9 +64,10 @@ async function main() {
       results,
       status: 'finished',
       roundEndsAt: null,
-      bonusCount: 0,
-      bonusResults: [],
-      bonusEndsAt: null,
+      encounterAfter: [],
+      encounterResults: [],
+      encounterEndsAt: null,
+      encounterRestarted: false,
     };
     bus.emit('runRestored', { state });
   } else {

@@ -14,7 +14,7 @@ export interface GameControllerDeps {
   readonly mode?: GameMode;
   readonly timing?: {
     readonly roundTimeMs: number;
-    readonly bonusQuestionMs?: number;
+    readonly encounterQuestionMs?: number;
     /** How long a prompt waits for the player before its timer starts (ROUND_START_GRACE_MS). */
     readonly startGraceMs?: number;
   };
@@ -43,12 +43,12 @@ export interface GameController {
   beginRound(): void;
   /**
    * Moves on from the reveal: to the next prompt, or to the results after the
-   * last one (to the bonus quiz first, on a quiz day). In the quiz it moves on
-   * from the intro or an explanation. The game waits until this is called.
+   * last one; an encounter after the prompt comes first (ENCOUNTER_AFTER). In
+   * an encounter it moves on from the answer. The game waits until this is called.
    */
   next(): void;
-  /** Answers the open bonus question: true or false. */
-  answerBonus(value: boolean): void;
+  /** Answers the open encounter question with a choice's index. */
+  answerEncounter(choice: number): void;
   /** Loads a saved run into a fresh controller. False (and no change) if it doesn't fit. */
   restore(saved: RunState): boolean;
   getState(): RunState;

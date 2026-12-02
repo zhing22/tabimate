@@ -16,7 +16,9 @@ const isEntry = (id: string, value: unknown): value is JournalEntry =>
   value.animalId === id &&
   isKey(value.firstFoundKey) &&
   Number.isInteger(value.timesFound) &&
-  Number(value.timesFound) >= 1 &&
+  // Only a befriended animal (v3 Step 9) can be in the journal without a find.
+  Number(value.timesFound) >= (value.befriended === true ? 0 : 1) &&
+  (value.befriended === undefined || typeof value.befriended === 'boolean') &&
   isLevelId(value.bestLevel) &&
   value.bestLevel !== 0;
 

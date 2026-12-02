@@ -40,6 +40,8 @@ export interface CollectionUiDeps {
   readonly delay?: Delay | undefined;
   /** Shared with the results, so only the screen asked for last shows. */
   readonly openScreen?: OpenScreen | undefined;
+  /** True while a wild encounter is on screen: toasts wait for it too. */
+  readonly inEncounter?: (() => boolean) | undefined;
 }
 
 const animalsText = (n: number) => (n === 1 ? '1 new animal' : `${n} new animals`);
@@ -50,12 +52,12 @@ export function createCollectionUi(deps: CollectionUiDeps) {
   const journalIds = () => Object.keys(deps.getCollection().journal);
   const historyIds = () =>
     deps.getStats().history.flatMap((day) => (day.animalIds ?? []).filter((id) => id !== null));
-  // Toasts show over the scene: they wait while a reveal or a pop-up is open,
-  // or the scene is hidden.
+  // Toasts show over the scene: they wait while a reveal, an encounter or a
+  // pop-up is open, or the scene is hidden.
   const toaster = createToaster(
     host.toasts,
     deps.delay,
-    () => host.hasOverlay || pageOpen() || sceneHidden(),
+    () => host.hasOverlay || deps.inEncounter?.() === true || pageOpen() || sceneHidden(),
   );
   const stops = [
     bus.on('journalUpdated', ({ newlyFound }) => {

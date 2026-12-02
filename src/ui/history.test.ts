@@ -129,7 +129,7 @@ describe("tomorrow's theme", () => {
       ANIMALS,
       {
         results: [],
-        bonusResults: [],
+        encounterResults: [],
         base: 0,
         multiplier: 1,
         score: 0,

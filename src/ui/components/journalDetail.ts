@@ -9,6 +9,14 @@ import { portrait } from './portrait';
 
 const timesText = (n: number) => (n === 1 ? 'Found once' : `Found ${n} times`);
 
+/** When it joined the journal and how: found as answers, befriended in an encounter, or both. */
+export function journalLine(entry: JournalEntry): string {
+  const since = formatDateKey(entry.firstFoundKey);
+  const friend = entry.befriended ? 'Befriended' : null;
+  if (entry.timesFound === 0) return `Befriended ${since}`;
+  return [`First found ${since}`, timesText(entry.timesFound), friend].filter(Boolean).join(' · ');
+}
+
 /**
  * A found animal's journal page: the animal moving (its sprite's walk, flap or
  * swim; an emoji hops), name, description, and one line
@@ -67,8 +75,6 @@ function detailMeta(animal: Animal, entry: JournalEntry | null): HTMLElement {
         )
       : null,
     animal.wiki && entry ? ' · ' : null,
-    entry
-      ? `First found ${formatDateKey(entry.firstFoundKey)} · ${timesText(entry.timesFound)}`
-      : null,
+    entry ? journalLine(entry) : null,
   );
 }

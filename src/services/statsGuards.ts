@@ -18,7 +18,14 @@ const isHistoryEntry = (value: unknown): value is HistoryEntry =>
   isTime(value.base) &&
   Array.isArray(value.levels) &&
   value.levels.every(isLevelId) &&
-  (value.animalIds === undefined || isAnimalList(value.animalIds, value.levels.length));
+  (value.animalIds === undefined || isAnimalList(value.animalIds, value.levels.length)) &&
+  (value.encounters === undefined || isEncounterCount(value.encounters));
+
+const isEncounterCount = (value: unknown): boolean =>
+  isObject(value) &&
+  isCount(value.correct) &&
+  isCount(value.total) &&
+  Number(value.correct) <= Number(value.total);
 
 /** One animal id or null per prompt, as many as the day's levels. */
 const isAnimalList = (value: unknown, length: number): boolean =>

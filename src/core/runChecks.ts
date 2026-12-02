@@ -1,6 +1,6 @@
 // Whether a saved run fits a puzzle (restore), and whether one run may replace
 // another on disk (two tabs, a reload). Pure.
-import { bonusFits, bonusProgress, sameBonusResults } from './bonus';
+import { encounterFits, encounterProgress, sameEncounterResults } from './encounter';
 import type { GameMode, MatchResult, Puzzle, RoundResult, RunState, RunStatus } from './types';
 
 // How many results each status allows, for a run of n prompts.
@@ -10,7 +10,7 @@ const RESULTS_FIT: Readonly<Record<RunStatus, (done: number, n: number) => boole
   idle: () => false,
   playing: (done, n) => done < n,
   revealing: (done) => done >= 1,
-  bonus: (done, n) => done === n,
+  encounter: (done) => done >= 1,
   finished: (done, n) => done === n,
 };
 
@@ -35,24 +35,28 @@ export function canRestore(saved: RunState, puzzle: Puzzle, mode: GameMode): boo
     inOrder &&
     deadlineFits &&
     RESULTS_FIT[saved.status](saved.results.length, n) &&
-    bonusFits(saved, puzzle.bonus?.length ?? 0)
+    encounterFits(
+      saved,
+      (puzzle.encounters ?? []).map((e) => e.afterPrompt),
+    )
   );
 }
 
 // Order of statuses for the same number of results: a round is revealed, then
-// the next one is played (playing(n) comes after revealing(n)). The bonus quiz
-// comes after the last reveal: it can never share a result count with playing.
+// its encounters follow, then the next one is played (playing(n) comes after
+// revealing(n) and encounter(n)).
 const STATUS_RANK: Readonly<Record<RunStatus, number>> = {
   idle: 0,
   revealing: 1,
-  playing: 2,
-  bonus: 2,
-  finished: 3,
+  encounter: 2,
+  playing: 3,
+  finished: 4,
 };
+const RANKS = 5;
 
-/** How far through a run a state is; grows with every transition, bonus steps included. */
+/** How far through a run a state is; grows with every transition, encounter steps included. */
 export const runProgress = (state: RunState): number =>
-  (state.results.length * 4 + STATUS_RANK[state.status]) * 100 + bonusProgress(state);
+  (state.results.length * RANKS + STATUS_RANK[state.status]) * 100 + encounterProgress(state);
 
 const sameMatch = (a: MatchResult, b: MatchResult): boolean =>
   a.level === b.level &&
@@ -75,12 +79,12 @@ export function canOverwrite(saved: RunState, next: RunState): boolean {
   if (saved.status === 'finished') return false;
   if (next.results.length < saved.results.length) return false;
   if (!saved.results.every((result, i) => sameResult(result, next.results[i]!))) return false;
-  if (!sameBonusResults(saved.bonusResults, next.bonusResults)) return false;
+  if (!sameEncounterResults(saved.encounterResults, next.encounterResults)) return false;
   const ahead = runProgress(next) - runProgress(saved);
   if (ahead !== 0) return ahead > 0;
   return (
     next.status === saved.status &&
     next.roundEndsAt === saved.roundEndsAt &&
-    next.bonusEndsAt === saved.bonusEndsAt
+    next.encounterEndsAt === saved.encounterEndsAt
   );
 }

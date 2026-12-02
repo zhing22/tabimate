@@ -13,9 +13,10 @@ const run: RunState = {
   promptCount: 3,
   status: 'finished',
   roundEndsAt: null,
-  bonusCount: 0,
-  bonusResults: [],
-  bonusEndsAt: null,
+  encounterAfter: [],
+  encounterResults: [],
+  encounterEndsAt: null,
+  encounterRestarted: false,
   results: [
     {
       promptId: 'a',

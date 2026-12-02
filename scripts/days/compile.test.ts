@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENCOUNTER_AFTER, ENCOUNTERS } from '../../src/config/encounters';
 import { readDayBundle } from '../../src/data/dayBundle';
 import { compileDay } from './compile';
 import { FIXTURE_PALETTES, fixtureDb, prompt } from './fixtureDb';
@@ -15,6 +16,8 @@ const prompts = new Map<string, PromptSource>([africa, asia, ...fillers].map((p)
 const day = (cr: Record<string, string>) => ({
   date: '2026-12-02',
   draft: false,
+  encounters: [],
+  encountersDraft: false,
   prompts: [...prompts.keys()].map((promptId) => ({
     promptId,
     cr: [cr[promptId] ?? 'saiga'],
@@ -84,6 +87,8 @@ describe('membership rules in the compiler (v3 Step 8)', () => {
     const day = {
       date: '2026-12-02',
       draft: false,
+      encounters: [],
+      encountersDraft: false,
       prompts: [...both.keys()].map((promptId) => ({
         promptId: promptId === 'africa' ? 'cats' : promptId,
         cr: [promptId === 'africa' ? 'cave-lion' : promptId === 'asia' ? 'saiga' : 'saiga'],
@@ -102,5 +107,44 @@ describe('membership rules in the compiler (v3 Step 8)', () => {
     expect(new Set(bundle.prompts[0]!.answers.map((a) => a.id))).toEqual(
       new Set(['big-cat', 'lion', 'tiger', 'cave-lion']), // not lion-genus: its representative isn't below it
     );
+  });
+});
+
+describe('encounters in the compiler (v3 Step 9)', () => {
+  const plain = compile().bundle;
+  /** An encounter after prompt n with an answer of `level` on it as the wild animal. */
+  const encounterAt = (n: number, level: number) => ({
+    afterPrompt: n,
+    animalId: plain.prompts[n - 1]!.answers.find((a) => a.level === level && a.kind === 'species')!
+      .id,
+    question: 'Which continent?',
+    choices: ['Africa', 'Asia', 'Europe', 'Oceania'],
+    answerIndex: 0,
+    explanation: 'Short.',
+  });
+  const withEncounters = (encounters: unknown[], encountersDraft = false) =>
+    compileDay({
+      day: { ...day({ africa: 'springbok', asia: 'saiga' }), encounters, encountersDraft } as never,
+      prompts,
+      db,
+      catalogue: new Set(['big-cat', 'lion', 'tiger', 'antelope']),
+      palettes: FIXTURE_PALETTES,
+    });
+
+  it("copies the day source's encounters into the bundle, checked by the game's reader", () => {
+    const encounters = ENCOUNTER_AFTER.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
+    const { bundle, problems } = withEncounters(encounters);
+    expect(problems).toEqual([]);
+    const read = readDayBundle(bundle, { file: 'test', key: '2026-12-02' });
+    expect(read.puzzle.encounters?.map((e) => e.animalId)).toEqual(
+      encounters.map((e) => e.animalId),
+    );
+  });
+
+  it('refuses a wild animal that is the CR, and encounters still in draft', () => {
+    const cr = ENCOUNTER_AFTER.map((n, i) => (i === 0 ? encounterAt(n, 5) : encounterAt(n, 4)));
+    expect(withEncounters(cr).problems.join()).toMatch(/EN answer/);
+    const ok = ENCOUNTER_AFTER.map((n) => encounterAt(n, ENCOUNTERS.animalLevel));
+    expect(withEncounters(ok, true).problems.join()).toMatch(/draft/);
   });
 });

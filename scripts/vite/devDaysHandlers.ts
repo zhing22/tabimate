@@ -2,6 +2,7 @@
 // by route action, each taking the compiler context, its route and the
 // request's JSON (undefined for a GET), and giving the reply. A thrown
 // DataError (a bad prompt or day) is a 422 naming the field.
+import type { EncounterItem } from '../../src/core/types.ts';
 import { writeJson } from '../lib/jsonFile.ts';
 import type { DaysContext } from './devDaysContext.ts';
 import type { DaysRoute } from './devDaysApi.ts';
@@ -12,6 +13,13 @@ export interface Reply {
 }
 
 type Action = DaysRoute['action'];
+
+/** What the editor sends to draft encounters: all of them, or one slot again. */
+interface DraftRequest {
+  readonly slot?: number;
+  readonly current?: readonly EncounterItem[];
+  readonly attempt?: number;
+}
 type RouteOf<A extends Action> = Extract<DaysRoute, { action: A }>;
 type Handler<A extends Action> = (
   ctx: DaysContext,
@@ -89,6 +97,12 @@ export const HANDLERS: { readonly [A in Action]: Handler<A> } = {
     return saved(path);
   }),
   compile: checked((ctx, { date }) => frozen(ctx, date) ?? compileDay(ctx, date)),
+  // Drafts the day's encounters (or one of them again) for the editor to review; saves nothing.
+  encounters: checked((ctx, { date }, json) => {
+    const { slot, current, attempt } = (json ?? {}) as DraftRequest;
+    const opts = { ...(slot === undefined ? {} : { slot, current: current ?? [] }), attempt };
+    return frozen(ctx, date) ?? ok(ctx.encounters.draftDay(ctx.db, date, opts));
+  }),
 };
 
 /** Runs the route's handler (the registry is typed per action; a route carries its own). */

@@ -4,7 +4,7 @@
 import { isLevelId } from '@/config/levels';
 import { isDateKey } from '@/core/date';
 import type {
-  BonusResult,
+  EncounterResult,
   GameMode,
   MatchResult,
   RoundResult,
@@ -29,7 +29,7 @@ const STATUSES = {
   idle: true,
   playing: true,
   revealing: true,
-  bonus: true,
+  encounter: true,
   finished: true,
 } satisfies Record<RunStatus, true>;
 const STRATEGIES = {
@@ -69,15 +69,18 @@ export const isRunState = (value: unknown): value is RunState =>
   value.results.every(isRoundResult) &&
   oneOf(STATUSES, value.status) &&
   (value.roundEndsAt === null || isTime(value.roundEndsAt)) &&
-  isCount(value.bonusCount) &&
-  Array.isArray(value.bonusResults) &&
-  value.bonusResults.every(isBonusResult) &&
-  (value.bonusEndsAt === null || isTime(value.bonusEndsAt));
+  Array.isArray(value.encounterAfter) &&
+  value.encounterAfter.every(isCount) &&
+  Array.isArray(value.encounterResults) &&
+  value.encounterResults.every(isEncounterResult) &&
+  (value.encounterEndsAt === null || isTime(value.encounterEndsAt)) &&
+  typeof value.encounterRestarted === 'boolean';
 
-function isBonusResult(value: unknown): value is BonusResult {
+function isEncounterResult(value: unknown): value is EncounterResult {
   return (
     isObject(value) &&
-    (value.answer === null || typeof value.answer === 'boolean') &&
+    (value.choice === null || isCount(value.choice)) &&
+    (value.animalId === null || typeof value.animalId === 'string') &&
     typeof value.correct === 'boolean' &&
     isTime(value.timeMs)
   );

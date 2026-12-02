@@ -102,7 +102,11 @@ async function load() {
  * and achievements), or what the directory has after DIRECTORY_WAIT_MS.
  */
 function collectionAnimals(directory: Directory, run: RunState): Promise<AnimalLookup> {
-  const found = run.results.flatMap((r) => (r.match.animalId ? [r.match.animalId] : []));
+  const found = [
+    ...run.results.flatMap((r) => (r.match.animalId ? [r.match.animalId] : [])),
+    // Befriended in encounters: they join the journal too.
+    ...run.encounterResults.flatMap((r) => (r.correct && r.animalId ? [r.animalId] : [])),
+  ];
   const ids = [...Object.keys(progress.getCollection().journal), ...found];
   const late = new Promise<AnimalLookup>((resolve) =>
     setTimeout(() => resolve(directory.current(ids)), DIRECTORY_WAIT_MS),

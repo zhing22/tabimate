@@ -346,10 +346,11 @@ describe('the v4 migration', () => {
   });
 });
 
-/** A run as saved before v5: no bonus fields. */
+/** A run as saved before v5: no bonus fields (nor the encounter fields that replaced them). */
 function withoutBonus(run: object): Record<string, unknown> {
   const copy: Record<string, unknown> = { ...run };
-  for (const key of ['bonusCount', 'bonusResults', 'bonusEndsAt']) delete copy[key];
+  for (const key of ['encounterAfter', 'encounterResults', 'encounterEndsAt', 'encounterRestarted'])
+    delete copy[key];
   return copy;
 }
 
