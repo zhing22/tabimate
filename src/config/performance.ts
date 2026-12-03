@@ -48,4 +48,6 @@ export const MATCH_BUDGET = {
 export const PORTRAIT_BUDGET = {
   animals: 200,
   reopenMs: 300,
+  /** A portrait job the recolour worker leaves unanswered this long moves to the main thread. */
+  workerTimeoutMs: 5_000,
 } as const;

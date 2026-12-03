@@ -8,11 +8,11 @@ import type { AnimalLookup } from '@/core/types';
 
 type Idle = (work: () => void) => void;
 
-/** requestIdleCallback where there is one, else a short timeout. */
+/** requestIdleCallback where there is one, else a gap (Safari), so the results stay responsive. */
 const whenIdle: Idle = (work) =>
   typeof requestIdleCallback === 'function'
     ? void requestIdleCallback(work)
-    : void setTimeout(work, 1);
+    : void setTimeout(work, PORTRAIT_CACHE.idleFallbackMs);
 
 /** The journal's most recent finds first (by the day first found), at most `count`. */
 export function recentFinds(journal: Journal, count: number): string[] {

@@ -11,16 +11,15 @@ import { parseArgs } from 'node:util';
 import { dailyKey, shiftKey } from '../src/core/date.ts';
 import { V3_FROM } from '../src/config/days.ts';
 import { nameCollisions } from '../src/data/checkNames.ts';
-import { dayBundleFile, readDayBundle } from '../src/data/dayBundle.ts';
 import { validateAnimals, validatePuzzle } from '../src/data/validate.ts';
 import {
   validateAnimalArt,
   validateMasterPalette,
   validatePalettes,
 } from '../src/data/validateArt.ts';
-import { parseAsepriteSheet } from '../src/scene/sprites/sheet.ts';
-import { buildAtlases } from './lib/atlas/build.ts';
 import { checkBonusFiles } from './lib/bonusFiles.ts';
+import { checkCompiledDays, encounterProblems } from './lib/compiledDays.ts';
+import { spriteProblems } from './lib/spriteChecks.ts';
 import type { ReleasedRecord } from './lib/released.ts';
 import { releaseReport } from './lib/releaseReport.ts';
 
@@ -58,19 +57,8 @@ if (palettes) {
   check('animal colours', () => validateAnimalArt(animalsJson, 'data/animals.json', palettes));
 }
 
-// Sprite sheets listed in the manifest must exist and parse.
-const sheets =
-  check('sprite manifest', () => readJson(`${SPRITES}/manifest.json`) as string[]) ?? [];
-for (const archetype of sheets) {
-  check(`sprite sheet ${archetype}`, () => {
-    if (!existsSync(`${SPRITES}/${archetype}.png`)) throw new Error(`${archetype}.png is missing`);
-    parseAsepriteSheet(readJson(`${SPRITES}/${archetype}.json`));
-  });
-}
-// Every sheet must pack into the atlases the game loads (v3 Step 10).
-await buildAtlases().catch((error: unknown) =>
-  problems.push(`sprite atlases: ${error instanceof Error ? error.message : String(error)}`),
-);
+// Sprite sheets: each exists and parses, and all pack into the atlases (v3 Step 10).
+problems.push(...(await spriteProblems(SPRITES)));
 
 // Every puzzle file, with the shared validator (dates, numbers, answers, names).
 const files = readdirSync(`${DATA}/puzzles`).filter((name) => name.endsWith('.json'));
@@ -93,25 +81,11 @@ if (animals) {
   }
 }
 
-// Compiled days (v3 Step 6, from V3_FROM): read with the game's own bundle
-// reader. Their names were checked when they were compiled (npm run
-// puzzles:compile); here the shape, and the release record below, guard them.
-const dayFiles = existsSync(`${DATA}/days`)
-  ? readdirSync(`${DATA}/days`).filter((name) => name.endsWith('.json'))
-  : [];
-/** Compiled days with their wild encounters (v3 Step 9). */
-const withEncounters = new Set<string>();
-for (const name of dayFiles) {
-  const key = name.replace(/\.json$/, '');
-  check(`days/${name}`, () => {
-    if (key < V3_FROM)
-      throw new Error(`is before V3_FROM (${V3_FROM}); the game plays puzzles/ then`);
-    const file = dayBundleFile(key);
-    const day = readDayBundle(readJson(`${DATA}/days/${name}`), { file, key });
-    if (day.puzzle.encounters) withEncounters.add(key);
-  });
-  keys.add(key);
-}
+// Compiled days (v3 Step 6, from V3_FROM), read with the game's own bundle reader.
+const days = checkCompiledDays(`${DATA}/days`);
+problems.push(...days.problems);
+const dayFiles = days.files;
+for (const name of dayFiles) keys.add(name.replace(/.json$/, ''));
 for (const key of [...keys].filter((k) => k >= V3_FROM && !dayFiles.includes(`${k}.json`))) {
   problems.push(
     `puzzles/${key}.json is on or after V3_FROM (${V3_FROM}): the game plays days/${key}.json, so compile it (npm run puzzles:compile)`,
@@ -125,13 +99,8 @@ const missing = needed.filter((key) => !keys.has(key));
 if (missing.length > 0) {
   problems.push(`missing puzzles for the next ${DAYS_AHEAD} SGT days: ${missing.join(', ')}`);
 }
-// Encounters for every upcoming compiled day (not today's: once live, a day is frozen as it is).
-const noEncounters = needed.filter((k) => k > today && k >= V3_FROM && !withEncounters.has(k));
-if (noEncounters.length > 0) {
-  problems.push(
-    `missing encounters for upcoming days: ${noEncounters.join(', ')} (npm run encounters:draft, review them in /dev/days.html, then compile)`,
-  );
-}
+// Encounters for every upcoming compiled day (v3 Step 9).
+problems.push(...encounterProblems(days, needed, today));
 // Older days' bonus quiz files: still valid, so past days keep reading them.
 const bonus = checkBonusFiles(`${DATA}/bonus`);
 problems.push(...bonus.problems);
@@ -190,5 +159,5 @@ if (values.record) {
 const last = [...keys].sort().at(-1);
 console.log(
   `Data OK: ${animals?.size ?? 0} animals, ${files.length} puzzles (last ${last}), ` +
-    `${sheets.length} sprite sheet(s); today is ${today}, the next ${DAYS_AHEAD} days are covered.`,
+    `${dayFiles.length} compiled day(s); today is ${today}, the next ${DAYS_AHEAD} days are covered.`,
 );

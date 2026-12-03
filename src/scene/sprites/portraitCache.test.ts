@@ -35,10 +35,13 @@ const blobs = (): PortraitBlobs => ({
 
 /** A store in memory, as Cache Storage would keep it. */
 function memoryStore(): PortraitStore & { size: () => number } {
-  const kept = new Map<string, PortraitBlobs>();
+  const kept = new Map<string, { version: string; blobs: PortraitBlobs }>();
   return {
-    get: (key) => Promise.resolve(kept.get(key) ?? null),
-    put: (key, b) => Promise.resolve(void kept.set(key, b)),
+    get: (slot, version) => {
+      const entry = kept.get(slot);
+      return Promise.resolve(entry?.version === version ? entry.blobs : null);
+    },
+    put: (slot, version, blobs) => Promise.resolve(void kept.set(slot, { version, blobs })),
     size: () => kept.size,
   };
 }

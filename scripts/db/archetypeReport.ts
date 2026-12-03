@@ -48,29 +48,23 @@ export function unmappedTaxa(
     .map(([name, n]) => [taxa.get(name)!, n]);
 }
 
-export function archetypeReport(
-  animals: readonly ReportAnimal[],
-  ancestorsOf: (id: string) => readonly ReportTaxon[],
-  top: number,
-): string {
+/** The "Animals per archetype" section: each sheet and how many animals it draws. */
+function perArchetype(animals: readonly ReportAnimal[]): string[] {
   const per = new Map<string, number>();
   for (const a of animals) count(per, a.archetype);
-  const noPalette = animals.filter((a) => !a.palette).length;
-  const onClass = animals.filter((a) => CLASS_SHEETS.has(a.archetype)).length;
   const rows = [...per].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const unmapped = unmappedTaxa(animals, ancestorsOf).slice(0, top);
   return [
-    '# Archetypes',
-    '',
-    `${animals.length} database animals, every one drawn by an archetype; ` +
-      `${onClass} by a whole-class sheet, ${noPalette} without a palette (drawn as emoji).`,
-    '',
     '## Animals per archetype',
     '',
     '| Archetype | Animals |',
     '| --- | ---: |',
     ...rows.map(([name, n]) => `| ${name}${CLASS_SHEETS.has(name) ? ' (class)' : ''} | ${n} |`),
-    '',
+  ];
+}
+
+/** The "Unmapped taxa" section: the orders and families to map or draw next. */
+function unmappedSection(unmapped: ReturnType<typeof unmappedTaxa>, top: number): string[] {
+  return [
     `## Unmapped taxa (top ${top})`,
     '',
     'Orders and families whose animals get only a class sheet: map them in db/archetypes.json, or draw a sheet.',
@@ -80,6 +74,25 @@ export function archetypeReport(
     ...unmapped.map(
       ([t, n]) => `| ${t.scientific} (${t.display}) | ${t.rank} | ${n} | ${t.sheet} |`,
     ),
+  ];
+}
+
+export function archetypeReport(
+  animals: readonly ReportAnimal[],
+  ancestorsOf: (id: string) => readonly ReportTaxon[],
+  top: number,
+): string {
+  const noPalette = animals.filter((a) => !a.palette).length;
+  const onClass = animals.filter((a) => CLASS_SHEETS.has(a.archetype)).length;
+  return [
+    '# Archetypes',
+    '',
+    `${animals.length} database animals, every one drawn by an archetype; ` +
+      `${onClass} by a whole-class sheet, ${noPalette} without a palette (drawn as emoji).`,
+    '',
+    ...perArchetype(animals),
+    '',
+    ...unmappedSection(unmappedTaxa(animals, ancestorsOf).slice(0, top), top),
     '',
   ].join('\n');
 }

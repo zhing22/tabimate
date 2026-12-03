@@ -34,7 +34,23 @@ describe('readAtlasIndex', () => {
     ['a row below the atlas', { y: 30 }],
     ['a tag past the last frame', { tags: { walk: { from: 0, to: 4, fps: 8 } } }],
     ['an unknown tier', { tier: 'gold' }],
+    ['a frame width of 0', { frameWidth: 0 }],
+    ['a frame height of 0', { frameHeight: 0 }],
+    ['no frames', { frames: 0 }],
   ])('refuses %s', (_name, sheet) => {
     expect(() => readAtlasIndex(index(sheet))).toThrow(/sheets\.bear/);
+  });
+});
+
+describe('readAtlasIndex, the whole file', () => {
+  it('refuses an index without its atlases or sheets', () => {
+    expect(() => readAtlasIndex({ sheets: {} })).toThrow(/atlases/);
+    expect(() => readAtlasIndex({ atlases: [] })).toThrow(/sheets/);
+    expect(() =>
+      readAtlasIndex({
+        atlases: [{ file: 'a.png', tier: 'gold', width: 1, height: 1 }],
+        sheets: {},
+      }),
+    ).toThrow(/tier/);
   });
 });

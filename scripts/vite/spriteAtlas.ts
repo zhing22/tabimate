@@ -7,6 +7,7 @@
 //   only ever loads the atlases.
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { ATLAS } from '../../src/config/data.ts';
 import { atlasIndex, buildAtlases, SPRITE_SOURCES, type BuiltAtlases } from '../lib/atlas/build.ts';
@@ -29,6 +30,19 @@ export async function writeAtlases(outDir: string): Promise<BuiltAtlases> {
   return built;
 }
 
+/** Answers one request under /assets/atlas/: the index, an atlas, or not ours (next). */
+function serveAtlas(atlases: BuiltAtlases, file: string, res: ServerResponse, next: () => void) {
+  if (ATLAS.dir + '/' + file === ATLAS.index) {
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify(atlasIndex(atlases, (a) => ATLAS.dir + '/' + a.name)));
+    return;
+  }
+  const atlas = atlases.atlases.find((a) => a.name === file);
+  if (!atlas) return next();
+  res.setHeader('Content-Type', 'image/png');
+  res.end(atlas.png);
+}
+
 /** The dev server's atlases: packed on first ask, and again after a sheet changes. */
 export function spriteAtlasDev(): Plugin {
   let built: Promise<BuiltAtlases> | null = null;
@@ -40,22 +54,13 @@ export function spriteAtlasDev(): Plugin {
       server.watcher.on('all', (_event, path) => {
         if (path.replace(/\\/g, '/').includes(SPRITE_SOURCES)) built = null;
       });
-      server.middlewares.use(`/${ATLAS.dir}/`, (req, res, next) => {
+      server.middlewares.use('/' + ATLAS.dir + '/', (req, res, next) => {
         const file = (req.url ?? '').split('?')[0]!.replace(/^\//, '');
         current().then(
-          (atlases) => {
-            if (`${ATLAS.dir}/${file}` === ATLAS.index) {
-              res.setHeader('Content-Type', 'application/json');
-              return res.end(JSON.stringify(atlasIndex(atlases, (a) => `${ATLAS.dir}/${a.name}`)));
-            }
-            const atlas = atlases.atlases.find((a) => a.name === file);
-            if (!atlas) return next();
-            res.setHeader('Content-Type', 'image/png');
-            res.end(atlas.png);
-          },
+          (atlases) => serveAtlas(atlases, file, res, next),
           (error: unknown) => {
             res.statusCode = 500;
-            res.end(`Sprite atlases could not be packed: ${String(error)}`);
+            res.end('Sprite atlases could not be packed: ' + String(error));
           },
         );
       });

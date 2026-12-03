@@ -1,4 +1,4 @@
-// A finished portrait as the UI shows it, and its cache key (v3 Step 10).
+// A finished portrait as the UI shows it, and its cache slot and version (v3 Step 10).
 import type { Palette } from '@/config/render';
 import type { PortraitImage } from '@/core/portrait';
 import { hashId } from '@/core/shard';
@@ -15,18 +15,13 @@ export const imageOf = (blobs: PortraitBlobs): PortraitImage => ({
     : {}),
 });
 
+/** A portrait's slot in the cache: one per animal and shiny state. */
+export const portraitSlot = (id: string, shiny: boolean): string =>
+  `${id}/${shiny ? 'shiny' : 'plain'}`;
+
 /**
- * A portrait's key: the animal, shiny or not, and a version made of its
- * palette, its sheet's version (atlas and place) and its cycle, so a change to
- * any of them makes the portrait again.
+ * What a portrait was made from: its palette, its sheet's version (atlas and
+ * place) and its cycle. A change to any of them makes the portrait again.
  */
-export function portraitKey(
-  id: string,
-  shiny: boolean,
-  palette: Palette,
-  sheet: string,
-  tag: string,
-): string {
-  const version = hashId(JSON.stringify([palette, sheet, tag])).toString(36);
-  return `${id}/${shiny ? 'shiny' : 'plain'}/${version}`;
-}
+export const portraitVersion = (palette: Palette, sheet: string, tag: string): string =>
+  hashId(JSON.stringify([palette, sheet, tag])).toString(36);

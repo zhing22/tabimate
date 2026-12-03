@@ -65,6 +65,23 @@ function borrowedPalette(from: ArtNode & { own: Art }, nodes: ReadonlyMap<string
   return rep?.own?.palette;
 }
 
+/** The archetype and look an animal without hand-set art borrows, and a palette if it borrows one. */
+function borrowed(node: ArtNode, nodes: ReadonlyMap<string, ArtNode>, map: ArchetypeMap) {
+  const source = nearestSource(node, nodes, map);
+  const classArt = node.class ? CLASS_ART[node.class] : DEFAULT_ART;
+  if (source && 'own' in source) {
+    const look = source.own.own;
+    return {
+      archetype: look.archetype,
+      look,
+      palette: borrowedPalette(source.own, nodes),
+      classArt,
+    };
+  }
+  const archetype = source ? source.mapped : classArt.archetype;
+  return { archetype, look: map.defaults.get(archetype) ?? classArt, palette: undefined, classArt };
+}
+
 /**
  * One animal's art: its own (hand-set); else the nearest hand-set ancestor's
  * look or the archetype of the nearest mapped taxon; else its class's, else
@@ -81,25 +98,12 @@ export function artFor(
     return palette ? { ...art, palette } : art;
   };
   if (hasOwn(node)) return withDefault(node.own);
-  const source = nearestSource(node, nodes, map);
-  const classArt = node.class ? CLASS_ART[node.class] : DEFAULT_ART;
-  const archetype =
-    source === null
-      ? classArt.archetype
-      : 'own' in source
-        ? source.own.own.archetype
-        : source.mapped;
-  const look =
-    source && 'own' in source ? source.own.own : (map.defaults.get(archetype) ?? classArt);
-  const palette = source && 'own' in source ? borrowedPalette(source.own, nodes) : undefined;
+  const { archetype, look, palette, classArt } = borrowed(node, nodes, map);
+  const size = 'size' in look ? look.size : classArt.size;
   return withDefault({
     archetype,
     movement: look.movement,
-    size: node.bodySize
-      ? SPRITE_SIZE_FOR_BODY[node.bodySize]
-      : 'size' in look
-        ? look.size
-        : classArt.size,
+    size: node.bodySize ? SPRITE_SIZE_FOR_BODY[node.bodySize] : size,
     tint: look.tint,
     emoji: look.emoji,
     ...(palette ? { palette } : {}),

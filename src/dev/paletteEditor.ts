@@ -1,172 +1,139 @@
 // Dev only: tune sprite palettes by eye (dev/palettes.html). Not in the build.
 // Reuses the game's recolor and palette helpers, so what you see is what ships.
+// One editor state; the steps (render, set a colour, load a palette or a
+// sheet) are functions over it; its pieces are in paletteParts.ts.
 import type { HexColour } from '@/config/colour';
 import type { Palette } from '@/config/render';
-import { BIOMES } from '@/config/biomes';
 import { createJsonLoader } from '@/data/jsonLoader';
 import { createAtlasSheets, loadSpriteArt, type SpriteArt } from '@/data/spriteArtSource';
-import { contrastRatio, deriveShades, snapToPalette } from '@/scene/sprites/paletteUtils';
+import { deriveShades, snapToPalette } from '@/scene/sprites/paletteUtils';
 import { readAtlasSheet } from '@/scene/sprites/pixelSpriteProvider';
+import { mountPaletteDrafts } from './paletteDrafts';
+import {
+  copyText,
+  fillSelect,
+  outlineWarnings,
+  readDrafts,
+  slotRows,
+  writeDrafts,
+  type SlotRow,
+} from './paletteParts';
+import { createPreview, type Preview } from './palettePreview';
 
 const loader = createJsonLoader({ baseUrl: '/' });
 const atlas = createAtlasSheets(loader);
-import { mountPaletteDrafts } from './paletteDrafts';
-import { createPreview, type Preview } from './palettePreview';
-
-const SLOTS = ['Outline', 'Base', 'Shadow', 'Highlight', 'Accent', 'Eye'] as const;
-const DRAFTS_KEY = 'tabimate.dev.paletteDrafts';
-/** Below this the outline melts into the background behind it. */
-const MIN_OUTLINE_CONTRAST = 1.8;
-
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
-type Drafts = Record<string, HexColour[]>;
-function readDrafts(): Drafts {
-  try {
-    return JSON.parse(localStorage.getItem(DRAFTS_KEY) ?? '{}') as Drafts;
-  } catch {
-    return {};
-  }
-}
-function writeDrafts(drafts: Drafts) {
-  try {
-    localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
-  } catch {
-    // Private mode or full: drafts are a convenience, editing still works.
-  }
+interface Editor {
+  readonly art: SpriteArt;
+  readonly sheet: HTMLSelectElement;
+  readonly palette: HTMLSelectElement;
+  readonly derive: HTMLInputElement;
+  readonly snap: HTMLInputElement;
+  rows: readonly SlotRow[];
+  colours: HexColour[];
+  preview: Preview | null;
+  /** The auto palette draft being tuned, if any (paletteDrafts.ts): not a palettes.json edit. */
+  draftId: string | null;
 }
 
-function fillSelect(select: HTMLSelectElement, options: readonly string[]) {
-  select.replaceChildren(
-    ...options.map((name) =>
-      Object.assign(document.createElement('option'), { value: name, textContent: name }),
-    ),
+function render(ed: Editor) {
+  ed.rows.forEach(({ picker, text }, slot) => {
+    picker.value = text.value = ed.colours[slot]!;
+    picker.disabled = text.disabled = ed.derive.checked && (slot === 2 || slot === 3);
+  });
+  const stray = ed.preview?.setPalette(ed.colours as unknown as Palette) ?? [];
+  const warnings = outlineWarnings(ed.colours[0]!);
+  if (stray.length) warnings.push(`Sheet has non-template colours: ${stray.join(' ')}`);
+  $('#warnings').replaceChildren(
+    ...warnings.map((w) => Object.assign(document.createElement('li'), { textContent: w })),
   );
+  $('#json').textContent = `"${ed.draftId ?? ed.palette.value}": ${JSON.stringify(ed.colours)}`;
+}
+
+/** Keeps an edit as a draft in this browser; one that matches palettes.json again is dropped. */
+function saveDraft(ed: Editor) {
+  if (ed.draftId) return; // an auto draft is approved through its own list
+  const drafts = readDrafts();
+  const file = ed.art.palettes.get(ed.palette.value) ?? [];
+  const same = ed.colours.length === file.length && ed.colours.every((hex, i) => hex === file[i]);
+  if (same) delete drafts[ed.palette.value];
+  else drafts[ed.palette.value] = ed.colours;
+  writeDrafts(drafts);
+  $('#draft-note').hidden = same;
+}
+
+function setColour(ed: Editor, slot: number, hex: HexColour) {
+  const fit = (h: HexColour) => (ed.snap.checked ? snapToPalette(h, ed.art.master) : h);
+  ed.colours[slot] = fit(hex);
+  if (ed.derive.checked && slot === 1) {
+    const { shadow, highlight } = deriveShades(ed.colours[1]!);
+    ed.colours[2] = fit(shadow);
+    ed.colours[3] = fit(highlight);
+  }
+  render(ed);
+  saveDraft(ed); // only a real edit makes a draft, never just opening a palette
+}
+
+function loadPalette(ed: Editor, fromFile = false) {
+  ed.draftId = null;
+  const saved = fromFile ? undefined : readDrafts()[ed.palette.value];
+  ed.colours = [...(saved ?? ed.art.palettes.get(ed.palette.value) ?? [])];
+  $('#draft-note').hidden = !saved;
+  render(ed);
+}
+
+async function loadSheet(ed: Editor) {
+  ed.preview?.destroy();
+  ed.preview = createPreview($('#preview'), readAtlasSheet(await atlas(ed.sheet.value)));
+  render(ed);
+}
+
+function wire(ed: Editor) {
+  ed.sheet.addEventListener('change', () => void loadSheet(ed));
+  ed.palette.addEventListener('change', () => loadPalette(ed));
+  ed.derive.addEventListener('change', () => setColour(ed, 1, ed.colours[1]!));
+  ed.snap.addEventListener('change', () =>
+    ed.colours.forEach((hex, slot) => setColour(ed, slot, hex)),
+  );
+  $('#reset').addEventListener('click', () => {
+    const drafts = readDrafts();
+    delete drafts[ed.palette.value];
+    writeDrafts(drafts);
+    loadPalette(ed, true);
+  });
+  $('#copy').addEventListener('click', () => copyText($('#copy'), $('#json').textContent ?? ''));
 }
 
 async function main(art: SpriteArt) {
-  const archetype = $<HTMLSelectElement>('#archetype');
-  const paletteSelect = $<HTMLSelectElement>('#palette');
-  const derive = $<HTMLInputElement>('#derive');
-  const snap = $<HTMLInputElement>('#snap');
-  fillSelect(archetype, art.sheets);
-  fillSelect(paletteSelect, [...art.palettes.keys()]);
-
-  const rows = SLOTS.map((label, slot) => {
-    const picker = Object.assign(document.createElement('input'), { type: 'color' });
-    const text = Object.assign(document.createElement('input'), {
-      type: 'text',
-      size: 8,
-      spellcheck: false,
-    });
-    const row = document.createElement('label');
-    row.className = 'slot';
-    row.append(`${slot} ${label}`, picker, text);
-    $('#slots').append(row);
-    picker.addEventListener('input', () => setColour(slot, picker.value as HexColour));
-    text.addEventListener('change', () => {
-      if (/^#[0-9a-f]{6}$/i.test(text.value))
-        setColour(slot, text.value.toLowerCase() as HexColour);
-      else text.value = colours[slot]!;
-    });
-    return { picker, text };
-  });
-
-  let colours: HexColour[] = [];
-  let preview: Preview | null = null;
-  /** The auto palette draft being tuned, if any (paletteDrafts.ts): not a palettes.json edit. */
-  let draftId: string | null = null;
-
-  function render() {
-    rows.forEach(({ picker, text }, slot) => {
-      picker.value = text.value = colours[slot]!;
-      const derived = derive.checked && (slot === 2 || slot === 3);
-      picker.disabled = text.disabled = derived;
-    });
-    const stray = preview?.setPalette(colours as unknown as Palette) ?? [];
-    const warnings = BIOMES.flatMap((biome) =>
-      (['skyBottom', 'ground'] as const).flatMap((where) => {
-        const ratio = contrastRatio(colours[0]!, biome.palette[where]);
-        return ratio < MIN_OUTLINE_CONTRAST
-          ? [
-              `Outline is hard to see on ${biome.name} ${where === 'ground' ? 'ground' : 'sky'} (${ratio.toFixed(2)}:1)`,
-            ]
-          : [];
-      }),
-    );
-    if (stray.length) warnings.push(`Sheet has non-template colours: ${stray.join(' ')}`);
-    $('#warnings').replaceChildren(
-      ...warnings.map((w) => Object.assign(document.createElement('li'), { textContent: w })),
-    );
-    $('#json').textContent = `"${draftId ?? paletteSelect.value}": ${JSON.stringify(colours)}`;
-  }
-
-  /** Keeps an edit as a draft; one that matches palettes.json again is dropped. */
-  function saveDraft() {
-    if (draftId) return; // an auto draft is approved through its own list
-    const drafts = readDrafts();
-    const file = art.palettes.get(paletteSelect.value) ?? [];
-    const same = colours.length === file.length && colours.every((hex, i) => hex === file[i]);
-    if (same) delete drafts[paletteSelect.value];
-    else drafts[paletteSelect.value] = colours;
-    writeDrafts(drafts);
-    $('#draft-note').hidden = same;
-  }
-
-  function setColour(slot: number, hex: HexColour) {
-    const fit = (h: HexColour) => (snap.checked ? snapToPalette(h, art.master) : h);
-    colours[slot] = fit(hex);
-    if (derive.checked && slot === 1) {
-      const { shadow, highlight } = deriveShades(colours[1]!);
-      colours[2] = fit(shadow);
-      colours[3] = fit(highlight);
-    }
-    render();
-    saveDraft(); // only a real edit makes a draft, never just opening a palette
-  }
-
-  function loadPalette(fromFile = false) {
-    draftId = null;
-    const saved = fromFile ? undefined : readDrafts()[paletteSelect.value];
-    colours = [...(saved ?? art.palettes.get(paletteSelect.value) ?? [])];
-    $('#draft-note').hidden = !saved;
-    render();
-  }
-
-  async function loadArchetype() {
-    preview?.destroy();
-    preview = createPreview($('#preview'), readAtlasSheet(await atlas(archetype.value)));
-    render();
-  }
-
-  archetype.addEventListener('change', () => void loadArchetype());
-  paletteSelect.addEventListener('change', () => loadPalette());
-  derive.addEventListener('change', () => setColour(1, colours[1]!));
-  snap.addEventListener('change', () => colours.forEach((hex, slot) => setColour(slot, hex)));
-  $('#reset').addEventListener('click', () => {
-    const drafts = readDrafts();
-    delete drafts[paletteSelect.value];
-    writeDrafts(drafts);
-    loadPalette(true);
-  });
-  $('#copy').addEventListener('click', () => {
-    const text = $('#json').textContent ?? '';
-    void navigator.clipboard.writeText(text).then(
-      () => ($('#copy').textContent = 'Copied!'),
-      () => ($('#copy').textContent = 'Select the text below to copy'),
-    );
-    setTimeout(() => ($('#copy').textContent = 'Copy as JSON'), 1500);
-  });
-
-  loadPalette();
-  await loadArchetype();
+  const ed: Editor = {
+    art,
+    sheet: $<HTMLSelectElement>('#archetype'),
+    palette: $<HTMLSelectElement>('#palette'),
+    derive: $<HTMLInputElement>('#derive'),
+    snap: $<HTMLInputElement>('#snap'),
+    rows: [],
+    colours: [],
+    preview: null,
+    draftId: null,
+  };
+  fillSelect(ed.sheet, art.sheets);
+  fillSelect(ed.palette, [...art.palettes.keys()]);
+  ed.rows = slotRows(
+    $('#slots'),
+    (slot, hex) => setColour(ed, slot, hex),
+    (slot) => ed.colours[slot]!,
+  );
+  wire(ed);
+  loadPalette(ed);
+  await loadSheet(ed);
   await mountPaletteDrafts($('#drafts'), {
     edit(id, palette) {
-      draftId = id;
-      colours = [...palette];
-      render();
+      ed.draftId = id;
+      ed.colours = [...palette];
+      render(ed);
     },
-    colours: (id) => (draftId === id ? colours : null),
+    colours: (id) => (ed.draftId === id ? ed.colours : null),
   });
 }
 

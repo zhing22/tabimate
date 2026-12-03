@@ -5,7 +5,7 @@ import type { Animal, AnimalLookup, Movement } from '@/core/types';
 import { spritePalette } from './paletteUtils';
 import { playerStill } from './playerArt';
 import { cachedPortraits, type PortraitStore } from './portraitCache';
-import { imageOf, portraitKey } from './portraitImage';
+import { imageOf, portraitSlot, portraitVersion } from './portraitImage';
 import { createPortraitMaker, type MakePortrait } from './portraitMaker';
 import { recolor, type Pixels } from './recolor';
 import type { SheetInfo } from './sheet';
@@ -19,8 +19,9 @@ export interface StillPortraitOptions {
   /** The traveller's still (playerArt.ts); tests swap it out. */
   readonly player?: () => PortraitImage | null;
   /**
-   * Makes the UI still and its cycle at once, on the main thread (tests).
-   * Without it, portraits come from `maker` and are kept in `store`.
+   * Tests only: makes the UI still and its cycle at once, on the main thread,
+   * skipping the maker and the store. Without it, portraits come from
+   * `maker` and are kept in `store`.
    */
   readonly toPortrait?: (pixels: Pixels, sheet: SheetInfo, tag: string) => PortraitImage;
   /** Where portraits are made (v3 Step 10): the recolour worker, else the main thread. */
@@ -98,16 +99,21 @@ async function makePortrait(
   if (!palette) return null;
   const tag = MOVE_TAG[animal.movement];
   if (options.toPortrait) {
+    // Tests only: made at once on the main thread, never kept.
     const loaded = await sheet(source.archetype);
     const { pixels } = recolor(loaded.pixels, TEMPLATE_KEYS, palette);
     return options.toPortrait(pixels, loaded.info, tag);
   }
-  const version = sheetVersions?.get(source.archetype) ?? source.archetype;
-  const key = portraitKey(animal.id, shiny, palette, version, tag);
-  const kept = await store.get(key);
+  const slot = portraitSlot(animal.id, shiny);
+  const version = portraitVersion(
+    palette,
+    sheetVersions?.get(source.archetype) ?? source.archetype,
+    tag,
+  );
+  const kept = await store.get(slot, version);
   if (kept) return imageOf(kept);
   const loaded = await sheet(source.archetype);
   const blobs = await maker()({ pixels: loaded.pixels, info: loaded.info, palette, tag });
-  void store.put(key, blobs);
+  void store.put(slot, version, blobs);
   return imageOf(blobs);
 }

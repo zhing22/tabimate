@@ -42,4 +42,6 @@ export const PORTRAIT_CACHE = {
   name: 'portraits-v1',
   prefix: '/__portraits/',
   prefetch: 40,
+  /** Without requestIdleCallback (Safari), the gap between two prefetched portraits. */
+  idleFallbackMs: 50,
 } as const;

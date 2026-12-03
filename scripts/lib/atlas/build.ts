@@ -8,7 +8,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { ATLAS, type SpriteTier } from '../../../src/config/data.ts';
-import { packAtlases } from './pack.ts';
+import { packAtlases, type Packing } from './pack.ts';
+import { encodeAtlases } from './encode.ts';
 import { sheetRow, type Rgba, type SheetRow } from './sheetRow.ts';
 
 export const SPRITE_SOURCES = 'public/assets/sprites';
@@ -60,65 +61,40 @@ async function readSheet(dir: string, name: string) {
   }
 }
 
-function compose(
-  width: number,
-  height: number,
-  parts: readonly { row: SheetRow; x: number; y: number }[],
-) {
-  const data = new Uint8Array(width * height * 4);
-  for (const { row, x, y } of parts) {
-    const { pixels } = row;
-    for (let r = 0; r < pixels.height; r++) {
-      const src = r * pixels.width * 4;
-      data.set(pixels.data.subarray(src, src + pixels.width * 4), ((y + r) * width + x) * 4);
-    }
-  }
-  return sharp(data, { raw: { width, height, channels: 4 } })
-    .png({ compressionLevel: 9 })
-    .toBuffer();
+export type ReadSheet = Awaited<ReturnType<typeof readSheet>>;
+
+/** Where each sheet ended up, with its frames and tags, by name. */
+function sheetEntries(packing: Packing, rows: ReadonlyMap<string, ReadSheet>) {
+  const entries = packing.placed.map((p) => {
+    const { row, tier } = rows.get(p.name)!;
+    const { frameWidth, frameHeight, frames, tags } = row;
+    const entry: AtlasSheetEntry = {
+      atlas: p.atlas,
+      x: p.x,
+      y: p.y,
+      frameWidth,
+      frameHeight,
+      frames,
+      tags,
+      tier,
+    };
+    return [p.name, entry] as const;
+  });
+  return Object.fromEntries(entries.sort((a, b) => a[0].localeCompare(b[0])));
 }
 
 export async function buildAtlases(dir = SPRITE_SOURCES): Promise<BuiltAtlases> {
   const names = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')) as string[];
   const sheets = await Promise.all(names.map((name) => readSheet(dir, name)));
   const rows = new Map(sheets.map((s) => [s.name, s]));
-  const packing = packAtlases(
-    sheets.map((s) => ({
-      name: s.name,
-      group: s.tier,
-      width: s.row.pixels.width,
-      height: s.row.pixels.height,
-    })),
-    ATLAS.tiers,
-    ATLAS.maxSize,
-  );
-  const counts = new Map<string, number>();
-  const atlases = await Promise.all(
-    packing.atlases.map(async (a, i) => {
-      const n = counts.get(a.group) ?? 0;
-      counts.set(a.group, n + 1);
-      const parts = packing.placed
-        .filter((p) => p.atlas === i)
-        .map((p) => ({ ...p, row: rows.get(p.name)!.row }));
-      const png = await compose(Math.max(1, a.width), Math.max(1, a.height), parts);
-      return {
-        name: `${a.group}-${n}.png`,
-        tier: a.group as SpriteTier,
-        width: a.width,
-        height: a.height,
-        png,
-      };
-    }),
-  );
-  const entries = packing.placed.map((p) => {
-    const { row, tier } = rows.get(p.name)!;
-    const { frameWidth, frameHeight, frames, tags } = row;
-    return [
-      p.name,
-      { atlas: p.atlas, x: p.x, y: p.y, frameWidth, frameHeight, frames, tags, tier },
-    ] as const;
-  });
-  return { atlases, sheets: Object.fromEntries(entries.sort((a, b) => a[0].localeCompare(b[0]))) };
+  const items = sheets.map((s) => ({
+    name: s.name,
+    group: s.tier,
+    width: s.row.pixels.width,
+    height: s.row.pixels.height,
+  }));
+  const packing = packAtlases(items, ATLAS.tiers, ATLAS.maxSize);
+  return { atlases: await encodeAtlases(packing, rows), sheets: sheetEntries(packing, rows) };
 }
 
 /** The index the game reads, with each atlas at the path `fileOf` gives it. */
