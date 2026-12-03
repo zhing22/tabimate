@@ -83,6 +83,9 @@
 
 .journal-cell {
   display: grid;
+  /* Hundreds of finds: cells off screen skip layout and paint (v3 Step 10). */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6rem;
   background: rgb(255 255 255 / 0.45);
   border-radius: var(--radius-2);
   box-shadow: inset 0 0 0 1px rgb(143 106 63 / 0.35);

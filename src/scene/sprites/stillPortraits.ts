@@ -4,9 +4,12 @@ import type { PortraitImage, Portraits } from '@/core/portrait';
 import type { Animal, AnimalLookup, Movement } from '@/core/types';
 import { spritePalette } from './paletteUtils';
 import { playerStill } from './playerArt';
+import { cachedPortraits, type PortraitStore } from './portraitCache';
+import { imageOf, portraitKey } from './portraitImage';
+import { createPortraitMaker, type MakePortrait } from './portraitMaker';
 import { recolor, type Pixels } from './recolor';
 import type { SheetInfo } from './sheet';
-import { portraitOfSheet, type LoadedSheet, type PixelArt } from './sheetImages';
+import type { LoadedSheet, PixelArt } from './sheetImages';
 
 export interface StillPortraitOptions {
   readonly loadArt: () => Promise<PixelArt>;
@@ -15,8 +18,15 @@ export interface StillPortraitOptions {
   readonly animals: AnimalLookup;
   /** The traveller's still (playerArt.ts); tests swap it out. */
   readonly player?: () => PortraitImage | null;
-  /** Makes the UI still and its cycle. Tests swap it out. */
+  /**
+   * Makes the UI still and its cycle at once, on the main thread (tests).
+   * Without it, portraits come from `maker` and are kept in `store`.
+   */
   readonly toPortrait?: (pixels: Pixels, sheet: SheetInfo, tag: string) => PortraitImage;
+  /** Where portraits are made (v3 Step 10): the recolour worker, else the main thread. */
+  readonly maker?: MakePortrait;
+  /** Where finished portraits are kept between visits (Cache Storage). */
+  readonly store?: PortraitStore;
 }
 
 /** The cycle a portrait plays: how the animal gets about (the sheet's walk if it lacks it). */
@@ -25,12 +35,14 @@ const MOVE_TAG: Readonly<Record<Movement, string>> = { land: 'walk', sky: 'flap'
 /**
  * Pixel portraits of any animal, for the UI (the Field Journal), without the
  * scene: the scene registers sprites for today's animals only. Each sheet and
- * each portrait is made once, on first ask; null asks for the traveller
- * (code-drawn, no sheet). Null where there is no sheet or
- * palette, or something failed to load: the UI shows the emoji.
+ * each portrait is made once, on first ask, off the main thread where it can
+ * be, and kept between visits (v3 Step 10); null asks for the traveller
+ * (code-drawn, no sheet). Null where there is no sheet or palette, or
+ * something failed to load: the UI shows the emoji.
  */
 export function createStillPortraits(options: StillPortraitOptions): Portraits {
   let art: Promise<PixelArt> | undefined;
+  let maker: MakePortrait | undefined;
   const sheets = new Map<string, Promise<LoadedSheet>>();
   const made = new Map<string, Promise<PortraitImage | null>>();
   let warned = false; // one warning, not one per animal
@@ -40,6 +52,8 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
     art: () => (art ??= options.loadArt()),
     sheet: (archetype) =>
       sheets.get(archetype) ?? sheets.set(archetype, options.loadSheet(archetype)).get(archetype)!,
+    maker: () => (maker ??= options.maker ?? createPortraitMaker()),
+    store: options.store ?? cachedPortraits(globalThis.caches),
   };
 
   return (animal, shiny) => {
@@ -58,27 +72,42 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
   };
 }
 
-/** The art and sheets, each loaded once and shared by every portrait. */
+/** The art and sheets, each loaded once, and where portraits are made and kept. */
 interface Sources {
   readonly options: StillPortraitOptions;
   readonly art: () => Promise<PixelArt>;
   readonly sheet: (archetype: string) => Promise<LoadedSheet>;
+  readonly maker: () => MakePortrait;
+  readonly store: PortraitStore;
 }
 
-/** One portrait: the source animal's sheet in its colours, playing how it moves. */
+/**
+ * One portrait: the source animal's sheet in its colours, playing how it
+ * moves; from the store when it was made before (then no sheet is loaded).
+ */
 async function makePortrait(
   animal: Animal,
   shiny: boolean,
-  { options, art, sheet }: Sources,
+  { options, art, sheet, maker, store }: Sources,
 ): Promise<PortraitImage | null> {
-  const { animals, palettes, sheets } = await art();
+  const { animals, palettes, sheets, sheetVersions } = await art();
   const source = representativeFor(animal, options.animals);
   const colours = animals.get(source.id);
   if (!colours || !sheets.includes(source.archetype)) return null;
   const palette = spritePalette(colours, shiny, palettes, source !== animal);
   if (!palette) return null;
+  const tag = MOVE_TAG[animal.movement];
+  if (options.toPortrait) {
+    const loaded = await sheet(source.archetype);
+    const { pixels } = recolor(loaded.pixels, TEMPLATE_KEYS, palette);
+    return options.toPortrait(pixels, loaded.info, tag);
+  }
+  const version = sheetVersions?.get(source.archetype) ?? source.archetype;
+  const key = portraitKey(animal.id, shiny, palette, version, tag);
+  const kept = await store.get(key);
+  if (kept) return imageOf(kept);
   const loaded = await sheet(source.archetype);
-  const { pixels } = recolor(loaded.pixels, TEMPLATE_KEYS, palette);
-  const toPortrait = options.toPortrait ?? portraitOfSheet;
-  return toPortrait(pixels, loaded.info, MOVE_TAG[animal.movement]);
+  const blobs = await maker()({ pixels: loaded.pixels, info: loaded.info, palette, tag });
+  void store.put(key, blobs);
+  return imageOf(blobs);
 }

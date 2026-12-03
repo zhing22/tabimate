@@ -1,0 +1,1388 @@
+{
+  "drafts": {
+    "common-hoopoe": {
+      "display": "Common hoopoe",
+      "archetype": "songbird",
+      "colours": ["orange", "black", "white"],
+      "palette": ["#181425", "#f77622", "#a22633", "#e4a672", "#262b44", "#181425"]
+    },
+    "asian-water-buffalo": {
+      "display": "Asian Water Buffalo",
+      "archetype": "mammal",
+      "colours": ["grey", "black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "common-blackbird": {
+      "display": "Common blackbird",
+      "archetype": "songbird",
+      "colours": ["black", "brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#733e39", "#ffffff"]
+    },
+    "common-quail": {
+      "display": "Common quail",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "least-weasel": {
+      "display": "Least weasel",
+      "archetype": "small-carnivore",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "common-cuckoo": {
+      "display": "Common cuckoo",
+      "archetype": "songbird",
+      "colours": ["grey", "white"],
+      "pattern": ["bands"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "rock-dove": {
+      "display": "Rock dove",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "eurasian-golden-oriole": {
+      "display": "Eurasian golden oriole",
+      "archetype": "songbird",
+      "colours": ["yellow", "black"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#262b44", "#181425"]
+    },
+    "white-wagtail": {
+      "display": "White wagtail",
+      "archetype": "songbird",
+      "colours": ["grey", "black", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "eurasian-jay": {
+      "display": "Eurasian jay",
+      "archetype": "magpie",
+      "colours": ["brown", "pink"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#e8b796", "#ffffff"]
+    },
+    "great-tit": {
+      "display": "Great tit",
+      "archetype": "songbird",
+      "colours": ["yellow", "black"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#262b44", "#181425"]
+    },
+    "stoat": {
+      "display": "Stoat",
+      "archetype": "small-carnivore",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "coyote": {
+      "display": "American jackal",
+      "archetype": "canine",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "western-jackdaw": {
+      "display": "Western jackdaw",
+      "archetype": "magpie",
+      "colours": ["black", "grey"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#8b9bb4", "#ffffff"]
+    },
+    "great-cormorant": {
+      "display": "Great cormorant",
+      "archetype": "booby",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "african-buffalo": {
+      "display": "African buffalo",
+      "archetype": "mammal",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "eurasian-sparrowhawk": {
+      "display": "Eurasian sparrowhawk",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "pattern": ["bands"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "european-goldfinch": {
+      "display": "European goldfinch",
+      "archetype": "songbird",
+      "colours": ["brown", "red", "yellow"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#a22633", "#ffffff"]
+    },
+    "european-wildcat": {
+      "display": "European wildcat",
+      "archetype": "mammal",
+      "colours": ["grey", "brown"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "eurasian-coot": {
+      "display": "Eurasian coot",
+      "archetype": "songbird",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "rook": {
+      "display": "Rook",
+      "archetype": "magpie",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "black-kite": {
+      "display": "Black kite",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-carp": {
+      "display": "Wild Common Carp",
+      "archetype": "fish",
+      "colours": ["brown", "yellow"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#feae34", "#ffffff"]
+    },
+    "eurasian-tree-sparrow": {
+      "display": "Eurasian tree sparrow",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-nightingale": {
+      "display": "Common nightingale",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "eurasian-bullfinch": {
+      "display": "Eurasian bullfinch",
+      "archetype": "songbird",
+      "colours": ["pink", "grey", "black"],
+      "palette": ["#181425", "#e8b796", "#d77643", "#ead4aa", "#8b9bb4", "#181425"]
+    },
+    "golden-jackal": {
+      "display": "Golden jackal",
+      "archetype": "canine",
+      "colours": ["brown", "yellow"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#feae34", "#ffffff"]
+    },
+    "hooded-crow": {
+      "display": "Hooded crow",
+      "archetype": "magpie",
+      "colours": ["grey", "black"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "common-buzzard": {
+      "display": "Common buzzard",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "little-grebe": {
+      "display": "Little grebe",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-moorhen": {
+      "display": "Common moorhen",
+      "archetype": "songbird",
+      "colours": ["black"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "western-capercaillie": {
+      "display": "Western capercaillie",
+      "archetype": "songbird",
+      "colours": ["black", "brown"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#733e39", "#ffffff"]
+    },
+    "common-pheasant": {
+      "display": "Common pheasant",
+      "archetype": "songbird",
+      "colours": ["brown", "orange"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#f77622", "#ffffff"]
+    },
+    "eurasian-chaffinch": {
+      "display": "Eurasian chaffinch",
+      "archetype": "songbird",
+      "colours": ["pink", "brown", "grey"],
+      "palette": ["#181425", "#e8b796", "#d77643", "#ead4aa", "#733e39", "#181425"]
+    },
+    "great-crested-grebe": {
+      "display": "Great crested grebe",
+      "archetype": "songbird",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "housefly": {
+      "display": "Housefly",
+      "archetype": "insect",
+      "colours": ["grey", "black"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "european-pine-marten": {
+      "display": "European pine marten",
+      "archetype": "small-carnivore",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "eurasian-skylark": {
+      "display": "Eurasian skylark",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "eurasian-teal": {
+      "display": "Eurasian teal",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "european-bison": {
+      "display": "European bison",
+      "archetype": "mammal",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "northern-pike": {
+      "display": "Northern pike",
+      "archetype": "fish",
+      "colours": ["green"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#181425", "#181425"]
+    },
+    "common-wood-pigeon": {
+      "display": "Common wood pigeon",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "egyptian-vulture": {
+      "display": "Egyptian vulture",
+      "archetype": "songbird",
+      "colours": ["white", "black"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#262b44", "#181425"]
+    },
+    "grey-partridge": {
+      "display": "Grey partridge",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "common-swift": {
+      "display": "Common swift",
+      "archetype": "swallow",
+      "colours": ["brown", "black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#262b44", "#ffffff"]
+    },
+    "ruddy-shelduck": {
+      "display": "Ruddy shelduck",
+      "archetype": "songbird",
+      "colours": ["orange"],
+      "palette": ["#181425", "#f77622", "#a22633", "#e4a672", "#e4a672", "#181425"]
+    },
+    "western-yellow-wagtail": {
+      "display": "Western yellow wagtail",
+      "archetype": "songbird",
+      "colours": ["yellow", "green"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#3e8948", "#181425"]
+    },
+    "eurasian-bittern": {
+      "display": "Eurasian bittern",
+      "archetype": "heron",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "gadwall": {
+      "display": "Gadwall",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "jungle-cat": {
+      "display": "Jungle cat",
+      "archetype": "mammal",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "western-cattle-egret": {
+      "display": "Western cattle egret",
+      "archetype": "heron",
+      "colours": ["white"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#ffffff", "#181425"]
+    },
+    "adder": {
+      "display": "Adder",
+      "archetype": "snake",
+      "colours": ["grey", "black"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "carrion-crow": {
+      "display": "Carrion crow",
+      "archetype": "magpie",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "eurasian-collared-dove": {
+      "display": "Eurasian collared dove",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "european-bee-eater": {
+      "display": "European bee-eater",
+      "archetype": "songbird",
+      "colours": ["blue", "yellow", "brown"],
+      "palette": ["#181425", "#5a6988", "#262b44", "#8b9bb4", "#feae34", "#181425"]
+    },
+    "pallass-cat": {
+      "display": "Pallas's cat",
+      "archetype": "mammal",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "eurasian-hobby": {
+      "display": "Eurasian hobby",
+      "archetype": "falcon",
+      "colours": ["grey", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "eurasian-woodcock": {
+      "display": "Eurasian woodcock",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "purple-heron": {
+      "display": "Purple heron",
+      "archetype": "heron",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "common-bed-bug": {
+      "display": "Common Bed Bug",
+      "archetype": "insect",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "corn-crake": {
+      "display": "Corn crake",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "dhole": {
+      "display": "Dhole",
+      "archetype": "mammal",
+      "colours": ["red"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#a22633", "#3e2731", "#be4a2f", "#be4a2f", "#ffffff"]
+    },
+    "eurasian-wigeon": {
+      "display": "Eurasian wigeon",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "eurasian-wren": {
+      "display": "Eurasian wren",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "european-turtle-dove": {
+      "display": "European turtle dove",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "garganey": {
+      "display": "Garganey",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "northern-shoveler": {
+      "display": "Northern shoveler",
+      "archetype": "songbird",
+      "colours": ["white", "green", "brown"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#3e8948", "#181425"]
+    },
+    "sable": {
+      "display": "Sable",
+      "archetype": "small-carnivore",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "sand-martin": {
+      "display": "Sand martin",
+      "archetype": "swallow",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "common-redshank": {
+      "display": "Common redshank",
+      "archetype": "lapwing",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "common-snipe": {
+      "display": "Common snipe",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "long-eared-owl": {
+      "display": "Long-eared owl",
+      "archetype": "owl",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "muskrat": {
+      "display": "Muskrat",
+      "archetype": "small-mammal",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "yellowhammer": {
+      "display": "Yellowhammer",
+      "archetype": "songbird",
+      "colours": ["yellow", "brown"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#733e39", "#181425"]
+    },
+    "bobcat": {
+      "display": "Bobcat",
+      "archetype": "mammal",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "chamois": {
+      "display": "Alpine Chamois",
+      "archetype": "mammal",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "cinereous-vulture": {
+      "display": "Cinereous vulture",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-shelduck": {
+      "display": "Common shelduck",
+      "archetype": "songbird",
+      "colours": ["white", "black", "orange"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#262b44", "#181425"]
+    },
+    "european-polecat": {
+      "display": "European polecat",
+      "archetype": "small-carnivore",
+      "colours": ["brown", "black"],
+      "pattern": ["mask"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#262b44", "#ffffff"]
+    },
+    "glossy-ibis": {
+      "display": "Glossy ibis",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "black-winged-stilt": {
+      "display": "Black-winged stilt",
+      "archetype": "songbird",
+      "colours": ["black", "white"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "common-linnet": {
+      "display": "Common linnet",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-sandpiper": {
+      "display": "Common sandpiper",
+      "archetype": "lapwing",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "eurasian-beaver": {
+      "display": "Eurasian beaver",
+      "archetype": "small-mammal",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "hen-harrier": {
+      "display": "Hen harrier",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "tufted-duck": {
+      "display": "Tufted duck",
+      "archetype": "songbird",
+      "colours": ["black", "white"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "black-woodpecker": {
+      "display": "Black woodpecker",
+      "archetype": "woodpecker",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "common-pochard": {
+      "display": "Common pochard",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "eurasian-siskin": {
+      "display": "Eurasian siskin",
+      "archetype": "songbird",
+      "colours": ["yellow", "green"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#3e8948", "#181425"]
+    },
+    "eurasian-spoonbill": {
+      "display": "Eurasian spoonbill",
+      "archetype": "songbird",
+      "colours": ["white"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#ffffff", "#181425"]
+    },
+    "guanaco": {
+      "display": "Guanaco",
+      "archetype": "camel",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "leopard-cat": {
+      "display": "Leopard cat",
+      "archetype": "mammal",
+      "colours": ["yellow", "brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#733e39", "#181425"]
+    },
+    "red-junglefowl": {
+      "display": "Red junglefowl",
+      "archetype": "songbird",
+      "colours": ["red", "orange", "brown"],
+      "palette": ["#181425", "#a22633", "#3e2731", "#be4a2f", "#f77622", "#ffffff"]
+    },
+    "wels-catfish": {
+      "display": "Wels catfish",
+      "archetype": "fish",
+      "colours": ["grey", "brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "beech-marten": {
+      "display": "Beech marten",
+      "archetype": "small-carnivore",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "black-grouse": {
+      "display": "Black grouse",
+      "archetype": "songbird",
+      "colours": ["black", "brown"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#733e39", "#ffffff"]
+    },
+    "colorado-potato-beetle": {
+      "display": "Colorado potato beetle",
+      "archetype": "beetle",
+      "colours": ["yellow", "black"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#262b44", "#181425"]
+    },
+    "common-raccoon-dog": {
+      "display": "Common raccoon dog",
+      "archetype": "mammal",
+      "colours": ["brown", "grey", "black"],
+      "pattern": ["mask"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "eurasian-curlew": {
+      "display": "Eurasian curlew",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "ruff": {
+      "display": "Ruff",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "short-toed-snake-eagle": {
+      "display": "Short-toed snake eagle",
+      "archetype": "songbird",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "steppe-eagle": {
+      "display": "Steppe eagle",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "western-marsh-harrier": {
+      "display": "Western marsh harrier",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "european-eel": {
+      "display": "European eel",
+      "archetype": "fish",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "iberian-lynx": {
+      "display": "Iberian lynx",
+      "archetype": "mammal",
+      "colours": ["yellow", "brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#733e39", "#181425"]
+    },
+    "short-eared-owl": {
+      "display": "Short-eared owl",
+      "archetype": "owl",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "wapiti": {
+      "display": "Wapiti",
+      "archetype": "deer",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "eurasian-wryneck": {
+      "display": "Eurasian wryneck",
+      "archetype": "woodpecker",
+      "colours": ["brown", "grey"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "european-greenfinch": {
+      "display": "European greenfinch",
+      "archetype": "songbird",
+      "colours": ["green", "yellow"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#feae34", "#181425"]
+    },
+    "hawfinch": {
+      "display": "Hawfinch",
+      "archetype": "songbird",
+      "colours": ["brown", "orange"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#f77622", "#ffffff"]
+    },
+    "pied-avocet": {
+      "display": "Pied avocet",
+      "archetype": "songbird",
+      "colours": ["white", "black"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#262b44", "#181425"]
+    },
+    "song-thrush": {
+      "display": "Song thrush",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "western-house-martin": {
+      "display": "Western house martin",
+      "archetype": "swallow",
+      "colours": ["blue", "white"],
+      "palette": ["#181425", "#5a6988", "#262b44", "#8b9bb4", "#ffffff", "#181425"]
+    },
+    "bluethroat": {
+      "display": "Bluethroat",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "brown-trout": {
+      "display": "Brown trout",
+      "archetype": "fish",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "common-redstart": {
+      "display": "Common redstart",
+      "archetype": "songbird",
+      "colours": ["grey", "orange"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#f77622", "#181425"]
+    },
+    "crested-lark": {
+      "display": "Crested lark",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "eurasian-nuthatch": {
+      "display": "Eurasian nuthatch",
+      "archetype": "songbird",
+      "colours": ["grey", "orange"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#f77622", "#181425"]
+    },
+    "european-nightjar": {
+      "display": "European nightjar",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "fieldfare": {
+      "display": "Fieldfare",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "little-bustard": {
+      "display": "Little bustard",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "little-ringed-plover": {
+      "display": "Little ringed plover",
+      "archetype": "songbird",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "tench": {
+      "display": "Tench",
+      "archetype": "fish",
+      "colours": ["green"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#63c74d", "#181425"]
+    },
+    "black-throated-loon": {
+      "display": "Black-throated loon",
+      "archetype": "songbird",
+      "colours": ["black", "white", "grey"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "bohemian-waxwing": {
+      "display": "Bohemian waxwing",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "carp-bream": {
+      "display": "Carp bream",
+      "archetype": "fish",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "eastern-imperial-eagle": {
+      "display": "Eastern imperial eagle",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "eurasian-oystercatcher": {
+      "display": "Eurasian oystercatcher",
+      "archetype": "songbird",
+      "colours": ["black", "white"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "european-honey-buzzard": {
+      "display": "European honey buzzard",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "european-mole": {
+      "display": "European mole",
+      "archetype": "mammal",
+      "colours": ["black"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "european-perch": {
+      "display": "European perch",
+      "archetype": "fish",
+      "colours": ["green", "yellow"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#feae34", "#181425"]
+    },
+    "great-bustard": {
+      "display": "Great bustard",
+      "archetype": "songbird",
+      "colours": ["brown", "grey", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "northern-nutcracker": {
+      "display": "Northern nutcracker",
+      "archetype": "magpie",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "white-throated-dipper": {
+      "display": "White-throated dipper",
+      "archetype": "songbird",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "black-necked-grebe": {
+      "display": "Black-necked grebe",
+      "archetype": "songbird",
+      "colours": ["black"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#3a4466", "#ffffff"]
+    },
+    "common-greenshank": {
+      "display": "Common greenshank",
+      "archetype": "lapwing",
+      "colours": ["grey", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "common-gull": {
+      "display": "Common gull",
+      "archetype": "gull",
+      "colours": ["white", "grey"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "common-tern": {
+      "display": "Common tern",
+      "archetype": "songbird",
+      "colours": ["white", "grey"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "european-roller": {
+      "display": "European roller",
+      "archetype": "songbird",
+      "colours": ["blue", "brown"],
+      "palette": ["#181425", "#5a6988", "#262b44", "#8b9bb4", "#733e39", "#181425"]
+    },
+    "gaur": {
+      "display": "Gaur",
+      "archetype": "mammal",
+      "colours": ["black", "brown"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#733e39", "#ffffff"]
+    },
+    "long-tailed-duck": {
+      "display": "Long-tailed duck",
+      "archetype": "songbird",
+      "colours": ["white", "brown", "black"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#733e39", "#181425"]
+    },
+    "long-tailed-tit": {
+      "display": "Long-tailed tit",
+      "archetype": "songbird",
+      "colours": ["pink", "black", "white"],
+      "palette": ["#181425", "#e8b796", "#d77643", "#ead4aa", "#262b44", "#181425"]
+    },
+    "taiga-bean-goose": {
+      "display": "Taiga bean goose",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "atlantic-mackerel": {
+      "display": "Atlantic mackerel",
+      "archetype": "fish",
+      "colours": ["blue", "green"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#5a6988", "#262b44", "#8b9bb4", "#3e8948", "#181425"]
+    },
+    "black-redstart": {
+      "display": "Black redstart",
+      "archetype": "songbird",
+      "colours": ["black", "grey"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#8b9bb4", "#ffffff"]
+    },
+    "black-tailed-godwit": {
+      "display": "Black-tailed godwit",
+      "archetype": "lapwing",
+      "colours": ["brown", "orange"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#f77622", "#ffffff"]
+    },
+    "canada-lynx": {
+      "display": "Canada lynx",
+      "archetype": "mammal",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "common-slow-worm": {
+      "display": "Common slow worm",
+      "archetype": "lizard",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "dalmatian-pelican": {
+      "display": "Dalmatian pelican",
+      "archetype": "pelican",
+      "colours": ["white", "grey"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "eurasian-scops-owl": {
+      "display": "Eurasian scops owl",
+      "archetype": "owl",
+      "colours": ["grey", "brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "eurasian-stone-curlew": {
+      "display": "Eurasian stone-curlew",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "jack-snipe": {
+      "display": "Jack snipe",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "mistle-thrush": {
+      "display": "Mistle thrush",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "northern-wheatear": {
+      "display": "Northern wheatear",
+      "archetype": "songbird",
+      "colours": ["grey", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "nutria": {
+      "display": "Nutria",
+      "archetype": "small-mammal",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "red-footed-falcon": {
+      "display": "Red-footed falcon",
+      "archetype": "falcon",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "red-throated-loon": {
+      "display": "Red-throated loon",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "rosy-starling": {
+      "display": "Rosy starling",
+      "archetype": "starling",
+      "colours": ["pink", "black"],
+      "palette": ["#181425", "#e8b796", "#d77643", "#ead4aa", "#262b44", "#181425"]
+    },
+    "water-rail": {
+      "display": "Water rail",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "american-mink": {
+      "display": "American mink",
+      "archetype": "small-carnivore",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "blackbuck": {
+      "display": "Blackbuck (Antilope cervicapra)",
+      "archetype": "mammal",
+      "colours": ["black", "white", "brown"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "booted-eagle": {
+      "display": "Booted eagle",
+      "archetype": "songbird",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "cabbage-butterfly": {
+      "display": "Cabbage butterfly",
+      "archetype": "butterfly",
+      "colours": ["white"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#ffffff", "#181425"]
+    },
+    "eurasian-whimbrel": {
+      "display": "Eurasian whimbrel",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "fishing-cat": {
+      "display": "Fishing cat",
+      "archetype": "mammal",
+      "colours": ["grey"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "goldcrest": {
+      "display": "Goldcrest",
+      "archetype": "songbird",
+      "colours": ["green"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#63c74d", "#181425"]
+    },
+    "greater-white-fronted-goose": {
+      "display": "Greater white-fronted goose",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "green-sandpiper": {
+      "display": "Green sandpiper",
+      "archetype": "lapwing",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "hazel-grouse": {
+      "display": "Hazel grouse",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "lesser-kestrel": {
+      "display": "Lesser kestrel",
+      "archetype": "falcon",
+      "colours": ["brown", "orange", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#f77622", "#ffffff"]
+    },
+    "stock-dove": {
+      "display": "Stock dove",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "wild-goat": {
+      "display": "Wild goat",
+      "archetype": "mammal",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "burbot": {
+      "display": "Burbot",
+      "archetype": "fish",
+      "colours": ["brown", "green"],
+      "pattern": ["mottled"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#3e8948", "#ffffff"]
+    },
+    "common-goldeneye": {
+      "display": "Common goldeneye",
+      "archetype": "songbird",
+      "colours": ["black", "white"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "common-myna": {
+      "display": "Common myna",
+      "archetype": "starling",
+      "colours": ["brown", "black"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#262b44", "#ffffff"]
+    },
+    "common-roach": {
+      "display": "Common roach",
+      "archetype": "fish",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "eurasian-blackcap": {
+      "display": "Eurasian blackcap",
+      "archetype": "songbird",
+      "colours": ["grey"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "european-mink": {
+      "display": "European mink",
+      "archetype": "small-carnivore",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "jaguarundi": {
+      "display": "Jaguarundi",
+      "archetype": "mammal",
+      "colours": ["grey", "brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "lesser-black-backed-gull": {
+      "display": "Lesser black-backed gull",
+      "archetype": "gull",
+      "colours": ["white", "grey", "black"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "mountain-hare": {
+      "display": "Mountain hare",
+      "archetype": "hare",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "red-breasted-merganser": {
+      "display": "Red-breasted merganser",
+      "archetype": "songbird",
+      "colours": ["grey", "white", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "red-crossbill": {
+      "display": "Red crossbill",
+      "archetype": "songbird",
+      "colours": ["red", "green"],
+      "palette": ["#181425", "#a22633", "#3e2731", "#be4a2f", "#3e8948", "#ffffff"]
+    },
+    "saker-falcon": {
+      "display": "Saker falcon",
+      "archetype": "falcon",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "sika-deer": {
+      "display": "Sika deer",
+      "archetype": "deer",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "spotted-crake": {
+      "display": "Spotted crake",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#181425", "#ffffff"]
+    },
+    "striped-hyena": {
+      "display": "Striped hyena",
+      "archetype": "mammal",
+      "colours": ["grey"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "alpine-ibex": {
+      "display": "Alpine ibex",
+      "archetype": "mammal",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "bar-tailed-godwit": {
+      "display": "Bar-tailed godwit",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "caspian-tern": {
+      "display": "Caspian tern",
+      "archetype": "songbird",
+      "colours": ["white", "grey"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "common-eland": {
+      "display": "Common eland",
+      "archetype": "mammal",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "common-merganser": {
+      "display": "Common merganser",
+      "archetype": "songbird",
+      "colours": ["white", "black"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#262b44", "#181425"]
+    },
+    "dunnock": {
+      "display": "Dunnock",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    },
+    "ferruginous-duck": {
+      "display": "Ferruginous duck",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "flathead-grey-mullet": {
+      "display": "Flathead grey mullet",
+      "archetype": "fish",
+      "colours": ["grey"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "horned-grebe": {
+      "display": "Horned grebe",
+      "archetype": "songbird",
+      "colours": ["black", "brown"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#733e39", "#ffffff"]
+    },
+    "little-bittern": {
+      "display": "Little bittern",
+      "archetype": "heron",
+      "colours": ["brown", "black"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#262b44", "#ffffff"]
+    },
+    "onager": {
+      "display": "Onager",
+      "archetype": "mammal",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "rainbow-trout": {
+      "display": "Rainbow trout",
+      "archetype": "fish",
+      "colours": ["green", "pink"],
+      "pattern": ["spots"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#e8b796", "#181425"]
+    },
+    "red-necked-grebe": {
+      "display": "Red-necked grebe",
+      "archetype": "songbird",
+      "colours": ["grey", "brown"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
+    },
+    "sanderling": {
+      "display": "Sanderling",
+      "archetype": "lapwing",
+      "colours": ["white", "grey"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#8b9bb4", "#181425"]
+    },
+    "aardwolf": {
+      "display": "Aardwolf",
+      "archetype": "mammal",
+      "colours": ["yellow", "brown"],
+      "pattern": ["stripes"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#733e39", "#181425"]
+    },
+    "citrine-wagtail": {
+      "display": "Citrine wagtail",
+      "archetype": "songbird",
+      "colours": ["yellow", "grey"],
+      "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#8b9bb4", "#181425"]
+    },
+    "coal-tit": {
+      "display": "Coal tit",
+      "archetype": "songbird",
+      "colours": ["grey", "black"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "common-chiffchaff": {
+      "display": "Common chiffchaff",
+      "archetype": "songbird",
+      "colours": ["green", "brown"],
+      "palette": ["#181425", "#3e8948", "#193c3e", "#63c74d", "#733e39", "#181425"]
+    },
+    "demoiselle-crane": {
+      "display": "Demoiselle crane",
+      "archetype": "crane",
+      "colours": ["grey", "black"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
+    },
+    "garden-warbler": {
+      "display": "Garden warbler",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "greater-spotted-eagle": {
+      "display": "Greater spotted eagle",
+      "archetype": "songbird",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "pallid-harrier": {
+      "display": "Pallid harrier",
+      "archetype": "songbird",
+      "colours": ["grey", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "red-admiral": {
+      "display": "Red Admiral",
+      "archetype": "butterfly",
+      "colours": ["black", "red"],
+      "pattern": ["bands"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#a22633", "#ffffff"]
+    },
+    "ruddy-turnstone": {
+      "display": "Ruddy turnstone",
+      "archetype": "lapwing",
+      "colours": ["brown", "white"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#ffffff", "#ffffff"]
+    },
+    "snow-bunting": {
+      "display": "Snow bunting",
+      "archetype": "songbird",
+      "colours": ["white", "brown"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#733e39", "#181425"]
+    },
+    "snow-goose": {
+      "display": "Snow goose",
+      "archetype": "songbird",
+      "colours": ["white"],
+      "palette": ["#181425", "#ffffff", "#c0cbdc", "#ffffff", "#ffffff", "#181425"]
+    },
+    "wood-sandpiper": {
+      "display": "Wood sandpiper",
+      "archetype": "lapwing",
+      "colours": ["brown"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
+    },
+    "greater-scaup": {
+      "display": "Greater scaup",
+      "archetype": "songbird",
+      "colours": ["black", "white", "grey"],
+      "palette": ["#181425", "#262b44", "#181425", "#3a4466", "#ffffff", "#ffffff"]
+    },
+    "grey-plover": {
+      "display": "Grey plover",
+      "archetype": "songbird",
+      "colours": ["grey", "white"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#ffffff", "#181425"]
+    },
+    "silverfish": {
+      "display": "Silverfish (Lepisma saccharina)",
+      "archetype": "insect",
+      "colours": ["grey"],
+      "pattern": ["plain"],
+      "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#c0cbdc", "#181425"]
+    },
+    "spotted-flycatcher": {
+      "display": "Spotted flycatcher",
+      "archetype": "songbird",
+      "colours": ["brown", "grey"],
+      "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
+    }
+  },
+  "rejected": []
+}

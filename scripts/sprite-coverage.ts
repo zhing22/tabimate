@@ -1,15 +1,18 @@
 // The art to-do list: which archetypes players see most, and the top ones
-// still without real art (a code-drawn placeholder sheet, or emoji). Read-only.
+// still without real art (a code-drawn placeholder sheet, or emoji); then
+// (v3 Step 10) art/todo.md, the next ART_TODO.top species to draw, ranked by
+// popularity x appearances in upcoming compiled days (scripts/lib/artTodo.ts).
 //
 //   npm run sprite-coverage [-- --all]   (--all lists every archetype, not just the top)
 import { readdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { COVERAGE } from '../src/config/sprites.ts';
+import { ART_TODO, COVERAGE } from '../src/config/sprites.ts';
 import { dailyKey } from '../src/core/date.ts';
 import { validateAnimals } from '../src/data/validate.ts';
 import { readJson } from './lib/jsonFile.ts';
 import { isPlaceholder } from './lib/placeholder/sheet.ts';
 import { spriteCoverage, type CoveragePuzzle } from './lib/spriteCoverage.ts';
+import { writeArtTodo } from './lib/artTodoFiles.ts';
 
 const { values } = parseArgs({ options: { all: { type: 'boolean', default: false } } });
 const DATA = 'public/data';
@@ -57,3 +60,6 @@ if (values.all) {
   console.log('\nEvery archetype:');
   rows.forEach((r, i) => console.log(line(r, i + 1)));
 }
+
+console.log(`
+${writeArtTodo(sheets, today, ART_TODO.top)}`);

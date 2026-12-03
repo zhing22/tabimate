@@ -5,7 +5,7 @@ import {
   loadSpriteArt,
   MASTER_PALETTE_FILE,
   PALETTES_FILE,
-  SPRITE_MANIFEST_FILE,
+  ATLAS_INDEX_FILE,
 } from './spriteArtSource';
 
 const json = (body: unknown) =>
@@ -117,7 +117,23 @@ describe('loadSpriteArt', () => {
     [PALETTES_FILE]: { tiger: SIX },
     [MASTER_PALETTE_FILE]: ['#000000'],
     [ANIMALS_FILE]: [{ id: 'tiger', palette: 'tiger' }, { id: 'koala' }],
-    [SPRITE_MANIFEST_FILE]: ['big-cat'],
+    [ATLAS_INDEX_FILE]: {
+      atlases: [
+        { file: 'assets/atlas/placeholder-0.png', tier: 'placeholder', width: 96, height: 24 },
+      ],
+      sheets: {
+        'big-cat': {
+          atlas: 0,
+          x: 0,
+          y: 0,
+          frameWidth: 24,
+          frameHeight: 24,
+          frames: 4,
+          tags: {},
+          tier: 'placeholder',
+        },
+      },
+    },
   };
 
   it('reads palettes, master palette, animal colours and the sheet list', async () => {
@@ -141,9 +157,9 @@ describe('loadSpriteArt', () => {
 
   it('fails clearly if a file is missing', async () => {
     const rest = Object.fromEntries(
-      Object.entries(files).filter(([file]) => file !== SPRITE_MANIFEST_FILE),
+      Object.entries(files).filter(([file]) => file !== ATLAS_INDEX_FILE),
     );
     const loader = createJsonLoader({ baseUrl: '/base', fetch: fakeFetch(rest) });
-    await expect(loadSpriteArt(loader)).rejects.toThrow(`${SPRITE_MANIFEST_FILE}: was not found`);
+    await expect(loadSpriteArt(loader)).rejects.toThrow(`${ATLAS_INDEX_FILE}: was not found`);
   });
 });

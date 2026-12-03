@@ -9,12 +9,11 @@
 // POSTs come only from the dev server's own pages, as JSON (saveDecision.ts).
 // The database is loaded once and again whenever npm run db:build or
 // db:traits (or a curated.json edit) changes it (devDaysContext.ts).
-import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { IncomingMessage } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import { compileContext, type DaysContext } from './devDaysContext.ts';
-import { dispatch, type Reply } from './devDaysHandlers.ts';
-import { MAX_BODY_BYTES, readBody } from './readBody.ts';
-import { refuseForeign } from './saveDecision.ts';
+import { dispatch } from './devDaysHandlers.ts';
+import { message, postBody, send } from './devRequest.ts';
 
 export const DAYS_API = '/__dev/v3/';
 
@@ -43,31 +42,6 @@ export function routeDays(method: string, path: string): DaysRoute | null {
   if (what === 'compile' && DATE.test(arg)) return { action: 'compile', date: arg };
   if (what === 'encounters' && DATE.test(arg)) return { action: 'encounters', date: arg };
   return null;
-}
-
-const send = (res: ServerResponse, { status, body }: Reply) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
-};
-const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
-
-/** A POST's body as JSON, or why not (another site, too big, not JSON). */
-async function postBody(req: IncomingMessage): Promise<{ json: unknown } | Reply> {
-  const { headers } = req;
-  const foreign = refuseForeign({
-    contentType: headers['content-type'],
-    origin: headers.origin,
-    host: headers.host,
-  });
-  if (foreign) return { status: foreign.status, body: foreign };
-  const text = await readBody(req);
-  if (text === null) return { status: 413, body: { message: `over ${MAX_BODY_BYTES} bytes` } };
-  try {
-    return { json: JSON.parse(text) as unknown };
-  } catch {
-    return { status: 400, body: { message: 'the body is not JSON' } };
-  }
 }
 
 async function handle(server: ViteDevServer, route: DaysRoute, req: IncomingMessage) {

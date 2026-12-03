@@ -19,6 +19,7 @@ import {
   validatePalettes,
 } from '../src/data/validateArt.ts';
 import { parseAsepriteSheet } from '../src/scene/sprites/sheet.ts';
+import { buildAtlases } from './lib/atlas/build.ts';
 import { checkBonusFiles } from './lib/bonusFiles.ts';
 import type { ReleasedRecord } from './lib/released.ts';
 import { releaseReport } from './lib/releaseReport.ts';
@@ -66,6 +67,10 @@ for (const archetype of sheets) {
     parseAsepriteSheet(readJson(`${SPRITES}/${archetype}.json`));
   });
 }
+// Every sheet must pack into the atlases the game loads (v3 Step 10).
+await buildAtlases().catch((error: unknown) =>
+  problems.push(`sprite atlases: ${error instanceof Error ? error.message : String(error)}`),
+);
 
 // Every puzzle file, with the shared validator (dates, numbers, answers, names).
 const files = readdirSync(`${DATA}/puzzles`).filter((name) => name.endsWith('.json'));

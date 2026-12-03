@@ -5,10 +5,10 @@ import type { GameBus } from '@/core/events';
 import type { DayArt } from '@/core/puzzleSource';
 import type { Animal, AnimalId, Puzzle, RunState } from '@/core/types';
 import type { JsonLoader } from '@/data/jsonLoader';
-import { loadArtWith, loadSheetFiles, loadSpriteArt } from '@/data/spriteArtSource';
+import { createAtlasSheets, loadArtWith, loadSpriteArt } from '@/data/spriteArtSource';
 import { createScene, type Scene } from '@/scene/sceneManager';
 import { createEmojiSpriteProvider } from '@/scene/sprites/emojiSpriteProvider';
-import { createPixelSpriteProvider, readSheet } from '@/scene/sprites/pixelSpriteProvider';
+import { createPixelSpriteProvider, readAtlasSheet } from '@/scene/sprites/pixelSpriteProvider';
 
 export type LiveScene = Pick<Scene, 'portraits' | 'backdrops' | 'ready'>;
 
@@ -34,13 +34,14 @@ export function createLiveScene(
       createSprites: (k) => {
         const emoji = createEmojiSpriteProvider(k);
         if (SPRITE_SOURCE === 'emoji') return emoji;
+        const atlas = createAtlasSheets(loader);
         return createPixelSpriteProvider(k, {
           // A compiled day brings its own colours; older days take animals.json's.
           loadArt: () =>
             dayArt
               ? loadArtWith(loader, { animals: dayArt.art, palettes: dayArt.palettes })
               : loadSpriteArt(loader),
-          loadSheet: async (archetype) => readSheet(await loadSheetFiles(loader, archetype)),
+          loadSheet: async (archetype) => readAtlasSheet(await atlas(archetype)),
           fallback: emoji,
         });
       },

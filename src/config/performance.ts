@@ -22,6 +22,9 @@ export const BUNDLE_BUDGET = {
    * more letter; npm run build checks what it wrote.
    */
   namesShardKb: 30,
+  /** Sprite atlases (v3 Step 10): at most this many images, and this many KB of art in all, raw. */
+  atlasCount: 8,
+  artKb: 512,
 } as const;
 
 /**
@@ -35,4 +38,14 @@ export const MATCH_BUDGET = {
   guesses: 1_000,
   msPerGuess: 15,
   ciFactor: 4,
+} as const;
+
+/**
+ * Reopening the Field Journal (v3 Step 10): this many portraits already kept
+ * (Cache Storage) must all be ready within reopenMs, checked by
+ * scene/sprites/portraitCache.test.ts.
+ */
+export const PORTRAIT_BUDGET = {
+  animals: 200,
+  reopenMs: 300,
 } as const;

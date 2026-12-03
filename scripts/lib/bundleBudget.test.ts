@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { budgetProblems, classifyChunks, namesProblem, type ViteManifest } from './bundleBudget';
+import {
+  atlasProblems,
+  budgetProblems,
+  classifyChunks,
+  namesProblem,
+  type ViteManifest,
+} from './bundleBudget';
 
 describe('classifyChunks', () => {
   const manifest: ViteManifest = {
@@ -48,5 +54,16 @@ describe('namesProblem', () => {
     expect(namesProblem({ file: 'ca.json', gzipBytes: 54 * 1024 }, 30)).toMatch(
       /ca\.json is 54\.0 KB gzipped, over its 30 KB budget/,
     );
+  });
+});
+
+describe('atlasProblems', () => {
+  const budget = { atlasCount: 2, artKb: 10 };
+  it('passes a few small atlases, and names too many or too heavy', () => {
+    expect(atlasProblems([4096, 4096], budget)).toEqual([]);
+    expect(atlasProblems([1, 1, 1], budget)).toEqual(['3 sprite atlases, over the 2 budget.']);
+    expect(atlasProblems([11 * 1024], budget)).toEqual([
+      'Sprite art is 11.0 KB, over its 10 KB budget.',
+    ]);
   });
 });

@@ -14,12 +14,12 @@ const dateArg = args.indexOf('--date');
 const date = dateArg >= 0 ? args[dateArg + 1] : undefined;
 const url = `http://localhost:${PORT}/${date ? `?debug=1&date=${date}` : ''}`;
 
-/** A request's kind for the table: the resource type, or font, data or sprite by path. */
+/** A request's kind for the table: the resource type, or font, data or sprite (atlas) by path. */
 function kind(request: Request): string {
   const path = new URL(request.url()).pathname;
   if (/\.woff2?$/.test(path)) return 'font';
   if (path.includes('/data/')) return 'data';
-  if (path.includes('/sprites/')) return 'sprite';
+  if (path.includes('/atlas/')) return 'sprite';
   return request.resourceType();
 }
 

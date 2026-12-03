@@ -6,15 +6,17 @@ import type { PortraitImage } from '@/core/portrait';
 import type { Animal, AnimalId } from '@/core/types';
 import { makeCanvas, portraitFrom } from './canvasArt';
 import type { AnimalArt, Palette } from '@/config/render';
+import type { AtlasSheetFiles } from '@/data/spriteArtSource';
 import type { Pixels } from './recolor';
-import { parseAsepriteSheet, type SheetInfo } from './sheet';
-import { untrimmed } from './sheetLayout';
+import type { SheetInfo } from './sheet';
 
 /** What the provider needs about colours and sheets (see data/spriteArtSource). */
 export interface PixelArt {
   readonly palettes: ReadonlyMap<string, Palette>;
   readonly animals: ReadonlyMap<AnimalId, AnimalArt>;
   readonly sheets: readonly string[];
+  /** Each sheet's version (its atlas and place): part of a cached portrait's key. */
+  readonly sheetVersions?: ReadonlyMap<string, string>;
 }
 
 /** A sheet's image and frame data, loaded once per archetype. */
@@ -24,25 +26,23 @@ export interface LoadedSheet {
 }
 
 /**
- * Reads a downloaded sheet (see data/spriteArtSource loadSheetFiles): its
- * pixels, and its frames, which must lie inside the image.
+ * A sheet cut out of its atlas (v3 Step 10; data/spriteArtSource
+ * createAtlasSheets): its pixels, and its frames side by side in one row, the
+ * layout the packer gives every sheet, trimmed exports included.
  */
-export function readSheet(files: { json: unknown; image: HTMLImageElement }): LoadedSheet {
-  const { width, height } = files.image;
-  const info = parseAsepriteSheet(files.json, { width, height });
-  // A trimmed export is laid out untrimmed once, here: the scene and the UI
-  // then draw the same frames, anchored the same way.
-  const layout = untrimmed(info);
-  if (!layout) {
-    const { ctx } = makeCanvas(width, height);
-    ctx.drawImage(files.image, 0, 0);
-    return { info, pixels: ctx.getImageData(0, 0, width, height) };
-  }
-  const w = info.frameWidth * info.frames.length;
-  const { ctx } = makeCanvas(w, info.frameHeight);
-  for (const { from, toX, toY } of layout.copies)
-    ctx.drawImage(files.image, from.x, from.y, from.w, from.h, toX, toY, from.w, from.h);
-  return { info: layout.info, pixels: ctx.getImageData(0, 0, w, info.frameHeight) };
+export function readAtlasSheet({ image, sheet }: AtlasSheetFiles): LoadedSheet {
+  const { frameWidth: w, frameHeight: h, frames } = sheet;
+  const width = w * frames;
+  const { ctx } = makeCanvas(width, h);
+  ctx.drawImage(image, sheet.x, sheet.y, width, h, 0, 0, width, h);
+  const info: SheetInfo = {
+    frames: Array.from({ length: frames }, (_, i) => ({ x: i * w, y: 0, w, h })),
+    offsets: Array.from({ length: frames }, () => ({ x: 0, y: 0 })),
+    tags: sheet.tags,
+    frameWidth: w,
+    frameHeight: h,
+  };
+  return { info, pixels: ctx.getImageData(0, 0, width, h) };
 }
 
 /** The sheet's walk, flap and swim frames, those it has. */

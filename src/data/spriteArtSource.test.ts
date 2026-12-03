@@ -1,27 +1,40 @@
 import { describe, expect, it } from 'vitest';
-import { readSheetIndex, sheetFiles } from './spriteArtSource';
+import { readAtlasIndex } from './atlasIndex';
 
-describe('readSheetIndex', () => {
-  it('reads the source list: each archetype at its plain paths', () => {
-    const index = readSheetIndex(['bear', 'big-cat']);
-    expect([...index.keys()]).toEqual(['bear', 'big-cat']);
-    expect(index.get('bear')).toEqual(sheetFiles('bear'));
+const index = (sheet: Record<string, unknown> = {}) => ({
+  atlases: [
+    { file: 'assets/atlas/placeholder-0.abc.png', tier: 'placeholder', width: 96, height: 48 },
+  ],
+  sheets: {
+    bear: {
+      atlas: 0,
+      x: 0,
+      y: 24,
+      frameWidth: 24,
+      frameHeight: 24,
+      frames: 4,
+      tags: { walk: { from: 0, to: 3, fps: 8 } },
+      tier: 'placeholder',
+      ...sheet,
+    },
+  },
+});
+
+describe('readAtlasIndex', () => {
+  it('reads each atlas and where each sheet lies in one, with its tags', () => {
+    const read = readAtlasIndex(index());
+    expect(read.atlases[0]?.file).toBe('assets/atlas/placeholder-0.abc.png');
+    expect(read.sheets.get('bear')).toMatchObject({ atlas: 0, y: 24, frames: 4 });
+    expect(read.sheets.get('bear')?.tags.walk).toEqual({ from: 0, to: 3, fps: 8 });
   });
 
-  it("reads the build's map: each archetype at its hashed paths", () => {
-    const built = {
-      bear: {
-        image: 'assets/sprites/bear.0123456789.png',
-        json: 'assets/sprites/bear.abcdef0123.json',
-      },
-    };
-    expect(readSheetIndex(built).get('bear')).toEqual(built.bear);
-  });
-
-  it('names the broken entry of a malformed manifest', () => {
-    expect(() => readSheetIndex({ bear: { image: 'a.png' } })).toThrow('bear.json');
-    expect(() => readSheetIndex({ bear: 'bear.png' })).toThrow('bear');
-    expect(() => readSheetIndex(['bear', 3])).toThrow('[1]');
-    expect(() => readSheetIndex('bear')).toThrow('manifest.json');
+  it.each<[string, Record<string, unknown>]>([
+    ['an atlas that is not there', { atlas: 1 }],
+    ['frames past the atlas edge', { frames: 5 }],
+    ['a row below the atlas', { y: 30 }],
+    ['a tag past the last frame', { tags: { walk: { from: 0, to: 4, fps: 8 } } }],
+    ['an unknown tier', { tier: 'gold' }],
+  ])('refuses %s', (_name, sheet) => {
+    expect(() => readAtlasIndex(index(sheet))).toThrow(/sheets\.bear/);
   });
 });

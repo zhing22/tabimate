@@ -11,7 +11,7 @@ export const VERSIONED_DATA_FILES = [
   'data/animals.json',
   'data/palettes.json',
   'data/master-palette.json',
-  'assets/sprites/manifest.json',
+  'assets/atlas/index.json',
 ] as const;
 
 /**
@@ -22,8 +22,23 @@ export const VERSIONED_DATA_FILES = [
 export const DAY_BUNDLE_VERSIONED_FILES = [
   'data/palettes.json',
   'data/master-palette.json',
-  'assets/sprites/manifest.json',
+  'assets/atlas/index.json',
 ] as const;
+
+/**
+ * Sprite atlases (v3 Step 10): every sheet packed into a few images, grouped
+ * by tier (a code-drawn placeholder, or bespoke art), each at most maxSize
+ * square, with one index of where each sheet's frames are and its tags. The
+ * build writes content-hashed atlases (scripts/vite/spriteAtlas.ts); the dev
+ * server packs them from public/assets/sprites/ on request.
+ */
+export const ATLAS = {
+  dir: 'assets/atlas',
+  index: 'assets/atlas/index.json',
+  maxSize: 2048,
+  tiers: ['placeholder', 'bespoke'],
+} as const;
+export type SpriteTier = (typeof ATLAS.tiers)[number];
 
 /** The key a versioned file's payload sits under, beside dataVersion. */
 export const DATA_VERSION_KEY = 'dataVersion';
@@ -48,7 +63,7 @@ export const EARLY_FETCH_GLOBAL = '__tabimateEarly';
 export const NEW_VERSION_RELOAD_GUARD_MS = 30_000;
 
 /**
- * Hex digits of content hash in a built sprite sheet's name (bear.<hash>.png).
+ * Hex digits of content hash in a built atlas's name (placeholder-0.<hash>.png).
  * The build, the service worker's sprite rule and _headers' match all follow
  * it (scripts/lib/buildAssets.ts builds both patterns from it).
  */
@@ -56,7 +71,7 @@ export const SPRITE_HASH_LENGTH = 10;
 
 /** How many entries the service worker keeps per runtime cache (vite.config.ts). */
 export const RUNTIME_CACHE_ENTRIES = {
-  /** Hashed sprite sheets: about 100 archetypes, two files each, and old versions. */
+  /** Hashed atlases: a few per build, and older builds' until they expire. */
   sprites: 500,
   /** Days' puzzle, bonus and compiled bundle files. */
   days: 30,

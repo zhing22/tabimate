@@ -83,3 +83,22 @@ export function namesProblem(
         `${budgetKb} KB budget (npm run puzzles:compile splits big ones: run it again).`
     : null;
 }
+
+/**
+ * The sprite atlases (v3 Step 10) against their budgets: how many images and
+ * how many KB of art in all (raw PNG bytes), or null when within both.
+ */
+export function atlasProblems(
+  pngBytes: readonly number[],
+  budget: { readonly atlasCount: number; readonly artKb: number },
+): string[] {
+  const kb = pngBytes.reduce((sum, b) => sum + b, 0) / 1024;
+  return [
+    ...(pngBytes.length > budget.atlasCount
+      ? [`${pngBytes.length} sprite atlases, over the ${budget.atlasCount} budget.`]
+      : []),
+    ...(kb > budget.artKb
+      ? [`Sprite art is ${kb.toFixed(1)} KB, over its ${budget.artKb} KB budget.`]
+      : []),
+  ];
+}

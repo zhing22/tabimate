@@ -11,6 +11,8 @@ import { readAnimal, WIKI_LINK } from '../../src/data/readAnimal.ts';
 import { readJsonOr, readTaxa } from '../db/files.ts';
 import { mergeAll, type Curated, type MergedAnimal } from '../db/merge.ts';
 import type { DbRecord } from '../db/types.ts';
+import { archetypeMapOf, type ArchetypeFile } from './archetypeMap.ts';
+import { readArchetypes } from './files.ts';
 import { artFor, type Art, type ArtNode } from './inheritArt.ts';
 import { tidyDb } from './tidyDb.ts';
 
@@ -29,6 +31,8 @@ export interface DbInput {
   readonly records: readonly DbRecord[];
   readonly traits: ReadonlyMap<string, AnimalTraits>;
   readonly curated: Curated;
+  /** db/archetypes.json (v3 Step 10); none in tests that leave it out. */
+  readonly archetypes?: ArchetypeFile;
 }
 
 const ART_KEYS = [
@@ -58,6 +62,7 @@ function artNode(m: MergedAnimal, traits: AnimalTraits | undefined): ArtNode {
     parent: str(m.parent),
     representative: str(m.representative),
     class: traits?.class,
+    scientific: str(m.scientific),
     bodySize: traits?.size,
     own: pick(m, ART_KEYS),
   };
@@ -88,11 +93,13 @@ export function buildDbAnimals(input: DbInput): {
   const traitsOf = (m: MergedAnimal) =>
     input.traits.get(m.id) ?? (m.traits as AnimalTraits | undefined);
   const nodes = new Map(merged.map((m) => [m.id, artNode(m, traitsOf(m))]));
+  const sitelinks = new Map(merged.map((m) => [m.id, m.sitelinks]));
+  const map = archetypeMapOf(input.archetypes, nodes, (id) => sitelinks.get(id));
   const r = createJsonReader('database');
   const animals = new Map<string, DbAnimal>();
   const problems: string[] = [];
   for (const m of merged) {
-    const art = artFor(nodes.get(m.id)!, nodes);
+    const art = artFor(nodes.get(m.id)!, nodes, map);
     try {
       const animal = readAnimal(r, entry(m, art, traitsOf(m)), m.id);
       const views = typeof m.pageviews === 'number' ? m.pageviews : -1;
@@ -114,7 +121,7 @@ export function buildDbAnimals(input: DbInput): {
   return { animals: db, problems, notes };
 }
 
-function readTraitsFile(path: string): Map<string, AnimalTraits> {
+export function readTraitsFile(path: string): Map<string, AnimalTraits> {
   const lines = gunzipSync(readFileSync(path)).toString('utf8').split('\n');
   return new Map(
     lines
@@ -130,4 +137,5 @@ export const loadDbAnimals = () =>
     records: readTaxa(DB_PATHS.taxa),
     traits: readTraitsFile(DB_PATHS.traits),
     curated: readJsonOr<Curated>(DB_PATHS.curated, {}),
+    archetypes: readArchetypes(),
   });

@@ -4,11 +4,13 @@ import type { HexColour } from '@/config/colour';
 import type { Palette } from '@/config/render';
 import { BIOMES } from '@/config/biomes';
 import { createJsonLoader } from '@/data/jsonLoader';
-import { loadSheetFiles, loadSpriteArt, type SpriteArt } from '@/data/spriteArtSource';
+import { createAtlasSheets, loadSpriteArt, type SpriteArt } from '@/data/spriteArtSource';
 import { contrastRatio, deriveShades, snapToPalette } from '@/scene/sprites/paletteUtils';
-import { readSheet } from '@/scene/sprites/pixelSpriteProvider';
+import { readAtlasSheet } from '@/scene/sprites/pixelSpriteProvider';
 
 const loader = createJsonLoader({ baseUrl: '/' });
+const atlas = createAtlasSheets(loader);
+import { mountPaletteDrafts } from './paletteDrafts';
 import { createPreview, type Preview } from './palettePreview';
 
 const SLOTS = ['Outline', 'Base', 'Shadow', 'Highlight', 'Accent', 'Eye'] as const;
@@ -72,6 +74,8 @@ async function main(art: SpriteArt) {
 
   let colours: HexColour[] = [];
   let preview: Preview | null = null;
+  /** The auto palette draft being tuned, if any (paletteDrafts.ts): not a palettes.json edit. */
+  let draftId: string | null = null;
 
   function render() {
     rows.forEach(({ picker, text }, slot) => {
@@ -94,11 +98,12 @@ async function main(art: SpriteArt) {
     $('#warnings').replaceChildren(
       ...warnings.map((w) => Object.assign(document.createElement('li'), { textContent: w })),
     );
-    $('#json').textContent = `"${paletteSelect.value}": ${JSON.stringify(colours)}`;
+    $('#json').textContent = `"${draftId ?? paletteSelect.value}": ${JSON.stringify(colours)}`;
   }
 
   /** Keeps an edit as a draft; one that matches palettes.json again is dropped. */
   function saveDraft() {
+    if (draftId) return; // an auto draft is approved through its own list
     const drafts = readDrafts();
     const file = art.palettes.get(paletteSelect.value) ?? [];
     const same = colours.length === file.length && colours.every((hex, i) => hex === file[i]);
@@ -121,6 +126,7 @@ async function main(art: SpriteArt) {
   }
 
   function loadPalette(fromFile = false) {
+    draftId = null;
     const saved = fromFile ? undefined : readDrafts()[paletteSelect.value];
     colours = [...(saved ?? art.palettes.get(paletteSelect.value) ?? [])];
     $('#draft-note').hidden = !saved;
@@ -129,10 +135,7 @@ async function main(art: SpriteArt) {
 
   async function loadArchetype() {
     preview?.destroy();
-    preview = createPreview(
-      $('#preview'),
-      readSheet(await loadSheetFiles(loader, archetype.value)),
-    );
+    preview = createPreview($('#preview'), readAtlasSheet(await atlas(archetype.value)));
     render();
   }
 
@@ -157,6 +160,14 @@ async function main(art: SpriteArt) {
 
   loadPalette();
   await loadArchetype();
+  await mountPaletteDrafts($('#drafts'), {
+    edit(id, palette) {
+      draftId = id;
+      colours = [...palette];
+      render();
+    },
+    colours: (id) => (draftId === id ? colours : null),
+  });
 }
 
 loadSpriteArt(loader)

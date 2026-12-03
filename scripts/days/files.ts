@@ -4,6 +4,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { gzipSync } from 'node:zlib';
 import { DB_PATHS } from '../../src/config/db.ts';
 import { nameFileKey } from '../../src/core/shard.ts';
+import { readJsonOr } from '../db/files.ts';
+import { readArchetypeFile, type ArchetypeFile } from './archetypeMap.ts';
 import { readDaySource, readPromptSource, type DaySource, type PromptSource } from './sources.ts';
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
@@ -72,4 +74,11 @@ export function writeNameShards(
     bytes += Buffer.byteLength(text);
   }
   return { files: shards.size, bytes };
+}
+
+/** db/archetypes.json (v3 Step 10), checked against the sheets and palettes that exist. */
+export function readArchetypes(): ArchetypeFile {
+  const sheets = new Set(readJsonOr<string[]>(DB_PATHS.spriteManifest, []));
+  const palettes = new Set(Object.keys(readJsonOr<object>(DB_PATHS.palettes, {})));
+  return readArchetypeFile(readJsonOr<unknown>(DB_PATHS.archetypes, {}), sheets, palettes);
 }

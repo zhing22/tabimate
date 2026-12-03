@@ -33,6 +33,7 @@ import { errorScreen, noPuzzleScreen } from '@/ui/screens/message';
 import { reloadForNewVersion } from '@/ui/newVersion';
 import { watchViewport } from '@/ui/viewport';
 import { startAudio, startHaptics } from '@/wiring/startAudio';
+import { prefetchRecentFinds } from '@/wiring/prefetchPortraits';
 import { journalPortraits, preloadScene, startScene, startStillScene } from '@/wiring/startScene';
 import { startShare } from '@/wiring/startShare';
 import { startStats } from '@/wiring/startStats';
@@ -209,6 +210,7 @@ function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
       const run = { ...totals, stats: progress.getStats() };
       app.showResults(run);
       sharing.prepare(run);
+      prefetchRecentFinds(stills, all, progress.getCollection().journal);
       if (collected) emitCollected(bus, collected, puzzle.date);
     });
   });

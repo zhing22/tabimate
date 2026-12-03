@@ -5,10 +5,10 @@ import { createBus, type GameEvents } from '@/core/events';
 import type { Animal, RoundResult, RunState } from '@/core/types';
 import { createScene } from '@/scene/sceneManager';
 import { createEmojiSpriteProvider } from '@/scene/sprites/emojiSpriteProvider';
-import { createPixelSpriteProvider, readSheet } from '@/scene/sprites/pixelSpriteProvider';
+import { createPixelSpriteProvider, readAtlasSheet } from '@/scene/sprites/pixelSpriteProvider';
 import { createJsonLoader } from '@/data/jsonLoader';
 import { ANIMALS_FILE } from '@/data/localPuzzleSource';
-import { loadSheetFiles, loadSpriteArt } from '@/data/spriteArtSource';
+import { createAtlasSheets, loadSpriteArt } from '@/data/spriteArtSource';
 
 const loader = createJsonLoader({ baseUrl: '/' });
 
@@ -31,6 +31,7 @@ const resultOf = ([animalId, level]: (typeof SCRIPT)[number]): RoundResult =>
     : { promptId: 'p', timeMs: 1, match: { level, animalId, strategy: 'exact', input: animalId } };
 
 async function main() {
+  const atlas = createAtlasSheets(loader);
   const params = new URLSearchParams(location.search);
   const animals = (await loader.load(ANIMALS_FILE)) as Animal[];
   const bus = createBus<GameEvents>();
@@ -42,7 +43,7 @@ async function main() {
         ? createEmojiSpriteProvider(k)
         : createPixelSpriteProvider(k, {
             loadArt: () => loadSpriteArt(loader),
-            loadSheet: async (archetype) => readSheet(await loadSheetFiles(loader, archetype)),
+            loadSheet: async (archetype) => readAtlasSheet(await atlas(archetype)),
             fallback: createEmojiSpriteProvider(k),
           }),
   });

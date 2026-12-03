@@ -2,11 +2,13 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { buildAssets } from './scripts/vite/buildAssets.ts';
+import { devArtApi } from './scripts/vite/devArtApi.ts';
+import { spriteAtlasDev } from './scripts/vite/spriteAtlas.ts';
 import { devDaysApi } from './scripts/vite/devDaysApi.ts';
 import { devPuzzleApi } from './scripts/vite/devPuzzleApi.ts';
 import { earlyFetch } from './scripts/vite/earlyFetch.ts';
 import { loadingKit } from './scripts/vite/loadingKit.ts';
-import { HASHED_SPRITE_URL } from './scripts/lib/buildAssets.ts';
+import { HASHED_ATLAS_URL } from './scripts/lib/buildAssets.ts';
 import {
   DATA_NETWORK_TIMEOUT_S,
   RUNTIME_CACHE_ENTRIES,
@@ -77,7 +79,7 @@ const pwa = VitePWA({
     navigateFallback: 'index.html',
     runtimeCaching: [
       {
-        urlPattern: HASHED_SPRITE_URL,
+        urlPattern: HASHED_ATLAS_URL,
         handler: 'CacheFirst',
         options: {
           cacheName: 'sprites',
@@ -115,5 +117,14 @@ export default defineConfig({
   build: { assetsDir: 'assets/build', manifest: true },
   // devPuzzleApi is dev server only (apply: 'serve'): the puzzle editor saves through it.
   // buildAssets (build only) runs before the service worker is generated.
-  plugins: [devPuzzleApi(), devDaysApi(), earlyFetch(), loadingKit(), buildAssets(), pwa],
+  plugins: [
+    devPuzzleApi(),
+    devDaysApi(),
+    devArtApi(),
+    spriteAtlasDev(),
+    earlyFetch(),
+    loadingKit(),
+    buildAssets(),
+    pwa,
+  ],
 });

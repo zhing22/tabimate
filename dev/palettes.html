@@ -69,6 +69,15 @@
         background: #fff;
         border-radius: 6px;
       }
+      .swatches {
+        display: inline-flex;
+        vertical-align: middle;
+      }
+      .swatch {
+        width: 14px;
+        height: 14px;
+        border: 1px solid #0003;
+      }
     </style>
   </head>
   <body>
@@ -93,6 +102,7 @@
     <div id="preview"></div>
     <p><button type="button" id="copy">Copy as JSON</button></p>
     <pre id="json"></pre>
+    <section id="drafts"></section>
     <script type="module" src="/src/dev/paletteEditor.ts"></script>
   </body>
 </html>

@@ -26,6 +26,10 @@ export const DB_PATHS = {
   // v3 Step 7: every database name, by its first letters ("is an animal, but not one that fits").
   names: 'public/data/names',
   palettes: 'public/data/palettes.json',
+  // v3 Step 10: which sheet draws each order or family (npm run db:archetypes).
+  archetypes: 'db/archetypes.json',
+  archetypeReport: 'db/archetype-report.md',
+  spriteManifest: 'public/assets/sprites/manifest.json',
   released: 'scripts/released-puzzles.json',
   elton: {
     mammals: 'db/sources/EltonTraits/MamFuncDat.txt',

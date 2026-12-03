@@ -6,7 +6,7 @@ import { paintSceneArea } from './setupScenery';
 import { makeCanvas } from './sprites/canvasArt';
 
 /** One biome's sky and layers at the start of the strip, on a 2D canvas (no props, no party). */
-function paintBiome(ctx: CanvasRenderingContext2D, biome: BiomeId): void {
+export function paintBiome(ctx: CanvasRenderingContext2D, biome: BiomeId): void {
   const art = BIOME_ART[biome];
   const sky = ctx.createLinearGradient(0, 0, 0, NATIVE_HEIGHT);
   sky.addColorStop(0, art.sky[0]);

@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en">
   <!--
-    Dev only (not in the production build): every archetype's walking sprite as
-    the reveal card draws it (components/portrait.ts), at 4x, 3x and 2x, to check
-    frames step cleanly on whole device pixels. Open /dev/sprites.html on the dev
-    server; zoom the browser to try other device pixel ratios.
+    Dev only (not in the production build), v3 Step 10: the sprite review.
+    Every sheet in the atlases walking at game scale on a biome's ground, its
+    palette drafts beside it; filter, then Approve or mark Needs work (saved to
+    art/review.json through the dev server). The style guide (art/README.md)
+    is in the side panel. Open /dev/sprites.html on the dev server; zoom the
+    browser to try other device pixel ratios.
   -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sprite check</title>
+    <title>Sprite review</title>
     <style>
       html body {
         margin: 0;
@@ -24,33 +26,134 @@
         margin: 0 0 4px;
         font-size: 18px;
       }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 16px;
+        align-items: start;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin: 8px 0 12px;
+      }
       #grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 12px;
       }
-      figure {
-        margin: 0;
+      .sheet-card {
         padding: 8px;
         background: #fbf1dc;
         border-radius: 6px;
+        border-left: 4px solid #c9b48a;
       }
-      .row {
+      .sheet-card--approved {
+        border-left-color: #4fa36b;
+      }
+      .sheet-card--needs-work {
+        border-left-color: #a32631;
+      }
+      .sheet-card h2 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      .tier {
+        margin-left: 8px;
+        padding: 1px 6px;
+        font-size: 11px;
+        border-radius: 4px;
+        background: #e2d3b0;
+      }
+      .tier--bespoke {
+        background: #bfe3c8;
+      }
+      .stages {
         display: flex;
-        gap: 12px;
-        align-items: end;
-        min-height: 100px;
+        flex-wrap: wrap;
+        gap: 8px;
       }
-      figcaption {
+      .stage {
+        position: relative;
+        margin: 0;
+        image-rendering: pixelated;
+      }
+      .stage .portrait {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .stage figcaption {
+        position: absolute;
+        top: 2px;
+        left: 4px;
+        font-size: 11px;
+        background: #fff9;
+        padding: 0 4px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+        align-items: center;
+      }
+      .note {
+        flex: 1;
+        min-width: 120px;
+      }
+      .status {
         font-size: 12px;
         color: #555;
+      }
+      #guide {
+        position: sticky;
+        top: 16px;
+        max-height: calc(100vh - 32px);
+        overflow: auto;
+        padding: 12px;
+        margin: 0;
+        white-space: pre-wrap;
+        font-size: 12px;
+        background: #fffaf0;
+        border-radius: 6px;
       }
     </style>
   </head>
   <body>
-    <h1>Sprite check</h1>
+    <h1>Sprite review</h1>
     <p id="status">Loading…</p>
-    <div id="grid"></div>
-    <script type="module" src="/src/dev/spriteGallery.ts"></script>
+    <div class="filters">
+      <label
+        >Tier
+        <select id="tier">
+          <option value="">all</option>
+          <option value="placeholder">placeholder</option>
+          <option value="bespoke">bespoke</option>
+        </select></label
+      >
+      <label>Sheet <input id="search" type="search" placeholder="name" /></label>
+      <label><input id="drafts-only" type="checkbox" /> with palette drafts</label>
+      <label><input id="flagged-only" type="checkbox" /> needs work</label>
+      <label
+        >Biome
+        <select id="biome"></select
+      ></label>
+      <label
+        >Scale
+        <select id="scale">
+          <option value="2">2x</option>
+          <option value="3" selected>3x</option>
+          <option value="4">4x</option>
+        </select></label
+      >
+    </div>
+    <div class="layout">
+      <div id="grid"></div>
+      <pre id="guide" aria-label="Style guide"></pre>
+    </div>
+    <script type="module" src="/src/dev/spriteReview/main.ts"></script>
   </body>
 </html>

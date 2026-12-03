@@ -6,11 +6,9 @@ import type { EncounterItem } from '../../src/core/types.ts';
 import { writeJson } from '../lib/jsonFile.ts';
 import type { DaysContext } from './devDaysContext.ts';
 import type { DaysRoute } from './devDaysApi.ts';
+import type { Reply } from './devRequest.ts';
 
-export interface Reply {
-  readonly status: number;
-  readonly body: unknown;
-}
+export type { Reply } from './devRequest.ts';
 
 type Action = DaysRoute['action'];
 

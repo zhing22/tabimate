@@ -4,8 +4,8 @@
 import type { Portraits } from '@/core/portrait';
 import type { Directory } from '@/data/animalDirectory';
 import type { JsonLoader } from '@/data/jsonLoader';
-import { loadArtWith, loadSheetFiles } from '@/data/spriteArtSource';
-import { readSheet } from '@/scene/sprites/sheetImages';
+import { createAtlasSheets, loadArtWith } from '@/data/spriteArtSource';
+import { readAtlasSheet } from '@/scene/sprites/sheetImages';
 import { createStillPortraits } from '@/scene/sprites/stillPortraits';
 import { showStillScene } from '@/scene/stillScene';
 
@@ -21,12 +21,13 @@ export function showStill(): { dispose(): void } | null {
  * serves them all.
  */
 export function createJournalPortraits(directory: Directory, loader: JsonLoader): Portraits {
+  const atlas = createAtlasSheets(loader);
   return createStillPortraits({
     animals: directory.known,
     loadArt: async () => {
       await directory.artReady();
       return loadArtWith(loader, { animals: directory.art, palettes: directory.palettes });
     },
-    loadSheet: async (archetype) => readSheet(await loadSheetFiles(loader, archetype)),
+    loadSheet: async (archetype) => readAtlasSheet(await atlas(archetype)),
   });
 }

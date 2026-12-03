@@ -16,7 +16,7 @@ import {
 } from './sheetImages';
 import type { SpriteProvider, SpriteRef } from './spriteProvider';
 
-export { readSheet, type LoadedSheet, type PixelArt } from './sheetImages';
+export { readAtlasSheet, type LoadedSheet, type PixelArt } from './sheetImages';
 
 export interface PixelSpriteOptions {
   /** Colours and the list of sheets; loaded inside load(), so start-up isn't held up. */

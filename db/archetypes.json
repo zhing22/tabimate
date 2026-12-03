@@ -1,0 +1,30 @@
+{
+  "taxa": {
+    "Lepidoptera": "butterfly",
+    "Hymenoptera": "bee",
+    "Squamata": "lizard",
+    "Gymnophiona": "snake",
+    "Caudata": "lizard",
+    "Plethodontidae": "lizard",
+    "Testudines": "turtle",
+    "Rodentia": "small-mammal",
+    "Soricidae": "small-mammal",
+    "Didelphidae": "marsupial",
+    "Cercopithecidae": "macaque",
+    "Mustelidae": "small-carnivore",
+    "Decapoda": "crab",
+    "Myliobatiformes": "ray",
+    "Rajidae": "ray",
+    "Torpediniformes": "ray",
+    "Corvidae": "magpie",
+    "Sturnidae": "starling",
+    "Hirundinidae": "swallow",
+    "Apodidae": "swallow",
+    "Scolopacidae": "lapwing",
+    "Phalacrocoracidae": "booby",
+    "Sepiidae": "octopus",
+    "Scleractinia": "jellyfish",
+    "Actiniaria": "jellyfish"
+  },
+  "palettes": {}
+}

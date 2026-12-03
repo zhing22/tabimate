@@ -1,12 +1,14 @@
-// Checks the build's JavaScript against the budget (config/performance.ts) and
+// Checks the build's JavaScript (and the sprite atlases) against the budget (config/performance.ts) and
 // prints every chunk, gzipped: the entry chunk, the initial JS (what a first
 // visit runs before the start screen) and what loads later. Fails the run
 // (npm run build, npm run check) when the entry or the initial JS is over.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { ATLAS } from '../src/config/data.ts';
 import { BUNDLE_BUDGET } from '../src/config/performance.ts';
 import {
+  atlasProblems,
   budgetProblems,
   classifyChunks,
   kitProblem,
@@ -56,12 +58,23 @@ if (largestName) {
   );
 }
 
+// The sprite atlases (v3 Step 10): how many requests all the art takes, and its weight.
+const atlasDir = join(DIST, ATLAS.dir);
+const atlasBytes = readdirSync(atlasDir)
+  .filter((file) => file.endsWith('.png'))
+  .map((file) => readFileSync(join(atlasDir, file)).length);
+const artKb = atlasBytes.reduce((sum, b) => sum + b, 0) / 1024;
+console.log(
+  `  ${kb(artKb)}  sprite art in ${atlasBytes.length} atlas(es), raw (budget ${BUNDLE_BUDGET.artKb} KB, ${BUNDLE_BUDGET.atlasCount} atlases)`,
+);
+
 const kit = kitProblem(kitBytes, BUNDLE_BUDGET.loadingKitKb);
 const names = namesProblem(largestName, BUNDLE_BUDGET.namesShardKb);
 const problems = [
   ...budgetProblems(entryKb, initialKb, BUNDLE_BUDGET),
   ...(kit ? [kit] : []),
   ...(names ? [names] : []),
+  ...atlasProblems(atlasBytes, BUNDLE_BUDGET),
 ];
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);

@@ -1,9 +1,10 @@
 import type { HexColour } from '@/config/colour';
 import type { AnimalArt } from '@/config/render';
 import type { AnimalId } from '@/core/types';
+import { ATLAS } from '@/config/data';
+import { readAtlasIndex, type AtlasIndex, type AtlasSheet } from './atlasIndex';
 import { DataError } from './dataError';
 import { loadRequired, type JsonLoader } from './jsonLoader';
-import { createJsonReader, item } from './jsonReader';
 import { ANIMALS_FILE } from './localPuzzleSource';
 import {
   validateAnimalArt,
@@ -14,41 +15,16 @@ import {
 
 export const PALETTES_FILE = 'data/palettes.json';
 export const MASTER_PALETTE_FILE = 'data/master-palette.json';
-export const SPRITE_MANIFEST_FILE = 'assets/sprites/manifest.json';
-export interface SheetPaths {
-  readonly image: string;
-  readonly json: string;
-}
+/** The sprite atlas index (v3 Step 10): every sheet's place in a few atlas images. */
+export const ATLAS_INDEX_FILE = ATLAS.index;
 
-/** An archetype's sheet files under public/, as in the source tree (dev, tests). */
-export const sheetFiles = (archetype: string): SheetPaths => ({
-  image: `assets/sprites/${archetype}.png`,
-  json: `assets/sprites/${archetype}.json`,
-});
-
-/**
- * The sprite manifest: in the source a list of archetypes (files at
- * sheetFiles' paths); in a build, archetype -> its content-hashed files
- * (scripts/vite/buildAssets.ts), which can be cached forever.
- */
-export function readSheetIndex(json: unknown): ReadonlyMap<string, SheetPaths> {
-  const r = createJsonReader(SPRITE_MANIFEST_FILE);
-  if (Array.isArray(json)) {
-    return new Map(
-      json.map((name, i) => {
-        const archetype = r.string(name, item('', i));
-        return [archetype, sheetFiles(archetype)];
-      }),
-    );
-  }
-  const entries = Object.entries(r.object(json, ''));
-  return new Map(
-    entries.map(([archetype, files]) => {
-      const paths = r.object(files, archetype);
-      const image = r.string(paths['image'], `${archetype}.image`);
-      return [archetype, { image, json: r.string(paths['json'], `${archetype}.json`) }];
-    }),
-  );
+/** The sheet names and versions an index gives. */
+function sheetList({ atlases, sheets }: AtlasIndex) {
+  const versionOf = (s: AtlasSheet) => `${atlases[s.atlas]!.file}@${s.x},${s.y},${s.frames}`;
+  return {
+    sheets: [...sheets.keys()],
+    sheetVersions: new Map([...sheets].map(([name, s]) => [name, versionOf(s)])),
+  };
 }
 
 /** Everything the pixel sprites need besides the sheets themselves. */
@@ -56,8 +32,13 @@ export interface SpriteArt {
   readonly palettes: PaletteRegistry;
   readonly master: readonly HexColour[];
   readonly animals: ReadonlyMap<AnimalId, AnimalArt>;
-  /** Archetypes that have a sheet in assets/sprites; the rest are drawn as emoji. */
+  /** Archetypes with a sheet in the atlases; the rest are drawn as emoji. */
   readonly sheets: readonly string[];
+  /**
+   * Each sheet's version: its atlas file (content-hashed in a build) and place,
+   * so a cached portrait is made again when its sheet changes (v3 Step 10).
+   */
+  readonly sheetVersions: ReadonlyMap<string, string>;
 }
 
 /**
@@ -67,7 +48,7 @@ export interface SpriteArt {
  */
 export async function loadSpriteArt(loader: JsonLoader): Promise<SpriteArt> {
   const [palettesJson, masterJson, animalsJson, manifestJson] = await Promise.all(
-    [PALETTES_FILE, MASTER_PALETTE_FILE, ANIMALS_FILE, SPRITE_MANIFEST_FILE].map((file) =>
+    [PALETTES_FILE, MASTER_PALETTE_FILE, ANIMALS_FILE, ATLAS_INDEX_FILE].map((file) =>
       loadRequired(loader, file),
     ),
   );
@@ -76,7 +57,7 @@ export async function loadSpriteArt(loader: JsonLoader): Promise<SpriteArt> {
     palettes,
     master: validateMasterPalette(masterJson, MASTER_PALETTE_FILE),
     animals: validateAnimalArt(animalsJson, ANIMALS_FILE, palettes),
-    sheets: [...readSheetIndex(manifestJson).keys()],
+    ...sheetList(readAtlasIndex(manifestJson)),
   };
 }
 
@@ -90,19 +71,19 @@ export async function loadArtWith(
   own: Pick<SpriteArt, 'animals' | 'palettes'>,
 ): Promise<SpriteArt> {
   const [masterJson, manifestJson] = await Promise.all(
-    [MASTER_PALETTE_FILE, SPRITE_MANIFEST_FILE].map((file) => loadRequired(loader, file)),
+    [MASTER_PALETTE_FILE, ATLAS_INDEX_FILE].map((file) => loadRequired(loader, file)),
   );
   return {
     ...own,
     master: validateMasterPalette(masterJson, MASTER_PALETTE_FILE),
-    sheets: [...readSheetIndex(manifestJson).keys()],
+    ...sheetList(readAtlasIndex(manifestJson)),
   };
 }
 
-/** An archetype's sheet as downloaded: Aseprite JSON plus the decoded image. */
-export interface SheetFiles {
-  readonly json: unknown;
+/** An archetype's sheet as downloaded: its atlas image and where in it the sheet lies. */
+export interface AtlasSheetFiles {
   readonly image: HTMLImageElement;
+  readonly sheet: AtlasSheet;
 }
 
 function loadImage(url: string, file: string): Promise<HTMLImageElement> {
@@ -115,15 +96,22 @@ function loadImage(url: string, file: string): Promise<HTMLImageElement> {
 }
 
 /**
- * Downloads one archetype's sheet, at the paths the manifest gives (hashed in
- * a build). A missing JSON file says so, by name.
+ * The atlases for one loader: the index read once, each atlas image
+ * downloaded once however many sheets come from it (a few requests for all
+ * the art), and a sheet that isn't in the index named.
  */
-export async function loadSheetFiles(loader: JsonLoader, archetype: string): Promise<SheetFiles> {
-  const index = readSheetIndex(await loadRequired(loader, SPRITE_MANIFEST_FILE));
-  const files = index.get(archetype) ?? sheetFiles(archetype);
-  const [json, image] = await Promise.all([
-    loadRequired(loader, files.json),
-    loadImage(loader.url(files.image), files.image),
-  ]);
-  return { json, image };
+export function createAtlasSheets(loader: JsonLoader) {
+  let index: Promise<AtlasIndex> | undefined;
+  const images = new Map<number, Promise<HTMLImageElement>>();
+  const indexOnce = () =>
+    (index ??= loadRequired(loader, ATLAS_INDEX_FILE).then((json) => readAtlasIndex(json)));
+  return async (archetype: string): Promise<AtlasSheetFiles> => {
+    const { atlases, sheets } = await indexOnce();
+    const sheet = sheets.get(archetype);
+    if (!sheet) throw new DataError(ATLAS_INDEX_FILE, archetype, 'is not in the sprite atlases');
+    const { file } = atlases[sheet.atlas]!;
+    let image = images.get(sheet.atlas);
+    if (!image) images.set(sheet.atlas, (image = loadImage(loader.url(file), file)));
+    return { image: await image, sheet };
+  };
 }
