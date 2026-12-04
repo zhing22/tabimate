@@ -1,16 +1,18 @@
 // Draws the background animals on one layer (v3 Step 11), right after that
 // layer: each slot in view, its creature chosen once (slots.ts) from the
 // biome mostly in view there, moving by its behaviour (behaviours.ts), smaller
-// and muted (ambientSprites.ts). Option objects are reused: no allocation per
+// and muted (ambientSprites.ts). Option objects are reused and the choice is
+// kept by a numeric key (slots.ts createCreatureChooser): no allocation per
 // frame beyond a slot's first sight.
 import type { DrawSpriteOpt, KAPLAYCtx } from 'kaplay';
 import { AMBIENT_TUNING, type AmbientLayer } from '@/config/ambient';
-import { GROUND_Y, LAYERS } from '@/config/render';
+import { GROUND_Y } from '@/config/render';
+import { LAYERS } from '@/config/scenery';
 import { frameAt } from '../sprites/sheet';
 import { createWorldState, dominantBiome, worldStateAt } from '../strip';
 import type { createAmbientSprites } from './ambientSprites';
 import { createPlacement, placeCreature } from './behaviours';
-import { creatureFor, type Creature, type TodayAnimal } from './slots';
+import { createCreatureChooser, type TodayAnimal } from './slots';
 
 export interface AmbientDeps {
   readonly sprites: ReturnType<typeof createAmbientSprites>;
@@ -21,7 +23,7 @@ export interface AmbientDeps {
 }
 
 export function createAmbientDrawer(k: KAPLAYCtx, deps: AmbientDeps) {
-  const chosen = new Map<string, Creature | null>();
+  const creature = createCreatureChooser(deps.seed, deps.today);
   const scratch = createWorldState();
   const placed = createPlacement();
   const pos = k.vec2(0, 0);
@@ -29,16 +31,10 @@ export function createAmbientDrawer(k: KAPLAYCtx, deps: AmbientDeps) {
   const opt: DrawSpriteOpt = { sprite: '', pos, scale, anchor: 'bot', frame: 0, opacity: 1 };
   const { slotPx } = AMBIENT_TUNING;
 
-  function creature(slot: number, layer: AmbientLayer, worldX: number) {
-    const biome = dominantBiome(worldStateAt(worldX, scratch));
-    const key = `${layer}/${biome}/${slot}`;
-    if (!chosen.has(key)) chosen.set(key, creatureFor(deps.seed, slot, layer, biome, deps.today));
-    return { biome, creature: chosen.get(key) ?? null };
-  }
-
   function drawSlot(slot: number, layer: AmbientLayer, offset: number, cameraX: number) {
     const layerX = slot * slotPx;
-    const { biome, creature: c } = creature(slot, layer, cameraX + layerX - offset);
+    const biome = dominantBiome(worldStateAt(cameraX + layerX - offset, scratch));
+    const c = creature(slot, layer, biome);
     if (!c) return;
     const sprite = deps.sprites.get(biome, c.archetype);
     if (!sprite) return;

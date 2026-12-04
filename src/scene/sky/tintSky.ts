@@ -9,6 +9,7 @@ import type { Tint } from './skyLook';
 export function createSkyTinter(tintNow: () => Tint) {
   const top: Rgb = { r: 0, g: 0, b: 0 };
   const bottom: Rgb = { r: 0, g: 0, b: 0 };
+  const result = { top, bottom } as const;
   let hex = '';
   let rgb: readonly number[] = [0, 0, 0];
   const apply = (from: Rgb, out: Rgb, amount: number) => {
@@ -24,6 +25,6 @@ export function createSkyTinter(tintNow: () => Tint) {
     }
     apply(sky.top, top, amount);
     apply(sky.bottom, bottom, amount);
-    return { top, bottom };
+    return result;
   };
 }

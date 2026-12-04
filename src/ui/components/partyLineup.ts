@@ -1,5 +1,5 @@
 import { isShiny } from '@/config/levels';
-import { BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/render';
+import { BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/scenery';
 import { RESULTS_RIGHT_GROUP_FACING, UI_SPRITE_SCALE } from '@/config/ui';
 import { biomeFor } from '@/core/journey';
 import { lineupSides } from '@/core/lineup';
@@ -69,6 +69,41 @@ function side(rounds: readonly TeamRound[], facing: 'left' | 'right', sprite: Po
   );
 }
 
+/** The team in a row: later prompts left, the traveller centred, earlier ones right. */
+function memberRow(rounds: readonly TeamRound[], sprite: PortraitOptions, score: number) {
+  const { left, right } = lineupSides(rounds);
+  const row = h(
+    'div',
+    { class: 'party__members' },
+    side(left, 'right', sprite),
+    h(
+      'span',
+      { class: 'party__slot party__traveller' },
+      // Dressed for where the journey ended (v3 Step 11).
+      portrait(null, false, { ...sprite, outfit: biomeFor(score).outfit }),
+    ),
+    side(right, RESULTS_RIGHT_GROUP_FACING, sprite),
+  );
+  // Each one bobs a little out of step with the next, like the scene's party.
+  row
+    .querySelectorAll<HTMLElement>('.portrait')
+    .forEach((child, i) => child.style.setProperty('--i', String(i)));
+  return row;
+}
+
+/** The biome reached's colours at once, then the scenery where the walk ended. */
+function dressFrame(el: HTMLElement, opts: PartyLineupOptions) {
+  fit(el, FALLBACK);
+  if (opts.score === undefined) return;
+  const { palette } = biomeFor(opts.score);
+  el.style.setProperty('--party-sky-top', palette.skyTop);
+  el.style.setProperty('--party-sky-bottom', palette.skyBottom);
+  el.style.setProperty('--party-ground', palette.ground);
+  void opts.backdrops?.(opts.score).then((image) => {
+    if (image) showBackdrop(el, image);
+  });
+}
+
 /**
  * The party as it ends the journey, standing in the biome reached, all in a
  * framed snapshot of the scenery: the traveller in the middle, the later
@@ -82,47 +117,12 @@ export function partyLineup(
 ): Component {
   const members = rounds.filter((r) => r.animal !== null);
   const sprite = { scale: SCALE, portraits: opts.portraits, walking: true };
-  const { left, right } = lineupSides(rounds);
-  const row = h(
-    'div',
-    { class: 'party__members' },
-    side(left, 'right', sprite),
-    h(
-      'span',
-      { class: 'party__slot party__traveller' },
-      // Dressed for where the journey ended (v3 Step 11).
-      portrait(null, false, { ...sprite, outfit: biomeFor(opts.score ?? 0).outfit }),
-    ),
-    side(right, RESULTS_RIGHT_GROUP_FACING, sprite),
-  );
-  // Each one bobs a little out of step with the next, like the scene's party.
-  row
-    .querySelectorAll<HTMLElement>('.portrait')
-    .forEach((child, i) => child.style.setProperty('--i', String(i)));
-
-  const el = h(
-    'div',
-    {
-      class: 'party',
-      role: 'img',
-      'aria-label':
-        members.length === 0
-          ? 'You travelled alone'
-          : `You and ${members.map((r) => r.animal!.display).join(', ')}`,
-    },
-    row,
-  );
-  if (opts.score !== undefined) {
-    const biome = biomeFor(opts.score);
-    el.style.setProperty('--party-sky-top', biome.palette.skyTop);
-    el.style.setProperty('--party-sky-bottom', biome.palette.skyBottom);
-    el.style.setProperty('--party-ground', biome.palette.ground);
-  }
-  fit(el, FALLBACK);
-  if (opts.score !== undefined && opts.backdrops) {
-    void opts.backdrops(opts.score).then((image) => {
-      if (image) showBackdrop(el, image);
-    });
-  }
+  const row = memberRow(rounds, sprite, opts.score ?? 0);
+  const label =
+    members.length === 0
+      ? 'You travelled alone'
+      : `You and ${members.map((r) => r.animal!.display).join(', ')}`;
+  const el = h('div', { class: 'party', role: 'img', 'aria-label': label }, row);
+  dressFrame(el, opts);
   return { el, destroy: fitToWidth(el, row) };
 }

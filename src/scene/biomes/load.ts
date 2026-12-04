@@ -1,7 +1,7 @@
 import type { KAPLAYCtx } from 'kaplay';
 import type { BiomeId } from '@/config/biomes';
 import type { HexColour } from '@/config/colour';
-import { SCENERY_LAYERS } from '@/config/render';
+import { SCENERY_LAYERS } from '@/config/scenery';
 import { makeCanvas } from '../sprites/canvasArt';
 import { BIOME_ART } from './registry';
 import type { Painter } from './types';

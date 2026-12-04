@@ -1,6 +1,6 @@
 // Where everything goes on the share image. Pure numbers, so it is tested
 // without a canvas; shareImage.ts draws it.
-import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/render';
+import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/scenery';
 import { SHARE_IMAGE } from '@/config/ui';
 
 export interface ShareImageLayout {

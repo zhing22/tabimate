@@ -9,12 +9,14 @@ describe('the tinted sky', () => {
     const sky = { top: { r: 200, g: 100, b: 50 }, bottom: { r: 100, g: 100, b: 100 } };
     expect(tinted(sky)).toEqual({ top: { r: 100, g: 50, b: 25 }, bottom: { r: 50, g: 50, b: 50 } });
     tint = { tint: '#000000', amount: 0 };
-    expect(tinted(sky).top).toEqual(sky.top);
+    const again = tinted(sky);
+    expect(again.top).toEqual(sky.top);
+    expect(again).toBe(tinted(sky)); // one result object, reused every frame
   });
 
   it("follows the player's clock, checked at most once a minute", () => {
     let now = new Date(2026, 11, 9, 12, 0);
-    const tint = localSkyTint(() => now);
+    const tint = localSkyTint(() => now.getTime());
     expect(tint().amount).toBe(0); // noon
     now = new Date(2026, 11, 9, 12, 0, 30); // half a minute on: not checked again
     expect(tint().amount).toBe(0);

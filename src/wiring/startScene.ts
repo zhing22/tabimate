@@ -61,7 +61,7 @@ export function startScene(
   loader: JsonLoader,
   currentRun: () => RunState,
   dayArt: DayArt | null,
-  cosmetics: readonly CosmeticId[] = [],
+  cosmetics: () => readonly CosmeticId[] = () => [],
 ): LazyScene {
   const scene = preloadScene().then(
     (parts) => parts.createLiveScene(bus, puzzle, animals, loader, currentRun, dayArt, cosmetics),

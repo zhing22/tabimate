@@ -1,6 +1,6 @@
 import type { BiomeId } from '@/config/biomes';
 import type { HexColour } from '@/config/colour';
-import type { LayerSpec } from '@/config/render';
+import type { LayerSpec } from '@/config/scenery';
 import type { PropRule } from '../props';
 
 /**

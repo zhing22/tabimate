@@ -12,3 +12,8 @@
 /assets/atlas/index.json
   ! Cache-Control
   Cache-Control: no-cache
+
+# Real scenery art (v3 Step 11) keeps its name when an artist replaces it:
+# always checked (a 304 when unchanged), never served stale.
+/assets/scenery/*
+  Cache-Control: no-cache

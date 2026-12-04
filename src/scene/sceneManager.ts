@@ -5,14 +5,10 @@ import type { GameBus } from '@/core/events';
 import type { Backdrops, Portraits } from '@/core/portrait';
 import type { Animal, AnimalId, DateKey, RunState } from '@/core/types';
 import { watchCanvasLayout } from './canvasLayout';
-import { createEffectsLayer } from './effects/effectsLayer';
-import { createRenderer } from './renderer';
-import { setupScenery } from './setupScenery';
+import { setupDrawing } from './setupDrawing';
 import { createSpriteLoads } from './spriteLoads';
 import type { SpriteProvider } from './sprites/spriteProvider';
 import { createWorld } from './world';
-import { backgroundAnimals } from './ambient/backgroundAnimals';
-import { localSkyTint } from './sky/localTint';
 import type { LoadedSheet } from './sprites/sheetImages';
 
 export interface SceneDeps {
@@ -90,20 +86,11 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
   const ready = loads.ready.then(() => {
     loaded = true;
   });
-  const effects = createEffectsLayer(k, { reducedMotion });
-  const { scenery, backdrop, syncSky } = setupScenery(k, {
-    puzzleDate: deps.puzzleDate,
+  const { draw, backdrop, syncSky, effects } = setupDrawing(k, world, {
+    ...deps,
     reducedMotion,
-    sceneryArt: deps.sceneryArt,
-  });
-  const ambient = deps.loadSheet ? backgroundAnimals(k, deps, reducedMotion) : undefined;
-  const draw = createRenderer(k, world, {
-    ...scenery,
     sprites,
-    effects,
-    ambient,
-    date: deps.puzzleDate,
-    skyTint: localSkyTint(),
+    ready,
   });
 
   const layout = watchCanvasLayout(container, canvas);

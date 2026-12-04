@@ -1,12 +1,11 @@
 import type { KAPLAYCtx } from 'kaplay';
 import type { CosmeticId } from '@/config/cosmetics';
 import { BIOMES } from '@/config/biomes';
-import { TRAVELLER, type OutfitId } from '@/config/outfits';
 import { SIZE_PX } from '@/config/render';
 import type { PortraitImage } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import { hardenAlpha, makeCanvas, outline, portraitFrom } from './canvasArt';
-import { registerTravellers, travellerStill } from '../traveller/sheet';
+import { createTravellerSprites } from '../traveller/travellerSprites';
 import type { SpriteProvider, SpriteRef } from './spriteProvider';
 
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
@@ -29,29 +28,10 @@ function emojiCanvas(animal: Animal, shiny: boolean): HTMLCanvasElement {
 
 const nameFor = (animal: Animal, shiny: boolean) => `emoji/${animal.id}${shiny ? '/shiny' : ''}`;
 
-/**
- * Placeholder art: each animal is its emoji, rendered small and scaled up like
- * pixel art. Shiny (level 5) adds a gold outline until palettes arrive (8b).
- */
-export function createEmojiSpriteProvider(
-  k: KAPLAYCtx,
-  /** Achievement cosmetics the traveller wears (v3 Step 11). */
-  cosmetics: readonly CosmeticId[] = [],
-): SpriteProvider {
-  // The traveller, one walking sheet per outfit (v3 Step 11): its name is known before it loads.
-  const travellers = new Map<OutfitId, SpriteRef>();
-  const travellerRef = (outfit: OutfitId): SpriteRef => {
-    let ref = travellers.get(outfit);
-    if (!ref) {
-      const walk = { from: 0, to: 3, fps: TRAVELLER.walkFps };
-      travellers.set(outfit, (ref = { name: 'traveller/' + outfit, facesLeft: false, walk }));
-    }
-    return ref;
-  };
-  const stills = new Map<OutfitId, PortraitImage | null>();
-  // Made once per animal, so the frame loop gets the same object every time.
+/** Each animal's plain and shiny refs, made once so the frame loop gets the same object. */
+function emojiRefs() {
   const refs = new Map<Animal, readonly [plain: SpriteRef, shiny: SpriteRef]>();
-  const refFor = (animal: Animal, shiny: boolean): SpriteRef => {
+  return (animal: Animal, shiny: boolean): SpriteRef => {
     let pair = refs.get(animal);
     if (!pair) {
       // Most animal emoji are drawn looking left.
@@ -63,51 +43,61 @@ export function createEmojiSpriteProvider(
     }
     return pair[shiny ? 1 : 0];
   };
+}
 
-  // Kept for portraits: the same pictures the scene draws.
+/**
+ * The emoji pictures registered with Kaplay, kept so the UI's portraits are
+ * the same pictures the scene draws (each portrait made once).
+ */
+function emojiPictures(k: KAPLAYCtx) {
   const canvases = new Map<string, HTMLCanvasElement>();
   const portraits = new Map<string, PortraitImage>();
-  const register = (name: string, canvas: HTMLCanvasElement) => {
-    canvases.set(name, canvas);
-    return registerSprite(name, canvas);
+  return {
+    register(name: string, canvas: HTMLCanvasElement) {
+      canvases.set(name, canvas);
+      return new Promise<void>((resolve, reject) => {
+        k.loadSprite(name, canvas)
+          .onLoad(() => resolve())
+          .onError(reject);
+      });
+    },
+    portrait(ref: SpriteRef): PortraitImage | null {
+      let image = portraits.get(ref.name);
+      const canvas = canvases.get(ref.name);
+      if (!image && canvas) {
+        const whole = { x: 0, y: 0, w: canvas.width, h: canvas.height };
+        portraits.set(ref.name, (image = portraitFrom(canvas, whole, ref.facesLeft)));
+      }
+      return image ?? null;
+    },
   };
-  const registerSprite = (name: string, canvas: HTMLCanvasElement) =>
-    new Promise<void>((resolve, reject) => {
-      k.loadSprite(name, canvas)
-        .onLoad(() => resolve())
-        .onError(reject);
-    });
+}
 
+/**
+ * Placeholder art: each animal is its emoji, rendered small and scaled up like
+ * pixel art. Shiny (level 5) adds a gold outline until palettes arrive (8b).
+ */
+export function createEmojiSpriteProvider(
+  k: KAPLAYCtx,
+  /** Achievement cosmetics the traveller wears (v3 Step 11), as they stand when asked. */
+  cosmetics: () => readonly CosmeticId[] = () => [],
+): SpriteProvider {
+  const traveller = createTravellerSprites(k, cosmetics);
+  const refFor = emojiRefs();
+  const pictures = emojiPictures(k);
   return {
     async load(animals) {
-      const jobs: Promise<unknown>[] = [registerTravellers(k, cosmetics)];
+      const jobs: Promise<unknown>[] = [traveller.load()];
       for (const animal of animals) {
         for (const shiny of [false, true]) {
-          jobs.push(register(nameFor(animal, shiny), emojiCanvas(animal, shiny)));
+          jobs.push(pictures.register(nameFor(animal, shiny), emojiCanvas(animal, shiny)));
         }
       }
       await Promise.all(jobs);
     },
     spriteFor: refFor,
-    playerSprite: travellerRef,
-    portrait(animal, shiny, outfit = BIOMES[0].outfit) {
-      if (!animal) {
-        if (!stills.has(outfit)) stills.set(outfit, travellerStill(outfit, cosmetics));
-        return stills.get(outfit) ?? null;
-      }
-      const ref = refFor(animal, shiny);
-      let image = portraits.get(ref.name);
-      if (!image) {
-        const canvas = canvases.get(ref.name);
-        if (!canvas) return null;
-        image = portraitFrom(
-          canvas,
-          { x: 0, y: 0, w: canvas.width, h: canvas.height },
-          ref.facesLeft,
-        );
-        portraits.set(ref.name, image);
-      }
-      return image;
-    },
+    playerSprite: (outfit) => traveller.ref(outfit),
+    portrait: (animal, shiny, outfit = BIOMES[0].outfit) =>
+      animal ? pictures.portrait(refFor(animal, shiny)) : traveller.still(outfit),
   };
 }

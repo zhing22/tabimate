@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BIOMES, type BiomeId } from '@/config/biomes';
-import { BIOME_BORDER, TITLE_CARD } from '@/config/render';
+import { TITLE_CARD } from '@/config/render';
+import { BIOME_BORDER } from '@/config/scenery';
 import type { BiomeArtSprites } from './biomes/load';
 import type { BorderSprites } from './borders/load';
 import { BORDERS, borderKey, type BorderKey } from './borders/registry';

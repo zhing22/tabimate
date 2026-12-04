@@ -1,7 +1,7 @@
 // Draws the border art in view (v3 Step 6; moved out in v3 Step 11): each
 // border's ground tile across its segment along the ground layer's rows, and
 // its gateway standing at the segment's middle, where the title card shows.
-import { BIOME_BORDER, LAYERS, PROP_BASE_Y } from '@/config/render';
+import { BIOME_BORDER, LAYERS, PROP_BASE_Y } from '@/config/scenery';
 import type { SceneryBackend } from '../drawScenery';
 import { BIOME_STOPS, borderStartX, gatewayX } from '../strip';
 import type { BorderSprites } from './load';

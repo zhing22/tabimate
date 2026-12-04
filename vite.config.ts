@@ -40,6 +40,13 @@ export const SHARD_FILES = /\/data\/animals\/\d+\.json$/;
 export const NAME_FILES = /\/data\/names\/[a-z0-9_]+\.json$/;
 
 /**
+ * Real scenery art (v3 Step 11, config/scenery.ts SCENERY_ART): its manifest and
+ * PNGs. Not content-hashed (an artist replaces a file under its name), so
+ * network first: fresh online, the last copy offline.
+ */
+export const SCENERY_FILES = /\/assets\/scenery\/[^?]+\.(png|json)$/;
+
+/**
  * Installable and offline (v3 Step 3). The service worker precaches only the
  * app shell: html, js, css, icons and the font. The rest is cached as used:
  * - sprite sheets, content-hashed by the build: cache first, kept for good;
@@ -48,7 +55,8 @@ export const NAME_FILES = /\/data\/names\/[a-z0-9_]+\.json$/;
  * - animals, palettes and the sprite manifest: network first, the cache after
  *   DATA_NETWORK_TIMEOUT_S. Each file falls back on its own, so the build
  *   stamps one version into each and the loader refuses a mix
- *   (data/jsonLoader.ts), fetching again past this rule.
+ *   (data/jsonLoader.ts), fetching again past this rule;
+ * - real scenery art and its manifest: network first, the cache offline.
  */
 const pwa = VitePWA({
   registerType: 'autoUpdate',
@@ -100,6 +108,15 @@ const pwa = VitePWA({
         urlPattern: NAME_FILES,
         handler: 'StaleWhileRevalidate',
         options: { cacheName: 'names', expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.names } },
+      },
+      {
+        urlPattern: SCENERY_FILES,
+        handler: 'NetworkFirst',
+        options: {
+          cacheName: 'scenery',
+          networkTimeoutSeconds: DATA_NETWORK_TIMEOUT_S,
+          expiration: { maxEntries: RUNTIME_CACHE_ENTRIES.scenery },
+        },
       },
       {
         urlPattern: VERSIONED_DATA,

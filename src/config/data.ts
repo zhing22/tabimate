@@ -79,4 +79,6 @@ export const RUNTIME_CACHE_ENTRIES = {
   shards: 200,
   /** Name-prefix files (data/names/, v3 Step 7), fetched only after a wrong guess: the recent ones. */
   names: 60,
+  /** Real scenery art (v3 Step 11): 7 biomes x 3 layers, 6 borders x 2, the landmarks, the manifest. */
+  scenery: 60,
 } as const;

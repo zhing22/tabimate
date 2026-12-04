@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { CosmeticId } from '@/config/cosmetics';
 import { TEMPLATE_KEYS, type Palette } from '@/config/render';
 import { ANIMALS } from '@/core/matcher/testFixtures';
 import type { Animal } from '@/core/types';
@@ -91,6 +92,28 @@ describe('createStillPortraits', () => {
     expect(await portraits(null, false)).toBe(still);
     expect(await portraits(null, true)).toBe(still);
     expect(player).toHaveBeenCalledOnce();
+  });
+
+  it('dresses the traveller in what is worn now: a cosmetic unlocked later shows at once', async () => {
+    const player = vi.fn((outfit: string, worn: readonly string[]) => ({
+      src: `${outfit}+${worn.join()}`,
+      width: 16,
+      height: 24,
+      facesLeft: false,
+    }));
+    let worn: readonly CosmeticId[] = [];
+    const portraits = createStillPortraits({
+      animals: lookup,
+      loadArt: () => Promise.reject(new Error('unused')),
+      loadSheet: () => Promise.resolve(SHEET),
+      player,
+      cosmetics: () => worn,
+    });
+    expect((await portraits(null, false, 'ranger'))?.src).toBe('ranger+');
+    worn = ['friend-badge'];
+    expect((await portraits(null, false, 'ranger'))?.src).toBe('ranger+friend-badge');
+    expect((await portraits(null, false, 'ranger'))?.src).toBe('ranger+friend-badge');
+    expect(player).toHaveBeenCalledTimes(2);
   });
 
   it('gives null (the emoji) without a sheet or colours, or no canvas for the traveller', async () => {

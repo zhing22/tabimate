@@ -73,3 +73,21 @@ export function creatureFor(
   }
   return null;
 }
+
+/** One number per (slot, biome, layer): unique for any whole slot, negative ones too. */
+export const slotKey = (slot: number, biome: BiomeId, layer: AmbientLayer): number =>
+  (slot * BIOMES.length + (BIOME_INDEX.get(biome) ?? 0)) * 2 + (layer === 'far' ? 0 : 1);
+
+/**
+ * creatureFor, each slot worked out once and kept by its numeric key, so the
+ * frame loop builds no strings or objects for a slot it has seen.
+ */
+export function createCreatureChooser(seed: number, today: readonly TodayAnimal[]) {
+  const chosen = new Map<number, Creature | null>();
+  return (slot: number, layer: AmbientLayer, biome: BiomeId): Creature | null => {
+    const key = slotKey(slot, biome, layer);
+    let c = chosen.get(key);
+    if (c === undefined) chosen.set(key, (c = creatureFor(seed, slot, layer, biome, today)));
+    return c;
+  };
+}

@@ -20,7 +20,7 @@ export interface StillPortraitOptions {
   /** Every animal, so a group finds its representative. */
   readonly animals: AnimalLookup;
   /** The traveller's still in an outfit (traveller/sheet.ts); tests swap it out. */
-  readonly player?: (outfit: OutfitId) => PortraitImage | null;
+  readonly player?: (outfit: OutfitId, cosmetics: readonly CosmeticId[]) => PortraitImage | null;
   /** Achievement cosmetics the traveller wears (v3 Step 11). */
   readonly cosmetics?: () => readonly CosmeticId[];
   /**
@@ -52,9 +52,9 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
   const sheets = new Map<string, Promise<LoadedSheet>>();
   const made = new Map<string, Promise<PortraitImage | null>>();
   let warned = false; // one warning, not one per animal
-  const players = new Map<OutfitId, Promise<PortraitImage | null>>();
-  const playerStill =
-    options.player ?? ((outfit: OutfitId) => travellerStill(outfit, options.cosmetics?.() ?? []));
+  // By outfit and what is worn with it: a cosmetic unlocked later shows at once.
+  const players = new Map<string, Promise<PortraitImage | null>>();
+  const playerStill = options.player ?? travellerStill;
   const sources: Sources = {
     options,
     art: () => (art ??= options.loadArt()),
@@ -66,8 +66,10 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
 
   return (animal, shiny, outfit = BIOMES[0].outfit) => {
     if (!animal) {
-      let still = players.get(outfit);
-      if (!still) players.set(outfit, (still = Promise.resolve(playerStill(outfit))));
+      const worn = options.cosmetics?.() ?? [];
+      const key = `${outfit}|${worn.join(',')}`;
+      let still = players.get(key);
+      if (!still) players.set(key, (still = Promise.resolve(playerStill(outfit, worn))));
       return still;
     }
     const key = `${animal.id}${shiny ? '/shiny' : ''}`;

@@ -3,7 +3,7 @@
 // parallax: placed relative to the focus (the traveller's world x), it lines
 // up with the traveller exactly when the journey reaches its score, and drifts
 // by its parallax before and after, like the layer it stands on.
-import { LAYERS, PROP_BASE_Y } from '@/config/render';
+import { LAYERS, PROP_BASE_Y } from '@/config/scenery';
 import type { LandmarkLayer } from '@/config/landmarks';
 
 /** Screen x of a landmark's left edge (native px, whole pixels). */

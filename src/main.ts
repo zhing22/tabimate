@@ -157,7 +157,7 @@ function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
     loader,
     () => controller.getState(),
     dayArt,
-    wornCosmetics(),
+    wornCosmetics,
   );
   // The live scene covers the still; once it has its sprites the still goes.
   // Without a scene (no WebGL, or its code failed to load) the still stays.

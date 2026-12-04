@@ -13,7 +13,7 @@ export function backgroundAnimals(
   deps: {
     readonly animals: ReadonlyMap<AnimalId, Animal>;
     readonly puzzleDate: DateKey;
-    readonly loadSheet?: (archetype: string) => Promise<LoadedSheet>;
+    readonly loadSheet: (archetype: string) => Promise<LoadedSheet>;
   },
   reducedMotion: boolean,
 ) {
@@ -23,10 +23,7 @@ export function backgroundAnimals(
     if (a.kind === 'species' && !today.has(a.archetype))
       today.set(a.archetype, { archetype: a.archetype, movement: a.movement });
   return createAmbientDrawer(k, {
-    sprites: createAmbientSprites(
-      k,
-      deps.loadSheet ?? (() => Promise.reject(new Error('no sheets'))),
-    ),
+    sprites: createAmbientSprites(k, deps.loadSheet),
     seed: hashId(deps.puzzleDate),
     today: [...today.values()],
     reducedMotion,

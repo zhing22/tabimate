@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BIOME_BORDER, FOLLOWER_SPACING, FOOTPRINT_STEP, TITLE_CARD } from '@/config/render';
+import { FOLLOWER_SPACING, FOOTPRINT_STEP, TITLE_CARD } from '@/config/render';
+import { BIOME_BORDER } from '@/config/scenery';
 import type { AnswerLevel } from '@/config/levels';
 import { distanceFor } from '@/core/journey';
 import { ANIMALS } from '@/core/matcher/testFixtures';

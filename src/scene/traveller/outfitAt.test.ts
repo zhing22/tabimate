@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BIOME_BORDER } from '@/config/render';
+import { BIOME_BORDER } from '@/config/scenery';
 import { worldStateAt, gatewayX } from '../strip';
 import { speck } from './dustPuff';
 import { outfitAt, outfitOf } from './outfitAt';

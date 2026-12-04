@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LAYERS, PROP_BASE_Y } from '@/config/render';
+import { LAYERS, PROP_BASE_Y } from '@/config/scenery';
 import { landmarkScreenX, landmarkScreenY } from './place';
 
 describe('landmark placement', () => {

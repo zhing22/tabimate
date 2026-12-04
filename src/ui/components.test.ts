@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { INSTANT_REVEAL } from '@/config/game';
 import { LEVELS } from '@/config/levels';
-import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/render';
+import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/scenery';
 import { THEMES } from '@/config/themes';
 import { ANIMALS } from '@/core/matcher/testFixtures';
 import { countdown } from './components/countdown';

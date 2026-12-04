@@ -2,7 +2,26 @@ import { describe, expect, it } from 'vitest';
 import { AMBIENT, AMBIENT_TUNING } from '@/config/ambient';
 import { BIOMES } from '@/config/biomes';
 import { createPlacement, placeCreature } from './behaviours';
-import { creatureFor, hash01 } from './slots';
+import { createCreatureChooser, creatureFor, hash01, slotKey } from './slots';
+
+describe('background animals: slot keys and the kept choice', () => {
+  it('gives every (slot, biome, layer) its own number, negative slots included', () => {
+    const keys = new Set<number>();
+    for (let slot = -20; slot <= 20; slot++)
+      for (const biome of BIOMES)
+        for (const layer of ['far', 'mid'] as const) keys.add(slotKey(slot, biome.id, layer));
+    expect(keys.size).toBe(41 * BIOMES.length * 2);
+  });
+
+  it('chooses as creatureFor does, and hands back the same creature for a slot seen before', () => {
+    const choose = createCreatureChooser(7, []);
+    for (let slot = 0; slot < 30; slot++) {
+      const c = choose(slot, 'mid', 'forest');
+      expect(c).toEqual(creatureFor(7, slot, 'mid', 'forest', []));
+      expect(choose(slot, 'mid', 'forest')).toBe(c);
+    }
+  });
+});
 
 describe('background animals: who stands where', () => {
   it('gives every biome creatures whose frequencies per layer add up to at most 1', () => {

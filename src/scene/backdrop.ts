@@ -1,5 +1,6 @@
 import type { BiomeId } from '@/config/biomes';
-import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT, NATIVE_HEIGHT } from '@/config/render';
+import { NATIVE_HEIGHT } from '@/config/render';
+import { BACKDROP, BACKDROP_GROUND_Y, BACKDROP_HEIGHT } from '@/config/scenery';
 import { distanceFor } from '@/core/journey';
 import type { BackdropImage } from '@/core/portrait';
 import type { BiomeArtSprites } from './biomes/load';

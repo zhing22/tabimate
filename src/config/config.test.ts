@@ -14,7 +14,8 @@ import {
 } from './game';
 import { DEFAULT_MAX_CR, maxCRFor, themeFor, THEMES, WEEKDAY_NAMES, weekdayOf } from './themes';
 import { ANSWER_LEVELS, isLevelId, isShiny, LEVELS, TOP_LEVEL, type TopLevel } from './levels';
-import { BIOME_BORDER, TITLE_CARD } from './render';
+import { TITLE_CARD } from './render';
+import { BIOME_BORDER } from './scenery';
 
 // Later steps index and search these arrays; these invariants keep that safe.
 describe('config invariants', () => {

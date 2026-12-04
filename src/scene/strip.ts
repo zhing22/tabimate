@@ -5,7 +5,7 @@
 // exactly at the start, so what the scene shows always agrees with the score's
 // biome. Pure: no Kaplay.
 import { BIOMES, type BiomeId } from '@/config/biomes';
-import { BIOME_BORDER } from '@/config/render';
+import { BIOME_BORDER } from '@/config/scenery';
 import { distanceFor } from '@/core/journey';
 
 export interface BiomeStop {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BIOMES } from '@/config/biomes';
-import { BIOME_BORDER } from '@/config/render';
+import { BIOME_BORDER } from '@/config/scenery';
 import { biomeFor, distanceFor } from '@/core/journey';
 import {
   BIOME_STOPS,

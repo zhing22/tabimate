@@ -1,5 +1,5 @@
 import { paletteOf } from '@/config/biomes';
-import { LAYERS } from '@/config/render';
+import { LAYERS } from '@/config/scenery';
 import { darken, lighten, mix } from '../colour';
 import { seededRandom } from '../random';
 import { rect, ridge, speckle } from './paint';
