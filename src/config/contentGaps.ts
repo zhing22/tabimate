@@ -11,7 +11,14 @@ export const GAP_BANDS = [
 export type GapBand = (typeof GAP_BANDS)[number]['label'];
 
 export const GAP_REPORT = {
+  /** Generated, and committed like the database build's other reports. */
   path: 'db/gap-report.md',
-  /** The prompts' table lists every prompt; the class table this many classes, the most possible first. */
+  /** The class table shows this many classes, the most possible answers first. */
   classColumns: 8,
+  /** The class column for an animal with no class trait. */
+  noClass: 'no class',
+  /** The band for an animal without a popularity rank: the last one. */
+  unrankedBand: GAP_BANDS[GAP_BANDS.length - 1]!.label,
+  /** Prompts listed under "accepted by default", most first. */
+  byDefaultRows: 50,
 } as const;

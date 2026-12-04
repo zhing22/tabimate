@@ -1,7 +1,10 @@
 // A prompt rule evaluated three-valued (v4 Step 1): true, false, or unknown
-// when a trait the rule needs is missing. The game itself treats unknown as
-// false (traits.ts matchesFilter); this tells the two apart, so the gap report
-// can count the answers missing data hides and name the trait to fill.
+// when a trait the rule needs is missing. The game (traits.ts matchesFilter)
+// is two-valued: a trait test on missing data fails, so an unknown is
+// usually rejected, but under a `not` it passes (not(legs is 0) holds for an
+// animal with no legs data). This tells them apart, so the gap report can
+// count both the answers missing data hides and those it lets in by default
+// (answerGaps.ts), and name the trait to fill.
 //
 // Kleene logic: `and` is false if any part is false, else unknown if any part
 // is; `or` is true if any part is true, else unknown if any part is; `not`

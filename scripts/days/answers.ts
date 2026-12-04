@@ -60,7 +60,7 @@ const typeable = (id: string | undefined, db: Db) =>
  * no species below it to draw it with (curated.json can move the database's
  * representative to another group).
  */
-function unusable(id: string, db: Db): string | null {
+export function unusable(id: string, db: Db): string | null {
   const { animal } = db.get(id)!;
   if (!typeable(id, db)) return 'its name is too long to type';
   const rep = animal.representative;
