@@ -285,14 +285,14 @@ describe('teamCard', () => {
     },
   });
 
-  it("names each prompt's rarest answer under yours, marked when it was yours", () => {
+  it('shows only the question and your answer in a row, not the rarest answer', () => {
     const card = teamCard([
       round(tiger, 2, [line(0, { name: 'Okapi', level: 5, points: 100 }), line(1)]),
-      round(tiger, 5, [line(0, { name: 'Tiger', level: 5, points: 100, picked: true })]),
-      round(null, 0, [line(1)]),
     ]);
-    const rarest = [...card.el.querySelectorAll('.team-card__rarest')].map((r) => r.textContent);
-    expect(rarest).toEqual(['Rarest: Okapi', 'Rarest: Tiger (yours!)']);
+    const text = card.el.querySelector('summary')?.textContent ?? '';
+    expect(text).toContain('Tiger');
+    expect(text).not.toContain('Rarest');
+    expect(text).not.toContain('Okapi');
   });
 
   it('shows the question over the animal, with level and points in their own column', () => {

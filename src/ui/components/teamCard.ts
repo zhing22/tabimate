@@ -1,4 +1,4 @@
-import { isShiny, TOP_LEVEL } from '@/config/levels';
+import { isShiny } from '@/config/levels';
 import { UI_SPRITE_SCALE } from '@/config/ui';
 import type { Portraits } from '@/core/portrait';
 import { pickedShare, type DayStats } from '@/core/stats';
@@ -25,14 +25,6 @@ export interface TeamRound {
 
 const SCALE = UI_SPRITE_SCALE.team;
 
-/** "Rarest: Okapi": the prompt's top answer (several on a Deep Dive), marked if it was yours. */
-function rarest(round: TeamRound) {
-  const top = round.answers.filter((a) => a.level === TOP_LEVEL);
-  if (top.length === 0) return null;
-  const names = top.map((a) => (a.picked ? `${a.name} (yours!)` : a.name)).join(', ');
-  return h('span', { class: 'team-card__rarest' }, `Rarest: ${names}`);
-}
-
 /** The row: picture, "Q3 · the full prompt" over the animal, and "VU · 50" at the right. */
 function summary(round: TeamRound, index: number, portraits: Portraits | undefined) {
   const { prompt, result, animal } = round;
@@ -54,7 +46,6 @@ function summary(round: TeamRound, index: number, portraits: Portraits | undefin
       { class: 'team-card__text' },
       h('span', { class: 'team-card__prompt' }, `Q${index + 1} · ${prompt.text}`),
       h('span', { class: 'team-card__name' }, animal?.display ?? 'No match'),
-      rarest(round),
     ),
     // Its own column at the right, centred against the question and the answer.
     h(
