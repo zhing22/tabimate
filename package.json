@@ -32,6 +32,7 @@
     "seed-traits": "tsx scripts/seed-traits.ts",
     "draft-descriptions": "tsx scripts/draft-descriptions.ts",
     "content-report": "tsx scripts/content-report.ts",
+    "content:gaps": "tsx scripts/content-gaps.ts",
     "sprite-coverage": "tsx scripts/sprite-coverage.ts",
     "audit:screens": "tsx scripts/audit-screens.ts",
     "test:d1": "tsx --test functions/test/runsApi.d1.ts",
