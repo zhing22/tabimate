@@ -1,10 +1,11 @@
-import type { ImageSource, KAPLAYCtx, SpriteAnims } from 'kaplay';
+import type { ImageSource, KAPLAYCtx } from 'kaplay';
 import { TEMPLATE_KEYS, type AnimalArt } from '@/config/render';
 import { representativeFor } from '@/core/hierarchy';
 import type { PortraitImage } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import { blinkPalette, spritePalette } from './paletteUtils';
 import { recolor, type Pixels } from './recolor';
+import { registerSheet } from './registerSheet';
 import type { SheetInfo } from './sheet';
 import {
   movementTags,
@@ -47,20 +48,8 @@ export function createPixelSpriteProvider(
   // Each sprite's recoloured sheet, made into a portrait on first ask.
   const stills = new Map<string, { pixels: Pixels; sheet: SheetInfo; image?: PortraitImage }>();
 
-  const register = (name: string, pixels: Pixels, sheet: SheetInfo) => {
-    const { width, height } = pixels;
-    const frames = sheet.frames.map((f) =>
-      k.quad(f.x / width, f.y / height, f.w / width, f.h / height),
-    );
-    const anims: SpriteAnims = {};
-    for (const [tag, t] of Object.entries(sheet.tags))
-      anims[tag] = { from: t.from, to: t.to, loop: true, speed: t.fps };
-    return new Promise<void>((resolve, reject) => {
-      k.loadSprite(name, toImage(pixels), { frames, anims })
-        .onLoad(() => resolve())
-        .onError(reject);
-    });
-  };
+  const register = (name: string, pixels: Pixels, sheet: SheetInfo) =>
+    registerSheet(k, name, toImage(pixels), pixels, sheet);
 
   async function build(
     animal: Animal,
@@ -132,11 +121,11 @@ export function createPixelSpriteProvider(
     },
     spriteFor: (animal, shiny) =>
       refs.get(animal)?.[shiny ? 1 : 0] ?? options.fallback.spriteFor(animal, shiny),
-    playerSprite: () => options.fallback.playerSprite(),
-    portrait(animal, shiny) {
+    playerSprite: (outfit) => options.fallback.playerSprite(outfit),
+    portrait(animal, shiny, outfit) {
       const ref = animal ? refs.get(animal)?.[shiny ? 1 : 0] : undefined;
       const still = ref && stills.get(ref.name);
-      if (!still) return options.fallback.portrait(animal, shiny);
+      if (!still) return options.fallback.portrait(animal, shiny, outfit);
       still.image ??= toPortrait(still.pixels, still.sheet);
       return still.image;
     },

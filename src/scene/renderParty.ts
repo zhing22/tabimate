@@ -14,6 +14,7 @@ import { frameAt, type FrameTag } from './sprites/sheet';
 import type { SpriteProvider, SpriteRef } from './sprites/spriteProvider';
 import { followerStepTime, type Follower } from './follower';
 import { createMovementDecor } from './movementDecor';
+import { outfitAt } from './traveller/outfitAt';
 import type { World } from './world';
 
 const DEG = 180 / Math.PI;
@@ -119,7 +120,7 @@ export function createPartyRenderer(
   return function drawParty(cameraX: number) {
     const { followers, player } = world;
     for (let i = followers.length - 1; i >= 0; i--) drawFollower(followers[i]!, i, cameraX);
-    const ref = sprites.playerSprite();
+    const ref = sprites.playerSprite(outfitAt(world.state));
     look.pose = world.playerPose;
     look.pop = 1;
     look.tag = ref.walk;

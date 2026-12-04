@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BIOMES } from '@/config/biomes';
 import { NATIVE_HEIGHT, PLAYER_SIZE } from '@/config/render';
 import { BIOME_ART } from './biomes/registry';
+import { BORDERS, borderKey } from './borders/registry';
 import { darken, lighten, mix } from './colour';
 import { PLAYER_PIXELS } from './sprites/playerArt';
 
@@ -47,5 +48,14 @@ describe('colour', () => {
     expect(darken('#ff8000', 1)).toBe('#000000');
     expect(lighten('#000000', 0)).toBe('#000000');
     expect(lighten('#204060', 0.5)).toBe('#90a0b0');
+  });
+});
+
+describe('borders (v3 Step 11)', () => {
+  it('gives every border between neighbouring biomes its own art', () => {
+    for (let i = 1; i < BIOMES.length; i++) {
+      const key = borderKey(BIOMES[i - 1]!.id, BIOMES[i]!.id);
+      expect(BORDERS[key]?.gateway, key).toBeDefined();
+    }
   });
 });

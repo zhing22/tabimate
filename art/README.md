@@ -156,3 +156,27 @@ ground a bird steps with its wing folded; in the air it beats a broad wing
   hooded-gull (black-headed and laughing gulls, tern), albatross, booby (blue
   feet), frigatebird (red pouch), duck (coloured head) and fancy-duck
   (mandarin, wood duck), swan, goose (chinstrap), pelican.
+
+## Art specs: scenery (v3 Step 11)
+
+Real scenery art replaces the code-drawn placeholders one piece at a time. Export a PNG at
+exactly the size below to `public/assets/scenery/<path>.png` and add `<path>` to
+`public/assets/scenery/manifest.json` (the game only asks for listed art; a PNG of the wrong
+size is ignored with a console warning, and validate-data fails on a listed file that is
+missing). Pixel art at 1x, the master palette, no anti-aliasing; the scene scales it up.
+
+| Piece | Path | Size (w x h) | Notes |
+| --- | --- | --- | --- |
+| Biome far layer | `biomes/<biome>/far` | 320 x 90 | Tiles left to right seamlessly; its bottom edge is the horizon (walk line y = 150). Parallax 0.2. |
+| Biome mid layer | `biomes/<biome>/mid` | 320 x 110 | Tiles seamlessly; parallax 0.5. |
+| Biome ground | `biomes/<biome>/ground` | 32 x 40 | Tiles seamlessly; its row 10 is the walk line. Stays opaque. |
+| Border ground tile | `borders/<from>-<to>/ground` | 32 x 40 | Across the whole border segment, instead of the two grounds fading. |
+| Border gateway | `borders/<from>-<to>/gateway` | as its placeholder (scene/borders/) | Stands on the walk line at the border's middle, where the outfit changes. |
+| Landmark | `landmarks/<art>` | as its placeholder (scene/landmarks/registry.ts) | `<art>` from config/landmarks.ts; stands at the bottom of its layer's band. |
+
+Biome ids: town, grassland, forest, rocky-hills, rainforest, wetland, snowy-peak.
+
+The traveller is 16 x 24 per frame, 4 walk frames: a body, then an outfit (colours and a few
+details) and a hat over the top 5 rows, all in `scene/traveller/`; achievement cosmetics add a
+few pixels on the hat or outfit layer. Background animals reuse their species' sheets,
+recoloured in the biome's muted tones with no outline, at half (far) or three-quarter (mid) size.

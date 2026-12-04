@@ -19,6 +19,7 @@ import {
 } from '../src/data/validateArt.ts';
 import { checkBonusFiles } from './lib/bonusFiles.ts';
 import { checkCompiledDays, encounterProblems } from './lib/compiledDays.ts';
+import { sceneryArtProblems } from './lib/sceneryChecks.ts';
 import { spriteProblems } from './lib/spriteChecks.ts';
 import type { ReleasedRecord } from './lib/released.ts';
 import { releaseReport } from './lib/releaseReport.ts';
@@ -59,6 +60,8 @@ if (palettes) {
 
 // Sprite sheets: each exists and parses, and all pack into the atlases (v3 Step 10).
 problems.push(...(await spriteProblems(SPRITES)));
+// Real scenery art (v3 Step 11): every PNG the manifest lists exists.
+problems.push(...sceneryArtProblems('public/assets/scenery'));
 
 // Every puzzle file, with the shared validator (dates, numbers, answers, names).
 const files = readdirSync(`${DATA}/puzzles`).filter((name) => name.endsWith('.json'));

@@ -8,6 +8,14 @@ import { paletteOf } from '@/config/biomes';
 import { darken, lighten, mix } from '../colour';
 import { rect } from '../biomes/paint';
 import type { Painter } from '../biomes/types';
+import {
+  boardsInMud,
+  frostToSnow,
+  litterToGravel,
+  snowPole,
+  stiltHut,
+  trailCairn,
+} from './laterBorders';
 
 export type BorderKey = `${BiomeId}>${BiomeId}`;
 
@@ -70,5 +78,17 @@ export const BORDERS: Readonly<Partial<Record<BorderKey, BorderArt>>> = {
     gateway: { width: 22, height: 28, source: townGate },
   },
   'grassland>forest': { gateway: { width: 12, height: 18, source: signpost } },
+  'forest>rocky-hills': {
+    groundTile: { width: 32, height: 40, source: litterToGravel },
+    gateway: { width: 10, height: 12, source: trailCairn },
+  },
   'rocky-hills>rainforest': { gateway: { width: 18, height: 16, source: ropePost } },
+  'rainforest>wetland': {
+    groundTile: { width: 32, height: 40, source: boardsInMud },
+    gateway: { width: 20, height: 22, source: stiltHut },
+  },
+  'wetland>snowy-peak': {
+    groundTile: { width: 32, height: 40, source: frostToSnow },
+    gateway: { width: 6, height: 26, source: snowPole },
+  },
 };

@@ -5,8 +5,10 @@ import type { GameBus } from '@/core/events';
 import type { DayArt } from '@/core/puzzleSource';
 import type { Animal, AnimalId, Puzzle, RunState } from '@/core/types';
 import type { JsonLoader } from '@/data/jsonLoader';
+import { loadSceneryArt } from '@/data/sceneryArtSource';
 import { createAtlasSheets, loadArtWith, loadSpriteArt } from '@/data/spriteArtSource';
 import { createScene, type Scene } from '@/scene/sceneManager';
+import type { CosmeticId } from '@/config/cosmetics';
 import { createEmojiSpriteProvider } from '@/scene/sprites/emojiSpriteProvider';
 import { createPixelSpriteProvider, readAtlasSheet } from '@/scene/sprites/pixelSpriteProvider';
 
@@ -23,25 +25,31 @@ export function createLiveScene(
   loader: JsonLoader,
   currentRun: () => RunState,
   dayArt: DayArt | null,
+  /** Achievement cosmetics the traveller wears (v3 Step 11). */
+  cosmetics: readonly CosmeticId[] = [],
 ): LiveScene | null {
   const container = document.querySelector<HTMLElement>('#scene');
   if (!container) return null;
+  // One set of atlases for the party and the background animals (v3 Step 11).
+  const atlas = createAtlasSheets(loader);
+  const loadSheet = async (archetype: string) => readAtlasSheet(await atlas(archetype));
   try {
     const scene = createScene(container, bus, {
       animals,
       puzzleDate: puzzle.date,
       currentRun,
+      sceneryArt: () => loadSceneryArt(loader),
+      ...(SPRITE_SOURCE === 'pixel' ? { loadSheet } : {}),
       createSprites: (k) => {
-        const emoji = createEmojiSpriteProvider(k);
+        const emoji = createEmojiSpriteProvider(k, cosmetics);
         if (SPRITE_SOURCE === 'emoji') return emoji;
-        const atlas = createAtlasSheets(loader);
         return createPixelSpriteProvider(k, {
           // A compiled day brings its own colours; older days take animals.json's.
           loadArt: () =>
             dayArt
               ? loadArtWith(loader, { animals: dayArt.art, palettes: dayArt.palettes })
               : loadSpriteArt(loader),
-          loadSheet: async (archetype) => readAtlasSheet(await atlas(archetype)),
+          loadSheet,
           fallback: emoji,
         });
       },

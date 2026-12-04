@@ -11,6 +11,9 @@ import { setupScenery } from './setupScenery';
 import { createSpriteLoads } from './spriteLoads';
 import type { SpriteProvider } from './sprites/spriteProvider';
 import { createWorld } from './world';
+import { backgroundAnimals } from './ambient/backgroundAnimals';
+import { localSkyTint } from './sky/localTint';
+import type { LoadedSheet } from './sprites/sheetImages';
 
 export interface SceneDeps {
   readonly animals: ReadonlyMap<AnimalId, Animal>;
@@ -18,6 +21,10 @@ export interface SceneDeps {
   readonly puzzleDate: DateKey;
   readonly createSprites: (k: KAPLAYCtx) => SpriteProvider;
   readonly reducedMotion?: boolean;
+  /** Real scenery art to paint over the placeholders (v3 Step 11); none: placeholders only. */
+  readonly sceneryArt?: () => Promise<ReadonlyMap<string, HTMLImageElement>>;
+  /** Sheets for the background animals (v3 Step 11, the sprite atlases); none: no animals. */
+  readonly loadSheet?: (archetype: string) => Promise<LoadedSheet>;
   /**
    * The run as it stands, read once as the scene starts: its code loads with
    * import(), so by then the game may have restored a run or taken answers,
@@ -87,8 +94,17 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
   const { scenery, backdrop, syncSky } = setupScenery(k, {
     puzzleDate: deps.puzzleDate,
     reducedMotion,
+    sceneryArt: deps.sceneryArt,
   });
-  const draw = createRenderer(k, world, { ...scenery, sprites, effects });
+  const ambient = deps.loadSheet ? backgroundAnimals(k, deps, reducedMotion) : undefined;
+  const draw = createRenderer(k, world, {
+    ...scenery,
+    sprites,
+    effects,
+    ambient,
+    date: deps.puzzleDate,
+    skyTint: localSkyTint(),
+  });
 
   const layout = watchCanvasLayout(container, canvas);
 
@@ -159,9 +175,9 @@ export function createScene(container: HTMLElement, bus: GameBus, deps: SceneDep
   return {
     ready,
     backdrops: (score) => Promise.resolve(backdrop(score)),
-    portraits: (animal, shiny) =>
+    portraits: (animal, shiny, outfit) =>
       (animal ? loads.ensure([animal.id]) : ready).then(
-        () => sprites.portrait(animal, shiny),
+        () => sprites.portrait(animal, shiny, outfit),
         () => null,
       ),
     dispose() {

@@ -10,6 +10,10 @@ import { createTitleCardRenderer } from './drawTitleCard';
 import { kaplaySceneryBackend } from './kaplayBackend';
 import type { EffectsLayer } from './effects/effectsLayer';
 import { createPartyRenderer } from './renderParty';
+import { createWeatherDrawer } from './sky/drawWeather';
+import type { Tint } from './sky/skyLook';
+import { createDustPuff } from './traveller/dustPuff';
+import { outfitAt } from './traveller/outfitAt';
 import type { SpriteProvider } from './sprites/spriteProvider';
 import type { Viewport } from './viewport';
 import type { World } from './world';
@@ -23,6 +27,12 @@ export interface RendererDeps {
   readonly seed: string;
   readonly effects: Pick<EffectsLayer, 'offset' | 'drawFront'>;
   readonly reducedMotion: boolean;
+  /** Background animals on the far and mid layers (v3 Step 11); none without sheets. */
+  /** The time-of-day sky tint (v3 Step 11). */
+  readonly skyTint?: (() => Tint) | undefined;
+  /** The day (seeds its weather). */
+  readonly date: string;
+  readonly ambient?: ((layer: 'far' | 'mid', cameraX: number, width: number) => void) | undefined;
 }
 
 /**
@@ -32,9 +42,16 @@ export interface RendererDeps {
  * Option objects are made once and reused, so drawing allocates nothing of ours.
  */
 export function createRenderer(k: KAPLAYCtx, world: World, deps: RendererDeps) {
-  const drawScenery = createSceneryRenderer(kaplaySceneryBackend(k), deps);
+  const drawScenery = createSceneryRenderer(kaplaySceneryBackend(k), {
+    ...deps,
+    ...(deps.ambient ? { afterLayer: deps.ambient } : {}),
+  });
   const drawParty = createPartyRenderer(k, world, deps.sprites, deps.reducedMotion);
   const drawTitleCard = createTitleCardRenderer(k);
+  const puff = createDustPuff(k, deps.reducedMotion);
+  const drawWeather = createWeatherDrawer(k, deps.date, deps.reducedMotion);
+  // A new outfit at a gateway, while walking there, gets a puff of dust (never on a restore).
+  let wearing = outfitAt(world.state);
   const printPos = k.vec2(0, 0);
   const print: DrawRectOpt = {
     width: 2,
@@ -68,12 +85,19 @@ export function createRenderer(k: KAPLAYCtx, world: World, deps: RendererDeps) {
     // Everything in the world moves together when an effect shakes the scene.
     k.pushTransform();
     k.pushTranslate(deps.effects.offset.x, deps.effects.offset.y);
-    drawScenery(world.state, cameraX, view.drawWidth);
+    drawScenery(world.state, cameraX, view.drawWidth, world.player.x);
     drawFootprints(cameraX);
+    const outfit = outfitAt(world.state);
+    if (outfit !== wearing) {
+      if (world.player.walking) puff.start(world.player.x);
+      wearing = outfit;
+    }
     if (ready) {
       drawParty(cameraX);
+      puff.draw(cameraX);
       deps.effects.drawFront(); // sparks and twinkles, in front of everyone
     }
+    drawWeather(world.state, view.drawWidth);
     k.popTransform();
     drawTitleCard(world.titleCard, view.visibleWidth);
   };

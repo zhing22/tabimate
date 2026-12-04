@@ -1,6 +1,6 @@
 import { themeFor } from '@/config/themes';
 import { shiftKey } from '@/core/date';
-import { biomeFor } from '@/core/journey';
+import { placeReached } from '@/core/landmarks';
 import type { Stats } from '@/core/streak';
 import { multiplierLine, pointsFor } from '@/core/scoring';
 import type { Animal, AnimalId, EncounterResult, Prompt, Puzzle, RoundResult } from '@/core/types';
@@ -69,7 +69,7 @@ export function resultsProps(
     base,
     multiplierLine: encounterResults.length > 0 ? multiplierLine(base, multiplier, score) : null,
     encounters: encounterLines(puzzle.encounters ?? [], encounterResults, (id) => animals.get(id)),
-    biomeName: biomeFor(base).name,
+    reached: placeReached(base),
     streak: stats.streak,
     bestStreak: stats.bestStreak,
     msUntilNext,

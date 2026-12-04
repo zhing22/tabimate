@@ -1,3 +1,4 @@
+import type { OutfitId } from '@/config/outfits';
 import type { PortraitImage } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import type { FrameTag } from './sheet';
@@ -25,10 +26,11 @@ export interface SpriteProvider {
   /** Prepares every sprite these animals need, shiny or not. */
   load(animals: Iterable<Animal>): Promise<void>;
   spriteFor(animal: Animal, shiny: boolean): SpriteRef;
-  playerSprite(): SpriteRef;
+  /** The traveller in an outfit (v3 Step 11): one walking sheet per outfit. */
+  playerSprite(outfit: OutfitId): SpriteRef;
   /**
    * A still of the sprite (its first frame) for the UI, or null if it isn't
    * loaded. `animal` null means the player.
    */
-  portrait(animal: Animal | null, shiny: boolean): PortraitImage | null;
+  portrait(animal: Animal | null, shiny: boolean, outfit?: OutfitId): PortraitImage | null;
 }

@@ -9,7 +9,13 @@ import { titleCardOpacity } from './drawTitleCard';
 import { BIOME_STOPS, gatewayX, worldStateAt } from './strip';
 
 const canvas = {} as HTMLCanvasElement;
-const piece = (sprite: string, width = 100, height = 20) => ({ sprite, canvas, width, height });
+const piece = (sprite: string, width = 100, height = 20) => ({
+  sprite,
+  canvas,
+  width,
+  height,
+  art: `test/${sprite}`,
+});
 
 /** Two layers per biome (back, then ground), no props, sky black to white. */
 const fakeArt = (id: BiomeId): BiomeArtSprites => ({
@@ -53,6 +59,7 @@ describe('scenery renderer', () => {
       worldStateAt(x),
       x - 100,
       200,
+      x,
     );
     return r;
   };

@@ -1,4 +1,5 @@
 import type { HexColour } from './colour';
+import type { OutfitId } from './outfits';
 
 export interface BiomePalette {
   readonly skyTop: HexColour;
@@ -23,6 +24,8 @@ export interface BiomeDef {
   readonly palette: BiomePalette;
   /** The frame drawn round the scene on very wide windows. */
   readonly frame: SceneFrameId;
+  /** What the traveller wears here, from this biome's gateway on (config/outfits.ts). */
+  readonly outfit: OutfitId;
 }
 
 /**
@@ -45,6 +48,7 @@ export interface BiomeDef {
 export const BIOMES = [
   {
     id: 'town',
+    outfit: 'town-cap',
     name: 'Town',
     emoji: '🏘️',
     minScore: 0,
@@ -53,6 +57,7 @@ export const BIOMES = [
   },
   {
     id: 'grassland',
+    outfit: 'sun-hat',
     name: 'Grassland',
     emoji: '🌾',
     minScore: 50,
@@ -61,6 +66,7 @@ export const BIOMES = [
   },
   {
     id: 'forest',
+    outfit: 'ranger',
     name: 'Forest',
     emoji: '🌲',
     minScore: 125,
@@ -69,6 +75,7 @@ export const BIOMES = [
   },
   {
     id: 'rocky-hills',
+    outfit: 'climbing-gear',
     name: 'Rocky hills',
     emoji: '⛰️',
     minScore: 200,
@@ -77,6 +84,7 @@ export const BIOMES = [
   },
   {
     id: 'rainforest',
+    outfit: 'poncho',
     name: 'Rainforest',
     emoji: '🌴',
     minScore: 300,
@@ -85,6 +93,7 @@ export const BIOMES = [
   },
   {
     id: 'wetland',
+    outfit: 'waders',
     name: 'Wetland',
     emoji: '🌿',
     minScore: 420,
@@ -93,6 +102,7 @@ export const BIOMES = [
   },
   {
     id: 'snowy-peak',
+    outfit: 'parka',
     name: 'Snowy peak',
     emoji: '🏔️',
     minScore: 560,

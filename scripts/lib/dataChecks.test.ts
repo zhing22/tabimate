@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { encounterProblems, type CompiledDays } from './compiledDays';
+import { sceneryArtProblems } from './sceneryChecks';
 import { spriteProblems } from './spriteChecks';
 
 const dirWith = (files: Record<string, string>) => {
@@ -39,5 +40,15 @@ describe('spriteProblems', () => {
 
   it('passes the real sheets, which all pack into the atlases', async () => {
     expect(await spriteProblems('public/assets/sprites')).toEqual([]);
+  });
+});
+
+describe('sceneryArtProblems', () => {
+  it('names listed art that is missing, and passes the committed manifest', () => {
+    const dir = dirWith({ 'manifest.json': JSON.stringify(['biomes/town/far']) });
+    expect(sceneryArtProblems(dir)).toEqual([
+      'scenery art biomes/town/far: biomes/town/far.png is missing',
+    ]);
+    expect(sceneryArtProblems('public/assets/scenery')).toEqual([]);
   });
 });

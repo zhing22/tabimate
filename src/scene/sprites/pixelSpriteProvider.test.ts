@@ -67,7 +67,7 @@ function setup(
       name: `emoji/${animal.id}${shiny ? '/shiny' : ''}`,
       facesLeft: true,
     }),
-    playerSprite: () => ({ name: 'player', facesLeft: false }),
+    playerSprite: (outfit) => ({ name: `traveller/${outfit}`, facesLeft: false }),
     portrait: (animal) => ({
       src: `emoji:${animal?.id ?? 'player'}`,
       width: 26,
@@ -183,10 +183,10 @@ describe('createPixelSpriteProvider', () => {
     warn.mockRestore();
   });
 
-  it('leaves the player to the fallback', async () => {
+  it('leaves the traveller (in its outfit) to the fallback', async () => {
     const { provider } = setup();
     await provider.load([]);
-    expect(provider.playerSprite().name).toBe('player');
+    expect(provider.playerSprite('parka').name).toBe('traveller/parka');
   });
 });
 

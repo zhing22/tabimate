@@ -1,5 +1,6 @@
 // Composition root: the only place that picks real implementations and wires
 // config, core, data, services and ui together.
+import { cosmeticsFor } from '@/config/cosmetics';
 import './ui/styles/index.css';
 import {
   DAY_BUNDLE_VERSIONED_FILES,
@@ -74,6 +75,8 @@ const loader = createJsonLoader({
 const source = createPuzzleSourceByDate(loader);
 const storage = createLocalStorageAdapter();
 const progress = createProgressService(storage, clock);
+/** What the traveller wears for the achievements unlocked so far (v3 Step 11). */
+const wornCosmetics = () => cosmeticsFor(progress.getCollection().achievements.map((a) => a.id));
 // Made at load: the browser's install prompt can fire before the game starts.
 const install = createInstallOffer(storage, () => progress.getStats().history.length);
 const reload = () => location.reload();
@@ -93,7 +96,7 @@ async function load() {
   // Animals beyond today's (the Journal, History, achievements), loaded as asked for.
   const directory = createAnimalDirectory({ loader, today: animals, todayArt: dayArt });
   // Pixel portraits of any animal: the loading card's walker, then the Journal.
-  const portraits = journalPortraits(directory, loader);
+  const portraits = journalPortraits(directory, loader, wornCosmetics);
   loading.loaded(animals, portraits);
   return { puzzle, animals, dayArt, directory, portraits };
 }
@@ -154,6 +157,7 @@ function play(day: Loaded & { readonly puzzle: Puzzle }): Game {
     loader,
     () => controller.getState(),
     dayArt,
+    wornCosmetics(),
   );
   // The live scene covers the still; once it has its sprites the still goes.
   // Without a scene (no WebGL, or its code failed to load) the still stays.

@@ -2,6 +2,7 @@
 import type { BiomeDef } from '@/config/biomes';
 import { MISS_EMOJI } from '@/config/game';
 import { LEVELS, type LevelId } from '@/config/levels';
+import { placeReached } from '@/core/landmarks';
 import { baseTotal, dayTotal, encounterMultiplier, multiplierLine } from '@/core/scoring';
 import type { Animal, AnimalId, EncounterResult, RoundResult } from '@/core/types';
 
@@ -25,6 +26,8 @@ export interface ShareCard {
   /** The day's theme name ("Fishy Friday"), or null on a plain day. */
   readonly theme: string | null;
   readonly biome: { readonly name: string; readonly emoji: string };
+  /** The last landmark passed, else the biome (v3 Step 11, core/landmarks.ts placeReached). */
+  readonly reached: string;
   /** One per prompt, in order. */
   readonly levels: readonly LevelId[];
   /** Each prompt's animal as an emoji (MISS_EMOJI for none), in order. */
@@ -45,6 +48,7 @@ export function shareCard(
     puzzleNumber,
     theme,
     biome: { name: biome.name, emoji: biome.emoji },
+    reached: placeReached(baseTotal(run.results)),
     levels: run.results.map((r) => r.match.level),
     animalEmoji: run.results.map((r) =>
       r.match.animalId === null ? MISS_EMOJI : (run.animals.get(r.match.animalId)?.emoji ?? '🐾'),
@@ -67,8 +71,9 @@ export function shareCard(
  * The text players paste into chats:
  *
  *   Tabimate #12 🌲 Forest            (a themed day: Tabimate #31 · Fishy Friday 🌲 Forest)
- *   🟦🟪🟨  185 pts
+ *   🟦🟪🟨
  *   🦊🦉🐸
+ *   Reached the Great oak · 185
  *   ⚔️ ✅✅❌ · Base 165 ×1.2 = 198         (a day with encounters)
  *   https://…
  *
@@ -90,8 +95,9 @@ export function buildShareText(
     : `Tabimate #${card.puzzleNumber}`;
   return [
     `${title} ${card.biome.emoji} ${card.biome.name}`,
-    `${card.levels.map((level) => LEVELS[level].emoji).join('')}  ${card.score} pts`,
+    card.levels.map((level) => LEVELS[level].emoji).join(''),
     card.animalEmoji.join(''),
+    `Reached the ${card.reached} · ${card.score}`,
     ...(card.encounters ? [encounterShareLine(card.encounters)] : []),
     url,
   ].join('\n');

@@ -26,7 +26,7 @@ const animals = new Map(
 const forest = BIOMES.find((b) => b.id === 'forest')!;
 
 describe('buildShareText', () => {
-  it('writes the title, level squares with points, animal emoji and the link', () => {
+  it('writes the title, level squares, animal emoji, the landmark reached with the score, and the link', () => {
     const text = buildShareText(
       { results: [hit('platypus', 2), hit('tiger', 4), timeUp], animals },
       12,
@@ -36,8 +36,9 @@ describe('buildShareText', () => {
     expect(text).toBe(
       [
         'Tabimate #12 🌲 Forest',
-        `🟦🟪⬛  110 pts`,
+        `🟦🟪⬛`,
         `🦫🐅${MISS_EMOJI}`,
+        'Reached the Lookout tower · 110',
         'https://tabimate.example/',
       ].join('\n'),
     );
@@ -70,7 +71,7 @@ describe('buildShareText', () => {
     const text = buildShareText({ results: [hit('tiger', 5)], animals }, 1, forest, 'https://x.y/');
     for (const line of text.split('\n')) expect(line).toBe(line.trim());
     expect(text).not.toMatch(/[\r\t<>*_`]/);
-    expect(text.split('\n')).toHaveLength(4);
+    expect(text.split('\n')).toHaveLength(5);
   });
 });
 
@@ -80,6 +81,7 @@ describe('shareCard', () => {
       puzzleNumber: 7,
       theme: null,
       biome: { name: 'Forest', emoji: '🌲' },
+      reached: 'Hay meadow',
       levels: [5, 0],
       animalEmoji: ['🐅', MISS_EMOJI],
       score: 100,
@@ -205,8 +207,8 @@ describe('share text on a day with encounters', () => {
       'Sunday Deep Dive',
     );
     const lines = text.split('\n');
-    expect(lines[1]).toContain('102 pts');
-    expect(lines[3]).toBe('⚔️ ✅❌✅ · Base 85 ×1.2 = 102');
+    expect(lines[3]).toBe('Reached the Hay meadow · 102');
+    expect(lines[4]).toBe('⚔️ ✅❌✅ · Base 85 ×1.2 = 102');
     expect(lines.at(-1)).toBe('https://example.test/');
   });
 });

@@ -27,7 +27,8 @@ export interface ResultsProps {
   readonly multiplierLine: string | null;
   /** The encounters for the Review; empty on a day without any. */
   readonly encounters: readonly EncounterReviewLine[];
-  readonly biomeName: string;
+  /** The last landmark the journey passed, else its biome (core/landmarks.ts placeReached). */
+  readonly reached: string;
   readonly streak: number;
   readonly bestStreak: number;
   readonly msUntilNext: () => number;
@@ -112,7 +113,7 @@ export const resultsScreen: Screen<ResultsProps, ResultsActions> = (root, props,
       h(
         'div',
         { class: 'results__stats' },
-        h('p', { class: 'meta' }, `Reached the ${props.biomeName}`),
+        h('p', { class: 'meta' }, `Reached the ${props.reached} · ${props.score}`),
         props.streak > 0
           ? h('p', { class: 'meta' }, `🔥 ${props.streak}-day streak · best ${props.bestStreak}`)
           : null,

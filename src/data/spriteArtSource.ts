@@ -86,7 +86,7 @@ export interface AtlasSheetFiles {
   readonly sheet: AtlasSheet;
 }
 
-function loadImage(url: string, file: string): Promise<HTMLImageElement> {
+export function loadImage(url: string, file: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);

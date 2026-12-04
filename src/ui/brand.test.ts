@@ -111,7 +111,7 @@ describe('resultsSummaryScreen', () => {
       root,
       {
         score: 85,
-        biomeName: 'Forest',
+        reached: 'Great oak',
         rounds: [
           {
             prompt: PROMPT,

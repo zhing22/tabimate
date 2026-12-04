@@ -1,3 +1,4 @@
+import type { OutfitId } from '@/config/outfits';
 import type { Animal } from './types';
 
 /**
@@ -25,7 +26,12 @@ export interface PortraitImage {
  * to null when there is none (no scene, sprites still loading or failed); the
  * UI then shows the emoji.
  */
-export type Portraits = (animal: Animal | null, shiny: boolean) => Promise<PortraitImage | null>;
+export type Portraits = (
+  animal: Animal | null,
+  shiny: boolean,
+  /** The traveller's outfit (v3 Step 11), for null: the biome reached on the results. */
+  outfit?: OutfitId,
+) => Promise<PortraitImage | null>;
 
 /** A still of a biome's scenery, for the party line-up to stand in. */
 export interface BackdropImage {

@@ -1,5 +1,5 @@
 import { msUntilNextReset } from '@/core/date';
-import { biomeFor } from '@/core/journey';
+import { placeReached } from '@/core/landmarks';
 import type { AppDeps } from './appTypes';
 import type { createCollectionUi } from './collectionUi';
 import { resultsProps, type AnimalOf, type FinishedRun } from './resultsProps';
@@ -32,7 +32,7 @@ export function createResultsFlow({ app, collection, animalOf, openScreen }: Res
         resultsSummaryScreen,
         {
           score: run.score,
-          biomeName: biomeFor(run.base).name,
+          reached: placeReached(run.base),
           rounds,
           portraits: app.portraits,
           sound: app.sound,

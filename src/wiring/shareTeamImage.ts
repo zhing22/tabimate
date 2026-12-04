@@ -1,6 +1,7 @@
 // The share image's input (the team in line-up order, the scene, the text)
 // and its drawing: loaded on first use, as the results open, so none of it is
 // in the first JavaScript (wiring/startShare.ts).
+import type { OutfitId } from '@/config/outfits';
 import { themeFor } from '@/config/themes';
 import { isShiny, LEVELS } from '@/config/levels';
 import { APP_COLOURS, RESULTS_RIGHT_GROUP_FACING } from '@/config/ui';
@@ -29,10 +30,12 @@ const cssColour = (token: string) =>
 async function lineup(
   deps: ShareDeps,
   byPrompt: readonly ShareImageMember[],
+  outfit: OutfitId,
 ): Promise<ShareImageMember[]> {
   const { left, right } = lineupSides(byPrompt);
   const traveller: ShareImageMember = {
-    picture: (await deps.portraits?.(null, false)) ?? null,
+    // In the outfit of the biome reached (v3 Step 11).
+    picture: (await deps.portraits?.(null, false, outfit)) ?? null,
     emoji: '🧑',
     badge: null,
   };
@@ -72,7 +75,7 @@ async function imageInput(deps: ShareDeps, run: FinishedRun): Promise<ShareImage
     ground: biome.palette.ground,
     ink: cssColour('--ink'),
     backdrop: (await deps.backdrops?.(run.base)) ?? null,
-    members: await lineup(deps, byPrompt),
+    members: await lineup(deps, byPrompt, biome.outfit),
     footer: deps
       .url()
       .replace(/^https?:\/\//, '')

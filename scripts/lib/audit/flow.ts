@@ -104,7 +104,7 @@ export async function auditOneSize(
 export async function warmUp(browser: Browser, url: string): Promise<void> {
   const page = await browser.newPage();
   try {
-    await page.goto(`${url}?debug=1&date=${AUDIT.date}`);
+    await page.goto(`${url}?debug=1&date=${AUDIT.date}`, { timeout: AUDIT.warmUpTimeoutMs });
     await page
       .getByRole('button', { name: 'Play', exact: true })
       .waitFor({ timeout: AUDIT.warmUpTimeoutMs });

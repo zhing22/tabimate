@@ -180,3 +180,18 @@ export const BLINK_MS = 140;
  * (scene/spriteLoads.ts), during its reveal.
  */
 export const SPRITE_PRELOAD_MAX = 300;
+
+/** The scenery layers in each biome's order (scene/biomes: far, mid, ground), by name. */
+export const SCENERY_LAYERS = ['far', 'mid', 'ground'] as const;
+export type SceneryLayer = (typeof SCENERY_LAYERS)[number];
+
+/**
+ * Real scenery art (v3 Step 11): PNGs that replace code-drawn placeholders,
+ * listed by path in `manifest` (so the game never asks for art that isn't
+ * there): biomes/<biome>/<far|mid|ground>, borders/<from>-<to>/<ground|gateway>,
+ * landmarks/<art>, each at its placeholder's size (art/README.md Art specs).
+ */
+export const SCENERY_ART = {
+  dir: 'assets/scenery',
+  manifest: 'assets/scenery/manifest.json',
+} as const;

@@ -1,3 +1,4 @@
+import type { OutfitId } from '@/config/outfits';
 import type { PortraitImage, Portraits } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import { h } from '../dom';
@@ -11,6 +12,8 @@ export interface PortraitOptions {
   readonly portraits?: Portraits | undefined;
   /** Play the sprite's walk cycle in place, if it has one (the results line-up). */
   readonly walking?: boolean;
+  /** For the traveller (animal null): the outfit to wear, the biome reached's (v3 Step 11). */
+  readonly outfit?: OutfitId | undefined;
 }
 
 /**
@@ -28,7 +31,7 @@ export function portrait(
     { class: 'portrait', 'aria-hidden': 'true' },
     animal ? animal.emoji : PLAYER_EMOJI,
   );
-  void opts.portraits?.(animal, shiny).then((image) => {
+  void opts.portraits?.(animal, shiny, opts.outfit).then((image) => {
     if (!image) return;
     if (opts.walking && image.walk) {
       el.replaceChildren(walkingSprite(image, image.walk, opts.scale));

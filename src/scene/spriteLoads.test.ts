@@ -24,7 +24,7 @@ function provider() {
       return Promise.resolve();
     },
     spriteFor: () => ({ name: 'x', facesLeft: false }),
-    playerSprite: () => ({ name: 'player', facesLeft: false }),
+    playerSprite: (outfit) => ({ name: `traveller/${outfit}`, facesLeft: false }),
     portrait: () => null,
   };
   return { sprites, loaded };

@@ -1,20 +1,17 @@
 import type { BiomeId } from '@/config/biomes';
-import { BIOME_BORDER, LAYERS, PROP_BASE_Y } from '@/config/render';
+import { PROP_BASE_Y, SCENERY_LAYERS } from '@/config/render';
 import type { BiomeArtSprites } from './biomes/load';
 import type { BorderSprites } from './borders/load';
-import { borderKey, type BorderKey } from './borders/registry';
+import { createBorderDrawer } from './borders/draw';
+import type { BorderKey } from './borders/registry';
+import { createLandmarkDrawer } from './landmarks/draw';
+import type { LandmarkSprite } from './landmarks/load';
 import { tile, type Tiling } from './layers';
 import { createPropCache, segmentsInView, type SegmentRange } from './props';
 import { createSkyMix, type Rgb } from './skyMix';
-import {
-  BIOME_STOPS,
-  biomeOfProp,
-  createWorldState,
-  borderStartX,
-  gatewayX,
-  worldStateAt,
-  type WorldState,
-} from './strip';
+import type { Tint } from './sky/skyLook';
+import { createSkyTinter } from './sky/tintSky';
+import { BIOME_STOPS, biomeOfProp, createWorldState, worldStateAt, type WorldState } from './strip';
 
 export type { Rgb } from './skyMix';
 
@@ -37,6 +34,15 @@ export interface SceneryBackend {
 export interface SceneryDeps {
   readonly art: Readonly<Record<BiomeId, BiomeArtSprites>>;
   readonly borders: ReadonlyMap<BorderKey, BorderSprites>;
+  /** Landmarks along the journey (v3 Step 11); none in tests that leave them out. */
+  readonly landmarks?: readonly LandmarkSprite[];
+  /**
+   * Drawn right after the far and mid layers (v3 Step 11: the background
+   * animals in the live scene); the results still has none.
+   */
+  /** The time of day mixed into the sky (v3 Step 11); none: the biome's own sky. */
+  readonly skyTint?: (() => Tint) | undefined;
+  readonly afterLayer?: (layer: 'far' | 'mid', cameraX: number, width: number) => void;
   /** Seeds where props stand: everyone sees the same walk that day. */
   readonly seed: string;
   /** Borders cut at the biome's start: no blend, no mixed props. */
@@ -59,6 +65,9 @@ export function createSceneryRenderer(backend: SceneryBackend, deps: SceneryDeps
   const edge = createWorldState();
   const tiling: Tiling = { firstX: 0, copies: 0 };
   const segments: SegmentRange = { first: 0, last: 0 };
+  const drawLandmarks = createLandmarkDrawer(backend, deps.landmarks ?? []);
+  const drawBorders = createBorderDrawer(backend, borders);
+  const tinted = deps.skyTint ? createSkyTinter(deps.skyTint) : null;
 
   function drawLayer(
     layer: BiomeArtSprites['layers'][number] | undefined,
@@ -73,33 +82,18 @@ export function createSceneryRenderer(backend: SceneryBackend, deps: SceneryDeps
     }
   }
 
-  function drawLayers(state: WorldState, cameraX: number, width: number) {
+  /** Each layer (and the far and mid landmarks standing on it), back to front. */
+  function drawLayers(state: WorldState, cameraX: number, width: number, focusX: number) {
     const current = art[state.biome].layers;
     const next = state.nextBiome && state.blend > 0 ? art[state.nextBiome].layers : null;
     const last = current.length - 1;
     for (let i = 0; i <= last; i++) {
       drawLayer(current[i], i === last ? 1 : 1 - state.blend, cameraX, width);
       drawLayer(next?.[i], state.blend, cameraX, width);
-    }
-  }
-
-  /** Border ground tiles and gateways for every border in view. */
-  function drawBorders(cameraX: number, width: number) {
-    for (let i = 1; i < BIOME_STOPS.length; i++) {
-      const start = borderStartX(BIOME_STOPS[i]!);
-      const end = start + BIOME_BORDER;
-      if (end < cameraX || start > cameraX + width) continue;
-      const border = borders.get(borderKey(BIOME_STOPS[i - 1]!.id, BIOME_STOPS[i]!.id));
-      const ground = border?.groundTile;
-      for (let x = start; ground && x < end; x += ground.width) {
-        if (x + ground.width < cameraX || x > cameraX + width) continue;
-        backend.image(ground, x - cameraX, LAYERS.ground.y, 1);
-      }
-      const gate = border?.gateway;
-      if (gate) {
-        const x = Math.round(gatewayX(i) - gate.width / 2 - cameraX);
-        backend.image(gate, x, PROP_BASE_Y - gate.height, 1);
-      }
+      const layer = SCENERY_LAYERS[i];
+      if (!layer || layer === 'ground') continue;
+      drawLandmarks(layer, focusX, cameraX, width);
+      deps.afterLayer?.(layer, cameraX, width);
     }
   }
 
@@ -125,11 +119,16 @@ export function createSceneryRenderer(backend: SceneryBackend, deps: SceneryDeps
     }
   }
 
-  return (state: WorldState, cameraX: number, width: number) => {
-    const sky = skyAt(state);
+  /**
+   * focusX is the world x the view is about (the traveller): landmarks on
+   * slower layers line up with it when the journey reaches them.
+   */
+  return (state: WorldState, cameraX: number, width: number, focusX: number) => {
+    const sky = tinted ? tinted(skyAt(state)) : skyAt(state);
     backend.sky(sky.top, sky.bottom, width);
-    drawLayers(state, cameraX, width);
+    drawLayers(state, cameraX, width, focusX);
     drawBorders(cameraX, width);
+    drawLandmarks('ground', focusX, cameraX, width);
     drawProps(cameraX, width);
   };
 }

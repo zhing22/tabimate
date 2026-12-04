@@ -1,6 +1,7 @@
 // The scene's pieces that need no Kaplay: the Town still painted while the
 // day loads, and pixel portraits of any animal (the loading card, the Field
 // Journal). Loaded with import() by wiring/startScene.ts.
+import type { CosmeticId } from '@/config/cosmetics';
 import type { Portraits } from '@/core/portrait';
 import type { Directory } from '@/data/animalDirectory';
 import type { JsonLoader } from '@/data/jsonLoader';
@@ -20,10 +21,15 @@ export function showStill(): { dispose(): void } | null {
  * Journal and History load finds from other days, so one set of portraits
  * serves them all.
  */
-export function createJournalPortraits(directory: Directory, loader: JsonLoader): Portraits {
+export function createJournalPortraits(
+  directory: Directory,
+  loader: JsonLoader,
+  cosmetics: () => readonly CosmeticId[] = () => [],
+): Portraits {
   const atlas = createAtlasSheets(loader);
   return createStillPortraits({
     animals: directory.known,
+    cosmetics,
     loadArt: async () => {
       await directory.artReady();
       return loadArtWith(loader, { animals: directory.art, palettes: directory.palettes });

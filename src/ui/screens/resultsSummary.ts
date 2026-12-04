@@ -14,7 +14,8 @@ import type { Screen } from '../host';
 
 export interface ResultsSummaryProps {
   readonly score: number;
-  readonly biomeName: string;
+  /** The last landmark the journey passed, else its biome (core/landmarks.ts placeReached). */
+  readonly reached: string;
   /** The day's answers: the compact team row shows each found animal. */
   readonly rounds: readonly TeamRound[];
   readonly portraits?: Portraits | undefined;
@@ -80,7 +81,7 @@ export const resultsSummaryScreen: Screen<ResultsSummaryProps, ResultsSummaryAct
         h('span', { class: 'results__number' }, props.score),
         ' points',
       ),
-      h('p', { class: 'meta' }, `Reached the ${props.biomeName}`),
+      h('p', { class: 'meta' }, `Reached the ${props.reached} · ${props.score}`),
       collectionLinks(actions),
       teamRow(props),
     ],

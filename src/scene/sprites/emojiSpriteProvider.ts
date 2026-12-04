@@ -1,9 +1,12 @@
 import type { KAPLAYCtx } from 'kaplay';
-import { PLAYER_SIZE, SIZE_PX } from '@/config/render';
+import type { CosmeticId } from '@/config/cosmetics';
+import { BIOMES } from '@/config/biomes';
+import { TRAVELLER, type OutfitId } from '@/config/outfits';
+import { SIZE_PX } from '@/config/render';
 import type { PortraitImage } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import { hardenAlpha, makeCanvas, outline, portraitFrom } from './canvasArt';
-import { paintPlayer } from './playerArt';
+import { registerTravellers, travellerStill } from '../traveller/sheet';
 import type { SpriteProvider, SpriteRef } from './spriteProvider';
 
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
@@ -30,8 +33,22 @@ const nameFor = (animal: Animal, shiny: boolean) => `emoji/${animal.id}${shiny ?
  * Placeholder art: each animal is its emoji, rendered small and scaled up like
  * pixel art. Shiny (level 5) adds a gold outline until palettes arrive (8b).
  */
-export function createEmojiSpriteProvider(k: KAPLAYCtx): SpriteProvider {
-  const player: SpriteRef = { name: 'player', facesLeft: false };
+export function createEmojiSpriteProvider(
+  k: KAPLAYCtx,
+  /** Achievement cosmetics the traveller wears (v3 Step 11). */
+  cosmetics: readonly CosmeticId[] = [],
+): SpriteProvider {
+  // The traveller, one walking sheet per outfit (v3 Step 11): its name is known before it loads.
+  const travellers = new Map<OutfitId, SpriteRef>();
+  const travellerRef = (outfit: OutfitId): SpriteRef => {
+    let ref = travellers.get(outfit);
+    if (!ref) {
+      const walk = { from: 0, to: 3, fps: TRAVELLER.walkFps };
+      travellers.set(outfit, (ref = { name: 'traveller/' + outfit, facesLeft: false, walk }));
+    }
+    return ref;
+  };
+  const stills = new Map<OutfitId, PortraitImage | null>();
   // Made once per animal, so the frame loop gets the same object every time.
   const refs = new Map<Animal, readonly [plain: SpriteRef, shiny: SpriteRef]>();
   const refFor = (animal: Animal, shiny: boolean): SpriteRef => {
@@ -63,10 +80,7 @@ export function createEmojiSpriteProvider(k: KAPLAYCtx): SpriteProvider {
 
   return {
     async load(animals) {
-      const jobs: Promise<void>[] = [];
-      const { canvas, ctx } = makeCanvas(PLAYER_SIZE.width, PLAYER_SIZE.height);
-      paintPlayer(ctx);
-      jobs.push(register(player.name, canvas));
+      const jobs: Promise<unknown>[] = [registerTravellers(k, cosmetics)];
       for (const animal of animals) {
         for (const shiny of [false, true]) {
           jobs.push(register(nameFor(animal, shiny), emojiCanvas(animal, shiny)));
@@ -75,9 +89,13 @@ export function createEmojiSpriteProvider(k: KAPLAYCtx): SpriteProvider {
       await Promise.all(jobs);
     },
     spriteFor: refFor,
-    playerSprite: () => player,
-    portrait(animal, shiny) {
-      const ref = animal ? refFor(animal, shiny) : player;
+    playerSprite: travellerRef,
+    portrait(animal, shiny, outfit = BIOMES[0].outfit) {
+      if (!animal) {
+        if (!stills.has(outfit)) stills.set(outfit, travellerStill(outfit, cosmetics));
+        return stills.get(outfit) ?? null;
+      }
+      const ref = refFor(animal, shiny);
       let image = portraits.get(ref.name);
       if (!image) {
         const canvas = canvases.get(ref.name);

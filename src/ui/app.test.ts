@@ -148,7 +148,7 @@ describe('app: playing with the keyboard', () => {
     expect(t.$('#results-title')?.textContent).toBe('Journey complete');
     expect(document.activeElement).toBe(t.$('#results-title'));
     expect(t.$('.results__number')?.textContent).toBe('160');
-    expect(t.root.textContent).toContain('Reached the Forest');
+    expect(t.root.textContent).toContain('Reached the Ranger hut · 160');
     // The streak includes the run just finished.
     expect(t.root.textContent).toContain('3-day streak');
     expect(t.root.querySelectorAll('.team-card__member')).toHaveLength(3);

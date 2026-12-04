@@ -49,6 +49,7 @@ export function paintBackdrop(deps: BackdropDeps, score: number): BackdropImage 
     state,
     Math.round(x - BACKDROP.width / 2),
     BACKDROP.width,
+    x,
   );
   const { canvas: out, ctx: crop } = makeCanvas(BACKDROP.width, BACKDROP_HEIGHT);
   crop.drawImage(

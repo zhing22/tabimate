@@ -2,6 +2,7 @@
 // they fetch the scene's code with import(), so the first JavaScript stays
 // small and the download overlaps the day's data. Kaplay and src/scene live
 // in sceneParts.ts; the still and the portraits (no Kaplay) in stillParts.ts.
+import type { CosmeticId } from '@/config/cosmetics';
 import { SPRITE_SOURCE } from '@/config/render';
 import type { GameBus } from '@/core/events';
 import type { Backdrops, Portraits } from '@/core/portrait';
@@ -60,9 +61,10 @@ export function startScene(
   loader: JsonLoader,
   currentRun: () => RunState,
   dayArt: DayArt | null,
+  cosmetics: readonly CosmeticId[] = [],
 ): LazyScene {
   const scene = preloadScene().then(
-    (parts) => parts.createLiveScene(bus, puzzle, animals, loader, currentRun, dayArt),
+    (parts) => parts.createLiveScene(bus, puzzle, animals, loader, currentRun, dayArt, cosmetics),
     (error: unknown) => {
       console.error('The scene could not load; playing without it', error);
       return null;
@@ -70,7 +72,8 @@ export function startScene(
   );
   return {
     ready: scene.then((live) => live?.ready ?? Promise.reject(new Error('No scene'))),
-    portraits: (animal, shiny) => scene.then((live) => live?.portraits(animal, shiny) ?? null),
+    portraits: (animal, shiny, outfit) =>
+      scene.then((live) => live?.portraits(animal, shiny, outfit) ?? null),
     backdrops: (score) => scene.then((live) => live?.backdrops(score) ?? null),
   };
 }
@@ -79,12 +82,18 @@ export function startScene(
  * Pixel portraits of any animal the directory has (the loading card, the Field
  * Journal; the scene has only today's). Undefined with emoji sprites: emoji show.
  */
-export function journalPortraits(directory: Directory, loader: JsonLoader): Portraits | undefined {
+export function journalPortraits(
+  directory: Directory,
+  loader: JsonLoader,
+  cosmetics: () => readonly CosmeticId[] = () => [],
+): Portraits | undefined {
   if (SPRITE_SOURCE === 'emoji') return undefined;
-  const made = stillParts().then((parts) => parts.createJournalPortraits(directory, loader));
-  return (animal, shiny) =>
+  const made = stillParts().then((parts) =>
+    parts.createJournalPortraits(directory, loader, cosmetics),
+  );
+  return (animal, shiny, outfit) =>
     made.then(
-      (portraits) => portraits(animal, shiny),
+      (portraits) => portraits(animal, shiny, outfit),
       () => null,
     );
 }

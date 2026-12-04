@@ -87,7 +87,12 @@ export function partyLineup(
     'div',
     { class: 'party__members' },
     side(left, 'right', sprite),
-    h('span', { class: 'party__slot party__traveller' }, portrait(null, false, sprite)),
+    h(
+      'span',
+      { class: 'party__slot party__traveller' },
+      // Dressed for where the journey ended (v3 Step 11).
+      portrait(null, false, { ...sprite, outfit: biomeFor(opts.score ?? 0).outfit }),
+    ),
     side(right, RESULTS_RIGHT_GROUP_FACING, sprite),
   );
   // Each one bobs a little out of step with the next, like the scene's party.

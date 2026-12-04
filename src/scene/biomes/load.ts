@@ -1,12 +1,15 @@
 import type { KAPLAYCtx } from 'kaplay';
 import type { BiomeId } from '@/config/biomes';
 import type { HexColour } from '@/config/colour';
+import { SCENERY_LAYERS } from '@/config/render';
 import { makeCanvas } from '../sprites/canvasArt';
 import { BIOME_ART } from './registry';
 import type { Painter } from './types';
 
-interface Placed {
+export interface Placed {
   readonly sprite: string;
+  /** The real art that replaces it, if it exists (SCENERY_ART: "biomes/town/far"). */
+  readonly art?: string;
   /** The painted art itself, also used for UI stills (the results backdrop). */
   readonly canvas: HTMLCanvasElement;
   readonly width: number;
@@ -36,6 +39,7 @@ export function loadBiomeArt(k: KAPLAYCtx): Readonly<Record<BiomeId, BiomeArtSpr
     const layers = art.layers.map((layer, i) => ({
       ...layer,
       ...paint(k, `${art.id}/layer${i}`, layer.source, layer.width, layer.height),
+      art: `biomes/${art.id}/${SCENERY_LAYERS[i] ?? i}`,
     }));
     const props = art.props.map((prop, i) => ({
       ...prop,

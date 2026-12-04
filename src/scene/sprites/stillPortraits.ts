@@ -1,9 +1,12 @@
+import { BIOMES } from '@/config/biomes';
+import type { CosmeticId } from '@/config/cosmetics';
+import type { OutfitId } from '@/config/outfits';
 import { TEMPLATE_KEYS } from '@/config/render';
 import { representativeFor } from '@/core/hierarchy';
 import type { PortraitImage, Portraits } from '@/core/portrait';
 import type { Animal, AnimalLookup, Movement } from '@/core/types';
 import { spritePalette } from './paletteUtils';
-import { playerStill } from './playerArt';
+import { travellerStill } from '../traveller/sheet';
 import { cachedPortraits, type PortraitStore } from './portraitCache';
 import { imageOf, portraitSlot, portraitVersion } from './portraitImage';
 import { createPortraitMaker, type MakePortrait } from './portraitMaker';
@@ -16,8 +19,10 @@ export interface StillPortraitOptions {
   readonly loadSheet: (archetype: string) => Promise<LoadedSheet>;
   /** Every animal, so a group finds its representative. */
   readonly animals: AnimalLookup;
-  /** The traveller's still (playerArt.ts); tests swap it out. */
-  readonly player?: () => PortraitImage | null;
+  /** The traveller's still in an outfit (traveller/sheet.ts); tests swap it out. */
+  readonly player?: (outfit: OutfitId) => PortraitImage | null;
+  /** Achievement cosmetics the traveller wears (v3 Step 11). */
+  readonly cosmetics?: () => readonly CosmeticId[];
   /**
    * Tests only: makes the UI still and its cycle at once, on the main thread,
    * skipping the maker and the store. Without it, portraits come from
@@ -47,7 +52,9 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
   const sheets = new Map<string, Promise<LoadedSheet>>();
   const made = new Map<string, Promise<PortraitImage | null>>();
   let warned = false; // one warning, not one per animal
-  let player: Promise<PortraitImage | null> | undefined;
+  const players = new Map<OutfitId, Promise<PortraitImage | null>>();
+  const playerStill =
+    options.player ?? ((outfit: OutfitId) => travellerStill(outfit, options.cosmetics?.() ?? []));
   const sources: Sources = {
     options,
     art: () => (art ??= options.loadArt()),
@@ -57,8 +64,12 @@ export function createStillPortraits(options: StillPortraitOptions): Portraits {
     store: options.store ?? cachedPortraits(globalThis.caches),
   };
 
-  return (animal, shiny) => {
-    if (!animal) return (player ??= Promise.resolve((options.player ?? playerStill)()));
+  return (animal, shiny, outfit = BIOMES[0].outfit) => {
+    if (!animal) {
+      let still = players.get(outfit);
+      if (!still) players.set(outfit, (still = Promise.resolve(playerStill(outfit))));
+      return still;
+    }
     const key = `${animal.id}${shiny ? '/shiny' : ''}`;
     let image = made.get(key);
     if (!image) {
