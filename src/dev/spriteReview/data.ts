@@ -29,7 +29,6 @@ const get = async <T>(path: string, fallback: T): Promise<T> => {
 export const loadReviews = () => get<Record<string, Review>>('review', {});
 export const loadDrafts = async () =>
   (await get<{ drafts: Record<string, Draft> }>('drafts', { drafts: {} })).drafts;
-export const loadGuide = async () => (await get<{ text: string }>('guide', { text: '' })).text;
 
 export async function saveReview(sheet: string, review: Review): Promise<string> {
   const response = await fetch(`${API}/review/${sheet}`, {

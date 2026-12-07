@@ -2,11 +2,11 @@
 <html lang="en">
   <!--
     Dev only (not in the production build), v3 Step 10: the sprite review.
-    Every sheet in the atlases walking at game scale on a biome's ground, its
-    palette drafts beside it; filter, then Approve or mark Needs work (saved to
-    art/review.json through the dev server). The style guide (art/README.md)
-    is in the side panel. Open /dev/sprites.html on the dev server; zoom the
-    browser to try other device pixel ratios.
+    Every sheet in the atlases with every animal it draws walking at game
+    scale on a biome's ground, its palette drafts beside them; filter, then
+    Approve or mark Needs work (saved to art/review.json through the dev
+    server). The page scrolls. Open /dev/sprites.html on the dev server; zoom
+    the browser to try other device pixel ratios.
   -->
   <head>
     <meta charset="UTF-8" />
@@ -25,7 +25,7 @@
           <option value="bespoke">bespoke</option>
         </select></label
       >
-      <label>Sheet <input id="search" type="search" placeholder="name" /></label>
+      <label>Search <input id="search" type="search" placeholder="sheet or animal" /></label>
       <label><input id="drafts-only" type="checkbox" /> with palette drafts</label>
       <label><input id="flagged-only" type="checkbox" /> needs work</label>
       <label
@@ -41,10 +41,7 @@
         </select></label
       >
     </div>
-    <div class="layout">
-      <div id="grid"></div>
-      <pre id="guide" aria-label="Style guide"></pre>
-    </div>
+    <div id="grid"></div>
     <script type="module" src="/src/dev/spriteReview/main.ts"></script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 // Dev only (dev/sprites.html, v3 Step 10): one sheet's card on the review
-// page: the sheet walking at game scale on the chosen biome, its palette
-// drafts on the same ground, its tier and review, and Approve / Needs work.
+// page: every animal it draws walking at game scale on the chosen biome, its
+// palette drafts on the same ground, its tier and review, and Approve /
+// Needs work.
 import type { Portraits } from '@/core/portrait';
 import type { Animal } from '@/core/types';
 import { portrait } from '@/ui/components/portrait';
@@ -9,7 +10,8 @@ import { saveReview, STAGE, type Review } from './data';
 export interface CardInput {
   readonly sheet: string;
   readonly tier: string;
-  readonly sample: Animal;
+  /** Every animal the sheet draws (the catalogue's, or a stand-in for a database-only sheet). */
+  readonly animals: readonly Animal[];
   /** Animals standing for this sheet's palette drafts (ids "draft:<animal>"). */
   readonly drafts: readonly Animal[];
   readonly review: Review | undefined;
@@ -68,7 +70,7 @@ export function sheetCard(
   const head = el('h2', '', input.sheet);
   head.append(el('span', `tier tier--${input.tier}`, input.tier));
   const stages = el('div', 'stages');
-  stages.append(stage(input.sample, view, input.sample.display));
+  for (const animal of input.animals) stages.append(stage(animal, view, animal.display));
   for (const draft of input.drafts) stages.append(stage(draft, view, `${draft.display} (draft)`));
   card.append(head, stages, reviewControls(input, onSaved));
   return card;
