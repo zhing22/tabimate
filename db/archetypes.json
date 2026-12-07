@@ -76,6 +76,8 @@
     "gecko": "gecko",
     "viper": "viper",
     "lizard": "lizard",
-    "snake": "snake"
+    "snake": "snake",
+    "turtle": "turtle",
+    "butterfly": "butterfly"
   }
 }

@@ -6,6 +6,8 @@ import { BEAST_LOOKS } from './beastLooks.ts';
 import { FINFISH_LOOKS } from './finfishLooks.ts';
 import { LIZARD_LOOKS } from './lizardLooks.ts';
 import { SNAKE_LOOKS } from './snakeLooks.ts';
+import { TURTLE_LOOKS } from './turtleLooks.ts';
+import { BUTTERFLY_LOOKS } from './butterflyLooks.ts';
 import { CRITTER_LOOKS, type CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
@@ -60,6 +62,14 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ...Object.fromEntries(
     Object.keys(SNAKE_LOOKS).map((look) => [look, { plan: 'snake', look } as PlanSpec]),
   ),
+  // Turtles, tortoises and butterflies: a look per archetype (turtle.ts,
+  // butterfly.ts); turtle, tortoise and butterfly are the plain looks.
+  ...Object.fromEntries(
+    Object.keys(TURTLE_LOOKS).map((look) => [look, { plan: 'turtle', look } as PlanSpec]),
+  ),
+  ...Object.fromEntries(
+    Object.keys(BUTTERFLY_LOOKS).map((look) => [look, { plan: 'butterfly', look } as PlanSpec]),
+  ),
   // Fish: a look per archetype (finfish.ts, finfishLooks.ts); fish is the
   // plain look every other fish uses.
   ...Object.fromEntries(
@@ -102,7 +112,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'tiger-shark': { plan: 'shark', look: 'striped' },
   hammerhead: { plan: 'shark', look: 'hammerhead' },
   'filter-shark': { plan: 'shark', look: 'filter' },
-  turtle: { plan: 'quadruped', body: [12, 5], leg: 2, ears: 'none', shell: true, tail: 'short' },
   octopus: { plan: 'blob', kind: 'octopus' },
   sirenian: { plan: 'fish', body: [15, 7], tail: 'flukes', dorsal: 'none', flippers: true },
   otter: { plan: 'quadruped', body: [12, 4], leg: 2, ears: 'round', tail: 'thick' },
@@ -113,11 +122,9 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'crested-penguin': { plan: 'penguin', look: 'crested' },
   'brush-penguin': { plan: 'penguin', look: 'brush' },
   frog: { plan: 'quadruped', body: [9, 5], leg: 2, head: 3, ears: 'none', tail: 'none', hop: true },
-  tortoise: { plan: 'quadruped', body: [12, 6], leg: 2, ears: 'none', shell: true, tail: 'short' },
   ray: { plan: 'fish', body: [12, 3], tail: 'whip', dorsal: 'none' },
   jellyfish: { plan: 'blob', kind: 'jelly' },
   crab: { plan: 'bug', body: [10, 4], legs: 8, claws: true },
-  butterfly: { plan: 'bug', body: [6, 2], wings: 'butterfly', antennae: true },
   bee: { plan: 'bug', body: [7, 4], wings: 'buzz', antennae: true, stripes: true },
   beetle: { plan: 'bug', body: [8, 4], shell: true, antennae: true },
   ant: { plan: 'bug', body: [9, 3], antennae: true },

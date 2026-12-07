@@ -324,6 +324,49 @@ pattern along the body.
 - grass-snake: olive, a yellow-and-black collar, dark side bars.
 - viper (the database's vipers): a big head, a zigzag down the back.
 
+### Turtles and tortoises (`turtle.ts`, looks in `turtleLooks.ts`)
+
+A shell with its pattern of scutes and a pale rim, a big round head poking
+out on its neck with the cute eye, blush and a smile. Sea turtles paddle
+with long front flippers under a flat shell; tortoises plod on stumpy legs
+under a high dome, neck stretched out. Slots: the shell (base), its seams
+and dark marks (shadow), skin, rim and pale marks (highlight), blush
+(accent), the glint (eye).
+
+- turtle (the database's turtles): a pond turtle, brown shell, green skin,
+  little legs.
+- green-sea-turtle (and the sea turtle group): olive-green scutes, cream skin.
+- hawksbill-turtle: amber tortoiseshell streaked dark, a hooked beak.
+- leatherback-turtle: dark and leathery, ridges along it, white flecks.
+- loggerhead-sea-turtle: red-brown shell, a big yellow-orange head.
+- olive-ridley-sea-turtle: dark olive, grey skin. kemps-ridley-sea-turtle:
+  small and grey.
+- tortoise (and the tortoise group): the plain tortoise, a brown dome of
+  scutes.
+- galapagos-tortoise: a huge slate dome, its neck stretched far out.
+- aldabra-giant-tortoise: dark brown, a very high dome.
+- african-spurred-tortoise: sandy scutes with dark centres, a spur on the
+  thigh.
+- hermanns-tortoise: yellow scutes, each with a black blotch.
+- gopher-tortoise: tan, flatter, a broad shovel foot.
+
+### Butterflies (`butterfly.ts`, looks in `butterflyLooks.ts`)
+
+Two pairs of wings spread in a V over a slim body, each rimmed dark so they
+read apart, beating in the flap tag and resting together upright while
+perched (walk); a round head with the cute eye, blush and clubbed antennae.
+Slots: the wings (base), the body, veins and borders (shadow), pale spots
+and bands (highlight), blush (accent), the glint (eye).
+
+- butterfly (the database's butterflies and moths; the butterfly group in
+  the monarch's colours): yellow, a soft border, a pale spot.
+- monarch-butterfly: orange, a black vein, a black border dotted with white.
+- queen-alexandras-birdwing: long narrow black forewings with a turquoise
+  band, turquoise hindwings, a yellow body.
+- menelaus-blue-morpho: brilliant blue, a black border with white dots.
+- painted-lady: orange, black forewing tips with white spots, a dotted
+  hindwing border.
+
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 
 Swimming, facing right, bobbing as the tail beats (on land, in a bubble,
