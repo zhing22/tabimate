@@ -10,7 +10,8 @@
 import { PLACEHOLDER_ART } from '../../../src/config/placeholderArt.ts';
 import { drawCoat, drawCoatOverHead } from './critterCoats.ts';
 import { CRITTER_LOOKS, type CritterLook, type CritterLookName } from './critterLooks.ts';
-import { drawEars, drawTail, ellipseOver, type Frame } from './critterParts.ts';
+import { drawEars, ellipseOver, type Frame } from './critterParts.ts';
+import { drawTail } from './critterTails.ts';
 import { blush, cuteEye } from './face.ts';
 import { ellipse, line, rect, set, swing, type Grid, type Pose } from './grid.ts';
 
