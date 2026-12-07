@@ -10,6 +10,7 @@ import { drawCritter, type CritterSpec } from './critter.ts';
 import { drawElephant, type ElephantSpec } from './elephant.ts';
 import { drawKangaroo, type KangarooSpec } from './kangaroo.ts';
 import { drawKoala, type KoalaSpec } from './koala.ts';
+import { drawLizard, type LizardSpec } from './lizard.ts';
 import { drawFinfish, type FinfishSpec } from './finfish.ts';
 import { drawFish, type FishSpec } from './fish.ts';
 import type { Grid, Pose } from './grid.ts';
@@ -19,7 +20,8 @@ import { drawPrimate, type PrimateSpec } from './primate.ts';
 import { drawQuadruped, type QuadrupedSpec } from './quadruped.ts';
 import { drawRabbit, type RabbitSpec } from './rabbit.ts';
 import { drawShark, type SharkSpec } from './shark.ts';
-import { drawBlob, drawSerpent, type BlobSpec, type SerpentSpec } from './soft.ts';
+import { drawSnake, type SnakeSpec } from './snake.ts';
+import { drawBlob, type BlobSpec } from './soft.ts';
 import { drawWhale, type WhaleSpec } from './whale.ts';
 
 export type PlanSpec =
@@ -39,9 +41,10 @@ export type PlanSpec =
   | BugSpec
   | FishSpec
   | FinfishSpec
+  | LizardSpec
+  | SnakeSpec
   | SharkSpec
   | WhaleSpec
-  | SerpentSpec
   | BlobSpec;
 type PlanName = PlanSpec['plan'];
 type Drawer<P extends PlanName> = (
@@ -67,9 +70,10 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   bug: drawBug,
   fish: drawFish,
   finfish: drawFinfish,
+  lizard: drawLizard,
+  snake: drawSnake,
   shark: drawShark,
   whale: drawWhale,
-  serpent: drawSerpent,
   blob: drawBlob,
 };
 
@@ -92,6 +96,8 @@ const SELF_SHADED: ReadonlySet<PlanName> = new Set([
   'shark',
   'whale',
   'finfish',
+  'lizard',
+  'snake',
 ]);
 
 export const shadesItself = (spec: PlanSpec): boolean => SELF_SHADED.has(spec.plan);

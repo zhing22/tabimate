@@ -276,6 +276,54 @@ groups, and the database animals under them, draw with.
 - hippo: grey, a barrel on short legs, a huge wide muzzle with nostrils on
   top, pink cheeks and belly.
 
+### Lizards (`lizard.ts`, looks in `lizardLooks*.ts`, tails in `lizardTails.ts`, marks in `lizardMarks.ts`)
+
+A low body on four splayed legs stepping in a diagonal gait, a long tail
+sweeping behind, a big round head with the cute eye, blush and a smile
+curling up. Slots: scales, far legs and dark marks (shadow), belly and pale
+marks (highlight), the frill, tongue and blush (accent), the glint (eye).
+
+- lizard: the plain lizard (and the lizard group, and the database's
+  salamanders): green, a pale belly.
+- green-iguana: green, a spiky crest, a dewlap, a pale cheek scale, a banded
+  tail.
+- marine-iguana: dark slate, a spiky crest, white salt crusted on its head,
+  red cheeks.
+- gila-monster: beaded black and orange blotches, a fat banded tail.
+- frilled-lizard: brown, a great ribbed orange frill round its neck.
+- thorny-devil: tan and red, spikes all over, the knob of a false head.
+- komodo-dragon (and the database's monitors): grey, a long snout, a yellow
+  forked tongue flicking.
+- tuatara (and its order): olive, a white spiny crest, pale speckles.
+- veiled-chameleon (and the database's chameleons): green, a tall casque,
+  yellow bands, a curled tail.
+- panther-chameleon: blue, red bars, a white side stripe, a small casque.
+- leopard-gecko: yellow with black spots, a fat white-banded tail.
+- tokay-gecko: blue-grey with orange spots, sticky pale toes, a banded tail.
+- gecko (the database's geckos): sandy, a big head, faint spots.
+
+### Snakes (`snake.ts`, looks in `snakeLooks.ts` and `snakeSpecies.ts`)
+
+A body waving along the ground from a tapering tail, the neck rising to a
+big round head with the cute eye, blush and a smile, a forked tongue
+flicking out. Each look sets the thickness, how high the head is held and a
+pattern along the body.
+
+- snake: the plain snake (and the snake group, and the database's
+  caecilians): tan, a yellow belly.
+- king-cobra (and the database's Naja): its hood spread behind the raised
+  head, pale bands.
+- black-mamba (and the database's mambas): slim and grey, an inky black mouth.
+- reticulated-python (and the database's pythons): thick, a black net with
+  white spots.
+- green-anaconda: the thickest, olive with black ovals.
+- inland-taipan: brown, a glossy dark head.
+- eastern-diamondback-rattlesnake: pale-edged diamonds, the rattle raised
+  and shaking.
+- boa-constrictor: pale, dark saddles turning red towards the tail.
+- grass-snake: olive, a yellow-and-black collar, dark side bars.
+- viper (the database's vipers): a big head, a zigzag down the back.
+
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 
 Swimming, facing right, bobbing as the tail beats (on land, in a bubble,

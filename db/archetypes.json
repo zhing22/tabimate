@@ -53,7 +53,16 @@
     "Lophiiformes": "anglerfish",
     "Psychrolutidae": "blobfish",
     "Siluriformes": "catfish",
-    "Pleuronectiformes": "flatfish"
+    "Pleuronectiformes": "flatfish",
+    "Chamaeleonidae": "veiled-chameleon",
+    "Gekkota": "gecko",
+    "Varanus": "komodo-dragon",
+    "Pythonidae": "reticulated-python",
+    "Viperidae": "viper",
+    "Naja": "king-cobra",
+    "Dendroaspis": "black-mamba",
+    "Rhynchocephalia": "tuatara",
+    "Phrynosoma": "thorny-devil"
   },
   "palettes": {
     "small-carnivore": "weasel",
@@ -63,6 +72,10 @@
     "eel": "eel",
     "catfish": "catfish",
     "flatfish": "flatfish",
-    "hoofed": "hoofed"
+    "hoofed": "hoofed",
+    "gecko": "gecko",
+    "viper": "viper",
+    "lizard": "lizard",
+    "snake": "snake"
   }
 }

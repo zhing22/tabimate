@@ -1,31 +1,11 @@
-// No legs or fins: snakes winding along, jellyfish pulsing, octopuses
-// curling their arms, snails gliding on a foot.
+// No legs or fins: jellyfish pulsing, octopuses curling their arms, snails
+// gliding on a foot. (Snakes have their own plan, snake.ts.)
 import { PLACEHOLDER_ART } from '../../../src/config/placeholderArt.ts';
 import { ellipse, line, rect, set, swing, type Grid, type Pose } from './grid.ts';
-
-export interface SerpentSpec {
-  readonly plan: 'serpent';
-  readonly thick?: number;
-}
 
 export interface BlobSpec {
   readonly plan: 'blob';
   readonly kind: 'jelly' | 'octopus' | 'snail';
-}
-
-const WAVE = { from: 2, to: 16, amplitude: 1.5, length: 2.5 };
-
-export function drawSerpent(g: Grid, pose: Pose, spec: SerpentSpec): void {
-  const ground = PLACEHOLDER_ART.groundY;
-  const thick = spec.thick ?? 2;
-  const yAt = (x: number) =>
-    ground - thick - 1 - Math.round(WAVE.amplitude * Math.sin((x + pose.phase * 2) / WAVE.length));
-  for (let x = WAVE.from; x <= WAVE.to; x++) rect(g, x, yAt(x), x, yAt(x) + thick - 1, 'b');
-  const hy = ground - thick - 2;
-  rect(g, WAVE.to, hy, WAVE.to, yAt(WAVE.to), 'b');
-  ellipse(g, WAVE.to + 2, hy, 2, 1.5, 'b');
-  if (pose.phase % 2 === 0) set(g, WAVE.to + 4, hy + 1, 'a');
-  set(g, WAVE.to + 2, hy - 1, 'e');
 }
 
 export function drawBlob(g: Grid, pose: Pose, spec: BlobSpec): void {

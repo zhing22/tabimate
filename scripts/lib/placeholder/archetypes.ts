@@ -4,6 +4,8 @@
 import type { PlanSpec } from './plans.ts';
 import { BEAST_LOOKS } from './beastLooks.ts';
 import { FINFISH_LOOKS } from './finfishLooks.ts';
+import { LIZARD_LOOKS } from './lizardLooks.ts';
+import { SNAKE_LOOKS } from './snakeLooks.ts';
 import { CRITTER_LOOKS, type CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
@@ -50,6 +52,14 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ),
   'small-mammal': critter('mouse'),
   'small-carnivore': critter('weasel'),
+  // Lizards and snakes: a look per archetype (lizard.ts, snake.ts); lizard
+  // and snake are the plain looks the database's others use.
+  ...Object.fromEntries(
+    Object.keys(LIZARD_LOOKS).map((look) => [look, { plan: 'lizard', look } as PlanSpec]),
+  ),
+  ...Object.fromEntries(
+    Object.keys(SNAKE_LOOKS).map((look) => [look, { plan: 'snake', look } as PlanSpec]),
+  ),
   // Fish: a look per archetype (finfish.ts, finfishLooks.ts); fish is the
   // plain look every other fish uses.
   ...Object.fromEntries(
@@ -103,8 +113,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'crested-penguin': { plan: 'penguin', look: 'crested' },
   'brush-penguin': { plan: 'penguin', look: 'brush' },
   frog: { plan: 'quadruped', body: [9, 5], leg: 2, head: 3, ears: 'none', tail: 'none', hop: true },
-  snake: { plan: 'serpent' },
-  lizard: { plan: 'quadruped', body: [10, 3], leg: 2, snout: 1, ears: 'none', tail: 'thick' },
   tortoise: { plan: 'quadruped', body: [12, 6], leg: 2, ears: 'none', shell: true, tail: 'short' },
   ray: { plan: 'fish', body: [12, 3], tail: 'whip', dorsal: 'none' },
   jellyfish: { plan: 'blob', kind: 'jelly' },
