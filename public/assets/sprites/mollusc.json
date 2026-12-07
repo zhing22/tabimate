@@ -35,6 +35,42 @@
         "h": 24
       },
       "duration": 120
+    },
+    "mollusc 4.aseprite": {
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 120
+    },
+    "mollusc 5.aseprite": {
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 120
+    },
+    "mollusc 6.aseprite": {
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 120
+    },
+    "mollusc 7.aseprite": {
+      "frame": {
+        "x": 168,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 120
     }
   },
   "meta": {
@@ -42,7 +78,7 @@
     "image": "mollusc.png",
     "format": "RGBA8888",
     "size": {
-      "w": 96,
+      "w": 192,
       "h": 24
     },
     "frameTags": [
@@ -50,6 +86,12 @@
         "name": "walk",
         "from": 0,
         "to": 3,
+        "direction": "forward"
+      },
+      {
+        "name": "swim",
+        "from": 4,
+        "to": 7,
         "direction": "forward"
       }
     ]

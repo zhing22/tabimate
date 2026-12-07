@@ -24,7 +24,16 @@
     "Phalacrocoracidae": "booby",
     "Sepiidae": "octopus",
     "Scleractinia": "jellyfish",
-    "Actiniaria": "jellyfish"
+    "Actiniaria": "jellyfish",
+    "Marmotini": "marmot",
+    "Pteromyini": "flying-squirrel",
+    "Castoridae": "beaver",
+    "Erethizontidae": "porcupine",
+    "Hystricidae": "porcupine",
+    "Cricetinae": "hamster",
+    "Bathyergidae": "mole-rat",
+    "Procyonidae": "raccoon",
+    "Herpestidae": "small-carnivore"
   },
-  "palettes": {}
+  "palettes": { "small-carnivore": "weasel" }
 }

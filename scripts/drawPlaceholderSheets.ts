@@ -6,7 +6,7 @@
 // A placeholder no archetype uses any more (one split into looks) is removed.
 //
 //   npm run art:placeholders [-- --dry-run]
-import { existsSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import type { HexColour } from '../src/config/colour.ts';
@@ -23,6 +23,7 @@ import {
   sheetPixels,
   tagsFor,
 } from './lib/placeholder/sheet.ts';
+import { archetypesInUse } from './lib/placeholder/usedArchetypes.ts';
 
 const { values } = parseArgs({ options: { 'dry-run': { type: 'boolean', default: false } } });
 const dry = values['dry-run'];
@@ -41,6 +42,19 @@ for (const animal of animals.values()) {
   if (source === animal) drawsItself.add(animal.id);
   const set = movements.get(source.archetype) ?? new Set();
   movements.set(source.archetype, set.add(animal.movement));
+}
+
+// And every archetype a compiled day or the database's archetype map still
+// draws with, so moving the last catalogue animal off one never removes it.
+const days = readdirSync(`${DATA}/days`).filter((n) => n.endsWith('.json'));
+const inUse = archetypesInUse(
+  days.map((n) => readJson<unknown>(`${DATA}/days/${n}`)),
+  readJson<unknown>('db/archetypes.json'),
+);
+for (const [archetype, moves] of inUse) {
+  const set = movements.get(archetype) ?? new Set();
+  for (const m of moves) set.add(m);
+  movements.set(archetype, set);
 }
 
 const missing = [...movements.keys()].filter((a) => !ARCHETYPES[a]);

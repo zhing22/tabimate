@@ -2,6 +2,7 @@
 // Every archetype in animals.json needs an entry (a test checks); a family
 // borrows a shared look (HOOFED, ...) and changes what sets it apart.
 import type { PlanSpec } from './plans.ts';
+import type { CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
 import { PRIMATE_LOOKS } from './primateLooks.ts';
@@ -15,6 +16,7 @@ const HOOFED = {
   tail: 'short',
 } as const;
 const GENERIC = { plan: 'quadruped', ears: 'round' } as const;
+const critter = (look: CritterLookName) => ({ plan: 'critter', look }) as const;
 
 export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   // Primates: a look per archetype (primateLooks.ts).
@@ -42,18 +44,33 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   panda: { plan: 'bear', look: 'panda' },
   'chest-mark-bear': { plan: 'bear', look: 'chest' },
   'spectacled-bear': { plan: 'bear', look: 'spectacled' },
-  'small-carnivore': {
-    plan: 'quadruped',
-    body: [10, 4],
-    leg: 2,
-    ears: 'round',
-    tail: 'bushy',
-    pattern: 'back',
-  },
+  // Small mammals by look (critter.ts, critterLooks.ts); each species' colours
+  // are in palettes.json. small-mammal (rodents and shrews in the database)
+  // is the mouse; small-carnivore (mustelids) the weasel.
+  'small-mammal': critter('mouse'),
+  rat: critter('rat'),
+  hamster: critter('hamster'),
+  'guinea-pig': critter('guinea-pig'),
+  squirrel: critter('squirrel'),
+  'flying-squirrel': critter('flying-squirrel'),
+  marmot: critter('marmot'),
+  chinchilla: critter('chinchilla'),
+  'mole-rat': critter('mole-rat'),
+  beaver: critter('beaver'),
+  porcupine: critter('porcupine'),
+  capybara: critter('capybara'),
+  hedgehog: critter('hedgehog'),
+  pangolin: critter('pangolin'),
+  armadillo: critter('armadillo'),
+  meerkat: critter('meerkat'),
+  'small-carnivore': critter('weasel'),
+  badger: critter('badger'),
+  'honey-badger': critter('honey-badger'),
+  raccoon: critter('raccoon'),
+  'red-panda': critter('red-panda'),
   canine: { plan: 'quadruped', body: [11, 4], snout: 2, tail: 'bushy' },
   marsupial: { plan: 'quadruped', body: [8, 6], leg: 3, ears: 'long', tail: 'thick', hop: true },
   monotreme: { plan: 'quadruped', body: [10, 4], leg: 1, snout: 2, ears: 'none', tail: 'short' },
-  'small-mammal': { plan: 'quadruped', body: [8, 4], leg: 1, ears: 'round' },
   rhino: { plan: 'quadruped', body: [14, 7], head: 3, snout: 1, horns: 'nose', tail: 'short' },
   hoofed: HOOFED,
   hippo: {
@@ -105,7 +122,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   tortoise: { plan: 'quadruped', body: [12, 6], leg: 2, ears: 'none', shell: true, tail: 'short' },
   deer: { ...HOOFED, neck: 3, horns: 'antlers' },
   antelope: { ...HOOFED, horns: 'horns' },
-  squirrel: { plan: 'quadruped', body: [8, 4], leg: 2, tail: 'bushy' },
   ray: { plan: 'fish', body: [12, 3], tail: 'whip', dorsal: 'none' },
   jellyfish: { plan: 'blob', kind: 'jelly' },
   crab: { plan: 'bug', body: [10, 4], legs: 8, claws: true },

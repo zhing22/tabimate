@@ -87,6 +87,40 @@ Hopping, ears tilting back in the air, pink ear insides and nose.
 - hare: European and Arctic. Long legs, long black-tipped ears.
 - snowshoe-hare: big pale feet.
 
+### Small mammals (`critter.ts`, looks in `critterLooks.ts`, parts in `critterParts.ts` and `critterCoats.ts`)
+
+A slim body scurrying on short legs (a bounce each step), a big round head
+set off from the body by a shadow crescent, the cute eye, blush, a pink nose
+and a pale chin. Slots: fur, far legs and markings (shadow), belly and pale
+marks (highlight), ear insides, nose and blush (accent), the glint (eye);
+black marks are outline-dark. Species within a look differ by palette.
+
+- small-mammal: mice (and the database's rodents and shrews). Big round
+  pink-lined ears, long thin pink tail. House mouse grey, wood mouse brown.
+- rat: bigger, longer snout, smaller ears, thick scaly pink tail.
+- hamster: round, no snout or tail, white chest, stuffed cheek pouches.
+- guinea-pig: a white loaf with a ginger patch, no tail.
+- squirrel: tufted ears, a plume curling up over its back with a pale
+  frosted edge. Red squirrel rusty orange, grey squirrel grey.
+- flying-squirrel: big dark eyes, a flat tail, the gliding fold along its side.
+- marmot: sits up on its hind legs, paws at the chest, a dark-tipped tail
+  (prairie dog sandy, alpine marmot brown).
+- chinchilla: soft grey, big pink-lined ears, big eyes, a fluffy curled tail.
+- mole-rat: naked and pink, wrinkles, a tiny eye, white buck teeth.
+- beaver: dark brown, orange buck teeth, a flat crosshatched paddle tail.
+- porcupine: dark, long pale-tipped quills sweeping back over it.
+- capybara: big barrel body, blunt snout, tiny ears, no tail.
+- hedgehog: a spiky dome of dark spines with pale tips over a low tan face
+  (the four-toed hedgehog grey spines and a white face).
+- pangolin: rows of overlapping scales, a low head, a thick scaled tail.
+- armadillo: a banded shell with a pale rim, low head, pointed ears, a banded tail.
+- meerkat: sits up, dark smudges round the eyes, a dark-tipped tail.
+- small-carnivore: the weasel (the database's mustelids and mongooses).
+- badger: grey, dark legs and belly, a white face with black eye stripes.
+- honey-badger: black, a silver cape from crown to rump.
+- raccoon: grey, the black mask with pale brows, a black-ringed tail.
+- red-panda: rusty red, dark legs, white cheeks and brow spots, a ringed tail.
+
 ### Primates (`primate.ts`, looks in `apeLooks.ts` and `monkeyLooks.ts`)
 
 Four stances: knuckle (apes: sloping back, long front arms), monkey (on all
