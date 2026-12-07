@@ -20,6 +20,8 @@ export interface ButterflyLook {
   readonly body?: Key;
   readonly head?: Key;
   readonly blush?: boolean;
+  /** Long tails trailing from the hindwings (a luna moth's). */
+  readonly tails?: boolean;
 }
 
 const edge = (u: number, v: number) => u * u + v * v;
@@ -72,6 +74,27 @@ export const BUTTERFLY_LOOKS = {
       if (w === 'fore' && u > 0.35) return edge(u - 0.65, v) < 0.05 ? 'h' : 'o'; // black tip, white spots
       if (w === 'hind' && edge(u, v) > 0.65) return Math.round(v * 4) % 2 ? 'o' : 's'; // a dotted border
       return null;
+    },
+  },
+  // Huge rusty wings, each with a white window, pale borders.
+  'atlas-moth': {
+    fore: [13, 8],
+    hind: [8, 7],
+    pattern: (_w, u, v) => {
+      if (edge(u - 0.1, v) < 0.06) return 'h';
+      return edge(u, v) > 0.7 ? 's' : null;
+    },
+  },
+  // Pale green, an eyespot on every wing, a white furry body, long tails.
+  'luna-moth': {
+    fore: [11, 7],
+    hind: [8, 6],
+    body: 'h',
+    tails: true,
+    pattern: (_w, u, v) => {
+      const e = edge(u - 0.1, v);
+      if (e < 0.03) return 'a';
+      return e < 0.09 ? 'o' : null;
     },
   },
 } as const satisfies Record<string, ButterflyLook>;

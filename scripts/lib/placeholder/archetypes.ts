@@ -12,6 +12,9 @@ import { BAT_LOOKS } from './batLooks.ts';
 import { CRAB_LOOKS } from './crabLooks.ts';
 import { JELLY_LOOKS } from './jellyLooks.ts';
 import { RAY_LOOKS } from './rayLooks.ts';
+import { CEPHALOPOD_LOOKS } from './cephalopodLooks.ts';
+import { FROG_LOOKS } from './frogLooks.ts';
+import { INSECT_LOOKS } from './insectLooks.ts';
 import { CRITTER_LOOKS, type CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
@@ -69,6 +72,11 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ...looks('ray', RAY_LOOKS),
   ...looks('jelly', JELLY_LOOKS),
   ...looks('crab', CRAB_LOOKS),
+  // Octopuses, squid and the nautilus; frogs; insects, spiders and scorpions
+  // (cephalopod.ts, frog.ts, insect.ts).
+  ...looks('cephalopod', CEPHALOPOD_LOOKS),
+  ...looks('frog', FROG_LOOKS),
+  ...looks('insect', INSECT_LOOKS),
   // Fish: a look per archetype (finfish.ts, finfishLooks.ts); fish is the
   // plain look every other fish uses.
   ...looks('finfish', FINFISH_LOOKS),
@@ -94,23 +102,14 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'tiger-shark': { plan: 'shark', look: 'striped' },
   hammerhead: { plan: 'shark', look: 'hammerhead' },
   'filter-shark': { plan: 'shark', look: 'filter' },
-  octopus: { plan: 'blob', kind: 'octopus' },
   sirenian: { plan: 'fish', body: [15, 7], tail: 'flukes', dorsal: 'none', flippers: true },
-  seal: { plan: 'fish', body: [14, 6], tail: 'flukes', dorsal: 'none', snout: 1, flippers: true },
   // Penguins by look (penguin.ts); each species' colours are in palettes.json.
   penguin: { plan: 'penguin', look: 'banded' },
   'great-penguin': { plan: 'penguin', look: 'great' },
   'crested-penguin': { plan: 'penguin', look: 'crested' },
   'brush-penguin': { plan: 'penguin', look: 'brush' },
-  frog: { plan: 'quadruped', body: [9, 5], leg: 2, head: 3, ears: 'none', tail: 'none', hop: true },
-  bee: { plan: 'bug', body: [7, 4], wings: 'buzz', antennae: true, stripes: true },
-  beetle: { plan: 'bug', body: [8, 4], shell: true, antennae: true },
-  ant: { plan: 'bug', body: [9, 3], antennae: true },
-  spider: { plan: 'bug', body: [8, 4], legs: 8 },
-  scorpion: { plan: 'bug', legs: 8, claws: true, stinger: true },
   hare: { plan: 'rabbit', look: 'hare' },
   animal: GENERIC,
   crustacean: { plan: 'bug', body: [10, 3], legs: 10, claws: true },
-  insect: { plan: 'bug', antennae: true, wings: 'buzz' },
   mollusc: { plan: 'blob', kind: 'snail' },
 };

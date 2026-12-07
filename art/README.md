@@ -216,6 +216,12 @@ marks (highlight), ear insides, pink noses and blush (accent), the glint
 - walrus: propped on its flippers, pinkish brown, whiskers, long white tusks.
 - sea-lion (and the database's eared seals): sleek dark brown, a long neck,
   little ears, whiskers.
+- seal: the harbour seal (and the seal group), on the beast plan's flipper
+  stance (`beastLooksSeals.ts`): dappled grey, whiskers. grey-seal: a long
+  Roman nose, blotched. leopard-seal: a big head, black spots. weddell-seal:
+  dark with silver blotches. harp-seal: silver, a dark harp saddle and
+  muzzle. southern-elephant-seal: big and brown, a drooping trunk.
+  hawaiian-monk-seal: plain grey, a pale belly.
 
 The big ones. Generic family looks (`big-cat`, `canine`, `hoofed`,
 `deer`, `antelope`, `camel`, `rhino`, `hippo`) are what the catalogue's
@@ -394,6 +400,9 @@ and bands (highlight), blush (accent), the glint (eye).
 - menelaus-blue-morpho: brilliant blue, a black border with white dots.
 - painted-lady: orange, black forewing tips with white spots, a dotted
   hindwing border.
+- atlas-moth: huge rusty wings, each with a white window, pale borders.
+- luna-moth: pale green, an eyespot on every wing, a white furry body, long
+  tails trailing from its hindwings.
 
 ### Bats (`bat.ts`), rays (`ray.ts`), jellyfish (`jelly.ts`), crabs (`crab.ts`)
 
@@ -432,6 +441,62 @@ stalks, a claw held up at each side snapping, legs splayed out.
 - red-king-crab: red, spiky. japanese-spider-crab: a small spotted body on
   very long legs. coconut-crab: purple, huge claws. blue-crab: an olive shell
   with side spines, blue legs and claws, red claw tips.
+
+### Octopuses, squid and the nautilus (`cephalopod.ts`)
+
+A big round head with the cute face and arms that curl and wave.
+
+- octopus: the common octopus (and the octopus group, and the database's
+  cuttlefish): brown, mottled. giant-pacific-octopus: big, red, wrinkled.
+  greater-blue-ringed-octopus: yellow, ringed in blue. mimic-octopus: banded
+  brown and white.
+- giant-squid: red, a tall mantle with fins on top, two long clubbed
+  tentacles.
+- chambered-nautilus: a white coiled shell striped red, its head and many
+  tentacles peeking out.
+
+### Frogs and toads (`frog.ts`)
+
+Squat and round, hopping (squat, crouch, leap with the hind leg kicked
+straight, land), a big eye bulging on top, a wide smile.
+
+- frog: the American bullfrog (and the frog group): green, a round eardrum.
+- strawberry-poison-dart-frog: red, blue legs, black flecks.
+- red-eyed-tree-frog: green, red eyes, blue flanks barred with yellow,
+  orange toes.
+- common-frog: brown, spotted, a dark mask through the eye.
+- african-clawed-frog: flat and grey, tiny eyes on top, black claws.
+- goliath-frog: big and dark brown. cane-toad: warty, a big gland behind the
+  eye. common-toad: warty orange-brown.
+
+### Insects, spiders and scorpions (`insect.ts`, looks in `insectLooks*.ts`, wings in `insectWings.ts`)
+
+A head, thorax and abdomen in a row, legs stepping in turn (a spider's
+arching high over it), antennae, the cute face and a smile; wings that buzz
+in flight or fold over the back.
+
+- insect: the plain one for the database's insects: brown, clear wings.
+- bee: the honey bee (and the bee group): golden with black stripes, a
+  brown thorax, a stinger. buff-tailed-bumblebee: round and black, yellow
+  bands, a white tail.
+- european-mantis: green, a long neck, folded praying arms.
+- desert-locust: yellow with dark flecks, a big jumping hind leg.
+- emperor-dragonfly: a green thorax, a long blue tail with a black line,
+  long clear wings.
+- ant: the bullet ant (and the ant group): dark red-brown, a thin waist,
+  elbowed antennae. red-wood-ant: a red head and thorax on black.
+- beetle (and the beetle group): a dome of hard wing cases.
+  hercules-beetle: olive cases with black spots, a long horn.
+  european-stag-beetle: chestnut cases, great antler jaws.
+  seven-spot-ladybird: a red dome with black spots, white cheeks.
+  sacred-scarab: black and gleaming, rolling its ball.
+- spider: the goliath birdeater (and the spider group): big, hairy, brown.
+  southern-black-widow: glossy black, a red hourglass. peacock-spider: a
+  raised fan of blue and orange. european-garden-spider: orange, a white
+  cross.
+- scorpion: the emperor scorpion (and the scorpion group): black, big claws,
+  its tail curled over its back to a red sting. deathstalker: yellow,
+  slender claws.
 
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 

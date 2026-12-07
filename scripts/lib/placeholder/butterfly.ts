@@ -37,6 +37,7 @@ export function drawButterfly(g: Grid, pose: Pose, spec: ButterflySpec): void {
   // Far wings first (up and back), then the near ones (up and forward) over them.
   wing(g, bx - 1, by - 2, -95 - spread * 0.6, look.hind, 'hind', look);
   wing(g, bx, by - 2, -90 - spread, look.fore, 'fore', look);
+  if (look.tails) tail(g, bx - 1, by - 2, -140 + spread * 0.3, look.hind[0]);
   wing(g, bx - 1, by - 2, -140 + spread * 0.3, look.hind, 'hind', look);
   wing(g, bx, by - 2, -90 + spread * 0.6, look.fore, 'fore', look);
   body(g, bx, by, look, flying);
@@ -73,6 +74,13 @@ function wing(
       }
       set(g, px, py, look.pattern(which, u, v) ?? 'b');
     }
+}
+
+/** A long tail trailing from a hindwing, past its tip (a luna moth's). */
+function tail(g: Grid, x: number, y: number, angle: number, length: number): void {
+  const rad = (angle * Math.PI) / 180;
+  const [c, s] = [Math.cos(rad), Math.sin(rad)];
+  line(g, x, y, Math.round(x + c * (length + 4)), Math.round(y + s * (length + 4) + 2), 'b');
 }
 
 function body(g: Grid, bx: number, by: number, look: ButterflyLook, flying: boolean): void {

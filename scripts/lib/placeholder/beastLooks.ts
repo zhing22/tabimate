@@ -5,7 +5,8 @@
 // and the big ones: big cats, wolves and foxes, horses, zebras and the
 // giraffe, deer, antelopes, camels, rhinos, the hippo and tapirs
 // (beastLooksBigCats.ts, beastLooksCanines.ts, beastLooksZebras.ts,
-// beastLooksDeer.ts, beastLooksAntelopes.ts, beastLooksGiants.ts); a species'
+// beastLooksDeer.ts, beastLooksAntelopes.ts, beastLooksGiants.ts) and true
+// seals (beastLooksSeals.ts); a species'
 // colours are in palettes.json.
 import type { Grid, Key } from './grid.ts';
 import { ANTELOPE_LOOKS } from './beastLooksAntelopes.ts';
@@ -14,6 +15,7 @@ import { BROWSER_LOOKS } from './beastLooksBrowsers.ts';
 import { CANINE_LOOKS } from './beastLooksCanines.ts';
 import { DEER_LOOKS } from './beastLooksDeer.ts';
 import { GIANT_LOOKS } from './beastLooksGiants.ts';
+import { SEAL_LOOKS } from './beastLooksSeals.ts';
 import { ZEBRA_LOOKS } from './beastLooksZebras.ts';
 import { CARNIVORE_LOOKS } from './beastLooksCarnivores.ts';
 import { HOOFED_LOOKS } from './beastLooksHoofed.ts';
@@ -105,6 +107,7 @@ export const BEAST_LOOKS = {
   ...DEER_LOOKS,
   ...ANTELOPE_LOOKS,
   ...GIANT_LOOKS,
+  ...SEAL_LOOKS,
 } as const satisfies Record<string, BeastLook>;
 
 export type BeastLookName = keyof typeof BEAST_LOOKS;
