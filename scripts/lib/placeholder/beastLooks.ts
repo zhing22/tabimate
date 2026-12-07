@@ -1,10 +1,20 @@
 // Bigger mammals' looks (beast.ts), one per archetype: the body, head and
 // what sets each apart (art/README.md: cute, every species its own). Cats and
 // dogs (beastLooksCarnivores.ts), heavy hoofed animals (beastLooksHoofed.ts),
-// long-legged browsers (beastLooksBrowsers.ts) and the rest
-// (beastLooksOthers.ts); a species' colours are in palettes.json.
+// long-legged browsers (beastLooksBrowsers.ts), the rest (beastLooksOthers.ts),
+// and the big ones: big cats, wolves and foxes, horses, zebras and the
+// giraffe, deer, antelopes, camels, rhinos, the hippo and tapirs
+// (beastLooksBigCats.ts, beastLooksCanines.ts, beastLooksZebras.ts,
+// beastLooksDeer.ts, beastLooksAntelopes.ts, beastLooksGiants.ts); a species'
+// colours are in palettes.json.
 import type { Grid, Key } from './grid.ts';
+import { ANTELOPE_LOOKS } from './beastLooksAntelopes.ts';
+import { BIG_CAT_LOOKS } from './beastLooksBigCats.ts';
 import { BROWSER_LOOKS } from './beastLooksBrowsers.ts';
+import { CANINE_LOOKS } from './beastLooksCanines.ts';
+import { DEER_LOOKS } from './beastLooksDeer.ts';
+import { GIANT_LOOKS } from './beastLooksGiants.ts';
+import { ZEBRA_LOOKS } from './beastLooksZebras.ts';
 import { CARNIVORE_LOOKS } from './beastLooksCarnivores.ts';
 import { HOOFED_LOOKS } from './beastLooksHoofed.ts';
 import { OTHER_BEAST_LOOKS } from './beastLooksOthers.ts';
@@ -42,6 +52,10 @@ export type BeastTail =
   | 'fluffy'
   | 'thick'
   | 'stub'
+  | 'fox'
+  | 'fox-dark'
+  | 'plume'
+  | 'flag'
   | 'none';
 
 export interface BeastLook {
@@ -85,6 +99,12 @@ export const BEAST_LOOKS = {
   ...HOOFED_LOOKS,
   ...BROWSER_LOOKS,
   ...OTHER_BEAST_LOOKS,
+  ...BIG_CAT_LOOKS,
+  ...CANINE_LOOKS,
+  ...ZEBRA_LOOKS,
+  ...DEER_LOOKS,
+  ...ANTELOPE_LOOKS,
+  ...GIANT_LOOKS,
 } as const satisfies Record<string, BeastLook>;
 
 export type BeastLookName = keyof typeof BEAST_LOOKS;

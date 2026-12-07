@@ -209,6 +209,73 @@ marks (highlight), ear insides, pink noses and blush (accent), the glint
 - sea-lion (and the database's eared seals): sleek dark brown, a long neck,
   little ears, whiskers.
 
+The big ones. Generic family looks (`big-cat`, `canine`, `hoofed`,
+`deer`, `antelope`, `camel`, `rhino`, `hippo`) are what the catalogue's
+groups, and the database animals under them, draw with.
+
+- big-cat: the plain big cat, tawny with a dark tail tip, like a lioness.
+- lion: a shaggy brown mane round the head and over the chest, a tufted tail.
+- tiger: orange with black stripes, white cheeks, stripes on the brow, a
+  ringed tail.
+- snow-leopard: pale grey, dark rosettes, a long thick tail curling up.
+- cheetah: pale and slim, long legs, solid black spots, black tear lines.
+- leopard: golden with rosettes.
+- jaguar: deep gold, stocky with a big head, rosettes with spots inside.
+- clouded-leopard: grey-tan, big cloudy blotches, short legs, a thick tail.
+- canine: the plain wild dog (and the wolf group's database animals): grey,
+  a pale chin, a bushy tail.
+- grey-wolf: grey, a dark saddle, a pale mask, a dark-tipped brush.
+- red-wolf: tawny-brown, a dark saddle.
+- ethiopian-wolf: red, a long snout, a white throat and chest.
+- red-fox (and the fox group): orange, black socks and ears, a white chin and
+  a white-tipped brush.
+- arctic-fox: all white, small round ears.
+- fennec-fox: cream, enormous ears.
+- kit-fox: silver-grey, big ears, a black-tipped tail.
+- gray-fox: grey, rusty sides, a black stripe down the back.
+- hoofed: a plain brown horse-like animal, for the days compiled before
+  these looks.
+- plains-zebra (and the zebra group): broad black stripes with brown shadow
+  stripes between, a plain white face with a black muzzle, an upright mane.
+- grevys-zebra: thin dense stripes, a white belly, big round ears.
+- mountain-zebra: a white belly, a dewlap.
+- giraffe: a long neck, orange patches parted by a pale network, pale legs,
+  ossicones with dark tufts.
+- malayan-tapir (and the tapir group): black with a white saddle, a short
+  drooping trunk, white-rimmed ears.
+- bairds-tapir: grey with pale cheeks. south-american-tapir: brown with a
+  dark crest of a mane. mountain-tapir: woolly and dark, white lips.
+- deer: the red deer (and the deer group): red-brown, high branching antlers.
+- moose: dark, broad flat antlers, a long drooping nose, a dewlap, a shoulder
+  hump, pale legs.
+- reindeer: grey-brown, a white neck, big sweeping antlers with a brow tine.
+- white-tailed-deer: tawny, antlers curving forward, a white flag of a tail.
+- roe-deer: red, small antlers, a white rump and chin.
+- fallow-deer: white spots, flat antlers. chital: bright rufous, rows of
+  white spots, three-tined antlers.
+- antelope: the plain antelope (and the antelope group): tan, white belly,
+  short curved black horns.
+- springbok: a dark flank band, a white face with a dark eye stripe, lyre
+  horns.
+- impala: two-toned, long lyre horns.
+- wildebeest: the blue wildebeest. Slate grey, a sloping back, a dark mane
+  and beard, cow-like horns.
+- greater-kudu: thin white stripes, big ears, tall spiral horns.
+- gemsbok: grey, a black-and-white face, a flank stripe, long straight horns.
+- saiga-antelope: pale, a bulbous drooping nose, short pale horns.
+- sable-antelope: black, a white belly and face stripe, long scimitar horns.
+- addax: white, a brown forelock, long twisted horns.
+- camel: the dromedary (and the camel group): one hump. bactrian-camel:
+  darker, two humps, a shaggy neck.
+- rhino: the white rhino (and the rhinoceros group): grey, a square lip, the
+  head held low, a neck hump, two ivory horns.
+- black-rhino: darker, a hooked lip, the head held higher, two long horns.
+- indian-rhinoceros: one horn, armour folds studded with bumps.
+- sumatran-rhinoceros: red-brown and hairy, two small horns.
+- javan-rhinoceros: dark slate, one small horn, armour folds.
+- hippo: grey, a barrel on short legs, a huge wide muzzle with nostrils on
+  top, pink cheeks and belly.
+
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 
 Swimming, facing right, bobbing as the tail beats (on land, in a bubble,

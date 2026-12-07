@@ -68,17 +68,7 @@ export const BROWSER_LOOKS = {
     tail: 'stub',
     marks: [(g, f) => ellipse(g, f.bx - f.rx + 1.5, f.by, 1.5, 2, 'h'), throatBands], // white rump
     face: [(g, { hx, hy }) => set(g, hx + 1, hy + 1, 'o')], // the black cheek patch
-    top: [
-      horns('o', [
-        [1, 0],
-        [1, -4],
-        [0, -5],
-      ]),
-      horns('o', [
-        [1, -2],
-        [2, -2],
-      ]),
-    ],
+    top: [horns('o', '1,0 1,-4 0,-5'), horns('o', '1,-2 2,-2')],
   },
   okapi: {
     ...CAMELID,

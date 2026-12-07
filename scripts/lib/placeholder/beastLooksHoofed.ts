@@ -29,13 +29,7 @@ export const HOOFED_LOOKS = {
     tail: 'tuft',
     marks: [hump('b', 4, 3), frontHalf('h', 0), frontHalf('b', 0.45)],
     face: [beard],
-    top: [
-      horns('o', [
-        [2, 0],
-        [1, -1],
-        [2, -2],
-      ]),
-    ],
+    top: [horns('o', '2,0 1,-1 2,-2')],
   },
   yak: {
     ...BOVID,
@@ -46,14 +40,7 @@ export const HOOFED_LOOKS = {
     muzzle: 'h',
     tail: 'fluffy',
     marks: [hump('b', 3, 2), skirt('b', 3)],
-    top: [
-      horns('h', [
-        [0, 0],
-        [-2, -1],
-        [-2, -3],
-        [-1, -4],
-      ]),
-    ],
+    top: [horns('h', '0,0 -2,-1 -2,-3 -1,-4')],
   },
   muskox: {
     ...BOVID,
@@ -68,18 +55,7 @@ export const HOOFED_LOOKS = {
     marks: [skirt('b', 3), saddle('h')],
     // The pale boss across the brow, its horns sweeping down past the cheek
     // and hooking up and out.
-    top: [
-      horns('h', [
-        [0, -1],
-        [2, -1],
-        [1, 0],
-        [-1, 0],
-        [-2, 1],
-        [-2, 3],
-        [-1, 4],
-        [0, 3],
-      ]),
-    ],
+    top: [horns('h', '0,-1 2,-1 1,0 -1,0 -2,1 -2,3 -1,4 0,3')],
   },
   'wild-boar': {
     ...BOVID,

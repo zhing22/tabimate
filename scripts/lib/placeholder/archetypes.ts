@@ -1,6 +1,6 @@
 // What each archetype's placeholder looks like: a body plan and its features.
 // Every archetype in animals.json needs an entry (a test checks); a family
-// borrows a shared look (HOOFED, ...) and changes what sets it apart.
+// borrows a shared look and changes what sets it apart.
 import type { PlanSpec } from './plans.ts';
 import { BEAST_LOOKS } from './beastLooks.ts';
 import { FINFISH_LOOKS } from './finfishLooks.ts';
@@ -9,14 +9,6 @@ import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
 import { PRIMATE_LOOKS } from './primateLooks.ts';
 
-const HOOFED = {
-  plan: 'quadruped',
-  body: [12, 5],
-  leg: 5,
-  neck: 2,
-  snout: 1,
-  tail: 'short',
-} as const;
 const GENERIC = { plan: 'quadruped', ears: 'round' } as const;
 const critter = (look: CritterLookName) => ({ plan: 'critter', look }) as const;
 /** Critter looks drawn under another archetype name (kept for the days that use it). */
@@ -35,7 +27,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ...Object.fromEntries(
     Object.keys(PARROT_LOOKS).map((look) => [look, { plan: 'parrot', look } as PlanSpec]),
   ),
-  'big-cat': { plan: 'quadruped', tail: 'long', ears: 'round', pattern: 'stripes' },
   // Elephants, rabbits and hares by look (elephant.ts, rabbit.ts).
   elephant: { plan: 'elephant', look: 'african' },
   'forest-elephant': { plan: 'elephant', look: 'forest' },
@@ -70,7 +61,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ...Object.fromEntries(
     Object.keys(BEAST_LOOKS).map((look) => [look, { plan: 'beast', look } as PlanSpec]),
   ),
-  canine: { plan: 'quadruped', body: [11, 4], snout: 2, tail: 'bushy' },
   // Kangaroos by look (kangaroo.ts): marsupial is the red kangaroo's, so the
   // days compiled before each species had its own still draw a kangaroo.
   marsupial: { plan: 'kangaroo', look: 'red' },
@@ -78,17 +68,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'western-grey-kangaroo': { plan: 'kangaroo', look: 'western' },
   koala: { plan: 'koala' },
   monotreme: { plan: 'quadruped', body: [10, 4], leg: 1, snout: 2, ears: 'none', tail: 'short' },
-  rhino: { plan: 'quadruped', body: [14, 7], head: 3, snout: 1, horns: 'nose', tail: 'short' },
-  hoofed: HOOFED,
-  hippo: {
-    plan: 'quadruped',
-    body: [13, 7],
-    leg: 2,
-    head: 3,
-    snout: 1,
-    ears: 'round',
-    tail: 'short',
-  },
   reptile: {
     plan: 'quadruped',
     body: [11, 3],
@@ -127,8 +106,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   snake: { plan: 'serpent' },
   lizard: { plan: 'quadruped', body: [10, 3], leg: 2, snout: 1, ears: 'none', tail: 'thick' },
   tortoise: { plan: 'quadruped', body: [12, 6], leg: 2, ears: 'none', shell: true, tail: 'short' },
-  deer: { ...HOOFED, neck: 3, horns: 'antlers' },
-  antelope: { ...HOOFED, horns: 'horns' },
   ray: { plan: 'fish', body: [12, 3], tail: 'whip', dorsal: 'none' },
   jellyfish: { plan: 'blob', kind: 'jelly' },
   crab: { plan: 'bug', body: [10, 4], legs: 8, claws: true },
@@ -138,7 +115,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ant: { plan: 'bug', body: [9, 3], antennae: true },
   spider: { plan: 'bug', body: [8, 4], legs: 8 },
   scorpion: { plan: 'bug', legs: 8, claws: true, stinger: true },
-  camel: { ...HOOFED, body: [12, 6], leg: 6, neck: 4, hump: true },
   hare: { plan: 'rabbit', look: 'hare' },
   animal: GENERIC,
   crustacean: { plan: 'bug', body: [10, 3], legs: 10, claws: true },

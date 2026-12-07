@@ -97,14 +97,18 @@ export const saddle =
     for (let x = Math.round(f.bx - 2); x <= f.bx + 1; x++) paint(g, x, topOf(g, x, 2), k, ['b']);
   };
 
-/** Horns from the crown: a path of offsets from the back of the head's top. */
+/**
+ * Horns or antlers from the crown: a path of x,y offsets from the back of the
+ * head's top, as "0,0 -1,-2 -2,-4" (each pair joined by a line).
+ */
 export const horns =
-  (k: Key, path: readonly (readonly [number, number])[]): Mark =>
+  (k: Key, path: string): Mark =>
   (g, { hx, hy, r }) => {
     const [x0, y0] = [Math.round(hx - 1), Math.round(hy - r + 1)];
-    for (let i = 1; i < path.length; i++) {
-      const [ax, ay] = path[i - 1]!;
-      const [bx, by] = path[i]!;
+    const points = path.split(' ').map((p) => p.split(',').map(Number) as [number, number]);
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay] = points[i - 1]!;
+      const [bx, by] = points[i]!;
       line(g, x0 + ax, y0 + ay, x0 + bx, y0 + by, k);
     }
   };

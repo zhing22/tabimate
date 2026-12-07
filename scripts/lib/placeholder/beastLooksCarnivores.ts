@@ -5,32 +5,10 @@
 // white socks, the wild dog's patches and round ears, the hyena's sloping
 // spotted back, the thylacine's stripes and stiff tail. And `mammal`, the
 // plain one for every mammal without a look of its own.
-import type { BeastFrame, BeastLook, Mark } from './beastLooks.ts';
+import { CAT, catMuzzle, chin, DOG, tearLine } from './beastFaces.ts';
+import type { BeastLook, Mark } from './beastLooks.ts';
 import { backStripes, eachFur, hump, mane, rosettes, spots } from './beastMarks.ts';
-import { line, rect, set, type Grid } from './grid.ts';
-
-const CAT = {
-  head: 4,
-  snout: 0,
-  nose: 'a',
-  noseY: 1,
-  ears: 'cat',
-  legs: 4,
-  face: [catMuzzle],
-} as const;
-const DOG = { head: 3.5, snout: 2, muzzle: 'b', nose: 'o', ears: 'pointy', legs: 4 } as const;
-
-/** A cat's flat face: a pale muzzle inside the round head, under the nose. */
-function catMuzzle(g: Grid, { tip, hy }: BeastFrame): void {
-  rect(g, tip - 2, hy + 1, tip - 1, hy + 2, 'h');
-  set(g, tip - 3, hy + 2, 'h');
-}
-
-/** A pale chin and throat under the muzzle. */
-const chin: Mark = (g, { tip, hy }) => rect(g, tip - 2, hy + 2, tip - 1, hy + 2, 'h');
-
-/** Black tear lines from the eye down to the muzzle. */
-const tearLine: Mark = (g, { hx, hy }) => line(g, hx + 1, hy + 1, hx + 2, hy + 2, 'o');
+import { line, rect, set } from './grid.ts';
 
 /** A lynx's ruff: pale fringes hanging off the cheeks. */
 const ruff: Mark = (g, { hx, hy, r }) => {

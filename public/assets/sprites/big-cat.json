@@ -38,7 +38,7 @@
     }
   },
   "meta": {
-    "app": "scripts/drawSampleSheet.ts",
+    "app": "scripts/drawPlaceholderSheets.ts",
     "image": "big-cat.png",
     "format": "RGBA8888",
     "size": {
