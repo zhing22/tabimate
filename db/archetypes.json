@@ -9,7 +9,7 @@
     "Testudines": "turtle",
     "Rodentia": "small-mammal",
     "Soricidae": "small-mammal",
-    "Didelphidae": "marsupial",
+    "Didelphidae": "opossum",
     "Cercopithecidae": "macaque",
     "Mustelidae": "small-carnivore",
     "Decapoda": "crab",
@@ -35,5 +35,5 @@
     "Procyonidae": "raccoon",
     "Herpestidae": "small-carnivore"
   },
-  "palettes": { "small-carnivore": "weasel" }
+  "palettes": { "small-carnivore": "weasel", "opossum": "opossum" }
 }

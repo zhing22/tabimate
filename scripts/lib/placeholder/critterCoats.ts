@@ -69,6 +69,15 @@ const BODY: Partial<Record<CoatKind, Coat>> = {
   wrinkles: (g, f) =>
     eachBody(g, f, (x, y) => ((x + 1) % 3 === 0 && y > f.by - f.ry + 1 ? 's' : null)),
   patches: (g, f) => ellipseOver(g, f.bx - 1.5, f.by - 1, 2.5, 2, ['b', 'h'], 's'),
+  // A Tasmanian devil's white band across the chest, and a white spot on the rump.
+  'chest-band': (g, f) => {
+    eachBody(g, f, (x, y) =>
+      Math.abs(x - (f.bx + f.rx - 3.5)) < 1.2 && y > f.by - f.ry + 1 && y < f.by + f.ry
+        ? 'h'
+        : null,
+    );
+    ellipseOver(g, f.bx - f.rx + 1.5, f.by - 1, 0.8, 0.8, ['b'], 'h');
+  },
   membrane: (g, { bx, by, rx, ry }) => {
     const y = Math.round(by + ry);
     rect(g, Math.round(bx - rx + 2), y, Math.round(bx + rx - 2), y, 'b');
@@ -105,6 +114,13 @@ const HEAD: Partial<Record<CoatKind, Coat>> = {
     set(g, hx - 2, hy - 3, 'h');
   },
   // Stuffed cheek pouches: a round pale puff under the eye.
+  // An opossum's white face, the eye ringed dark.
+  'pale-face': (g, { hx, hy, tip }) => {
+    ellipseOver(g, hx + 1, hy + 0.5, 3.5, 3, ['b', 's'], 'h');
+    rect(g, hx - 1, hy - 1, hx + 1, hy, 'o');
+    set(g, hx + 1, hy - 1, 'e');
+    set(g, tip, hy + 1, 'a');
+  },
   cheeks: (g, { hx, hy }) => ellipseOver(g, hx + 0.5, hy + 2, 1.5, 1, ['b', 's'], 'h'),
   // A dark smudge around each eye, wider than the eye: watchful.
   'eye-patches': (g, { hx, hy }) => {

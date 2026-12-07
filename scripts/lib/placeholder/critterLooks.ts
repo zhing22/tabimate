@@ -5,7 +5,8 @@ import type { Key } from './grid.ts';
 import { OTHER_LOOKS } from './critterLooksOthers.ts';
 import { RODENT_LOOKS } from './critterLooksRodents.ts';
 
-export type EarKind = 'round' | 'big' | 'small' | 'tuft' | 'pointy' | 'tiny' | 'none';
+export type EarKind =
+  'round' | 'big' | 'small' | 'tuft' | 'pointy' | 'tiny' | 'dark-round' | 'none';
 export type TailKind =
   | 'thin'
   | 'scaly'
@@ -33,7 +34,9 @@ export type CoatKind =
   | 'cheeks'
   | 'patches'
   | 'membrane'
-  | 'eye-patches';
+  | 'eye-patches'
+  | 'chest-band'
+  | 'pale-face';
 
 export interface CritterLook {
   /** Body radii (px), and leg length under it. */
@@ -81,7 +84,9 @@ export type CritterLookName =
   | 'badger'
   | 'honey-badger'
   | 'raccoon'
-  | 'red-panda';
+  | 'red-panda'
+  | 'tasmanian-devil'
+  | 'opossum';
 
 /** Every look, by name: rodents (critterLooksRodents.ts) and the rest (critterLooksOthers.ts). */
 export const CRITTER_LOOKS: Readonly<Record<CritterLookName, CritterLook>> = {

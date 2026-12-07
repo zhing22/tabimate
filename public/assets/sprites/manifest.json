@@ -54,6 +54,7 @@
   "goose",
   "gorilla",
   "great-penguin",
+  "grey-kangaroo",
   "grey-parrot",
   "guinea-pig",
   "gull",
@@ -78,6 +79,7 @@
   "kea",
   "kingfisher",
   "kiwi",
+  "koala",
   "lapwing",
   "lar-gibbon",
   "lizard",
@@ -96,6 +98,7 @@
   "mouse-lemur",
   "narwhal",
   "octopus",
+  "opossum",
   "orangutan",
   "orca",
   "osprey",
@@ -149,6 +152,7 @@
   "swan",
   "swordbill",
   "tamarin",
+  "tasmanian-devil",
   "tiger-shark",
   "tortoise",
   "toucan",
@@ -156,5 +160,6 @@
   "turkey",
   "turtle",
   "vulture",
+  "western-grey-kangaroo",
   "woodpecker"
 ]

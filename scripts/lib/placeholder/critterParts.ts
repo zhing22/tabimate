@@ -60,6 +60,12 @@ const EARS: Readonly<Record<EarKind, Part>> = {
     set(g, hx - 1, y, 'a');
   },
   tiny: (g, { hx, hy }, look) => set(g, hx - 1, Math.round(hy - look.head), 'b'),
+  // An opossum's bare round ears, dark.
+  'dark-round': (g, { hx, hy }, look) => {
+    const y = Math.round(hy - look.head);
+    ellipse(g, hx + 1.5, y, 1, 1, 's');
+    ellipse(g, hx - 1, y - 0.5, 1.5, 1.5, 'o');
+  },
   none: () => {},
 };
 

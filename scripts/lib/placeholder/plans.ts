@@ -7,6 +7,8 @@ import { drawBird } from './bird.ts';
 import { drawBug, type BugSpec } from './bug.ts';
 import { drawCritter, type CritterSpec } from './critter.ts';
 import { drawElephant, type ElephantSpec } from './elephant.ts';
+import { drawKangaroo, type KangarooSpec } from './kangaroo.ts';
+import { drawKoala, type KoalaSpec } from './koala.ts';
 import { drawFish, type FishSpec } from './fish.ts';
 import type { Grid, Pose } from './grid.ts';
 import { drawParrot, type ParrotSpec } from './parrot.ts';
@@ -27,6 +29,8 @@ export type PlanSpec =
   | ElephantSpec
   | RabbitSpec
   | CritterSpec
+  | KangarooSpec
+  | KoalaSpec
   | PenguinSpec
   | BirdSpec
   | BugSpec
@@ -48,6 +52,8 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   elephant: drawElephant,
   rabbit: drawRabbit,
   critter: drawCritter,
+  kangaroo: drawKangaroo,
+  koala: drawKoala,
   primate: drawPrimate,
   parrot: drawParrot,
   avian: drawAvian,
@@ -71,6 +77,8 @@ const SELF_SHADED: ReadonlySet<PlanName> = new Set([
   'elephant',
   'rabbit',
   'critter',
+  'kangaroo',
+  'koala',
   'primate',
   'parrot',
   'avian',

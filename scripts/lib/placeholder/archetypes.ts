@@ -69,7 +69,14 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   raccoon: critter('raccoon'),
   'red-panda': critter('red-panda'),
   canine: { plan: 'quadruped', body: [11, 4], snout: 2, tail: 'bushy' },
-  marsupial: { plan: 'quadruped', body: [8, 6], leg: 3, ears: 'long', tail: 'thick', hop: true },
+  // Kangaroos by look (kangaroo.ts): marsupial is the red kangaroo's, so the
+  // days compiled before each species had its own still draw a kangaroo.
+  marsupial: { plan: 'kangaroo', look: 'red' },
+  'grey-kangaroo': { plan: 'kangaroo', look: 'eastern' },
+  'western-grey-kangaroo': { plan: 'kangaroo', look: 'western' },
+  koala: { plan: 'koala' },
+  'tasmanian-devil': critter('tasmanian-devil'),
+  opossum: critter('opossum'),
   monotreme: { plan: 'quadruped', body: [10, 4], leg: 1, snout: 2, ears: 'none', tail: 'short' },
   rhino: { plan: 'quadruped', body: [14, 7], head: 3, snout: 1, horns: 'nose', tail: 'short' },
   hoofed: HOOFED,

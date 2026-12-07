@@ -120,6 +120,26 @@ black marks are outline-dark. Species within a look differ by palette.
 - honey-badger: black, a silver cape from crown to rump.
 - raccoon: grey, the black mask with pale brows, a black-ringed tail.
 - red-panda: rusty red, dark legs, white cheeks and brow spots, a ringed tail.
+- tasmanian-devil: black, big pink-lined ears, a white band across the
+  chest and a white spot on the rump.
+- opossum (the database's opossums): pale grey, a white face with dark
+  rings round the eyes, bare dark ears, a long naked pink tail.
+
+### Kangaroos (`kangaroo.ts`) and koalas (`koala.ts`)
+
+Kangaroos are laid out pixel by pixel and hop: tall pink-lined ears, a big
+round head, a dark nose on a short muzzle, a slim upright chest with little
+paws, a round thigh set off by a shadow edge, a long flat foot, a thick
+tail on the ground that swings up in the air.
+
+- marsupial: the red kangaroo (and the kangaroo group): rusty red, white
+  belly and a pale jaw. Days compiled before the other looks existed draw
+  every kangaroo with it.
+- grey-kangaroo: the eastern grey: soft grey, white belly, a joey peeking
+  out of the pouch.
+- western-grey-kangaroo: brown with a dark, sooty face.
+- koala: a chunky grey body on stubby legs, a white chest, a big round head,
+  two huge round ears full of white fluff, the big dark nose.
 
 ### Primates (`primate.ts`, looks in `apeLooks.ts` and `monkeyLooks.ts`)
 
