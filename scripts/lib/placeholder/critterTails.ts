@@ -5,8 +5,14 @@ import type { TailKind } from './critterLooks.ts';
 import type { Frame, Part } from './critterParts.ts';
 import { ellipse, get, set, swing, type Grid, type Key } from './grid.ts';
 
-/** A tail as a run of dots from the rump backwards: x and y offsets, and its key. */
-function dots(g: Grid, f: Frame, steps: readonly [number, number][], key: (i: number) => Key) {
+type Steps = readonly (readonly [number, number])[];
+
+/** A tail as a run of dots from the rump backwards: x and y offsets ("1,0 2,1"), and its key. */
+function dots(g: Grid, f: Frame, path: Steps | string, key: (i: number) => Key) {
+  const steps: Steps =
+    typeof path === 'string'
+      ? path.split(' ').map((p) => p.split(',').map(Number) as [number, number])
+      : path;
   const x0 = Math.round(f.bx - f.rx + 1);
   const y0 = Math.round(f.by);
   steps.forEach(([dx, dy], i) => set(g, x0 - dx, y0 + dy, key(i)));
@@ -83,21 +89,7 @@ const TAILS: Readonly<Record<TailKind, Part>> = {
         i % 2 ? 's' : 'b',
       );
   },
-  banded: (g, f) =>
-    dots(
-      g,
-      f,
-      [
-        [1, 1],
-        [2, 1],
-        [3, 2],
-        [4, 2],
-        [5, 3],
-        [6, 3],
-        [7, 4],
-      ],
-      (i) => (i % 2 ? 'o' : 's'),
-    ),
+  banded: (g, f) => dots(g, f, '1,1 2,1 3,2 4,2 5,3 6,3 7,4', (i) => (i % 2 ? 'o' : 's')),
   'dark-tip': (g, f) => {
     const steps: [number, number][] = [
       [1, 2],
@@ -123,16 +115,12 @@ const TAILS: Readonly<Record<TailKind, Part>> = {
       ],
       (i) => (i > 4 ? 'o' : 'b'),
     ),
-  stub: (g, f) =>
-    dots(
-      g,
-      f,
-      [
-        [1, 0],
-        [2, 0],
-      ],
-      () => 'b',
-    ),
+  stub: (g, f) => dots(g, f, '1,0 2,0', () => 'b'),
+  // An otter's tail: thick at the root, tapering to a point.
+  otter: (g, f) => {
+    dots(g, f, '1,0 2,1 3,1 4,2 5,2', () => 'b');
+    dots(g, f, '1,1 2,2 3,2', () => 'b');
+  },
   none: () => {},
 };
 

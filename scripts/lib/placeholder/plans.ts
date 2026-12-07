@@ -3,9 +3,11 @@
 import { drawAvian, type AvianSpec } from './avian.ts';
 import { drawBeast, type BeastSpec } from './beast.ts';
 import { drawBear, type BearSpec } from './bear.ts';
-import type { BirdSpec } from './bird.ts';
-import { drawBird } from './bird.ts';
+import { drawBat, type BatSpec } from './bat.ts';
 import { drawBug, type BugSpec } from './bug.ts';
+import { drawCrab, type CrabSpec } from './crab.ts';
+import { drawJelly, type JellySpec } from './jelly.ts';
+import { drawRay, type RaySpec } from './ray.ts';
 import { drawButterfly, type ButterflySpec } from './butterfly.ts';
 import { drawCritter, type CritterSpec } from './critter.ts';
 import { drawElephant, type ElephantSpec } from './elephant.ts';
@@ -39,7 +41,6 @@ export type PlanSpec =
   | KangarooSpec
   | KoalaSpec
   | PenguinSpec
-  | BirdSpec
   | BugSpec
   | FishSpec
   | FinfishSpec
@@ -47,6 +48,10 @@ export type PlanSpec =
   | SnakeSpec
   | TurtleSpec
   | ButterflySpec
+  | BatSpec
+  | RaySpec
+  | JellySpec
+  | CrabSpec
   | SharkSpec
   | WhaleSpec
   | BlobSpec;
@@ -70,7 +75,6 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   parrot: drawParrot,
   avian: drawAvian,
   penguin: drawPenguin,
-  bird: drawBird,
   bug: drawBug,
   fish: drawFish,
   finfish: drawFinfish,
@@ -78,6 +82,10 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   snake: drawSnake,
   turtle: drawTurtle,
   butterfly: drawButterfly,
+  bat: drawBat,
+  ray: drawRay,
+  jelly: drawJelly,
+  crab: drawCrab,
   shark: drawShark,
   whale: drawWhale,
   blob: drawBlob,
@@ -106,6 +114,10 @@ const SELF_SHADED: ReadonlySet<PlanName> = new Set([
   'snake',
   'turtle',
   'butterfly',
+  'bat',
+  'ray',
+  'jelly',
+  'crab',
 ]);
 
 export const shadesItself = (spec: PlanSpec): boolean => SELF_SHADED.has(spec.plan);

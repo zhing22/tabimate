@@ -136,6 +136,14 @@ black marks are outline-dark. Species within a look differ by palette.
 - quokka: sits up, round and brown, small round ears, a smile.
 - numbat: rusty red, white bands across the lower back, a black stripe
   through the eye, a bushy plume of a tail.
+- monotreme: the short-beaked echidna (and the echidna group): a dome of
+  pale dark-tipped spines, a dark tube of a snout. western-long-beaked-echidna:
+  darker, a long snout.
+- platypus: brown, a flat dark duck bill, a flat tail.
+- otter: the Eurasian otter (and the otter group): long and low, a thick
+  tapering tail, a pale whiskered muzzle. north-american-river-otter: lighter.
+  giant-otter: dark, a cream throat blotch.
+- sea-otter: sits up holding a clam on its chest, a pale grey head.
 
 ### Kangaroos (`kangaroo.ts`) and koalas (`koala.ts`)
 
@@ -302,6 +310,26 @@ marks (highlight), the frill, tongue and blush (accent), the glint (eye).
 - tokay-gecko: blue-grey with orange spots, sticky pale toes, a banded tail.
 - gecko (the database's geckos): sandy, a big head, faint spots.
 
+### Crocodiles and salamanders (on the lizard plan, `lizardLooksCrocs.ts`, `lizardLooksSalamanders.ts`)
+
+- reptile: the plain crocodile (and the crocodile group, and the database's
+  reptiles without a look): green, a long toothy grin, scutes along the back.
+- saltwater-crocodile: slate, dark tail bands. nile-crocodile: bronze, dark
+  spots. american-crocodile: pale grey, a narrow snout. mugger-crocodile:
+  brown, a broad short snout.
+- gharial: a long thin snout with the knob on its tip.
+- american-alligator: black, a broad rounded snout.
+- spectacled-caiman: olive-yellow, the ridge between its eyes.
+- amphibian: the plain newt (and the salamander group, and the database's
+  amphibians without a look): green, a yellow belly.
+- axolotl: pink, red feathery gills, a white fin along the back.
+- chinese-giant-salamander (and the giant salamander group): flat and
+  brown, mottled, a wrinkled fold along the side. japanese-giant-salamander:
+  more mottled. hellbender: grey, folds.
+- olm: pale and slender, tiny eyes, red gills.
+- fire-salamander: black with bold yellow blotches.
+- great-crested-newt: dark, a jagged crest, an orange belly.
+
 ### Snakes (`snake.ts`, looks in `snakeLooks.ts` and `snakeSpecies.ts`)
 
 A body waving along the ground from a tapering tail, the neck rising to a
@@ -367,6 +395,44 @@ and bands (highlight), blush (accent), the glint (eye).
 - painted-lady: orange, black forewing tips with white spots, a dotted
   hindwing border.
 
+### Bats (`bat.ts`), rays (`ray.ts`), jellyfish (`jelly.ts`), crabs (`crab.ts`)
+
+Bats: a furry body, a big head with the cute face, membrane wings with a
+scalloped trailing edge fanned up behind them in flight (flap), folded like a
+cloak on the ground (walk).
+
+- bat (and the bat group): brown, tall pink-lined ears.
+- grey-headed-flying-fox (and the flying fox group): grey, a fox face, an
+  orange collar, dark wings. indian-flying-fox: brown, a golden mantle.
+  large-flying-fox: black, a red mantle.
+- common-vampire-bat: a leaf nose, two little fangs.
+- little-brown-bat: tiny, huge ears. mexican-free-tailed-bat: grey, its tail
+  free of the wings.
+
+Rays, seen from above at a slant: a wide disc whose wing tips rise and fall,
+a pale rim of belly, a whip of a tail, the cute face at the front.
+
+- ray (and the ray group, and the database's rays and skates): grey, a barb.
+- giant-oceanic-manta-ray: black, broad wings, horn-like head fins, white
+  shoulders. spotted-eagle-ray: dark with white spots, a duck snout.
+  common-stingray: a round brown disc, a barbed tail.
+
+Jellyfish: a domed bell with a scalloped rim that pulses, the cute face on
+it, tentacles and frilly arms waving.
+
+- jellyfish (and the group, and the database's jellies, corals and
+  anemones): magenta. moon-jellyfish: pale, four pink rings, a short fringe.
+  lions-mane-jellyfish: red, long tentacles. box-jellyfish: cyan, a square
+  bell, long corner tentacles.
+
+Crabs, from the front: a wide shell with a blush and smile, big eyes on
+stalks, a claw held up at each side snapping, legs splayed out.
+
+- crab (and the group, and the database's decapods): orange.
+- red-king-crab: red, spiky. japanese-spider-crab: a small spotted body on
+  very long legs. coconut-crab: purple, huge claws. blue-crab: an olive shell
+  with side spines, blue legs and claws, red claw tips.
+
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 
 Swimming, facing right, bobbing as the tail beats (on land, in a bubble,
@@ -391,6 +457,13 @@ seals, sea cows, rays) keep the older `fish.ts`.
   frown.
 - barracuda (and the database's barracudas): long and silver, dark bars,
   scattered black spots, a jutting jaw with a fang.
+- dolphin: the bottlenose (and the dolphin group): grey, a short beak, a
+  curved fin, flat flukes, a smile. short-beaked-common-dolphin: a yellow
+  hourglass. amazon-river-dolphin: pink, a long thin beak, a round melon.
+  rissos-dolphin: blunt, pale, scarred. hectors-dolphin: small, a round
+  black fin, a black face. spinner-dolphin: slim, a long beak. vaquita: dark
+  rings round its eyes, dark lips.
+- sawfish: the smalltooth sawfish. A shark's shape and a long toothed saw.
 - salmon: silver, a pink stripe, black spots on the back, the little fatty
   fin.
 - tuna: a dark blue back and silver belly, crescent fins, yellow finlets.

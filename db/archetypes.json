@@ -4,8 +4,8 @@
     "Hymenoptera": "bee",
     "Squamata": "lizard",
     "Gymnophiona": "snake",
-    "Caudata": "lizard",
-    "Plethodontidae": "lizard",
+    "Caudata": "amphibian",
+    "Plethodontidae": "amphibian",
     "Testudines": "turtle",
     "Rodentia": "small-mammal",
     "Soricidae": "small-mammal",
@@ -78,6 +78,11 @@
     "lizard": "lizard",
     "snake": "snake",
     "turtle": "turtle",
-    "butterfly": "butterfly"
+    "butterfly": "butterfly",
+    "reptile": "reptile",
+    "amphibian": "amphibian",
+    "crab": "crab",
+    "ray": "ray",
+    "jellyfish": "jellyfish"
   }
 }

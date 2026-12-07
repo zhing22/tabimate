@@ -74,11 +74,15 @@ function head(g: Grid, f: LizardFrame, look: LizardLook): void {
   const { hx, hy, r, tip } = f;
   ellipse(g, hx - 1, hy + 1, r, r * 0.85, 's'); // a shadow under the head sets it off
   ellipse(g, hx, hy, r, r * 0.85, 'b');
-  if (look.snout > 0) ellipse(g, tip - look.snout + 0.5, hy + 0.5, look.snout, r * 0.55, 'b');
+  if (look.snout > 0)
+    ellipse(g, tip - look.snout + 0.5, hy + 0.5, look.snout, look.snoutHigh ?? r * 0.55, 'b');
   for (const mark of look.face ?? []) mark(g, f);
   set(g, tip - 1, Math.round(hy + 1), 'o'); // a little smile...
   set(g, tip - 2, Math.round(hy + 1), 'o');
   set(g, tip - 3, Math.round(hy), 'o'); // ...curling up at the corner
-  cuteEye(g, hx, hy - 1);
+  if (look.eye === 'tiny') {
+    set(g, hx + 1, hy, 'o'); // a tiny eye, with a tiny glint
+    set(g, hx + 1, hy - 1, 'e');
+  } else cuteEye(g, hx, hy - 1);
   if (look.blush !== false) blush(g, hx - 1, hy + 1);
 }

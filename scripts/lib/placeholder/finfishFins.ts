@@ -43,6 +43,14 @@ const TAILS: Readonly<Record<FinTail, Part>> = {
     rect(g, x - 1, y - h, x, y + h, k);
     for (let dy = -h + 1; dy < h; dy += 2) set(g, x - 2, y + dy + (f.wag > 0 ? 1 : 0), k);
   },
+  // A dolphin's flat flukes, seen edge-on, beating up and down.
+  flukes: (g, f, k) => {
+    const [x, y] = rear(f);
+    rect(g, x - 2, y, x, y, k);
+    line(g, x - 2, y, x - 4, y - 1 + f.wag, k);
+    line(g, x - 2, y, x - 4, y + 1 + f.wag, k);
+    set(g, x - 5, y + f.wag, k);
+  },
   none: () => {},
 };
 

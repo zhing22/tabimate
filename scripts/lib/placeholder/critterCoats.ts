@@ -5,6 +5,7 @@
 // stripes, a red panda's white cheeks, a hamster's stuffed cheeks.
 import type { CoatKind, CritterLook } from './critterLooks.ts';
 import { MORE_BODY, MORE_HEAD } from './critterCoatsMore.ts';
+import { WATER_BODY, WATER_HEAD } from './critterCoatsWater.ts';
 import { ellipseOver, type Frame } from './critterParts.ts';
 import { ellipse, get, line, rect, set, type Grid, type Key } from './grid.ts';
 
@@ -80,6 +81,7 @@ const BODY: Partial<Record<CoatKind, Coat>> = {
     ellipseOver(g, f.bx - f.rx + 1.5, f.by - 1, 0.8, 0.8, ['b'], 'h');
   },
   ...MORE_BODY,
+  ...WATER_BODY,
   membrane: (g, { bx, by, rx, ry }) => {
     const y = Math.round(by + ry);
     rect(g, Math.round(bx - rx + 2), y, Math.round(bx + rx - 2), y, 'b');
@@ -89,6 +91,7 @@ const BODY: Partial<Record<CoatKind, Coat>> = {
 
 const HEAD: Partial<Record<CoatKind, Coat>> = {
   ...MORE_HEAD,
+  ...WATER_HEAD,
   // Spines run onto the back of the head.
   spines: (g, { hx, hy }) => ellipseOver(g, hx - 2, hy - 1.5, 1.5, 2, ['b'], 's'),
   cape: (g, { hx, hy }) => {

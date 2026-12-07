@@ -1,28 +1,16 @@
-// No legs or fins: jellyfish pulsing, octopuses curling their arms, snails
-// gliding on a foot. (Snakes have their own plan, snake.ts.)
+// No legs or fins: octopuses curling their arms, snails gliding on a foot.
+// (Snakes and jellyfish have their own plans, snake.ts and jelly.ts.)
 import { PLACEHOLDER_ART } from '../../../src/config/placeholderArt.ts';
 import { ellipse, line, rect, set, swing, type Grid, type Pose } from './grid.ts';
 
 export interface BlobSpec {
   readonly plan: 'blob';
-  readonly kind: 'jelly' | 'octopus' | 'snail';
+  readonly kind: 'octopus' | 'snail';
 }
 
 export function drawBlob(g: Grid, pose: Pose, spec: BlobSpec): void {
-  if (spec.kind === 'jelly') jelly(g, pose.phase);
-  else if (spec.kind === 'octopus') octopus(g, pose.phase);
+  if (spec.kind === 'octopus') octopus(g, pose.phase);
   else snail(g, pose.phase);
-}
-
-function jelly(g: Grid, phase: number): void {
-  const squeeze = phase % 2;
-  ellipse(g, 11, 9, 5 - squeeze, 3.5 + squeeze, 'b');
-  rect(g, 5, 10 + squeeze, 17, 13, '.');
-  for (let i = 0; i < 5; i++) {
-    const x = 7 + 2 * i;
-    line(g, x, 10 + squeeze, x + swing(phase + i), 17, 'a');
-  }
-  set(g, 13, 8, 'e');
 }
 
 function octopus(g: Grid, phase: number): void {

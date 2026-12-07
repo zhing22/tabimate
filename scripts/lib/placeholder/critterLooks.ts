@@ -3,6 +3,7 @@
 // A species within a look differs by its palette (palettes.json).
 import type { Key } from './grid.ts';
 import { MARSUPIAL_LOOKS } from './critterLooksMarsupials.ts';
+import { WATER_LOOKS } from './critterLooksWater.ts';
 import { OTHER_LOOKS } from './critterLooksOthers.ts';
 import { RODENT_LOOKS } from './critterLooksRodents.ts';
 
@@ -21,6 +22,7 @@ export type TailKind =
   | 'dark-tip'
   | 'long'
   | 'stub'
+  | 'otter'
   | 'none';
 export type CoatKind =
   | 'spines'
@@ -42,7 +44,12 @@ export type CoatKind =
   | 'glider'
   | 'numbat'
   | 'smile'
-  | 'big-nose';
+  | 'big-nose'
+  | 'echidna'
+  | 'bill'
+  | 'otter'
+  | 'throat-patch'
+  | 'clam';
 
 export interface CritterLook {
   /** Body radii (px), and leg length under it. */
@@ -97,14 +104,23 @@ export type CritterLookName =
   | 'wombat'
   | 'sugar-glider'
   | 'quokka'
-  | 'numbat';
+  | 'numbat'
+  | 'monotreme'
+  | 'western-long-beaked-echidna'
+  | 'platypus'
+  | 'otter'
+  | 'north-american-river-otter'
+  | 'giant-otter'
+  | 'sea-otter';
 
 /**
  * Every look, by name: rodents (critterLooksRodents.ts), marsupials
- * (critterLooksMarsupials.ts) and the rest (critterLooksOthers.ts).
+ * (critterLooksMarsupials.ts), monotremes and otters (critterLooksWater.ts)
+ * and the rest (critterLooksOthers.ts).
  */
 export const CRITTER_LOOKS: Readonly<Record<CritterLookName, CritterLook>> = {
   ...RODENT_LOOKS,
   ...OTHER_LOOKS,
   ...MARSUPIAL_LOOKS,
+  ...WATER_LOOKS,
 };
