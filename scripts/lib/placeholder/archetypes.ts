@@ -3,6 +3,7 @@
 // borrows a shared look (HOOFED, ...) and changes what sets it apart.
 import type { PlanSpec } from './plans.ts';
 import { BEAST_LOOKS } from './beastLooks.ts';
+import { FINFISH_LOOKS } from './finfishLooks.ts';
 import { CRITTER_LOOKS, type CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
@@ -58,6 +59,11 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ),
   'small-mammal': critter('mouse'),
   'small-carnivore': critter('weasel'),
+  // Fish: a look per archetype (finfish.ts, finfishLooks.ts); fish is the
+  // plain look every other fish uses.
+  ...Object.fromEntries(
+    Object.keys(FINFISH_LOOKS).map((look) => [look, { plan: 'finfish', look } as PlanSpec]),
+  ),
   // Bigger mammals: a look per archetype (beast.ts, beastLooks.ts); each
   // species' colours are in palettes.json. mammal is the plain look every
   // other mammal uses.
@@ -134,7 +140,6 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   scorpion: { plan: 'bug', legs: 8, claws: true, stinger: true },
   camel: { ...HOOFED, body: [12, 6], leg: 6, neck: 4, hump: true },
   hare: { plan: 'rabbit', look: 'hare' },
-  fish: { plan: 'fish' },
   animal: GENERIC,
   crustacean: { plan: 'bug', body: [10, 3], legs: 10, claws: true },
   insect: { plan: 'bug', antennae: true, wings: 'buzz' },

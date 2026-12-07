@@ -44,7 +44,24 @@
     "Mammuthus": "mammoth",
     "Phacochoerus": "warthog",
     "Sus": "wild-boar",
-    "Otariidae": "sea-lion"
+    "Otariidae": "sea-lion",
+    "Amphiprioninae": "clownfish",
+    "Sphyraenidae": "barracuda",
+    "Anguilliformes": "eel",
+    "Pterois": "lionfish",
+    "Istiophoridae": "swordfish",
+    "Lophiiformes": "anglerfish",
+    "Psychrolutidae": "blobfish",
+    "Siluriformes": "catfish",
+    "Pleuronectiformes": "flatfish"
   },
-  "palettes": { "small-carnivore": "weasel", "opossum": "opossum", "mammal": "mammal" }
+  "palettes": {
+    "small-carnivore": "weasel",
+    "opossum": "opossum",
+    "mammal": "mammal",
+    "fish": "fish",
+    "eel": "eel",
+    "catfish": "catfish",
+    "flatfish": "flatfish"
+  }
 }

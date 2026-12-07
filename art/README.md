@@ -209,6 +209,47 @@ marks (highlight), ear insides, pink noses and blush (accent), the glint
 - sea-lion (and the database's eared seals): sleek dark brown, a long neck,
   little ears, whiskers.
 
+### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
+
+Swimming, facing right, bobbing as the tail beats (on land, in a bubble,
+they keep swimming): a round body with a darker back and a pale belly, a
+big eye with a glint, a pink blush, a little smile, a paddling side fin.
+Slots: scales (base), the back, far fins and dark marks (shadow), belly and
+pale marks (highlight), the species' colour mark or the blush (accent), the
+glint (eye); black marks are outline-dark. The other swimmers (dolphins,
+seals, sea cows, rays) keep the older `fish.ts`.
+
+- fish: the plain look, for every fish with no look of its own (about
+  12,000 in the database): blue, a forked tail.
+- clownfish (and the database's clownfish): orange, three white bands edged
+  in black, a round tail and fin.
+- lionfish (and the database's Pterois): cream with red stripes, long red
+  spines, a great fan of striped side fins.
+- goldfish: orange, round, a pale gold double fan of a tail.
+- piranha: silver-grey with spangles, a red belly, a toothy underbite.
+- anglerfish (and the database's anglerfish): brown, a huge toothy gape, a
+  glowing yellow lure arching over it.
+- blobfish (and the database's fatheads): pink, a soft drooping nose and a
+  frown.
+- barracuda (and the database's barracudas): long and silver, dark bars,
+  scattered black spots, a jutting jaw with a fang.
+- salmon: silver, a pink stripe, black spots on the back, the little fatty
+  fin.
+- tuna: a dark blue back and silver belly, crescent fins, yellow finlets.
+- swordfish (and the database's billfish): dark back, a long flat sword, a
+  tall sickle fin, a crescent tail.
+- sunfish: a great round grey body, tall fins above and below, a frilled
+  edge for a tail.
+- electric-eel: long, dark and wavy, an orange throat and belly, a fin along
+  its underside, a spark crackling over its head.
+- eel (the database's eels and morays): long and wavy, brown, a fin along
+  its back.
+- seadragon: the leafy seadragon. Slim and yellow, a tube of a snout, a tail
+  curling down, green leafy lobes swaying all over.
+- catfish (the database's catfish): long and brown, whiskers.
+- flatfish (the database's flatfish): a flat disc fringed with fin, orange
+  spots, both eyes on top.
+
 ### Primates (`primate.ts`, looks in `apeLooks.ts`, `monkeyLooks.ts` and `nightPrimateLooks.ts`)
 
 Four stances: knuckle (apes: sloping back, long front arms), monkey (on all
