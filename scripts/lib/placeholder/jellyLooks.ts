@@ -2,7 +2,7 @@
 // hang and how long, the arms and marks (art/README.md: cute, every species
 // its own); a species' colours are in palettes.json. `jellyfish` is the
 // plain jelly (and the jellyfish group's, and the database's jellies, corals
-// and anemones).
+// and anemones); the Portuguese man o' war is here too.
 import type { Grid } from './grid.ts';
 import { set } from './grid.ts';
 
@@ -59,6 +59,21 @@ export const JELLY_LOOKS = {
     tentacles: [-1, -0.6, 0.6, 1],
     length: 11,
     arms: 3,
+  },
+  // Not a jelly but a colony: a floating bladder with a ruffled magenta crest
+  // on top, trailing long blue tentacles.
+  'portuguese-man-o-war': {
+    bell: [5.5, 2.5],
+    tentacles: [-0.8, -0.3, 0.2, 0.6],
+    length: 11,
+    arms: 4,
+    marks: [
+      (g, { cx, cy, rx, ry, phase }) => {
+        const top = Math.round(cy - ry);
+        for (let x = Math.round(cx - rx + 1); x <= cx + rx - 2; x++)
+          set(g, x, top - 1 - ((x + phase) % 2), 'a');
+      },
+    ],
   },
 } as const satisfies Record<string, JellyLook>;
 

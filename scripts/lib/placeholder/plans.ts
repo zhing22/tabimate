@@ -4,7 +4,6 @@ import { drawAvian, type AvianSpec } from './avian.ts';
 import { drawBeast, type BeastSpec } from './beast.ts';
 import { drawBear, type BearSpec } from './bear.ts';
 import { drawBat, type BatSpec } from './bat.ts';
-import { drawBug, type BugSpec } from './bug.ts';
 import { drawCephalopod, type CephalopodSpec } from './cephalopod.ts';
 import { drawFrog, type FrogSpec } from './frog.ts';
 import { drawInsect, type InsectSpec } from './insect.ts';
@@ -18,21 +17,20 @@ import { drawKangaroo, type KangarooSpec } from './kangaroo.ts';
 import { drawKoala, type KoalaSpec } from './koala.ts';
 import { drawLizard, type LizardSpec } from './lizard.ts';
 import { drawFinfish, type FinfishSpec } from './finfish.ts';
-import { drawFish, type FishSpec } from './fish.ts';
 import type { Grid, Pose } from './grid.ts';
 import { drawParrot, type ParrotSpec } from './parrot.ts';
 import { drawPenguin, type PenguinSpec } from './penguin.ts';
 import { drawPrimate, type PrimateSpec } from './primate.ts';
-import { drawQuadruped, type QuadrupedSpec } from './quadruped.ts';
 import { drawRabbit, type RabbitSpec } from './rabbit.ts';
 import { drawShark, type SharkSpec } from './shark.ts';
+import { drawShrimp, type ShrimpSpec } from './shrimp.ts';
+import { drawStar, type StarSpec } from './star.ts';
 import { drawSnake, type SnakeSpec } from './snake.ts';
 import { drawTurtle, type TurtleSpec } from './turtle.ts';
 import { drawBlob, type BlobSpec } from './soft.ts';
 import { drawWhale, type WhaleSpec } from './whale.ts';
 
 export type PlanSpec =
-  | QuadrupedSpec
   | BearSpec
   | BeastSpec
   | PrimateSpec
@@ -44,8 +42,6 @@ export type PlanSpec =
   | KangarooSpec
   | KoalaSpec
   | PenguinSpec
-  | BugSpec
-  | FishSpec
   | FinfishSpec
   | LizardSpec
   | SnakeSpec
@@ -58,6 +54,8 @@ export type PlanSpec =
   | CephalopodSpec
   | FrogSpec
   | InsectSpec
+  | ShrimpSpec
+  | StarSpec
   | SharkSpec
   | WhaleSpec
   | BlobSpec;
@@ -69,7 +67,6 @@ type Drawer<P extends PlanName> = (
 ) => void;
 
 const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
-  quadruped: drawQuadruped,
   bear: drawBear,
   beast: drawBeast,
   elephant: drawElephant,
@@ -81,8 +78,6 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   parrot: drawParrot,
   avian: drawAvian,
   penguin: drawPenguin,
-  bug: drawBug,
-  fish: drawFish,
   finfish: drawFinfish,
   lizard: drawLizard,
   snake: drawSnake,
@@ -95,6 +90,8 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   cephalopod: drawCephalopod,
   frog: drawFrog,
   insect: drawInsect,
+  shrimp: drawShrimp,
+  star: drawStar,
   shark: drawShark,
   whale: drawWhale,
   blob: drawBlob,
@@ -130,6 +127,8 @@ const SELF_SHADED: ReadonlySet<PlanName> = new Set([
   'cephalopod',
   'frog',
   'insect',
+  'shrimp',
+  'star',
 ]);
 
 export const shadesItself = (spec: PlanSpec): boolean => SELF_SHADED.has(spec.plan);

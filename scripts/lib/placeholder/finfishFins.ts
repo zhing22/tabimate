@@ -43,6 +43,11 @@ const TAILS: Readonly<Record<FinTail, Part>> = {
     rect(g, x - 1, y - h, x, y + h, k);
     for (let dy = -h + 1; dy < h; dy += 2) set(g, x - 2, y + dy + (f.wag > 0 ? 1 : 0), k);
   },
+  // A manatee's round paddle of a tail, flat, seen edge-on, beating.
+  paddle: (g, f, k) => {
+    const [x, y] = rear(f);
+    ellipse(g, x - 2.5, y + f.wag * 0.5, 3, 1.2, k);
+  },
   // A dolphin's flat flukes, seen edge-on, beating up and down.
   flukes: (g, f, k) => {
     const [x, y] = rear(f);

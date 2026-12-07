@@ -58,6 +58,18 @@ export const MONKEY_LOOKS = {
     },
     face: (g, f) => rect(g, f.hx, f.hy + 3, f.hx + 1, f.hy + 4, 'b'), // beard
   },
+  // A fluffy titi: a bushy tail, a pale brow band, a ruff round its cheeks.
+  titi: {
+    stance: 'monkey',
+    size: [4.5, 3],
+    head: 3.5,
+    tail: 'bushy',
+    blush: true,
+    behindHead: ruff,
+    face: (g, f) => {
+      for (let x = f.hx - 1; x <= f.hx + 1; x++) set(g, x, f.hy - Math.round(f.hr) + 1, 'h'); // the pale brow band
+    },
+  },
   'squirrel-monkey': {
     stance: 'monkey',
     size: [4, 3],

@@ -2,12 +2,14 @@
 // sets each apart (art/README.md: cute, every species its own). Reef and
 // pond fish (finfishLooksReef.ts), open-water fish (finfishLooksOpen.ts) and
 // the odd shapes (finfishLooksOdd.ts), dolphins and the sawfish
-// (finfishLooksSea.ts); a species' colours are in palettes.json.
+// (finfishLooksSea.ts), the cod, coelacanth and sea cows
+// (finfishLooksMore.ts); a species' colours are in palettes.json.
 import type { Grid, Key } from './grid.ts';
 import { ODD_FISH_LOOKS } from './finfishLooksOdd.ts';
 import { OPEN_FISH_LOOKS } from './finfishLooksOpen.ts';
 import { REEF_FISH_LOOKS } from './finfishLooksReef.ts';
 import { SEA_LOOKS } from './finfishLooksSea.ts';
+import { MORE_FISH_LOOKS } from './finfishLooksMore.ts';
 
 /** Where a frame's parts go: the body's centre and radii, the snout's x. */
 export interface FinFrame {
@@ -24,7 +26,8 @@ export interface FinFrame {
 /** A mark a look adds: bands, spots, a lure, a spark... */
 export type FinMark = (g: Grid, f: FinFrame) => void;
 
-export type FinTail = 'fork' | 'fan' | 'crescent' | 'round' | 'frill' | 'flukes' | 'none';
+export type FinTail =
+  'fork' | 'fan' | 'crescent' | 'round' | 'frill' | 'flukes' | 'paddle' | 'none';
 export type Dorsal =
   'small' | 'tall' | 'round' | 'spiky' | 'crescent' | 'double' | 'ridge' | 'none';
 export type Mouth = 'smile' | 'teeth' | 'jaw' | 'gape' | 'frown' | 'tube' | 'whiskers';
@@ -64,6 +67,7 @@ export const FINFISH_LOOKS = {
   ...OPEN_FISH_LOOKS,
   ...ODD_FISH_LOOKS,
   ...SEA_LOOKS,
+  ...MORE_FISH_LOOKS,
 } as const satisfies Record<string, FinLook>;
 
 export type FinLookName = keyof typeof FINFISH_LOOKS;

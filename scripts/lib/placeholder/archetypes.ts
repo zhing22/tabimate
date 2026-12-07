@@ -15,12 +15,13 @@ import { RAY_LOOKS } from './rayLooks.ts';
 import { CEPHALOPOD_LOOKS } from './cephalopodLooks.ts';
 import { FROG_LOOKS } from './frogLooks.ts';
 import { INSECT_LOOKS } from './insectLooks.ts';
+import { SHRIMP_LOOKS } from './shrimpLooks.ts';
+import { STAR_LOOKS } from './starLooks.ts';
 import { CRITTER_LOOKS, type CritterLookName } from './critterLooks.ts';
 import { AVIAN_LOOKS } from './avianLooks.ts';
 import { PARROT_LOOKS } from './parrotLooks.ts';
 import { PRIMATE_LOOKS } from './primateLooks.ts';
 
-const GENERIC = { plan: 'quadruped', ears: 'round' } as const;
 const critter = (look: CritterLookName) => ({ plan: 'critter', look }) as const;
 /** Critter looks drawn under another archetype name (kept for the days that use it). */
 /** An archetype per look of a plan: its name is the look's. */
@@ -77,6 +78,10 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   ...looks('cephalopod', CEPHALOPOD_LOOKS),
   ...looks('frog', FROG_LOOKS),
   ...looks('insect', INSECT_LOOKS),
+  // Lobsters, shrimp and krill; starfish and the blob of a plain animal
+  // (shrimp.ts, star.ts).
+  ...looks('shrimp', SHRIMP_LOOKS),
+  ...looks('star', STAR_LOOKS),
   // Fish: a look per archetype (finfish.ts, finfishLooks.ts); fish is the
   // plain look every other fish uses.
   ...looks('finfish', FINFISH_LOOKS),
@@ -102,14 +107,11 @@ export const ARCHETYPES: Readonly<Record<string, PlanSpec>> = {
   'tiger-shark': { plan: 'shark', look: 'striped' },
   hammerhead: { plan: 'shark', look: 'hammerhead' },
   'filter-shark': { plan: 'shark', look: 'filter' },
-  sirenian: { plan: 'fish', body: [15, 7], tail: 'flukes', dorsal: 'none', flippers: true },
   // Penguins by look (penguin.ts); each species' colours are in palettes.json.
   penguin: { plan: 'penguin', look: 'banded' },
   'great-penguin': { plan: 'penguin', look: 'great' },
   'crested-penguin': { plan: 'penguin', look: 'crested' },
   'brush-penguin': { plan: 'penguin', look: 'brush' },
   hare: { plan: 'rabbit', look: 'hare' },
-  animal: GENERIC,
-  crustacean: { plan: 'bug', body: [10, 3], legs: 10, claws: true },
   mollusc: { plan: 'blob', kind: 'snail' },
 };

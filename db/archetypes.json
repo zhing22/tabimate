@@ -62,7 +62,14 @@
     "Naja": "king-cobra",
     "Dendroaspis": "black-mamba",
     "Rhynchocephalia": "tuatara",
-    "Phrynosoma": "thorny-devil"
+    "Phrynosoma": "thorny-devil",
+    "Callicebinae": "titi",
+    "Asteroidea": "starfish",
+    "Siphonophorae": "portuguese-man-o-war",
+    "Euphausiacea": "antarctic-krill",
+    "Stomatopoda": "peacock-mantis-shrimp",
+    "Nephropidae": "american-lobster",
+    "Coelacanthiformes": "west-indian-ocean-coelacanth"
   },
   "palettes": {
     "small-carnivore": "weasel",
@@ -85,6 +92,10 @@
     "ray": "ray",
     "jellyfish": "jellyfish",
     "insect": "insect",
-    "mollusc": "mollusc"
+    "mollusc": "mollusc",
+    "animal": "animal",
+    "crustacean": "crustacean",
+    "starfish": "starfish",
+    "titi": "titi"
   }
 }

@@ -430,7 +430,9 @@ Jellyfish: a domed bell with a scalloped rim that pulses, the cute face on
 it, tentacles and frilly arms waving.
 
 - jellyfish (and the group, and the database's jellies, corals and
-  anemones): magenta. moon-jellyfish: pale, four pink rings, a short fringe.
+  anemones): magenta. portuguese-man-o-war (and the database's
+  siphonophores): a pale floating bladder with a ruffled magenta crest, long
+  blue tentacles. moon-jellyfish: pale, four pink rings, a short fringe.
   lions-mane-jellyfish: red, long tentacles. box-jellyfish: cyan, a square
   bell, long corner tentacles.
 
@@ -498,6 +500,29 @@ in flight or fold over the back.
   its tail curled over its back to a red sting. deathstalker: yellow,
   slender claws.
 
+### Lobsters, shrimp and krill (`shrimp.ts`), starfish and blobs (`star.ts`)
+
+Shrimp: a carapace and a curving tail of segments ending in a fan that
+flicks, an eye up on a stalk with the cute face, long antennae sweeping
+back, legs stepping.
+
+- crustacean: the plain shrimp, for the database's crustaceans: sandy orange.
+- american-lobster (and the database's lobsters): dark blue-green, big
+  claws, orange antennae, legs and claw tips.
+- antarctic-krill (and the database's krill): small, see-through pink, big
+  eyes.
+- peacock-mantis-shrimp (and the database's mantis shrimps): green with blue
+  bands, orange legs, its pink clubs folded under its head.
+
+Starfish stand up and face us: a disc with two big eyes, two blushes and a
+smile, arms all round that rock as it walks.
+
+- animal: a soft round lilac blob with the same face, for any animal with no
+  class and no look of its own.
+- starfish (the database's sea stars): orange, five bumpy arms.
+- crown-of-thorns-starfish: purple, a wide disc, many short spiny arms with
+  orange tips.
+
 ### Fish (`finfish.ts`, looks in `finfishLooks*.ts`, parts in `finfishFins.ts`, `finfishMouths.ts`, `finfishMarks.ts`, `finfishShapes.ts`)
 
 Swimming, facing right, bobbing as the tail beats (on land, in a bubble,
@@ -505,8 +530,8 @@ they keep swimming): a round body with a darker back and a pale belly, a
 big eye with a glint, a pink blush, a little smile, a paddling side fin.
 Slots: scales (base), the back, far fins and dark marks (shadow), belly and
 pale marks (highlight), the species' colour mark or the blush (accent), the
-glint (eye); black marks are outline-dark. The other swimmers (dolphins,
-seals, sea cows, rays) keep the older `fish.ts`.
+glint (eye); black marks are outline-dark. Dolphins and sea cows are fish
+looks too; seals are beast looks and rays have their own plan.
 
 - fish: the plain look, for every fish with no look of its own (about
   12,000 in the database): blue, a forked tail.
@@ -528,6 +553,15 @@ seals, sea cows, rays) keep the older `fish.ts`.
   rissos-dolphin: blunt, pale, scarred. hectors-dolphin: small, a round
   black fin, a black face. spinner-dolphin: slim, a long beak. vaquita: dark
   rings round its eyes, dark lips.
+- atlantic-cod: olive-brown, speckled, a pale side line, three back fins, a
+  chin barbel.
+- west-indian-ocean-coelacanth (and the database's coelacanths): deep blue
+  with white spots, fleshy lobed fins like little legs, an extra tail lobe.
+- sirenian: the dugong (and the sea cow group): chubby and pale, a whiskery
+  round muzzle, flukes. west-indian-manatee (and the manatee group): grey, a
+  flat round paddle of a tail. amazonian-manatee: dark, a pale chest patch.
+  west-african-manatee: brownish. stellers-sea-cow: huge, dark brown, its
+  bark-like skin wrinkled.
 - sawfish: the smalltooth sawfish. A shark's shape and a long toothed saw.
 - salmon: silver, a pink stripe, black spots on the back, the little fatty
   fin.
@@ -564,6 +598,8 @@ are a registry (`primateTail.ts`).
 - snub-nosed: golden mane, blue face.
 - howler: golden mantle, beard, gripping tail.
 - squirrel-monkey: white mask, black muzzle, yellow legs.
+- titi (the database's titi monkeys): fluffy red-brown, a pale brow band, a
+  ruff round its cheeks, a bushy tail.
 - tamarin: lion mane.
 - ring-tailed-lemur: banded tail, eye mask.
 - ruffed-lemur: black-and-white and red ruffed. A ruff, a dark muzzle.
