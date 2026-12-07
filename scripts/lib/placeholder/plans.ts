@@ -1,6 +1,7 @@
 // Body plans, a registry: each draws one frame of a kind of body from its
 // spec. A new kind of body is a new entry (and a spec type in PlanSpec).
 import { drawAvian, type AvianSpec } from './avian.ts';
+import { drawBeast, type BeastSpec } from './beast.ts';
 import { drawBear, type BearSpec } from './bear.ts';
 import type { BirdSpec } from './bird.ts';
 import { drawBird } from './bird.ts';
@@ -23,6 +24,7 @@ import { drawWhale, type WhaleSpec } from './whale.ts';
 export type PlanSpec =
   | QuadrupedSpec
   | BearSpec
+  | BeastSpec
   | PrimateSpec
   | ParrotSpec
   | AvianSpec
@@ -49,6 +51,7 @@ type Drawer<P extends PlanName> = (
 const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
   quadruped: drawQuadruped,
   bear: drawBear,
+  beast: drawBeast,
   elephant: drawElephant,
   rabbit: drawRabbit,
   critter: drawCritter,
@@ -74,6 +77,7 @@ const PLANS: { readonly [P in PlanName]: Drawer<P> } = {
 const SELF_SHADED: ReadonlySet<PlanName> = new Set([
   'penguin',
   'bear',
+  'beast',
   'elephant',
   'rabbit',
   'critter',

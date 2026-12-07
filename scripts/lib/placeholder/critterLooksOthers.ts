@@ -1,6 +1,6 @@
 // The other small mammals' looks (critterLooks.ts): hedgehogs, pangolins,
-// armadillos, meerkats, weasels, badgers, raccoons, red pandas, and the
-// marsupials that walk: Tasmanian devils and opossums.
+// armadillos, meerkats, weasels, wolverines, badgers, raccoons and red
+// pandas.
 import type { CritterLook, CritterLookName } from './critterLooks.ts';
 
 export const OTHER_LOOKS = {
@@ -88,24 +88,14 @@ export const OTHER_LOOKS = {
     coat: 'red-panda',
     legKey: 'o',
   },
-  'tasmanian-devil': {
-    body: [5, 3.5],
+  wolverine: {
+    body: [5.5, 3],
     legs: 2,
-    head: 3.5,
+    head: 3,
     snout: 1,
-    ears: 'big',
-    tail: 'stub',
-    coat: 'chest-band',
-    belly: false,
-  },
-  opossum: {
-    body: [4.5, 3],
-    legs: 2,
-    head: 2.5,
-    snout: 2,
-    ears: 'dark-round',
-    tail: 'scaly',
-    coat: 'pale-face',
+    ears: 'small',
+    tail: 'fluffy',
+    coat: 'side-band',
     belly: false,
   },
 } satisfies Partial<Record<CritterLookName, CritterLook>>;

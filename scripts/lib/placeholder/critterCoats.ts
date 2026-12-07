@@ -4,6 +4,7 @@
 // silver cape; then what goes over the head: a raccoon's mask, a badger's
 // stripes, a red panda's white cheeks, a hamster's stuffed cheeks.
 import type { CoatKind, CritterLook } from './critterLooks.ts';
+import { MORE_BODY, MORE_HEAD } from './critterCoatsMore.ts';
 import { ellipseOver, type Frame } from './critterParts.ts';
 import { ellipse, get, line, rect, set, type Grid, type Key } from './grid.ts';
 
@@ -78,6 +79,7 @@ const BODY: Partial<Record<CoatKind, Coat>> = {
     );
     ellipseOver(g, f.bx - f.rx + 1.5, f.by - 1, 0.8, 0.8, ['b'], 'h');
   },
+  ...MORE_BODY,
   membrane: (g, { bx, by, rx, ry }) => {
     const y = Math.round(by + ry);
     rect(g, Math.round(bx - rx + 2), y, Math.round(bx + rx - 2), y, 'b');
@@ -86,6 +88,7 @@ const BODY: Partial<Record<CoatKind, Coat>> = {
 };
 
 const HEAD: Partial<Record<CoatKind, Coat>> = {
+  ...MORE_HEAD,
   // Spines run onto the back of the head.
   spines: (g, { hx, hy }) => ellipseOver(g, hx - 2, hy - 1.5, 1.5, 2, ['b'], 's'),
   cape: (g, { hx, hy }) => {
@@ -113,7 +116,6 @@ const HEAD: Partial<Record<CoatKind, Coat>> = {
     set(g, hx + 1, hy - 2, 'h');
     set(g, hx - 2, hy - 3, 'h');
   },
-  // Stuffed cheek pouches: a round pale puff under the eye.
   // An opossum's white face, the eye ringed dark.
   'pale-face': (g, { hx, hy, tip }) => {
     ellipseOver(g, hx + 1, hy + 0.5, 3.5, 3, ['b', 's'], 'h');
@@ -121,6 +123,7 @@ const HEAD: Partial<Record<CoatKind, Coat>> = {
     set(g, hx + 1, hy - 1, 'e');
     set(g, tip, hy + 1, 'a');
   },
+  // Stuffed cheek pouches: a round pale puff under the eye.
   cheeks: (g, { hx, hy }) => ellipseOver(g, hx + 0.5, hy + 2, 1.5, 1, ['b', 's'], 'h'),
   // A dark smudge around each eye, wider than the eye: watchful.
   'eye-patches': (g, { hx, hy }) => {

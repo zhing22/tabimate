@@ -3,7 +3,8 @@
 // the tip and swings, a tufted tail, the cute face (face.ts). Each species
 // has what sets it apart: the African's huge ears and curved tusks, the
 // forest elephant's round ears and straight tusks, the Asian's small ears,
-// domed head, arched back and pink freckles.
+// domed head, arched back and pink freckles; the woolly mammoth's shaggy
+// coat, little ears, high dome and great tusks curving up.
 // Slots: skin (base), far legs and ear (shadow), tusks and toenails
 // (highlight), blush and freckles (accent), the eye's glint (eye).
 import { PLACEHOLDER_ART } from '../../../src/config/placeholderArt.ts';
@@ -12,7 +13,7 @@ import { ellipse, get, line, rect, set, swing, type Grid, type Key, type Pose } 
 
 export interface ElephantSpec {
   readonly plan: 'elephant';
-  readonly look: 'african' | 'forest' | 'asian';
+  readonly look: 'african' | 'forest' | 'asian' | 'woolly';
 }
 
 interface Look {
@@ -23,6 +24,15 @@ interface Look {
 }
 
 const LOOKS: Readonly<Record<ElephantSpec['look'], Look>> = {
+  woolly: {
+    ear: [-3, 0, 1.5, 2],
+    // Great tusks sweeping down, forward and curling up.
+    tusks: (g, x, y) => {
+      line(g, x, y, x + 2, y + 3, 'h');
+      line(g, x + 3, y + 3, x + 4, y + 1, 'h');
+    },
+    extra: woollyCoat,
+  },
   african: {
     ear: [-4, 0, 3, 4],
     tusks: (g, x, y) => line(g, x, y, x + 3, y + 2, 'h'), // long and curving forward
@@ -47,6 +57,17 @@ const LOOKS: Readonly<Record<ElephantSpec['look'], Look>> = {
     },
   },
 };
+
+/** A mammoth's shaggy coat: long locks hanging from the belly and the chin. */
+function woollyCoat(
+  g: Grid,
+  { headX, headY, bodyTop }: { headX: number; headY: number; bodyTop: number },
+) {
+  ellipse(g, headX - 1, headY - 4, 2.5, 1.5, 'b'); // the high dome
+  ellipse(g, 10, bodyTop, 3.5, 1.5, 'b'); // the hump over the shoulders
+  for (let x = 4; x <= 13; x += 2) line(g, x, bodyTop + 7, x - 1, bodyTop + 9, 's');
+  line(g, headX + 1, headY + 3, headX, headY + 5, 's');
+}
 
 export function drawElephant(g: Grid, pose: Pose, spec: ElephantSpec): void {
   const look = LOOKS[spec.look];

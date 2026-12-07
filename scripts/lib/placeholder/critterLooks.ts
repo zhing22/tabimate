@@ -2,6 +2,7 @@
 // what sets each apart (art/README.md: cute, slim, every species its own).
 // A species within a look differs by its palette (palettes.json).
 import type { Key } from './grid.ts';
+import { MARSUPIAL_LOOKS } from './critterLooksMarsupials.ts';
 import { OTHER_LOOKS } from './critterLooksOthers.ts';
 import { RODENT_LOOKS } from './critterLooksRodents.ts';
 
@@ -36,7 +37,12 @@ export type CoatKind =
   | 'membrane'
   | 'eye-patches'
   | 'chest-band'
-  | 'pale-face';
+  | 'pale-face'
+  | 'side-band'
+  | 'glider'
+  | 'numbat'
+  | 'smile'
+  | 'big-nose';
 
 export interface CritterLook {
   /** Body radii (px), and leg length under it. */
@@ -86,10 +92,19 @@ export type CritterLookName =
   | 'raccoon'
   | 'red-panda'
   | 'tasmanian-devil'
-  | 'opossum';
+  | 'opossum'
+  | 'wolverine'
+  | 'wombat'
+  | 'sugar-glider'
+  | 'quokka'
+  | 'numbat';
 
-/** Every look, by name: rodents (critterLooksRodents.ts) and the rest (critterLooksOthers.ts). */
+/**
+ * Every look, by name: rodents (critterLooksRodents.ts), marsupials
+ * (critterLooksMarsupials.ts) and the rest (critterLooksOthers.ts).
+ */
 export const CRITTER_LOOKS: Readonly<Record<CritterLookName, CritterLook>> = {
   ...RODENT_LOOKS,
   ...OTHER_LOOKS,
+  ...MARSUPIAL_LOOKS,
 };

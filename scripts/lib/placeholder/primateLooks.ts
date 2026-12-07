@@ -3,7 +3,8 @@
 // by palette (palettes.json).
 import { APE_LOOKS } from './apeLooks.ts';
 import { MONKEY_LOOKS } from './monkeyLooks.ts';
+import { NIGHT_PRIMATE_LOOKS } from './nightPrimateLooks.ts';
 
 export type { PrimateLook } from './primateMarks.ts';
 
-export const PRIMATE_LOOKS = { ...APE_LOOKS, ...MONKEY_LOOKS };
+export const PRIMATE_LOOKS = { ...APE_LOOKS, ...MONKEY_LOOKS, ...NIGHT_PRIMATE_LOOKS };

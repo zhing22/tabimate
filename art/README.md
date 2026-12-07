@@ -77,6 +77,9 @@ A curled, swinging trunk, pale toenails, a tufted tail.
 - elephant: African. Huge ears, long curved tusks.
 - forest-elephant: rounder ears, straight tusks, darker.
 - asian-elephant: small ears, twin-domed head, arched back, pink freckles.
+- mammoth: the woolly mammoth (and the database's mammoths). Reddish brown,
+  shaggy locks hanging from the belly and chin, a high domed head and
+  shoulder hump, little ears, great tusks sweeping down and curling up.
 
 ### Rabbits and hares (`rabbit.ts`)
 
@@ -87,7 +90,7 @@ Hopping, ears tilting back in the air, pink ear insides and nose.
 - hare: European and Arctic. Long legs, long black-tipped ears.
 - snowshoe-hare: big pale feet.
 
-### Small mammals (`critter.ts`, looks in `critterLooks.ts`, parts in `critterParts.ts` and `critterCoats.ts`)
+### Small mammals (`critter.ts`, looks in `critterLooks*.ts`, parts in `critterParts.ts` and `critterCoats*.ts`)
 
 A slim body scurrying on short legs (a bounce each step), a big round head
 set off from the body by a shadow crescent, the cute eye, blush, a pink nose
@@ -116,6 +119,8 @@ black marks are outline-dark. Species within a look differ by palette.
 - armadillo: a banded shell with a pale rim, low head, pointed ears, a banded tail.
 - meerkat: sits up, dark smudges round the eyes, a dark-tipped tail.
 - small-carnivore: the weasel (the database's mustelids and mongooses).
+- wolverine: dark brown, a pale tan band along its side and a pale brow, a
+  fluffy tail.
 - badger: grey, dark legs and belly, a white face with black eye stripes.
 - honey-badger: black, a silver cape from crown to rump.
 - raccoon: grey, the black mask with pale brows, a black-ringed tail.
@@ -124,6 +129,13 @@ black marks are outline-dark. Species within a look differ by palette.
   chest and a white spot on the rump.
 - opossum (the database's opossums): pale grey, a white face with dark
   rings round the eyes, bare dark ears, a long naked pink tail.
+- wombat (and the database's wombats): a chunky brown barrel low on its legs,
+  no tail, a big bare dark nose on a pale muzzle.
+- sugar-glider (and the database's Petaurus): pale grey, a black stripe
+  from the brow down the back, big dark eyes, big pink ears, the gliding fold.
+- quokka: sits up, round and brown, small round ears, a smile.
+- numbat: rusty red, white bands across the lower back, a black stripe
+  through the eye, a bushy plume of a tail.
 
 ### Kangaroos (`kangaroo.ts`) and koalas (`koala.ts`)
 
@@ -141,7 +153,63 @@ tail on the ground that swings up in the air.
 - koala: a chunky grey body on stubby legs, a white chest, a big round head,
   two huge round ears full of white fluff, the big dark nose.
 
-### Primates (`primate.ts`, looks in `apeLooks.ts` and `monkeyLooks.ts`)
+### Bigger mammals (`beast.ts`, looks in `beastLooks*.ts`, parts in `beastEars.ts`, `beastTails.ts`, `beastMarks.ts`, `beastStances.ts`)
+
+On four legs that step (or, for sea lions and walruses, propped on front
+flippers with the hind ones fanned behind), a neck as long as the look wants,
+a big round head that rises over the back (heavy grazers carry it low and
+forward), set off by a shadow crescent, the cute eye and blush. Cats have
+flat faces (a pale muzzle inside the head, a pink nose); dogs and the rest a
+muzzle. Slots: fur, far legs and dark marks (shadow), belly, muzzle and pale
+marks (highlight), ear insides, pink noses and blush (accent), the glint
+(eye); black marks are outline-dark. Every species has a palette of its own.
+
+- mammal: the plain look, for every mammal with no look of its own (about
+  2,000 in the database): brown, round ears, a bushy tail, a pale belly.
+- cougar: plain tawny, a pale muzzle with a dark whisker patch, a
+  dark-tipped tail curling up.
+- lynx: pale, faint spots, black ear tufts, a pale ruff on the cheeks, a
+  black-tipped bob tail.
+- serval: golden, black spots, huge tall ears, long legs, a ringed tail.
+- caracal: red-gold, plain, black ear tufts, black tear lines.
+- ocelot: tawny with dark chains of rosettes, a cheek stripe, a ringed tail.
+- sand-cat: pale sand, a big head with wide, low ears, faint stripes.
+- dingo: ginger, white socks, chest and tail tip.
+- wild-dog: the African wild dog. Patches of black, tan and white, big round
+  dark ears, a black muzzle, a white tail tip.
+- hyena (and the database's hyenas): sandy, a high shoulder and sloping
+  back, dark spots, a bristly mane, a black muzzle.
+- thylacine: sandy, black stripes across the back and rump, a stiff tail.
+- bison: a great dark hump and head, a beard, short black horns, the rump
+  paler.
+- yak: dark, a shaggy skirt, a hump, long pale horns, a grey muzzle.
+- muskox: dark, a long coat almost to the ground, a pale saddle and socks,
+  pale horns across the brow that sweep down and hook up.
+- wild-boar (and the database's Sus): dark brown, bristles along the back, a
+  long snout, little pale tusks.
+- warthog (and the database's warthogs): grey, a long dark mane, white
+  whiskery cheeks, warts, big tusks curving up, the tail held straight up.
+- pygmy-hippo: slate, round, short legs, a broad muzzle, pink cheeks, a sheen
+  on its back.
+- llama: white with a brown patch, a long neck, banana ears.
+- alpaca: fawn, fluffy, a pom-pom topknot.
+- vicuna: cinnamon, slim and long-legged, a white bib and belly.
+- pronghorn: tan, white belly, rump and throat bands, black prongs, a black
+  cheek patch.
+- okapi: chocolate, a pale face, dark and white stripes across the rump and
+  legs.
+- anteater (and the database's anteaters): grey, a long thin snout, a black
+  band edged in white over the shoulder, white front feet, a great flag of a
+  tail.
+- aardvark: pinkish, long pink-lined ears, a long snout with a pink tip, a
+  thick tail.
+- sloth (and the database's sloths): a pale round face with a dark mask back
+  from the eye and a smile, a brown throat, shaggy, long pale claws.
+- walrus: propped on its flippers, pinkish brown, whiskers, long white tusks.
+- sea-lion (and the database's eared seals): sleek dark brown, a long neck,
+  little ears, whiskers.
+
+### Primates (`primate.ts`, looks in `apeLooks.ts`, `monkeyLooks.ts` and `nightPrimateLooks.ts`)
 
 Four stances: knuckle (apes: sloping back, long front arms), monkey (on all
 fours, a tail), lemur (an arched tail), upright (gibbons, arms raised). Tails
@@ -149,6 +217,7 @@ are a registry (`primateTail.ts`).
 
 - gorilla: silver saddle, crest.
 - chimpanzee: big ears.
+- bonobo: black, a black face with pink lips.
 - orangutan: Bornean. Cheek pads, shaggy hair.
 - sumatran-orangutan: Sumatran, Tapanuli. A pale beard.
 - snow-monkey: Japanese macaque. Red face, snow on its head.
@@ -165,6 +234,11 @@ are a registry (`primateTail.ts`).
 - aye-aye: huge ears, a long finger.
 - lar-gibbon: white hands.
 - siamang: throat sac.
+- slow-loris (and the database's slow lorises): golden, a dark patch round
+  the eye, a white stripe between the eyes, a dark stripe over the crown and
+  back, no tail.
+- tarsier (and the database's tarsiers): tiny, a big head with enormous
+  eyes, big pink-lined ears, a thin tail curling up.
 
 ### Parrots (`parrot.ts`, looks in `parrotLooks.ts`)
 

@@ -33,7 +33,18 @@
     "Cricetinae": "hamster",
     "Bathyergidae": "mole-rat",
     "Procyonidae": "raccoon",
-    "Herpestidae": "small-carnivore"
+    "Herpestidae": "small-carnivore",
+    "Hyaenidae": "hyena",
+    "Vermilingua": "anteater",
+    "Folivora": "sloth",
+    "Tarsiidae": "tarsier",
+    "Nycticebus": "slow-loris",
+    "Vombatidae": "wombat",
+    "Petaurus": "sugar-glider",
+    "Mammuthus": "mammoth",
+    "Phacochoerus": "warthog",
+    "Sus": "wild-boar",
+    "Otariidae": "sea-lion"
   },
-  "palettes": { "small-carnivore": "weasel", "opossum": "opossum" }
+  "palettes": { "small-carnivore": "weasel", "opossum": "opossum", "mammal": "mammal" }
 }

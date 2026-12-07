@@ -1,5 +1,5 @@
 // Apes (knuckle-walking) and gibbons (upright): each a look of its own.
-import { ellipse, rect } from './grid.ts';
+import { ellipse, rect, set } from './grid.ts';
 import { paint, shaggy, type PrimateLook } from './primateMarks.ts';
 
 export const APE_LOOKS = {
@@ -21,6 +21,19 @@ export const APE_LOOKS = {
     tail: 'none',
     blush: true,
     face: (g, f) => ellipse(g, f.hx - 3, f.hy, 1, 1.5, 'h'), // big ears
+  },
+  // A black face with pink lips, its hair parted and sticking out at the sides.
+  bonobo: {
+    stance: 'knuckle',
+    size: [5, 4],
+    head: 3.5,
+    tail: 'none',
+    face: (g, f) => {
+      rect(g, f.hx + 1, f.hy + 2, f.hx + 2, f.hy + 2, 'a');
+      set(g, f.hx - 4, f.hy - 1, 'b');
+      set(g, f.hx - 1, f.hy - f.hr - 1, 'b');
+      set(g, f.hx - 3, f.hy - f.hr, 'b');
+    },
   },
   orangutan: {
     stance: 'knuckle',
