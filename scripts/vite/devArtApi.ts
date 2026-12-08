@@ -5,6 +5,9 @@
 //   GET  /__dev/art/review            each sheet's review (art/review.json)
 //   POST /__dev/art/review/<sheet>    { status, note? }
 //   GET  /__dev/art/guide             the style guide (art/README.md)
+//   GET  /__dev/art/catalogue         the Animal atlas's catalogue (art/catalogue.json)
+//   GET  /__dev/art/animal-review     its flags (art/animal-review.json)
+//   POST /__dev/art/animal-review/<id> { flags, note? }
 // POSTs come only from the dev server's own pages, as JSON (devRequest.ts).
 import type { Plugin } from 'vite';
 import { dispatchArt, type ArtRoute } from './devArtHandlers.ts';
@@ -20,10 +23,13 @@ export function routeArt(method: string, path: string): ArtRoute | null {
     if (what === 'drafts') return { action: 'drafts' };
     if (what === 'review') return { action: 'review' };
     if (what === 'guide') return { action: 'guide' };
+    if (what === 'catalogue') return { action: 'catalogue' };
+    if (what === 'animal-review') return { action: 'animal-review' };
   }
   if (method !== 'POST' || !NAME.test(arg)) return null;
   if (what === 'drafts') return { action: 'decide', id: arg };
   if (what === 'review') return { action: 'mark', archetype: arg };
+  if (what === 'animal-review') return { action: 'flag', id: arg };
   return null;
 }
 

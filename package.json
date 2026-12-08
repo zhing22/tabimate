@@ -38,7 +38,8 @@
     "test:d1": "tsx --test functions/test/runsApi.d1.ts",
     "db:migrate:local": "wrangler d1 migrations apply tabimate --local",
     "db:migrate:remote": "wrangler d1 migrations apply tabimate --remote",
-    "dev:api": "npm run build && npm run db:migrate:local && wrangler pages dev dist --d1 DB=00000000-0000-0000-0000-000000000000"
+    "dev:api": "npm run build && npm run db:migrate:local && wrangler pages dev dist --d1 DB=00000000-0000-0000-0000-000000000000",
+    "art:catalogue": "tsx scripts/art/catalogue.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261123.1",

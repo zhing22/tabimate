@@ -119,6 +119,12 @@ async function main(art: SpriteArt) {
   };
   fillSelect(ed.sheet, art.sheets);
   fillSelect(ed.palette, [...art.palettes.keys()]);
+  // ?sheet=&palette= opens a sheet in a palette (the Animal atlas links here).
+  const asked = new URLSearchParams(location.search);
+  const sheet = asked.get('sheet');
+  const palette = asked.get('palette');
+  if (sheet && art.sheets.includes(sheet)) ed.sheet.value = sheet;
+  if (palette && art.palettes.has(palette)) ed.palette.value = palette;
   ed.rows = slotRows(
     $('#slots'),
     (slot, hex) => setColour(ed, slot, hex),

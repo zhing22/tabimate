@@ -7,12 +7,14 @@ import { refuseForeign } from './saveDecision.ts';
 export interface Reply {
   readonly status: number;
   readonly body: unknown;
+  /** JSON already as text (a big file sent as it is), in place of `body`. */
+  readonly raw?: string;
 }
 
-export const send = (res: ServerResponse, { status, body }: Reply) => {
+export const send = (res: ServerResponse, { status, body, raw }: Reply) => {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
+  res.end(raw ?? JSON.stringify(body));
 };
 
 export const message = (error: unknown) => (error instanceof Error ? error.message : String(error));

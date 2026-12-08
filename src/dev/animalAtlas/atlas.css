@@ -1,0 +1,256 @@
+/* Dev only (dev/animals.html): the Animal atlas. A sticky top bar, the grid
+   scrolling below it (only rows in view are rendered), the detail panel on
+   the right. */
+html,
+html body {
+  height: 100%;
+  overflow: hidden;
+}
+html body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  color: #1d2b3a;
+  background: #f6e7c8;
+}
+.atlas-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  background: #fbf1dc;
+  border-bottom: 1px solid #e2d3b0;
+}
+.atlas-bar h1 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.atlas-ready,
+.atlas-status {
+  font-size: 12px;
+  font-weight: normal;
+  color: #6b5b3e;
+}
+.atlas-controls,
+.atlas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+.atlas-chips {
+  margin: 6px 0 4px;
+  gap: 4px;
+}
+.atlas-search {
+  min-width: 220px;
+}
+.atlas-control select {
+  margin-left: 4px;
+}
+.atlas-chip,
+.atlas-button {
+  padding: 2px 8px;
+  border: 1px solid #c9b48a;
+  border-radius: 12px;
+  background: #fffaf0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.atlas-chip--on {
+  background: #1d2b3a;
+  color: #fffaf0;
+}
+.atlas-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.atlas-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px;
+}
+.atlas-row {
+  display: flex;
+}
+.atlas-header {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 4px 4px;
+  font-weight: bold;
+  border-bottom: 1px solid #e2d3b0;
+}
+.atlas-cell {
+  position: relative;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  padding: 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.atlas-cell:hover,
+.atlas-cell:focus-visible {
+  background: #fffaf0;
+  border-radius: 6px;
+}
+.atlas-cell__pic {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-size: cover;
+  background-position: center bottom;
+  image-rendering: pixelated;
+  font-size: 20px;
+}
+.atlas-cell__pic img {
+  image-rendering: pixelated;
+}
+.atlas-cell__flip {
+  transform: scaleX(-1);
+}
+.atlas-cell__name {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  text-align: center;
+}
+.atlas-cell__marks {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.atlas-mark {
+  font-size: 9px;
+  line-height: 1;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: #e2d3b0;
+}
+.atlas-mark--bespoke {
+  background: #bfe3c8;
+}
+.atlas-mark--class {
+  background: #f2c3b8;
+}
+.atlas-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.atlas-dot--own {
+  background: #4fa36b;
+}
+.atlas-dot--draft {
+  background: #e2a93b;
+}
+.atlas-dot--seeded {
+  background: #9aa5b4;
+}
+.atlas-dot--none {
+  background: #a32631;
+}
+.atlas-detail {
+  width: 360px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #fffaf0;
+  border-left: 1px solid #e2d3b0;
+}
+.atlas-detail__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.atlas-detail h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.atlas-close {
+  border: 0;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.atlas-sci {
+  margin: 0 0 6px;
+  font-style: italic;
+  color: #6b5b3e;
+}
+.atlas-stage {
+  position: relative;
+  margin: 6px 0;
+  height: 168px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+  box-sizing: border-box;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.atlas-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin: 6px 0;
+}
+.atlas-swatch-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.atlas-swatch {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #0003;
+}
+.atlas-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+}
+.atlas-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  margin: 6px 0;
+}
+.atlas-facts dt {
+  color: #6b5b3e;
+}
+.atlas-facts dd {
+  margin: 0;
+}
+.atlas-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.atlas-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}

@@ -135,6 +135,8 @@ async function main() {
   for (const id of ['#tier', '#biome', '#scale', '#drafts-only', '#flagged-only'])
     $(id).addEventListener('change', draw);
   $('#search').addEventListener('input', draw);
+  // ?search= opens on one sheet (the Animal atlas links here).
+  $<HTMLInputElement>('#search').value = new URLSearchParams(location.search).get('search') ?? '';
   draw();
 }
 

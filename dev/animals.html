@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    Dev only (not in the production build): the Animal atlas. Every animal in
+    the database with its sprite, from art/catalogue.json (npm run
+    art:catalogue; db:build makes it too): search, filters, sort, group by
+    archetype, a detail panel with flags saved to art/animal-review.json, and a
+    CSV of what is shown. The view is kept in the URL. Open /dev/animals.html
+    on the dev server.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animal atlas</title>
+  </head>
+  <body>
+    <div id="bar" class="atlas-bar">
+      <h1>Animal atlas <span id="ready" class="atlas-ready">Loading the catalogue…</span></h1>
+    </div>
+    <div class="atlas-main">
+      <div id="grid" class="atlas-grid" tabindex="0" aria-label="Animals"></div>
+      <aside id="detail" class="atlas-detail" hidden></aside>
+    </div>
+    <script type="module" src="/src/dev/animalAtlas/main.ts"></script>
+  </body>
+</html>

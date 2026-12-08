@@ -8,6 +8,9 @@ describe('routeArt', () => {
     ['GET', '/review', { action: 'review' }],
     ['POST', '/review/big-cat?x=1', { action: 'mark', archetype: 'big-cat' }],
     ['GET', '/guide', { action: 'guide' }],
+    ['GET', '/catalogue', { action: 'catalogue' }],
+    ['GET', '/animal-review', { action: 'animal-review' }],
+    ['POST', '/animal-review/red-fox', { action: 'flag', id: 'red-fox' }],
   ])('%s %s', (method, path, route) => {
     expect(routeArt(method, path)).toEqual(route);
   });
@@ -18,6 +21,8 @@ describe('routeArt', () => {
     ['POST', '/review/../../secrets'],
     ['POST', '/review/Big_Cat'],
     ['POST', '/guide/x'],
+    ['POST', '/catalogue'],
+    ['POST', '/animal-review/../../x'],
   ])('refuses %s %s', (method, path) => {
     expect(routeArt(method, path)).toBeNull();
   });

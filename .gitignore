@@ -34,3 +34,5 @@ art/audit/
 
 # Animal database build (npm run db:build): the query cache is not committed.
 db/cache/
+# The Animal atlas's catalogue (npm run art:catalogue): big, rebuilt from db/
+art/catalogue.json

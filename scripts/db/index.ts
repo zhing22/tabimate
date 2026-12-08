@@ -95,3 +95,5 @@ async function write(fetched: FetchedTaxa, built: Assembled, animals: readonly A
 const animals = readJson<AnimalsJsonEntry[]>(DB_PATHS.animals);
 const { fetched, built } = await build(createSparqlClient({ cacheDir: DB_PATHS.cache }), animals);
 await write(fetched, built, animals);
+// Then the Animal atlas's catalogue (npm run art:catalogue), so it shows the new database.
+await import('../art/catalogue.ts');

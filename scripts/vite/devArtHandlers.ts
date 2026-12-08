@@ -1,8 +1,11 @@
 // The art tools' actions (dev server only, v3 Step 10): palette drafts to
 // approve or reject (art/palette-drafts.json; an approval goes into
-// palettes.json and the animal's curated.json entry) and each sheet's review
-// (art/review.json). A registry by route action, like devDaysHandlers.ts.
-import { readFileSync } from 'node:fs';
+// palettes.json and the animal's curated.json entry), each sheet's review
+// (art/review.json), and the Animal atlas's catalogue and flags
+// (art/catalogue.json, art/animal-review.json). A registry by route action,
+// like devDaysHandlers.ts.
+import { existsSync, readFileSync } from 'node:fs';
+import { ANIMAL_ATLAS, ANIMAL_FLAGS, type AnimalFlag } from '../../src/config/animalAtlas.ts';
 import { AUTO_PALETTE } from '../../src/config/autoPalette.ts';
 import { DB_PATHS } from '../../src/config/db.ts';
 import { SPRITE_REVIEW, type ReviewStatus } from '../../src/config/sprites.ts';
@@ -17,7 +20,10 @@ export type ArtRoute =
   | { readonly action: 'decide'; readonly id: string }
   | { readonly action: 'review' }
   | { readonly action: 'mark'; readonly archetype: string }
-  | { readonly action: 'guide' };
+  | { readonly action: 'guide' }
+  | { readonly action: 'catalogue' }
+  | { readonly action: 'animal-review' }
+  | { readonly action: 'flag'; readonly id: string };
 
 type Handler<A extends ArtRoute['action']> = (
   route: Extract<ArtRoute, { action: A }>,
@@ -70,12 +76,37 @@ async function markSheet(archetype: string, json: unknown): Promise<Reply> {
   return ok({ message: `${archetype}: ${String(status)}` });
 }
 
+/** The catalogue, sent as the file is (about 9 MB: no parsing and writing it again). */
+function catalogue(): Reply {
+  if (!existsSync(ANIMAL_ATLAS.catalogue))
+    return { status: 404, body: { message: 'No catalogue yet: run npm run art:catalogue' } };
+  return { status: 200, body: null, raw: readFileSync(ANIMAL_ATLAS.catalogue, 'utf8') };
+}
+
+/** Sets an animal's flags and note; none of either clears its entry. */
+async function flagAnimal(id: string, json: unknown): Promise<Reply> {
+  const { flags, note } = (json ?? {}) as { flags?: unknown; note?: unknown };
+  const known = (f: unknown): f is AnimalFlag => ANIMAL_FLAGS.includes(f as AnimalFlag);
+  if (!Array.isArray(flags) || !flags.every(known))
+    return bad(`"flags" must be a list of ${ANIMAL_FLAGS.join(', ')}`);
+  const review = readJsonOr<Record<string, unknown>>(ANIMAL_ATLAS.review, {});
+  const text = typeof note === 'string' ? note.trim() : '';
+  const rest = { ...review };
+  delete rest[id];
+  const entry = { flags: [...new Set(flags)], ...(text ? { note: text } : {}) };
+  await writeJson(ANIMAL_ATLAS.review, flags.length || text ? { ...rest, [id]: entry } : rest);
+  return ok({ message: flags.length ? `${id}: ${flags.join(', ')}` : `${id}: no flags` });
+}
+
 export const ART_HANDLERS: { readonly [A in ArtRoute['action']]: Handler<A> } = {
   drafts: () => ok(drafts()),
   decide: ({ id }, json) => decideDraft(id, json),
   review: () => ok(readJsonOr<object>(SPRITE_REVIEW.file, {})),
   mark: ({ archetype }, json) => markSheet(archetype, json),
   guide: () => ok({ text: readFileSync(SPRITE_REVIEW.styleGuide, 'utf8') }),
+  catalogue,
+  'animal-review': () => ok(readJsonOr<object>(ANIMAL_ATLAS.review, {})),
+  flag: ({ id }, json) => flagAnimal(id, json),
 };
 
 export const dispatchArt = (route: ArtRoute, json: unknown) =>

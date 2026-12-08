@@ -12,17 +12,27 @@ export interface VirtualRowsOptions {
   readonly estimatePx: number;
   /** Rows rendered beyond each edge of the view. */
   readonly overscan: number;
+  /** Called with a row as it is removed (it scrolled away): to cancel work it started. */
+  readonly release?: (el: HTMLElement) => void;
 }
 
 export interface VirtualRows {
-  /** Shows these rows from the top, replacing any. */
-  show(count: number, render: (index: number) => HTMLElement): void;
+  /** Shows these rows from the top, replacing any; `heightOf` gives each row's height before it is measured. */
+  show(
+    count: number,
+    render: (index: number) => HTMLElement,
+    heightOf?: (index: number) => number,
+  ): void;
   /** Brings a row into view and returns it (keyboard focus moves this way). */
   reveal(index: number): HTMLElement | undefined;
   /** Rows changed height (one opened or closed): measure and place them again. */
   remeasure(): void;
   /** Renders the rows in view again where they are (their content changed). */
   redraw(): void;
+  /** Scrolls so this row is at the top of the view. */
+  jump(index: number): void;
+  /** The row at the top of the view. */
+  firstInView(): number;
 }
 
 interface State {
@@ -104,13 +114,17 @@ function layout(s: State): void {
     if ((i >= first && i <= last) || el.contains(document.activeElement)) continue;
     el.remove();
     s.rendered.delete(i);
+    s.options.release?.(el);
   }
   for (let i = first; i <= last; i++) if (!s.rendered.has(i)) create(s, i);
   if (measure(s)) place(s);
 }
 
 function clear(s: State): void {
-  for (const el of s.rendered.values()) el.remove();
+  for (const el of s.rendered.values()) {
+    el.remove();
+    s.options.release?.(el);
+  }
   s.rendered.clear();
 }
 
@@ -131,10 +145,11 @@ export function virtualRows(
   list.style.position = 'relative';
   box.addEventListener('scroll', () => layout(s));
   return {
-    show(count, render) {
+    show(count, render, heightOf) {
       clear(s);
       s.render = render;
       s.heights = new Float64Array(count).fill(options.estimatePx);
+      if (heightOf) s.heights.forEach((_, i) => (s.heights[i] = heightOf(i)));
       s.offsets = new Float64Array(count);
       box.scrollTop = 0;
       place(s);
@@ -158,5 +173,10 @@ export function virtualRows(
       clear(s);
       layout(s);
     },
+    jump(index) {
+      box.scrollTop = s.offsets[Math.max(0, Math.min(index, s.offsets.length - 1))] ?? 0;
+      layout(s);
+    },
+    firstInView: () => (s.heights.length ? rowAt(s, box.scrollTop) : 0),
   };
 }
