@@ -327,7 +327,7 @@
     },
     "adder": {
       "display": "Adder",
-      "archetype": "snake",
+      "archetype": "viper",
       "colours": ["grey", "black"],
       "pattern": ["stripes"],
       "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
@@ -532,7 +532,7 @@
     },
     "eurasian-beaver": {
       "display": "Eurasian beaver",
-      "archetype": "small-mammal",
+      "archetype": "beaver",
       "colours": ["brown"],
       "pattern": ["plain"],
       "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#b86f50", "#ffffff"]
@@ -596,7 +596,7 @@
     },
     "wels-catfish": {
       "display": "Wels catfish",
-      "archetype": "fish",
+      "archetype": "catfish",
       "colours": ["grey", "brown"],
       "pattern": ["mottled"],
       "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#733e39", "#181425"]
@@ -660,7 +660,7 @@
     },
     "european-eel": {
       "display": "European eel",
-      "archetype": "fish",
+      "archetype": "eel",
       "colours": ["brown", "grey"],
       "palette": ["#181425", "#733e39", "#3e2731", "#b86f50", "#8b9bb4", "#ffffff"]
     },
@@ -1185,7 +1185,7 @@
     },
     "striped-hyena": {
       "display": "Striped hyena",
-      "archetype": "mammal",
+      "archetype": "hyena",
       "colours": ["grey"],
       "pattern": ["stripes"],
       "palette": ["#181425", "#8b9bb4", "#5a6988", "#c0cbdc", "#262b44", "#181425"]
@@ -1279,7 +1279,7 @@
     },
     "aardwolf": {
       "display": "Aardwolf",
-      "archetype": "mammal",
+      "archetype": "hyena",
       "colours": ["yellow", "brown"],
       "pattern": ["stripes"],
       "palette": ["#181425", "#feae34", "#be4a2f", "#fee761", "#733e39", "#181425"]

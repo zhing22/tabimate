@@ -1,0 +1,23 @@
+{
+  "aardvark": { "status": "approved" },
+  "addax": { "status": "approved" },
+  "african-clawed-frog": { "status": "approved" },
+  "african-spurred-tortoise": { "status": "approved" },
+  "albatross": { "status": "approved" },
+  "aldabra-giant-tortoise": { "status": "approved" },
+  "alpaca": { "status": "approved" },
+  "amazon-river-dolphin": { "status": "approved" },
+  "amazonian-manatee": { "status": "approved" },
+  "american-alligator": { "status": "approved" },
+  "american-crocodile": { "status": "approved" },
+  "american-lobster": { "status": "approved" },
+  "amphibian": { "status": "approved" },
+  "anglerfish": { "status": "approved" },
+  "animal": { "status": "approved" },
+  "ant": { "status": "approved" },
+  "antarctic-krill": { "status": "approved" },
+  "anteater": { "status": "approved" },
+  "arctic-fox": { "status": "approved" },
+  "armadillo": { "status": "approved" },
+  "asian-elephant": { "status": "approved" }
+}
